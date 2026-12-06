@@ -140,7 +140,7 @@
 
     /* ---------- Header ---------- */
     .site-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      display: flex; align-items: center; gap: 16px 28px;
       padding: 16px var(--gutter);
       padding-top: max(16px, env(safe-area-inset-top));
       border-bottom: 1px solid var(--line);
@@ -150,6 +150,18 @@
     .brand svg { width: 42px; height: 42px; flex: none; }
     .brand .name { display: block; font-weight: 900; font-size: 19px; letter-spacing: .16em; line-height: 1; }
     .brand .role { display: block; margin-top: 7px; color: var(--cream-2); font-size: 9.5px; letter-spacing: .2em; }
+    .tabs { display: flex; gap: 6px; margin-left: auto; }
+    .tabs a {
+      position: relative; display: inline-flex; align-items: center; gap: 9px;
+      padding: 11px 12px; color: var(--cream-2); transition: color .2s;
+    }
+    .tabs a .ch { color: var(--cream-3); transition: color .2s; }
+    .tabs a:hover, .tabs a[aria-current="page"] { color: var(--cream); }
+    .tabs a:hover .ch, .tabs a[aria-current="page"] .ch { color: var(--gold); }
+    .tabs a[aria-current="page"]::after {
+      content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--gold);
+      box-shadow: 0 0 8px rgba(229, 184, 75, .6);
+    }
     .book {
       display: inline-flex; align-items: center; gap: 10px;
       padding: 10px 14px; border: 1px solid rgba(229, 184, 75, .45); color: var(--gold);
@@ -236,10 +248,12 @@
     .eastwest .red { color: var(--red); }
 
     @media (max-width: 640px) {
+      .site-header { flex-wrap: wrap; padding-bottom: 0; }
       .brand .role, .hide-sm { display: none; }
       .brand svg { width: 36px; height: 36px; }
       .brand .name { font-size: 16px; }
-      .book { padding: 9px 11px; }
+      .book { padding: 9px 11px; margin-left: auto; }
+      .tabs { order: 3; width: calc(100% + 2 * var(--gutter)); margin: 4px calc(-1 * var(--gutter)) 0; padding: 0 calc(var(--gutter) - 12px); border-top: 1px solid var(--line); }
       .site-footer { justify-content: center; text-align: center; }
       .site-footer nav ul { justify-content: center; }
       .ctl .lbl { display: none; }
@@ -272,6 +286,10 @@
         </span>
       </a>
     </h1>
+    <nav class="tabs mono" aria-label="Site">
+      <a href="/" aria-current="page"><span class="ch">01</span>Home</a>
+      <a href="/the-jungle-grind/"><span class="ch">02</span>The Jungle Grind</a>
+    </nav>
     <a class="book mono" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27d%20like%20to%20talk%20about%20a%20booking." target="_blank" rel="noopener">
       <span class="dot pulse" aria-hidden="true"></span>Bookings
     </a>

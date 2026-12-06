@@ -17,3 +17,9 @@
 /saigon-superfights-registration/*  /  301
 /admin.html                      /  301
 /SEA%20GRAPPLING%20UNITED/*      /  301
+
+# The Jungle Grind short links -> canonical page
+/jungle-grind        /the-jungle-grind/  301
+/junglegrind         /the-jungle-grind/  301
+/thejunglegrind      /the-jungle-grind/  301
+/jungle              /the-jungle-grind/  301
