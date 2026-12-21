@@ -867,6 +867,8 @@
 
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
+    (function () { var t = document.querySelector('.tabs'), a = t && t.querySelector('[aria-current]');
+      if (a && t.scrollWidth > t.clientWidth) t.scrollLeft = a.offsetLeft - 12; })();
   </script>
 </body>
 </html>
