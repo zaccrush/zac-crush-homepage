@@ -34,3 +34,11 @@
 /bookings            /book/                301
 /hire                /book/                301
 /contact             /book/                301
+
+# Work / portfolio short links -> canonical page
+/portfolio           /work/                301
+/projects            /work/                301
+/resume              /work/                301
+/cv                  /work/                301
+/career              /work/                301
+/press-coverage      /work/#press          301
