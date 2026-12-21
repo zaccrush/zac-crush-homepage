@@ -451,6 +451,11 @@
     .card.live { background: radial-gradient(80% 90% at 100% 0%, rgba(31, 122, 76, .22), transparent 70%); }
     .card.next { background: radial-gradient(80% 90% at 100% 0%, rgba(238, 43, 43, .14), transparent 70%); }
 
+    .matches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px); }
+    .match { margin: 0; }
+    .match figcaption { display: grid; gap: 6px; margin-top: 14px; color: var(--cream-2); }
+    .match figcaption b { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 800; color: var(--cream); }
+    .match figcaption span { font-size: 10px; letter-spacing: .14em; line-height: 1.5; }
     .watch { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
     .vf { position: relative; isolation: isolate; aspect-ratio: 16 / 9; background: #0b0b0b; }
     .vf::before, .vf::after, .vf > .corners::before, .vf > .corners::after {
@@ -498,6 +503,7 @@
       .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .watch, .cta { grid-template-columns: 1fr; }
       .press-row { grid-template-columns: 1fr; }
+      .matches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .cards { grid-template-columns: 1fr; }
@@ -632,10 +638,10 @@
         <h2 id="h-record">The gateway between <em>East and West</em> martial arts.</h2>
         <p class="lede">Zac Crush is a combat sports broadcaster, storyteller and host. He competed, coached and promoted before picking up the microphone, so he tells fighters' stories from the inside.</p>
         <ul class="record grid-lines mono">
+          <li><b>250<small>+</small></b><span>Matches across wrestling, jiu-jitsu, submission wrestling and grappling</span></li>
           <li><b>17<small>+</small></b><span>Grappling gold medals across Southeast Asia since 2023</span></li>
           <li><b>1<small>st</small></b><span>English commentator for Gods of Martial Arts (GMA)</span></li>
           <li><b>150<small>M VND</small></b><span>Raised for Vietnamese grapplers by Saigon Superfights in 2024</span></li>
-          <li><b>06.26<small>.26</small></b><span>KF Arena 01: Day One goes live at the Aquation Theatre, Phnom Penh</span></li>
         </ul>
       </div>
     </section>
@@ -695,19 +701,73 @@
       </div>
     </section>
 
+    <!-- On the mats -->
+    <section class="band" id="match-film" aria-labelledby="h-mats">
+      <div class="wrap">
+        <div class="kicker mono"><span class="gold">04 — On the mats</span><span class="hide-sm"><span class="dot pulse"></span>&nbsp; Match film</span></div>
+        <div class="work-head">
+          <h2 id="h-mats">He's been <em>in the scramble.</em></h2>
+          <a class="btn mono" href="/work/#match-film">All 10 matches →</a>
+        </div>
+        <p class="lede">250+ matches, from ADCC Thailand and UFC Fight Pass cards to grassroots superfights in Saigon. Press play.</p>
+        <div class="matches">
+          <figure class="match">
+            <div class="vf">
+              <button class="facade" type="button" data-id="LUoRhPot8Fc" data-title="Zac Crush vs Larry Marsella" aria-label="Play: Zac Crush vs Larry Marsella">
+                <img src="https://i.ytimg.com/vi/LUoRhPot8Fc/mqdefault.jpg" srcset="https://i.ytimg.com/vi/LUoRhPot8Fc/mqdefault.jpg 320w, https://i.ytimg.com/vi/LUoRhPot8Fc/maxresdefault.jpg 1280w" sizes="(max-width: 960px) 50vw, 300px" alt="" width="320" height="180" loading="lazy">
+                <span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span>
+              </button>
+              <span class="corners" aria-hidden="true"></span>
+            </div>
+            <figcaption class="mono"><b>Zac Crush vs Larry Marsella</b><span>UFC Fight Pass · Saigon Grappling vs Bangkok Fight Lab</span></figcaption>
+          </figure>
+          <figure class="match">
+            <div class="vf">
+              <button class="facade" type="button" data-id="x8qRViODQzk" data-title="Zac Crush vs Leonardo Souza" aria-label="Play: Zac Crush vs Leonardo Souza">
+                <img src="https://i.ytimg.com/vi/x8qRViODQzk/mqdefault.jpg" srcset="https://i.ytimg.com/vi/x8qRViODQzk/mqdefault.jpg 320w, https://i.ytimg.com/vi/x8qRViODQzk/maxresdefault.jpg 1280w" sizes="(max-width: 960px) 50vw, 300px" alt="" width="320" height="180" loading="lazy">
+                <span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span>
+              </button>
+              <span class="corners" aria-hidden="true"></span>
+            </div>
+            <figcaption class="mono"><b>Zac Crush vs Leonardo Souza</b><span>ADCC Thailand · −80 kg</span></figcaption>
+          </figure>
+          <figure class="match">
+            <div class="vf">
+              <button class="facade" type="button" data-id="MOakDTVDxVM" data-title="Zac Crush beats Vietnam's champion" aria-label="Play: Zac Crush beats Vietnam's champion">
+                <img src="https://i.ytimg.com/vi/MOakDTVDxVM/mqdefault.jpg" srcset="https://i.ytimg.com/vi/MOakDTVDxVM/mqdefault.jpg 320w, https://i.ytimg.com/vi/MOakDTVDxVM/maxresdefault.jpg 1280w" sizes="(max-width: 960px) 50vw, 300px" alt="" width="320" height="180" loading="lazy">
+                <span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span>
+              </button>
+              <span class="corners" aria-hidden="true"></span>
+            </div>
+            <figcaption class="mono"><b>Zac Crush beats Vietnam's champion</b><span>No-gi jiu-jitsu · Absolute division · Win</span></figcaption>
+          </figure>
+          <figure class="match">
+            <div class="vf">
+              <button class="facade" type="button" data-id="-iZd_s33PlY" data-title="Zac Crush vs Rafael Raimond (Dagestan)" aria-label="Play: Zac Crush vs Rafael Raimond (Dagestan)">
+                <img src="https://i.ytimg.com/vi/-iZd_s33PlY/mqdefault.jpg" srcset="https://i.ytimg.com/vi/-iZd_s33PlY/mqdefault.jpg 320w, https://i.ytimg.com/vi/-iZd_s33PlY/maxresdefault.jpg 1280w" sizes="(max-width: 960px) 50vw, 300px" alt="" width="320" height="180" loading="lazy">
+                <span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span>
+              </button>
+              <span class="corners" aria-hidden="true"></span>
+            </div>
+            <figcaption class="mono"><b>Zac Crush vs Rafael Raimond (Dagestan)</b><span>Jiu-Jitsu Wave Warrior · Superfight</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Watch -->
     <section class="band" id="watch" aria-labelledby="h-watch">
       <div class="wrap watch">
         <div class="vf">
           <button class="facade" type="button" data-list="UUSsgHh7QJRJZFD9Rp3LqFVQ" data-title="The Jungle Grind With Zac — latest uploads" aria-label="Play the latest videos from The Jungle Grind With Zac">
-            <img src="https://i.ytimg.com/vi/5tVYYxE5B3c/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <img src="https://i.ytimg.com/vi/5tVYYxE5B3c/mqdefault.jpg" srcset="https://i.ytimg.com/vi/5tVYYxE5B3c/mqdefault.jpg 320w, https://i.ytimg.com/vi/5tVYYxE5B3c/maxresdefault.jpg 1280w" sizes="(max-width: 960px) 50vw, 300px" alt="" width="320" height="180" loading="lazy">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span>
             <span class="label mono"><span class="dot pulse"></span>&nbsp; Latest uploads · newest first</span>
           </button>
           <span class="corners" aria-hidden="true"></span>
         </div>
         <div>
-          <div class="kicker mono"><span class="gold">04 — Watch</span><span>New every week</span></div>
+          <div class="kicker mono"><span class="gold">05 — Watch</span><span>New every week</span></div>
           <h2 id="h-watch">Watch the story <em>as it happens.</em></h2>
           <p class="lede">One-take, on-the-road storytelling from the gym in Ratanakiri to fight night. Pick your platform.</p>
           <ul class="chans mono">
@@ -728,7 +788,7 @@
     <!-- Press + worked with -->
     <section class="band" id="press" aria-labelledby="h-press">
       <div class="wrap">
-        <div class="kicker mono"><span class="gold">05 — Press &amp; partners</span><a class="hide-sm" href="/about/#media-kit">Media kit →</a></div>
+        <div class="kicker mono"><span class="gold">06 — Press &amp; partners</span><a class="hide-sm" href="/about/#media-kit">Media kit →</a></div>
         <h2 id="h-press">In the press</h2>
         <div class="press-row grid-lines mono">
           <a href="https://cavnesshr.silvrback.com/zac-crush-wrestling-coach-events-organizer-community-builder-empowering-martial-arts-in-vietnam-sea-open-to-cross-industry-collaborations" target="_blank" rel="noopener">
@@ -748,7 +808,7 @@
     <section class="band" id="book" aria-labelledby="h-book" style="border-bottom:0">
       <div class="wrap cta">
         <div>
-          <div class="kicker mono"><span class="gold">06 — Bookings</span><span><span class="dot pulse"></span>&nbsp; Taking dates</span></div>
+          <div class="kicker mono"><span class="gold">07 — Bookings</span><span><span class="dot pulse"></span>&nbsp; Taking dates</span></div>
           <h2 id="h-book">Put Zac <em>on your card.</em></h2>
           <p class="lede">For promotions, federations, brands and podcasts across Southeast Asia and beyond. Send the date, the city and the job.</p>
           <div class="btns mono">
@@ -844,7 +904,7 @@
       document.querySelectorAll('.facade').forEach(function (b) {
         b.addEventListener('click', function () {
           var f = document.createElement('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + b.dataset.list + '&autoplay=1&playsinline=1&rel=0';
+          f.src = 'https://www.youtube-nocookie.com/embed/' + (b.dataset.list ? 'videoseries?list=' + b.dataset.list + '&' : b.dataset.id + '?') + 'autoplay=1&playsinline=1&rel=0';
           f.title = b.dataset.title;
           f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
           f.allowFullscreen = true;
