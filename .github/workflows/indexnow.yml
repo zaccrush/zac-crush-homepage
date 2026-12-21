@@ -10,20 +10,23 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Wait for Netlify to publish
         run: sleep 120
       - name: Submit sitemap URLs
         env:
           KEY: 1d07c0cfc9f61d96ac8af60080f973a7
         run: |
-          curl -fsSL https://zaccrush.com/sitemap.xml -o sitemap.xml
           python3 - <<'PY'
-          import json, os, re, urllib.request
+          import json, os, re, urllib.request, urllib.error
           urls = re.findall(r"<loc>(https://zaccrush\.com/[^<]*)</loc>", open("sitemap.xml").read())
           body = json.dumps({"host": "zaccrush.com", "key": os.environ["KEY"],
                              "keyLocation": f"https://zaccrush.com/{os.environ['KEY']}.txt", "urlList": urls}).encode()
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                                        headers={"Content-Type": "application/json; charset=utf-8"})
-          with urllib.request.urlopen(req) as r:
-              print(r.status, "submitted", len(urls), "URLs:", *urls, sep="\n  ")
+          try:
+              with urllib.request.urlopen(req) as r:
+                  print(r.status, "submitted", len(urls), "URLs:", *urls, sep="\n  ")
+          except urllib.error.HTTPError as err:
+              print("IndexNow answered", err.code, err.read().decode()[:300]); raise
           PY
