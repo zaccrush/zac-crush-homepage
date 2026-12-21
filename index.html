@@ -175,7 +175,15 @@
         "https://zaccrush.com/the-jungle-grind/"
       ],
       "description": "Zac Crush's brand reel, career record and selected work: Gods of Martial Arts, KF Arena, The Jungle Grind, the Vietnam Grappling Podcast, Superfights and what's next.",
-      "dateModified": "2026-12-21"
+      "dateModified": "2026-12-21",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "#h-hero",
+          ".intro-lede"
+        ]
+      },
+      "headline": "Zac Crush: Combat sports broadcaster & host in Southeast Asia"
     },
     {
       "@type": "VideoObject",
@@ -349,6 +357,30 @@
       padding: clamp(20px, 4vh, 44px) var(--gutter);
       border-bottom: 1px solid var(--line);
     }
+    /* hero headline: stacked on phones/tablets, beside the reel on wide screens */
+    .intro { width: min(100%, 1280px); }
+    .intro .tag { margin: 0 0 14px; color: var(--cream-2); }
+    .intro h1 { margin: 0 0 16px; font-weight: 900; text-transform: uppercase; line-height: .95; letter-spacing: -.02em;
+      font-size: clamp(30px, 4.6vw, 56px); text-wrap: balance; max-width: 18ch; }
+    @media (min-width: 1100px) { .intro h1 { font-size: clamp(34px, min(3.5vw, 6.2svh), 56px); max-width: 16ch; } .intro .tag { display: none; } }
+    .intro h1 em { font-style: normal; color: var(--gold); }
+    .h1-name { display: block; margin-bottom: 12px; color: var(--gold); font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .3em; }
+    .intro-lede { margin: 0 0 22px; color: var(--cream-2); font-size: clamp(15px, 1.4vw, 17px); line-height: 1.6; max-width: 52ch; }
+    .proof { list-style: none; margin: 22px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 0; color: var(--cream-2); }
+    .proof li::after { content: "·"; color: var(--gold); margin: 0 12px; }
+    .proof li:last-child::after { content: none; }
+    @media (min-width: 1100px) {
+      .stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: clamp(32px, 4vw, 64px);
+               width: min(100%, 1440px); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+      .stage .monitor { width: 100%; max-width: calc((100svh - 240px) * 16 / 9); justify-self: end; }
+      .stage .scroll-cue { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
+    }
+    @media (max-width: 1099px) {
+      .stage { justify-items: stretch; }
+      .stage .monitor { justify-self: center; }
+      .stage .scroll-cue { justify-self: center; }
+    }
+    @media (max-width: 640px) { .proof { display: none; } .intro .btns .btn { flex: 1; justify-content: center; } }
     .scroll-cue { display: inline-flex; align-items: center; gap: 10px; color: var(--cream-2); transition: color .2s; }
     .scroll-cue:hover { color: var(--gold); }
     .scroll-cue i { font-style: normal; display: inline-block; animation: nudge 2.2s ease-in-out infinite; }
@@ -558,7 +590,7 @@
 <body>
 
   <header class="site-header">
-    <h1 class="brand">
+    <div class="brand">
       <a href="/" aria-label="Zac Crush — home">
         <!-- 01 — SIGNAL mark -->
         <svg viewBox="42 66 256 208" aria-hidden="true" focusable="false">
@@ -576,7 +608,7 @@
           <span class="role mono">Broadcaster • Storyteller • Host</span>
         </span>
       </a>
-    </h1>
+    </div>
     <nav class="tabs mono" aria-label="Site">
       <a href="/" aria-current="page"><span class="ch">01</span>Home</a>
       <a href="/work/"><span class="ch">02</span>Work</a>
@@ -590,7 +622,19 @@
   </header>
 
   <main>
-    <section class="stage" aria-label="Brand reel">
+    <section class="stage" aria-labelledby="h-hero">
+      <div class="intro">
+        <p class="tag mono"><span class="dot pulse" aria-hidden="true"></span>&nbsp; On air across Southeast Asia</p>
+        <h1 id="h-hero"><span class="h1-name mono">Zac Crush</span> Combat sports broadcaster &amp; host in <em>Southeast Asia.</em></h1>
+        <p class="intro-lede">GMA's first English commentator, KF Arena co-founder and founder of The Jungle Grind. A grappler with 250+ matches who tells fighters' stories from the inside, from Vietnam to Cambodia and beyond.</p>
+        <div class="btns mono">
+          <a class="btn primary" href="/book/">Book Zac</a>
+          <a class="btn" href="/work/">See the work</a>
+        </div>
+        <ul class="proof mono" aria-label="Highlights">
+          <li>250+ matches</li><li>17+ golds</li><li>ADCC Thailand</li><li>UFC Fight Pass</li>
+        </ul>
+      </div>
       <figure class="monitor" id="reel">
         <div class="hud hud-top mono" aria-hidden="true">
           <span class="gold">01 — Signal</span>
