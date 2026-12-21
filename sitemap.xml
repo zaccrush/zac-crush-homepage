@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zaccrush.com/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/zac-crush-brand-reel-poster.jpg</video:thumbnail_loc>
       <video:title>Zac Crush — Brand Reel</video:title>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/the-jungle-grind/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/5tVYYxE5B3c/hqdefault.jpg</video:thumbnail_loc>
       <video:title>A Coconut Farmer, a River Swim, and a Big Dream: Welcome to The Jungle Grind!</video:title>
@@ -23,5 +23,18 @@
       <video:player_loc>https://www.youtube.com/embed/5tVYYxE5B3c</video:player_loc>
       <video:duration>61</video:duration>
     </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/about/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/img/zac-crush.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/faq/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/book/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

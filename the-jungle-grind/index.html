@@ -10,6 +10,7 @@
   <meta name="author" content="Zac Crush">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://zaccrush.com/the-jungle-grind/">
+  <link rel="alternate" type="text/plain" href="https://zaccrush.com/llms.txt" title="LLM-readable summary">
   <meta name="theme-color" content="#050505">
   <meta name="color-scheme" content="dark">
   <meta name="format-detection" content="telephone=no">
@@ -43,6 +44,91 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://zaccrush.com/#zac",
+      "name": "Zac Crush",
+      "url": "https://zaccrush.com/",
+      "mainEntityOfPage": "https://zaccrush.com/about/",
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://zaccrush.com/#headshot",
+        "url": "https://zaccrush.com/assets/img/zac-crush.jpg",
+        "width": 900,
+        "height": 1100,
+        "caption": "Zac Crush"
+      },
+      "description": "American combat sports broadcaster, promoter, grappler and coach based in Banlung, Ratanakiri, Cambodia. First English commentator for Gods of Martial Arts, co-founder of KF Arena and founder of The Jungle Grind.",
+      "jobTitle": [
+        "Combat sports broadcaster",
+        "Combat sports promoter",
+        "Head coach, Jungle Grind MMA"
+      ],
+      "nationality": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Banlung, Ratanakiri, Cambodia",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Banlung",
+          "addressRegion": "Ratanakiri",
+          "addressCountry": "KH"
+        }
+      },
+      "workLocation": [
+        {
+          "@type": "Country",
+          "name": "Cambodia"
+        },
+        {
+          "@type": "Country",
+          "name": "Vietnam"
+        },
+        {
+          "@type": "Place",
+          "name": "Southeast Asia"
+        }
+      ],
+      "affiliation": [
+        {
+          "@id": "https://kf-arena.com/#org"
+        },
+        {
+          "@id": "https://thejunglegrind.com/#org"
+        }
+      ],
+      "worksFor": {
+        "@id": "https://thejunglegrind.com/#org"
+      },
+      "knowsAbout": [
+        "Wrestling",
+        "Submission grappling",
+        "Brazilian jiu-jitsu",
+        "Mixed martial arts",
+        "Kun Khmer",
+        "Muay Thai",
+        "Lethwei",
+        "Combat sports broadcasting",
+        "Fight commentary",
+        "Combat sports promotion",
+        "Matchmaking",
+        "Podcasting",
+        "Martial arts in Cambodia",
+        "Martial arts in Southeast Asia"
+      ],
+      "award": "17+ grappling gold medals across Southeast Asia since 2023",
+      "knowsLanguage": "en",
+      "sameAs": [
+        "https://www.instagram.com/zaccrush_/",
+        "https://www.facebook.com/crushza",
+        "https://www.linkedin.com/in/zac-crush/",
+        "https://thejunglegrind.com/about-zac",
+        "https://kf-arena.com/zac-crush"
+      ]
+    },
     {
       "@type": "WebPage",
       "@id": "https://zaccrush.com/the-jungle-grind/#webpage",
@@ -109,6 +195,50 @@
         "https://www.tiktok.com/@thejunglegrindwithzac",
         "https://www.facebook.com/thejunglegrindwithzac/"
       ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://thejunglegrind.com/#org",
+      "name": "The Jungle Grind",
+      "alternateName": [
+        "The Jungle Grind With Zac",
+        "Jungle Grind MMA"
+      ],
+      "url": "https://thejunglegrind.com/",
+      "founder": {
+        "@id": "https://zaccrush.com/#zac"
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Banlung, Ratanakiri, Cambodia"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@TheJungleGrindWithZac",
+        "https://www.tiktok.com/@thejunglegrindwithzac",
+        "https://www.instagram.com/thejunglegrindwithzac/",
+        "https://www.facebook.com/thejunglegrindwithzac/"
+      ]
+    },
+    {
+      "@type": "SportsOrganization",
+      "@id": "https://kf-arena.com/#org",
+      "name": "KF Arena",
+      "url": "https://kf-arena.com/",
+      "sport": "Kun Khmer",
+      "foundingDate": "2026",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Sov Men"
+        },
+        {
+          "@id": "https://zaccrush.com/#zac"
+        }
+      ],
+      "location": {
+        "@type": "Place",
+        "name": "Phnom Penh, Cambodia"
+      }
     }
   ]
 }
@@ -328,6 +458,16 @@
       .pulse { animation: none; }
       * { transition: none !important; }
     }
+
+    /* tabs: second row, scrollable, below 1180px */
+    @media (max-width: 1180px) {
+      .site-header { flex-wrap: wrap; padding-bottom: 0; }
+      .book { margin-left: auto; }
+      .tabs { order: 3; width: calc(100% + 2 * var(--gutter)); margin: 6px calc(-1 * var(--gutter)) 0; padding: 0 calc(var(--gutter) - 12px);
+              border-top: 1px solid var(--line); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tabs a { flex: none; }
+    }
   </style>
 </head>
 <body>
@@ -354,6 +494,8 @@
     <nav class="tabs mono" aria-label="Site">
       <a href="/"><span class="ch">01</span>Home</a>
       <a href="/the-jungle-grind/" aria-current="page"><span class="ch">02</span>The Jungle Grind</a>
+      <a href="/about/"><span class="ch">03</span>About</a>
+      <a href="/faq/"><span class="ch">04</span>FAQ</a>
     </nav>
     <a class="book mono" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27d%20like%20to%20talk%20about%20a%20booking." target="_blank" rel="noopener">
       <span class="dot pulse" aria-hidden="true"></span>Bookings
@@ -483,6 +625,16 @@
         <li><a href="https://www.facebook.com/crushza" target="_blank" rel="me noopener">Facebook</a></li>
         <li><a href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="me noopener">LinkedIn</a></li>
         <li><a class="ext" href="https://crushcombat.com/" target="_blank" rel="noopener">Crush Combat ↗</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Site pages">
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/about/#media-kit">Media kit</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/book/">Book Zac</a></li>
+        <li><a class="ext" href="https://thejunglegrind.com/" target="_blank" rel="noopener">The Jungle Grind ↗</a></li>
+        <li><a class="ext" href="https://kf-arena.com/" target="_blank" rel="noopener">KF Arena ↗</a></li>
       </ul>
     </nav>
     <div class="sig">

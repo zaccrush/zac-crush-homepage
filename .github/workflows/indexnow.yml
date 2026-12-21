@@ -1,0 +1,29 @@
+# Pings IndexNow (Bing, Yandex, Naver, Seznam, Yep) with every URL in sitemap.xml after each deploy to main.
+# Google does not use IndexNow; it reads sitemap.xml (submitted in Search Console).
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml", "llms*.txt"]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for Netlify to publish
+        run: sleep 120
+      - name: Submit sitemap URLs
+        env:
+          KEY: 1d07c0cfc9f61d96ac8af60080f973a7
+        run: |
+          curl -fsSL https://zaccrush.com/sitemap.xml -o sitemap.xml
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          urls = re.findall(r"<loc>(https://zaccrush\.com/[^<]*)</loc>", open("sitemap.xml").read())
+          body = json.dumps({"host": "zaccrush.com", "key": os.environ["KEY"],
+                             "keyLocation": f"https://zaccrush.com/{os.environ['KEY']}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req) as r:
+              print(r.status, "submitted", len(urls), "URLs:", *urls, sep="\n  ")
+          PY

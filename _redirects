@@ -3,10 +3,7 @@
 /roster/*                        /  301
 /services                        /  301
 /services/*                      /  301
-/media                           /  301
 /media/*                         /  301
-/faq                             /  301
-/faq.html                        /  301
 /partner-inquiry                 /  301
 /partner-inquiry/*               /  301
 /join-fighter                    /  301
@@ -23,3 +20,17 @@
 /junglegrind         /the-jungle-grind/  301
 /thejunglegrind      /the-jungle-grind/  301
 /jungle              /the-jungle-grind/  301
+
+# New pages: short links and old paths -> canonical URLs
+/faq.html            /faq/                 301
+/questions           /faq/                 301
+/bio                 /about/               301
+/about-zac           /about/               301
+/zac-crush           /about/               301
+/press               /about/#media-kit     301
+/media-kit           /about/#media-kit     301
+/media               /about/#media-kit     301
+/booking             /book/                301
+/bookings            /book/                301
+/hire                /book/                301
+/contact             /book/                301
