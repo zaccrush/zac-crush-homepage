@@ -403,5 +403,53 @@
    537
   ],
   "alt": "Zac’s mom and dad in helmets on a motorbike in Vietnam"
+ },
+ "bay": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "Hundreds of floating fish farms in a deep blue bay ringed by green mountains, seen from the air"
+ },
+ "farms": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "White floating fish farms scattered across turquoise water, seen from straight above"
+ },
+ "sunfield": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   900,
+   1600
+  ],
+  "alt": "Rice fields, palms and a line of village houses under a low bright sun, seen from the air"
+ },
+ "valley": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "A bare rocky hill rising over fields, roads and rooftops in Ninh Thuận, seen from the air"
+ },
+ "village": {
+  "w": 1610,
+  "h": 2576,
+  "widths": [
+   720,
+   1080
+  ],
+  "alt": "Tiled roofs and palms wrapped in rice fields, seen from straight above"
  }
 }

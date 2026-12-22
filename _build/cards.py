@@ -40,7 +40,7 @@ def jobs(which):
     e = html.escape
     if which in ("pages", "all"):
         yield "zac-crush", scene("field", "Zac<br>Crush", "Combat sports broadcaster<br>and host in Southeast Asia", 188, extra=GREEN + f'<img class="cut" src="{src("zac")}">', style="--r:-30px;--w:500px")
-        yield "zac-crush-travels", scene("headland", "Zac Crush’s<br>travels", "Motorbikes, drones and fights<br>in Southeast Asia", 124, extra=SHADE)
+        yield "zac-crush-travels", scene("bay", "Zac Crush’s<br>travels", "Motorbikes, drones and fights<br>in Southeast Asia", 124, extra=SHADE)
         yield "zac-crush-work", card("yellow", "Everything Zac Crush has built", "Shows, events, broadcasts and a free gym", "ropes", 88, "--p:36% 50%")
         yield "zac-crush-about", card("yellow", "About<br>Zac Crush", "Broadcaster, promoter, grappler and coach", "dalat", 108)
         yield "zac-crush-story", card("red", "From the mat to the mic", "Zac Crush tells his own story", "helmet", 104)
