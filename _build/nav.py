@@ -26,6 +26,10 @@ def css_tag():
     v = hashlib.sha1((ROOT / "assets/css/site.css").read_bytes()).hexdigest()[:8]
     return f'<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="/assets/css/site.css?v={v}">'
 
+def icon(m):
+    """The icon links, stamped the same way. Without it Cloudflare kept showing the old icon."""
+    return f'href="/{m[1]}?v={hashlib.sha1((ROOT / m[1]).read_bytes()).hexdigest()[:8]}"'
+
 PRESS = [
     {"@type": "PodcastEpisode", "@id": "https://zaccrush.com/work/#press-cavness",
      "name": "Zac Crush: Wrestling Coach, Events Organizer, Community Builder",
@@ -79,6 +83,7 @@ def renav(html, path):
     html = refresh(html)
     html = re.sub(r' *<header class="site-header">.*?</header>', lambda m: header_html(path), html, count=1, flags=re.S)
     html = re.sub(r' *<footer class="site-footer.*?</footer>', lambda m: footer_html(path), html, count=1, flags=re.S)
+    html = re.sub(r'href="/(favicon\.ico|favicon\.svg|apple-touch-icon\.png|site\.webmanifest)(?:\?v=\w+)?"', icon, html)
     return re.sub(r'(<link rel="preload" href="/assets/fonts/archivo[^>]*>\s*)?<link rel="stylesheet" href="/assets/css/site\.css[^>]*>', lambda m: css_tag(), html, count=1)
 
 def typeset(html):

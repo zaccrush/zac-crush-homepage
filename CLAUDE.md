@@ -39,6 +39,7 @@ White ground, deep-water blue ink, full-width photos and flat blocks of colour. 
 - `the-jungle-grind/index.html` — tab **The Jungle Grind**: hero + trailer, a live YouTube playlist player (same method as thejunglegrind.com/videos) with All uploads `UUSsgHh7QJRJZFD9Rp3LqFVQ` / Shorts `UUSHSsgHh7QJRJZFD9Rp3LqFVQ` / Long-form `UULFSsgHh7QJRJZFD9Rp3LqFVQ` switches, map of Banlung (13.7428125, 106.9898125), follow links. Share card: `assets/og/the-jungle-grind.jpg`.
 - `about/index.html` — canonical profile (ProfilePage + the full `Person` node `https://zaccrush.com/#zac`, which kf-arena.com and thejunglegrind.com also point to), quick facts, career timeline, media kit (short/medium/long bios, headshot `assets/img/zac-crush.jpg|webp`, brand colours).
 - `faq/index.html` — 81 Q&As with a search box, merged from thejunglegrind.com/faq and kf-arena.com/faq (duplicates combined), FAQPage JSON-LD, every question deep-linkable at `/faq/#question-slug`.
+  **Kong MMA comparison** (`/faq/#how-much-does-a-month-of-mma-training-in-cambodia-cost`, its JSON-LD and llms-full.txt): prices read from kongmma.com/prices and thejunglegrind.com/mma on Dec 22, 2026. Recheck both and move the date before editing. Keep the line that says when Kong suits someone better, and keep the $1,000 story package separate from the $280 month.
 - `book/index.html` — bookings: six services (Service + OfferCatalog JSON-LD), how to book, booking FAQ.
 - `llms.txt` / `llms-full.txt` — plain-text summary and full text (bios + every FAQ answer) for AI assistants. Regenerate when facts change.
 - `robots.txt` explicitly allows search engines and AI crawlers. `1d07c0cfc9f61d96ac8af60080f973a7.txt` is the IndexNow key; `.github/workflows/indexnow.yml` pings IndexNow after each push to main. Don't delete the key file.
@@ -47,6 +48,7 @@ White ground, deep-water blue ink, full-width photos and flat blocks of colour. 
 - Facts must match across zaccrush.com, thejunglegrind.com and kf-arena.com (same Person `@id`, same wording for titles, dates, medal count, location).
 - `assets/video/film-wide.*` and `film-tall.*` — the opening film (30 s, silent, loops): AV1 `.webm`, H.264 `.mp4`, first frame as `.avif` and `.jpg`. Phones get `tall`. It starts by itself for everyone, reduced motion included (Zac’s call, so the pause button must stay visible); only data saver waits for a tap. It pauses off screen.
 - `assets/og/*.jpg` — 1200×630 share cards, drawn by `_build/cards.py`. The build adds `?v=` to their addresses, which changes with the picture. The old PNG names redirect.
+- Icon links carry a `?v=` that changes with the file (`_build/nav.py`), because Cloudflare keeps old icons for days.
 - `favicon.svg` / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` — from `_build/logo.py`.
 - `robots.txt`, `sitemap.xml` (with video extension), `site.webmanifest`, `_redirects` (old Crush Combat Agency pages → `/` 301), `_headers`, `404.html`.
 
