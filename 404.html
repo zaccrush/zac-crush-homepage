@@ -3,27 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Signal lost | Zac Crush</title>
+  <title>Page not found | Zac Crush</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <style>
-    html,body{margin:0;height:100%;background:#050505;color:#F5F0E6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-    body{display:grid;place-items:center;text-align:center;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
-    b{display:block;font:900 clamp(40px,10vw,96px)/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.08em;margin:18px 0}
-    i{font-style:normal;color:#EE2B2B} a{color:#E5B84B;text-decoration:none;border:1px solid rgba(229,184,75,.45);padding:10px 16px;display:inline-block;margin-top:22px}
-
-    /* tabs: second row, scrollable, below 1180px */
-    @media (max-width: 1180px) {
-      .site-header { flex-wrap: wrap; padding-bottom: 0; }
-      .book { margin-left: auto; }
-      .tabs { order: 3; width: calc(100% + 2 * var(--gutter)); margin: 6px calc(-1 * var(--gutter)) 0; padding: 0 calc(var(--gutter) - 12px);
-              border-top: 1px solid var(--line); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-      .tabs::-webkit-scrollbar { display: none; }
-      .tabs a { flex: none; }
-    }
-  </style>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=d5c69015">
 </head>
 <body>
-  <div><span><i>●</i> 404 — Signal lost</span><b>OFF AIR</b><a href="/">Back to the broadcast</a></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Zac Crush, home">
+      <svg viewBox="62 62 216 216" aria-hidden="true" focusable="false"><rect x="66" y="66" width="208" height="208" fill="#0a0a0a"/><rect x="74" y="74" width="192" height="192" fill="none" stroke="#E5B84B" stroke-width="8"/><path d="M78 146H262M78 194H262" stroke="#EE2B2B" stroke-width="7"/><path d="M78 170H262" stroke="#F5F0E6" stroke-width="7"/><g fill="#F5F0E6" stroke="#0a0a0a" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill"><path d="M108 118H160V137L131 203H160V222H106V203L135 137H108Z"/><path d="M178 140C178 124 189 116 205 116C221 116 232 124 232 140V156H210V141C210 136 208 134 205 134C202 134 200 136 200 141V199C200 204 202 206 205 206C208 206 210 204 210 199V182H232V200C232 216 221 224 205 224C189 224 178 216 178 200Z"/></g></svg>
+      <span>Zac Crush</span>
+    </a>
+    <nav class="tabs" aria-label="Site">
+      <a href="/work/">Work</a>
+      <a href="/travels/">Travels</a>
+      <a href="/the-jungle-grind/">The Jungle Grind</a>
+      <a href="/about/">About</a>
+    </nav>
+    <a class="book" href="/book/">Book Zac</a>
+  </header>
+  <main>
+    <section class="page-hero hero-pic lost t-teal" aria-labelledby="h-404">
+      <div class="wrap">
+        <div>
+          <h1 id="h-404">Nothing here but lake.</h1>
+          <p class="lede">That page doesn’t exist, or it moved. Try one of these.</p>
+          <div class="btns"><a class="btn primary" href="/">Go home</a><a class="btn" href="/work/">Work</a><a class="btn" href="/travels/">Travels</a><a class="btn" href="/faq/">Find an answer</a></div>
+        </div>
+        <!--pic swim|(max-width: 960px) 100vw, 50vw||eager--><picture><source type="image/avif" srcset="/assets/img/z/swim-480.avif 480w, /assets/img/z/swim-720.avif 720w, /assets/img/z/swim-1080.avif 1080w" sizes="(max-width: 960px) 100vw, 50vw"><img src="/assets/img/z/swim-720.webp" srcset="/assets/img/z/swim-480.webp 480w, /assets/img/z/swim-720.webp 720w, /assets/img/z/swim-1080.webp 1080w" sizes="(max-width: 960px) 100vw, 50vw" alt="Zac Crush swimming on his back across a crater lake" width="1080" height="1920" fetchpriority="high"></picture><!--/pic-->
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+    <div class="foot">
+      <div class="foot-id">
+        <p class="foot-line" role="img" aria-label="East is not West"><span aria-hidden="true">EAST</span><svg viewBox="0 0 56 60" aria-hidden="true"><path d="M2 14H54V25H2ZM2 35H54V46H2Z" fill="currentColor"/><path d="M41 1L51 5L15 59L5 55Z" fill="currentColor"/></svg><span aria-hidden="true">WEST</span></p>
+        <p>Zac Crush is a combat sports broadcaster and host in Southeast Asia.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <div>
+          <h2>Zac</h2>
+          <ul>
+            <li><a href="/work/">Work</a></li>
+            <li><a href="/travels/">Travels</a></li>
+            <li><a href="/story/">My story</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/cambodia/">Zac Crush in Cambodia</a></li>
+            <li><a href="/about/#media-kit">Media kit</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/book/">Book Zac</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Shows</h2>
+          <ul>
+            <li><a href="/the-jungle-grind/">The Jungle Grind</a></li>
+            <li><a href="/beyond-the-fight/">GMA Beyond The Fight</a></li>
+            <li><a href="/vietnam-grappling-podcast/">Vietnam Grappling Podcast</a></li>
+          </ul>
+          <h2>Events</h2>
+          <ul>
+            <li><a href="/saigon-superfights/">Saigon Superfights</a></li>
+            <li><a href="/vietnam-grappling-invitational/">Vietnam Grappling Invitational</a></li>
+            <li><a href="/work/#kf-arena">KF Arena</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Follow</h2>
+          <ul>
+            <li><a href="https://www.instagram.com/zaccrush_/" target="_blank" rel="me noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/crushza" target="_blank" rel="me noopener">Facebook</a></li>
+            <li><a href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="me noopener">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com/@TheJungleGrindWithZac" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+          <h2>Other sites</h2>
+          <ul>
+            <li><a href="https://thejunglegrind.com/" target="_blank" rel="noopener">thejunglegrind.com</a></li>
+            <li><a href="https://kf-arena.com/" target="_blank" rel="noopener">kf-arena.com</a></li>
+            <li><a href="https://www.linkedin.com/company/crush-combat-agency/" target="_blank" rel="noopener">Crush Combat</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="foot-end">
+        <small>© <span id="yr">2026</span> Zac Crush</small>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>

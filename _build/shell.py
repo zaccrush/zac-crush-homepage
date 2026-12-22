@@ -1,6 +1,7 @@
 """What every generated page shares: paths, header, footer, CSS, structured data and small helpers.
 
-The shared shell (header, CSS, Zac's Person node) is read from /about/index.html, so edit it there. The footer comes from templates/footer.html and footer.css.
+Zac's Person node is read from /about/index.html, so edit it there. Header and footer come from templates/header.html and footer.html (nav.py). Styles: /assets/css/site.css.
+Photos: write {{pic NAME|SIZES|CLASS|eager}} in a template. See photos.py.
 """
 import datetime, html, json, pathlib, re
 
@@ -21,9 +22,8 @@ def mins(s): return round(s / 60)
 def plain(h): return re.sub(r"<[^>]+>", "", h)
 
 about = (ROOT / "about/index.html").read_text()
-css = re.search(r"<style>\n(.*?)\n  </style>", about, re.S).group(1).split("    .about-hero .wrap")[0].rstrip()
-header = re.search(r"(  <header class=\"site-header\">.*?</header>)", about, re.S).group(1).replace(' aria-current="page"', '')
-footer = re.search(r"(  <footer class=\"site-footer.*?</footer>)", about, re.S).group(1)
+from nav import css_tag, footer_html, header_html
+from photos import CTA, IMAGES, expand, pic
 g = json.loads(re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', about, re.S).group(1))["@graph"]
 person = next(n for n in g if n.get("@type") == "Person" and "name" in n and n.get("@id") == Z["@id"])
 website = next(n for n in g if n.get("@type") == "WebSite")
@@ -35,17 +35,6 @@ def crumbs(items):
 def faq(u, qa): return {"@type": "FAQPage", "@id": u + "#answers", "isPartOf": {"@id": u + "#page"}, "inLanguage": "en", "mainEntity":
             [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a, *_ in qa]}
 
-CTA = '''    <section aria-labelledby="h-cta" style="border-bottom:0">
-      <div class="wrap">
-        <div class="kicker mono"><span class="gold">Book Zac</span><span><span class="dot pulse"></span>&nbsp; Taking dates</span></div>
-        <h2 id="h-cta">Need a host <em>for your show?</em></h2>
-        <p class="lede">Zac hosts interviews, podcasts and live events, and calls fights in English, anywhere in Southeast Asia.</p>
-        <div class="btns mono">
-          <a class="btn primary" href="/book/">Book Zac</a>
-          <a class="btn" href="/work/">See the work</a>
-        </div>
-      </div>
-    </section>'''
 PLAY = '<span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span>'
 SCRIPT = '''    (function () {
       var screen = document.getElementById('player'); if (!screen || !screen.dataset.id) return;
@@ -71,9 +60,9 @@ SCRIPT = '''    (function () {
       if (t >= 0) play(t, false);
     })();'''
 
-def render(out, u, title, desc, ogtype, og, ogalt, graph, main, script="", extra_css=""):
+def render(out, u, title, desc, ogtype, og, ogalt, graph, main, script="", body=""):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
-    h = TPL.replace("\n  </style>", extra_css + "  </style>", 1) if extra_css else TPL
+    path = "/" + out.replace("index.html", ""); h = TPL
     for k, v in {"__TITLE__": e_(title), "__DESC__": e_(desc), "__URL__": u, "__OGTYPE__": ogtype, "__OG__": og, "__OGALT__": e_(ogalt)}.items(): h = h.replace(k, v)
-    h = h.replace("__SHARED_CSS__", css).replace("__JSONLD__", ld).replace("__HEADER__", header).replace("__FOOTER__", footer).replace("__MAIN__", main).replace("__SCRIPT__", script)
+    h = h.replace("__CSS__", css_tag()).replace("__JSONLD__", ld).replace("__HEADER__", header_html(path)).replace("__FOOTER__", footer_html(path)).replace("<body>", f'<body class="{body}">' if body else "<body>").replace("__MAIN__", expand(main)).replace("__SCRIPT__", script)
     p = ROOT / out; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(h)

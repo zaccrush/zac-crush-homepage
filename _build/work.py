@@ -1,7 +1,7 @@
 """Builds /work/ from templates/work.html."""
 import json, re, sys
-from nav import KF_PRESS, PRESS, renav, update_person
-from shell import DATA, HERE, ROOT
+from nav import KF_PRESS, PRESS, css_tag, footer_html, header_html, update_person
+from shell import DATA, HERE, ROOT, expand
 sys.path.insert(0, str(DATA))
 from matches import MATCHES, tape_items, title as mtitle
 
@@ -9,11 +9,6 @@ TODAY = "2026-12-21"
 
 # ---- build /work/ from template, borrowing shared CSS/header/footer from /about/ (before renav) ----
 about = (ROOT / "about/index.html").read_text()
-css = re.search(r"<style>\n(.*?)\n  </style>", about, re.S).group(1)
-# drop about-only rules (portrait, bios, swatches) — keep everything shared
-css = css.split("    .about-hero .wrap")[0].rstrip()
-header = re.search(r"(  <header class=\"site-header\">.*?</header>)", about, re.S).group(1)
-footer = re.search(r"(  <footer class=\"site-footer.*?</footer>)", about, re.S).group(1)
 about_ld = json.loads(re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', about, re.S).group(1))
 person = next(n for n in about_ld["@graph"] if n.get("@type") == "Person" and n.get("@id") == "https://zaccrush.com/#zac")
 person = update_person(json.loads(json.dumps(person)))
@@ -61,7 +56,7 @@ graph = [
      "description": "Every project Zac Crush has built in Southeast Asian combat sports.", "inLanguage": "en",
      "dateCreated": TODAY, "dateModified": TODAY, "isPartOf": {"@id": "https://zaccrush.com/#website"},
      "about": Z, "mainEntity": {"@id": W + "#list"}, "breadcrumb": {"@id": W + "#breadcrumb"},
-     "primaryImageOfPage": "https://zaccrush.com/assets/og/zac-crush-work-og.png"},
+     "primaryImageOfPage": "https://zaccrush.com/assets/og/zac-crush-work.jpg"},
     {"@type": "BreadcrumbList", "@id": W + "#breadcrumb", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Zac Crush", "item": "https://zaccrush.com/"},
         {"@type": "ListItem", "position": 2, "name": "Work", "item": W}]},
@@ -74,7 +69,7 @@ ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, e
 videos = []
 for m in MATCHES:
     i, opp, ev, tags, ch, chu = m
-    videos.append({"@type": "VideoObject", "@id": W + "#match-" + i, "name": mtitle(m) + " — " + ev.replace(" · Win", ""),
+    videos.append({"@type": "VideoObject", "@id": W + "#match-" + i, "name": mtitle(m) + " — " + ev.replace(", Win", ""),
         "description": f"Grappling match film: {mtitle(m)}. {ev}. Video by {ch}.",
         "thumbnailUrl": [f"https://i.ytimg.com/vi/{i}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{i}/hqdefault.jpg"],
         "embedUrl": f"https://www.youtube.com/embed/{i}", "url": f"https://www.youtube.com/watch?v={i}",
@@ -102,9 +97,8 @@ tpl = (HERE / "templates/work.html").read_text()
 m0 = MATCHES[0]
 tpl = (tpl.replace("__TAPE__", tape_items(MATCHES)).replace("__N__", str(len(MATCHES)))
           .replace("__FIRST_TITLE__", mtitle(m0)).replace("__FIRST__", m0[0]))
-work = (tpl.replace("__SHARED_CSS__", css).replace("__JSONLD__", ld)
-        .replace("__HEADER__", header).replace("__FOOTER__", footer))
-work = renav(work, "/work/")
+work = (expand(tpl).replace("__CSS__", css_tag()).replace("__JSONLD__", ld)
+        .replace("__HEADER__", header_html("/work/")).replace("__FOOTER__", footer_html("/work/")))
 (ROOT / "work").mkdir(exist_ok=True)
 (ROOT / "work/index.html").write_text(work)
 print("work built")

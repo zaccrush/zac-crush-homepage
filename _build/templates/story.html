@@ -10,8 +10,7 @@
   <link rel="canonical" href="https://zaccrush.com/story/">
   <link rel="alternate" type="text/plain" href="https://zaccrush.com/llms.txt" title="LLM-readable summary">
   <link rel="preload" as="image" href="/assets/img/zac-crush.webp" type="image/webp">
-  <meta name="theme-color" content="#050505">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#ffffff">
   <meta name="format-detection" content="telephone=no">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -23,7 +22,7 @@
   <meta property="og:url" content="https://zaccrush.com/story/">
   <meta property="og:title" content="My Story, by Zac Crush">
   <meta property="og:description" content="From a wrestling mat to the microphone to a free gym in the Cambodian jungle. Nine short chapters, in Zac's own voice.">
-  <meta property="og:image" content="https://zaccrush.com/assets/og/zac-crush-story-og.png">
+  <meta property="og:image" content="https://zaccrush.com/assets/og/zac-crush-story.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="My Story, by Zac Crush: nine chapters">
@@ -31,120 +30,49 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="My Story, by Zac Crush">
   <meta name="twitter:description" content="From a wrestling mat to the microphone to a free gym in the Cambodian jungle. Nine short chapters, in Zac's own voice.">
-  <meta name="twitter:image" content="https://zaccrush.com/assets/og/zac-crush-story-og.png">
+  <meta name="twitter:image" content="https://zaccrush.com/assets/og/zac-crush-story.jpg">
   <script type="application/ld+json">
 __JSONLD__
   </script>
-  <style>
-__SHARED_CSS__
-
-    /* ---------- Story page ---------- */
-    h1 em, h2 em { font-style: normal; color: var(--gold); }
-    .story-hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-    .portrait { aspect-ratio: 9 / 11; background: #0b0b0b; margin: 0; max-width: 440px; justify-self: end; width: 100%; }
-    .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.15) contrast(1.05); z-index: 1; }
-    .player-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 24px; color: var(--cream-2); }
-    .player-bar[hidden] { display: none; }
-
-    .story { padding-top: clamp(28px, 5vw, 56px); }
-    .story .wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-    .chaps { position: sticky; top: 24px; }
-    .chap-h { display: flex; justify-content: space-between; margin: 0 0 10px; color: var(--cream-3); }
-    .chaps ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-    .chaps a { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--cream-2); transition: color .2s; }
-    .chaps a:hover, .chaps a[aria-current="true"] { color: var(--gold); }
-    .chaps .n { color: var(--gold); }
-    .chaps .t { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 700; }
-
-    .chapter { scroll-margin-top: 20px; padding: 0 0 clamp(44px, 6vw, 72px); margin: 0 0 clamp(44px, 6vw, 72px); border-bottom: 1px solid var(--line); }
-    .chapter:last-child { border-bottom: 0; margin-bottom: 0; }
-    .ch-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 10px; }
-    .ch-n { font-weight: 900; font-size: clamp(54px, 7vw, 92px); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--gold); letter-spacing: -.04em; }
-    .ch-when { color: var(--cream-3); }
-    .chapter h2 { margin: 0 0 18px; }
-    .listen { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 12px; margin: 0 0 22px; border: 1px solid var(--line); background: #0a0a0a; color: var(--cream-3); }
-    .listen audio { width: 100%; height: 40px; }
-    .listen.has-audio { padding: 6px; border-color: rgba(229,184,75,.35); }
-    .chapter p { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.75; color: var(--cream); margin: 0 0 16px; max-width: 62ch; }
-    .chapter p:first-of-type::first-letter { color: var(--gold); }
-    .next-ch { display: inline-flex; gap: 8px; margin-top: 8px; color: var(--gold); }
-    .next-ch:hover { text-decoration: underline; }
-
-    @media (max-width: 960px) {
-      .story-hero .wrap, .story .wrap { grid-template-columns: 1fr; }
-      .portrait { justify-self: start; max-width: 360px; }
-      .chaps { position: static; }
-      .chaps ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
-    }
-  </style>
+  __CSS__
 </head>
 <body>
 
 __HEADER__
 
   <main>
-    <section class="page-hero story-hero" aria-labelledby="h-story">
+    <section class="page-hero hero-pic t-red" aria-labelledby="h-story">
       <div class="wrap">
         <div>
-          <div class="tag mono"><span class="gold">My story</span> &nbsp; __N__ chapters · in my own voice</div>
-          <h1 id="h-story">From the mat <em>to the mic.</em></h1>
-          <div class="prose">
-            <p><strong>I'm Zac Crush. I call fights, coach grapplers and tell Southeast Asia's fight stories in English.</strong> This is how I got here: a wrestling mat, the U.S. Army, a podcast in Saigon, Gods of Martial Arts, one interview that changed everything, and a free gym at the end of the road in Cambodia.</p>
-            <p>Read it, or press play and I'll tell it to you.</p>
-          </div>
-          <div class="player-bar mono" id="playall-bar" hidden>
-            <button class="btn primary" type="button" id="playall">▶ Play my story</button>
+          <h1 id="h-story">From the mat to the mic.</h1>
+          <p class="lede"><strong>I’m Zac Crush. I call fights, coach grapplers and tell Southeast Asia’s fight stories in English.</strong> This is how I got here: a wrestling mat, the U.S. Army, a podcast in Saigon, one interview that changed everything, and a free gym at the end of the road.</p>
+          <div class="player-bar" id="playall-bar" hidden>
+            <button class="btn primary" type="button" id="playall">Play my story</button>
             <span id="playall-note"></span>
           </div>
-          <div class="btns mono" style="margin-top:22px" id="hero-btns">
-            <a class="btn primary" href="#the-mat">Start reading ↓</a>
+          <div class="btns" id="hero-btns">
+            <a class="btn primary" href="#the-mat">Start reading</a>
             <a class="btn" href="/book/">Book Zac</a>
           </div>
         </div>
-        <figure class="portrait vf">
-          <picture>
-            <source srcset="/assets/img/zac-crush.webp" type="image/webp">
-            <img src="/assets/img/zac-crush.jpg" alt="Zac Crush" width="900" height="1100" fetchpriority="high">
-          </picture>
-          <span class="corners" aria-hidden="true"></span>
-        </figure>
+        <div class="pic stack">{{pic champion|(max-width: 960px) 100vw, 50vw||eager}}{{pic mic|(max-width: 960px) 100vw, 50vw||eager}}</div>
       </div>
     </section>
 
-    <section class="story" aria-label="Chapters">
-      <div class="wrap">
-        <nav class="chaps mono" aria-label="Chapters">
-          <p class="chap-h"><span class="gold">Chapters</span><span>__N__</span></p>
-          <ol>
+    <nav class="chaps" aria-label="Chapters">
+      <ol>
 __TOC__
-          </ol>
-        </nav>
-        <div>
+      </ol>
+    </nav>
 __CHAPTERS__
-        </div>
-      </div>
-    </section>
 
-    <section aria-labelledby="h-cta" style="border-bottom:0">
-      <div class="wrap">
-        <div class="kicker mono"><span class="gold">The next chapter</span><span><span class="dot pulse"></span>&nbsp; Taking dates</span></div>
-        <h2 id="h-cta">Write the next one <em>with me.</em></h2>
-        <p class="lede">Commentary, hosting, podcasts, seminars and sponsorships, in Cambodia, Vietnam and across Southeast Asia.</p>
-        <div class="btns mono">
-          <a class="btn primary" href="/book/">Book Zac</a>
-          <a class="btn" href="/work/">See the work</a>
-          <a class="btn" href="/work/#match-film">Watch the match film</a>
-        </div>
-      </div>
-    </section>
+{{cta}}
   </main>
 
 __FOOTER__
 
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
-    (function () { var t = document.querySelector('.tabs'), a = t && t.querySelector('[aria-current]');
-      if (a && t.scrollWidth > t.clientWidth) t.scrollLeft = a.offsetLeft - 12; })();
 
     // Narration: each chapter shows a player only once its MP3 exists in /assets/audio/.
     var chapters = [].slice.call(document.querySelectorAll('.chapter'));
@@ -156,7 +84,7 @@ __FOOTER__
         if (!ok) return;
         var a = document.createElement('audio');
         a.controls = true; a.preload = 'none'; a.src = src;
-        a.setAttribute('aria-label', 'Listen: ' + ch.querySelector('h2').textContent);
+        box.hidden = false; a.setAttribute('aria-label', 'Listen: ' + ch.querySelector('h2').textContent);
         box.textContent = ''; box.appendChild(a); box.classList.add('has-audio');
         players.push({ ch: ch, a: a });
       }).catch(function () {});

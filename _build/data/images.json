@@ -1,0 +1,407 @@
+{
+ "field": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   1000,
+   1600,
+   2400
+  ],
+  "alt": "Bright green rice fields running to the mountains, seen from the air"
+ },
+ "field-tall": {
+  "w": 1082,
+  "h": 1717,
+  "widths": [
+   720,
+   1080
+  ],
+  "alt": "Bright green rice fields running to the mountains, seen from the air"
+ },
+ "headland": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "A green headland with huge boulders above a blue sea, seen from the air"
+ },
+ "lagoon": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "A bay, mangroves and fish ponds below green mountains, seen from the air"
+ },
+ "turbines": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "Wind turbines standing over green fields, seen from the air"
+ },
+ "picnic": {
+  "w": 785,
+  "h": 1082,
+  "widths": [
+   480,
+   780
+  ],
+  "alt": "Zac Crush smiling beside a bamboo thicket"
+ },
+ "kayak": {
+  "w": 720,
+  "h": 1304,
+  "widths": [
+   480,
+   720
+  ],
+  "alt": "Zac Crush and two crew members on blue kayaks on a river in Ratanakiri"
+ },
+ "dock": {
+  "w": 400,
+  "h": 600,
+  "widths": [
+   400
+  ],
+  "alt": "Zac Crush on a wooden dock at a Banlung lake at sunset"
+ },
+ "kitten": {
+  "w": 400,
+  "h": 600,
+  "widths": [
+   400
+  ],
+  "alt": "Zac Crush with a coffee and a kitten in the jungle garden"
+ },
+ "float": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush in sunglasses, lying on the grass on a blue pool float"
+ },
+ "noodles": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush at a table behind a plate of fried noodles with an egg on top"
+ },
+ "gong": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Dancers in purple and red striped dress at a night gong dance in Ratanakiri"
+ },
+ "waterfall": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "A waterfall dropping into a green pool in Ratanakiri"
+ },
+ "dusty": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush among rubber trees on a red dirt track, sunglasses pushed up"
+ },
+ "swim": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush swimming on his back across a crater lake"
+ },
+ "hammock": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush in a striped hammock under the trees"
+ },
+ "buddha": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "A white stone Buddha among trees"
+ },
+ "rooftop": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush laughing on a rooftop above Phnom Penh"
+ },
+ "couch": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush on the red couch at BAM Media"
+ },
+ "yard": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush on the blue mats at The Jungle Grind, a motorbike behind him"
+ },
+ "cafe": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush in pineapple shorts in the cafe at The Jungle Grind"
+ },
+ "palms": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush telling a story in front of palm leaves, one arm raised"
+ },
+ "dalat": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush in a purple rashguard, taking a selfie"
+ },
+ "suit": {
+  "w": 900,
+  "h": 1100,
+  "widths": [
+   600,
+   900
+  ],
+  "alt": "Zac Crush in a black suit and tie beside the cage",
+  "pos": "50% 20%"
+ },
+ "host": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush in a black suit, talking with his hands on the set of GMA Beyond The Fight",
+  "pos": "76% 40%"
+ },
+ "laugh": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush in a white shirt and black tie, laughing on set",
+  "pos": "56% 40%"
+ },
+ "ringside": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush and a podcast guest sitting on the edge of a boxing ring",
+  "pos": "46% 50%"
+ },
+ "mic": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush recording the Vietnam Grappling Podcast with a guest",
+  "pos": "34% 50%"
+ },
+ "saigon": {
+  "w": 371,
+  "h": 469,
+  "widths": [
+   370
+  ],
+  "alt": "Zac Crush grappling in the ring at RAM Muay Thai in Saigon"
+ },
+ "adcc": {
+  "w": 560,
+  "h": 620,
+  "widths": [
+   400,
+   560
+  ],
+  "alt": "Zac Crush head to head with Leonardo Souza at ADCC Thailand"
+ },
+ "champion": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush locked up with an opponent on an outdoor mat"
+ },
+ "hoian": {
+  "w": 1600,
+  "h": 815,
+  "widths": [
+   600,
+   1000,
+   1600
+  ],
+  "alt": "Grapplers and organizers in the bamboo ring in Hội An"
+ },
+ "zac": {
+  "w": 1274,
+  "h": 1391,
+  "widths": [
+   600,
+   900,
+   1274
+  ],
+  "alt": "Zac Crush flexing both arms and smiling"
+ },
+ "helmet": {
+  "w": 624,
+  "h": 1116,
+  "widths": [
+   420,
+   620
+  ],
+  "alt": "Zac Crush in a blue motorbike helmet and sunglasses in the mountains of Hà Giang"
+ },
+ "beach": {
+  "w": 1280,
+  "h": 716,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush grappling on a mat on the beach at Vũng Tàu"
+ },
+ "mcring": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush on the microphone in the ring at Saigon Superfights, between two fighters",
+  "pos": "54% 40%"
+ },
+ "corner": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush, a referee and Michael Cox in the ring at RAM Muay Thai",
+  "pos": "92% 40%"
+ },
+ "ropes": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush talking to a fighter across the ropes at Saigon Superfights",
+  "pos": "36% 40%"
+ },
+ "highway": {
+  "w": 2576,
+  "h": 1717,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "Highway 1 running straight between rice fields and red-roofed houses toward green mountains, seen from the air"
+ },
+ "family": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush in a motorbike helmet with his mom and dad on a motorbike behind him in Vietnam"
+ },
+ "parents": {
+  "w": 537,
+  "h": 670,
+  "widths": [
+   360,
+   537
+  ],
+  "alt": "Zac’s mom and dad in helmets on a motorbike in Vietnam"
+ }
+}

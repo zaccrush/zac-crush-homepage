@@ -7,7 +7,7 @@ import datetime, hashlib, html, json, re
 from nav import site_pages
 from shell import DATA, ROOT, SITE
 
-FIRST = ["index.html", "work/index.html", "about/index.html", "the-jungle-grind/index.html", "story/index.html", "cambodia/index.html", "faq/index.html", "book/index.html",
+FIRST = ["index.html", "work/index.html", "travels/index.html", "about/index.html", "the-jungle-grind/index.html", "story/index.html", "cambodia/index.html", "faq/index.html", "book/index.html",
          "saigon-superfights/index.html", "vietnam-grappling-invitational/index.html", "vietnam-grappling-podcast/index.html", "beyond-the-fight/index.html"]
 VIDEO_LAST = {"work/index.html", "cambodia/index.html", "saigon-superfights/index.html"}   # overview pages only list videos that have no page of their own
 

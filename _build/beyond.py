@@ -48,28 +48,26 @@ for i, e in enumerate(EPS):
     nodes += [faq(U, e["qa"]), *gs, series, gma, person, website, *press]
     # ---------- page ----------
     if locked:
-        player = f'''<div class="screen vf" id="player">
+        player = f'''<div class="screen" id="player">
           <a class="facade" href="{yt(e)}" target="_blank" rel="noopener" aria-label="Watch Ep. {e['n']} on YouTube, sign-in needed">
             <img src="{thumb(e)}" alt="Episode {e['n']} artwork: {e_(names(e))} with host Zac Crush" width="1280" height="720" fetchpriority="high">
-            {PLAY}<span class="tip mono">Watch on YouTube ↗ · sign-in needed</span>
+            {PLAY}<span class="tip">Watch on YouTube (sign-in needed)</span>
           </a>
-          <span class="corners" aria-hidden="true"></span>
         </div>'''
     else:
-        player = f'''<div class="screen vf" id="player" data-id="{e['id']}" data-start="{start}" data-title="{e_(full)}">
+        player = f'''<div class="screen" id="player" data-id="{e['id']}" data-start="{start}" data-title="{e_(full)}">
           <button class="facade" type="button" aria-label="Play: {e_(full)}">
             <img src="{thumb(e)}" alt="Episode {e['n']} artwork: {e_(names(e))} with host Zac Crush" width="1280" height="720" fetchpriority="high">
             {PLAY}
           </button>
-          <span class="corners" aria-hidden="true"></span>
         </div>'''
-    m = [f'''    <section class="page-hero ep-hero" aria-labelledby="h-ep">
+    m = [f'''    <section class="page-hero ep-hero t-blue" aria-labelledby="h-ep">
       <div class="wrap">
         <div>
-          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><a href="/beyond-the-fight/">Beyond The Fight</a><span aria-hidden="true">/</span><span class="gold" aria-current="page">Ep. {e['n']}</span></nav>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><a href="/beyond-the-fight/">Beyond The Fight</a><span aria-hidden="true">/</span><span aria-current="page">Ep. {e['n']}</span></nav>
           <h1 id="h-ep">{e['h1']}</h1>
           <p class="lede">{e_(e['dek'])}</p>
-          <div class="meta mono"><span>GMA Beyond The Fight</span><span>Hosted by Zac Crush</span><span><time datetime="{e['date']}">{day(e['date'], True)}</time></span><span>{mins(e['secs'])} min</span></div>
+          <div class="meta"><span>GMA Beyond The Fight</span><span>Hosted by Zac Crush</span><span><time datetime="{e['date']}">{day(e['date'], True)}</time></span><span>{mins(e['secs'])} min</span></div>
         </div>
         {player}
       </div>
@@ -81,7 +79,7 @@ for i, e in enumerate(EPS):
           <h2 id="h-about">About the episode</h2>
 ''' + "\n".join(f"          <p>{e_(p)}</p>" for p in e["intro"]) + f'''
         </div>
-        <dl class="facts mono">
+        <dl class="facts">
 ''' + "\n".join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in e["facts"]) + f'''
           <div><dt>Streamed</dt><dd>{day(e['date'])}, live on Facebook and YouTube</dd></div>
         </dl>
@@ -90,7 +88,6 @@ for i, e in enumerate(EPS):
     if e["chapters"]:
         m.append('''    <section aria-labelledby="h-ch">
       <div class="wrap">
-        <div class="kicker mono"><span class="gold">Chapters</span><span class="hide-sm">Tap a time to play it here</span></div>
         <h2 id="h-ch">Jump to a moment</h2>
         <ol class="chapters">
 ''' + "\n".join(f'          <li><a href="{e_(yt(e, s))}" data-t="{s}" target="_blank" rel="noopener"><span class="ts">{tc(s)}</span><span>{e_(t)}</span></a></li>' for s, t in e["chapters"]) + '''
@@ -111,7 +108,7 @@ for i, e in enumerate(EPS):
           <div class="prose">
 {why}
           </div>{pull}
-          <div class="btns mono" style="margin-top:30px"><a class="btn" href="{ctx[0]}">{e_(ctx[1])}</a></div>
+          <div class="btns"><a class="btn" href="{ctx[0]}">{e_(ctx[1])}</a></div>
         </div>{ideas}
       </div>
     </section>''')
@@ -128,28 +125,28 @@ for i, e in enumerate(EPS):
       </div>
     </section>'''))
     prev, nxt = (EPS[i - 1] if i else None), (EPS[i + 1] if i + 1 < len(EPS) else None)
-    pn = (f'<a class="pv" href="/beyond-the-fight/{prev["slug"]}/"><span class="dir mono">← Ep. {prev["n"]}</span><b>{e_(names(prev))}</b></a>' if prev else "") + \
-         (f'<a class="nx" href="/beyond-the-fight/{nxt["slug"]}/"><span class="dir mono">Ep. {nxt["n"]} →</span><b>{e_(names(nxt))}</b></a>' if nxt else "")
+    pn = (f'<a class="pv" href="/beyond-the-fight/{prev["slug"]}/"><span class="dir">Ep. {prev["n"]}</span><b>{e_(names(prev))}</b></a>' if prev else "") + \
+         (f'<a class="nx" href="/beyond-the-fight/{nxt["slug"]}/"><span class="dir">Ep. {nxt["n"]}</span><b>{e_(names(nxt))}</b></a>' if nxt else "")
     srcs = [(f"{full}, on YouTube", yt(e))] + e["sources"]
     m.append(f'''    <section aria-labelledby="h-src">
       <div class="wrap">
         <h2 id="h-src">Sources and more episodes</h2>
         <ul class="srcs">
-''' + "\n".join(f'          <li><a href="{e_(u)}" target="_blank" rel="noopener">{e_(t)} ↗</a></li>' for t, u in srcs) + f'''
+''' + "\n".join(f'          <li><a href="{e_(u)}" target="_blank" rel="noopener">{e_(t)}</a></li>' for t, u in srcs) + f'''
         </ul>
         <nav class="pn" aria-label="More episodes">{pn}</nav>
-        <div class="btns mono" style="margin-top:22px"><a class="btn" href="/beyond-the-fight/">All {len(EPS)} episodes</a></div>
+        <div class="btns"><a class="btn" href="/beyond-the-fight/">All {len(EPS)} episodes</a></div>
       </div>
     </section>''')
     m.append(CTA)
-    render(f"beyond-the-fight/{e['slug']}/index.html", U, e["title"], e["desc"], "article", og, f"GMA Beyond The Fight episode {e['n']} with {names(e)}, hosted by Zac Crush", nodes, "\n\n".join(m), "" if locked else SCRIPT)
+    render(f"beyond-the-fight/{e['slug']}/index.html", U, e["title"], e["desc"], "article", og, f"GMA Beyond The Fight episode {e['n']} with {names(e)}, hosted by Zac Crush", nodes, "\n\n".join(m), "" if locked else SCRIPT, "a-blue")
 
 # ---------- hub ----------
 from hub import *
 total = sum(e["secs"] for e in EPS)
 cards = "\n".join(f'''          <a class="epc" href="/beyond-the-fight/{e['slug']}/">
             <span class="pic"><img src="https://i.ytimg.com/vi/{e['id']}/sddefault.jpg" alt="" width="640" height="360" loading="{'eager' if k < 3 else 'lazy'}"><span class="len">{tc(e['secs'])}</span></span>
-            <span class="top mono"><span class="gold">Ep. {e['n']}</span><time datetime="{e['date']}">{day(e['date'], True)}</time></span>
+            <span class="top"><span>Ep. {e['n']}</span><time datetime="{e['date']}">{day(e['date'], True)}</time></span>
             <h3>{e_(names(e))}</h3>
             <p>{e_(BLURB[e['n']])}</p>
           </a>''' for k, e in enumerate(reversed(EPS)))
@@ -163,19 +160,21 @@ hub_nodes = [{"@type": "CollectionPage", "@id": BASE + "#page", "url": BASE, "na
   {"@type": "ItemList", "@id": BASE + "#list", "name": "GMA Beyond The Fight episodes", "numberOfItems": len(EPS), "itemListElement": [{"@type": "ListItem", "position": e["n"], "url": url(e), "name": f"Ep. {e['n']}: {names(e)}"} for e in EPS]},
   {**series, "episode": [{"@type": "PodcastEpisode", "@id": url(e) + "#episode", "name": f"GMA Beyond The Fight Ep. {e['n']}: {e['official']}", "episodeNumber": e["n"], "url": url(e), "datePublished": e["date"]} for e in EPS]},
   faq(BASE, HUB_QA), gma, person, website, *press]
-hub = f'''    <section class="page-hero" aria-labelledby="h-hub">
+hub = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-hub">
       <div class="wrap">
-        <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><span class="gold" aria-current="page">Beyond The Fight</span></nav>
-        <h1 id="h-hub">GMA Beyond <em>The Fight</em></h1>
+        <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Beyond The Fight</span></nav>
+        <h1 id="h-hub">GMA Beyond The Fight</h1>
         <p class="lede">{e_(HUB_LEDE)}</p>
-        <div class="meta mono"><span>{len(EPS)} episodes</span><span>{total // 3600} hours</span><span>March to August 2025</span><span>Hosted by Zac Crush</span></div>
-        <div class="btns mono" style="margin-top:28px"><a class="btn primary" href="/beyond-the-fight/sov-men/">Start with Ep. 7: Sov Men</a><a class="btn" href="#episodes">All episodes</a></div>
+        <div class="meta"><span>{len(EPS)} episodes</span><span>{total // 3600} hours</span><span>March to August 2025</span><span>Hosted by Zac Crush</span></div>
+        <div class="btns"><a class="btn primary" href="/beyond-the-fight/sov-men/">Start with Ep. 7: Sov Men</a><a class="btn" href="#episodes">All episodes</a></div>
+        </div>
+        {{{{pic laugh|(max-width: 960px) 100vw, 50vw||eager}}}}
       </div>
     </section>
 
     <section id="episodes" aria-labelledby="h-eps">
       <div class="wrap">
-        <div class="kicker mono"><span class="gold">Episodes</span><span class="hide-sm">Newest first</span></div>
         <h2 id="h-eps">Pick a conversation</h2>
         <div class="eps-grid">
 {cards}
@@ -202,6 +201,6 @@ hub = f'''    <section class="page-hero" aria-labelledby="h-hub">
     </section>
 
 {CTA}'''
-render("beyond-the-fight/index.html", BASE, HUB_TITLE, HUB_DESC, "website", og, "GMA Beyond The Fight: 13 episodes hosted by Zac Crush", hub_nodes, hub)
+render("beyond-the-fight/index.html", BASE, HUB_TITLE, HUB_DESC, "website", og, "GMA Beyond The Fight: 13 episodes hosted by Zac Crush", hub_nodes, hub, body="a-blue")
 
 print("built", len(EPS), "episodes + hub")

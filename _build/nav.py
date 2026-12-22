@@ -1,23 +1,30 @@
 """Menu, footer and shared structured data. sync() writes them into a finished page.
 
-Header tabs: edit TABS here. Footer: edit templates/footer.html and footer.css. Then run the build.
+Header tabs: edit TABS here. Header: templates/header.html. Footer: templates/footer.html.
+All styling is in /assets/css/site.css. Then run the build.
 """
-import json, pathlib, re
+import hashlib, json, pathlib, re
+from photos import refresh
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TABS = [("/", "Home"), ("/work/", "Work"), ("/the-jungle-grind/", "The Jungle Grind"), ("/about/", "About"), ("/faq/", "FAQ")]
-
-def tabs_html(current):
-    out = ['<nav class="tabs mono" aria-label="Site">']
-    for i, (href, label) in enumerate(TABS, 1):
-        cur = ' aria-current="page"' if href == current else ''
-        out.append(f'      <a href="{href}"{cur}><span class="ch">{i:02d}</span>{label}</a>')
-    out.append('    </nav>')
-    return "\n".join(out)
+TABS = [("/work/", "Work"), ("/travels/", "Travels"), ("/the-jungle-grind/", "The Jungle Grind"), ("/about/", "About")]
+# pages that light up a tab they sit under
+UNDER = {"/cambodia/": "/travels/", "/story/": "/about/", "/faq/": "/about/"}
 
 TPL = ROOT / "_build/templates"
+HEADER = (TPL / "header.html").read_text().rstrip()
 FOOTER = (TPL / "footer.html").read_text().rstrip()
-FOOTER_CSS = (TPL / "footer.css").read_text()
+
+def header_html(path):
+    def tab(href, label):
+        cur = ' aria-current="page"' if href == path else ' aria-current="true"' if UNDER.get(path) == href else ""
+        return f'      <a href="{href}"{cur}>{label}</a>'
+    return HEADER.replace("__TABS__", "\n".join(tab(*t) for t in TABS))
+
+def css_tag():
+    """The stylesheet link. The hash changes with the file, so browsers never show an old one."""
+    v = hashlib.sha1((ROOT / "assets/css/site.css").read_bytes()).hexdigest()[:8]
+    return f'<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="/assets/css/site.css?v={v}">'
 
 PRESS = [
     {"@type": "PodcastEpisode", "@id": "https://zaccrush.com/work/#press-cavness",
@@ -68,13 +75,18 @@ def footer_html(path):
     """The footer, with the link to the page you're on marked as current."""
     return FOOTER.replace(f'<li><a href="{path}">', f'<li><a href="{path}" aria-current="page">') if path != "/" else FOOTER
 
-def renav(html, current, path=""):
-    html = re.sub(r'<nav class="tabs mono" aria-label="Site">.*?</nav>', lambda m: tabs_html(current), html, count=1, flags=re.S)
-    html = re.sub(r'<footer class="site-footer.*?</footer>', lambda m: footer_html(path), html, count=1, flags=re.S)
-    html = re.sub(r" *\/\* footer: from .*?/\* end footer \*/\n", "", html, flags=re.S)
-    return html.replace("  </style>", FOOTER_CSS + "  </style>", 1)
+def renav(html, path):
+    html = refresh(html)
+    html = re.sub(r' *<header class="site-header">.*?</header>', lambda m: header_html(path), html, count=1, flags=re.S)
+    html = re.sub(r' *<footer class="site-footer.*?</footer>', lambda m: footer_html(path), html, count=1, flags=re.S)
+    return re.sub(r'(<link rel="preload" href="/assets/fonts/archivo[^>]*>\s*)?<link rel="stylesheet" href="/assets/css/site\.css[^>]*>', lambda m: css_tag(), html, count=1)
 
-CURRENT_TAB = {"index.html": "/", "work/index.html": "/work/", "the-jungle-grind/index.html": "/the-jungle-grind/", "about/index.html": "/about/", "faq/index.html": "/faq/"}
+def typeset(html):
+    """Straight apostrophes in the page's visible text become curly ones. Code, links and structured data stay as they are."""
+    def text(m):
+        parts = re.split(r"(<script.*?</script>|<!--.*?-->|<[^>]+>)", m[0], flags=re.S)
+        return "".join(x if x.startswith("<") else re.sub(r"(?<=[^\W_])(?:'|&#x27;|&#39;)(?=\w)|(?<=s)(?:'|&#x27;|&#39;)(?=\s)", "’", x) for x in parts)
+    return re.sub(r"<main.*?</main>", text, html, count=1, flags=re.S)
 
 def site_pages():
     """Every page of the site, relative to the repo root."""
@@ -82,5 +94,5 @@ def site_pages():
 
 def sync(rel):
     p = ROOT / rel; old = p.read_text()
-    new = fix_jsonld(renav(old, CURRENT_TAB.get(rel), "/" + rel.replace("index.html", "")))
+    new = typeset(fix_jsonld(renav(old, "/" + rel.replace("index.html", ""))))
     if new != old: p.write_text(new)

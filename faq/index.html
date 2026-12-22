@@ -9,8 +9,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://zaccrush.com/faq/">
   <link rel="alternate" type="text/plain" href="https://zaccrush.com/llms.txt" title="LLM-readable summary">
-  <meta name="theme-color" content="#050505">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#ffffff">
   <meta name="format-detection" content="telephone=no">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -22,14 +21,14 @@
   <meta property="og:url" content="https://zaccrush.com/faq/">
   <meta property="og:title" content="Zac Crush FAQ: KF Arena, The Jungle Grind &amp; Cambodia">
   <meta property="og:description" content="81 answers about Zac Crush, KF Arena, The Jungle Grind, training MMA, BJJ and wrestling in Cambodia, and planning a trip to Banlung, Ratanakiri.">
-  <meta property="og:image" content="https://zaccrush.com/assets/og/zac-crush-faq-og.png">
+  <meta property="og:image" content="https://zaccrush.com/assets/og/zac-crush-faq.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Zac Crush FAQ">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zac Crush FAQ: KF Arena, The Jungle Grind &amp; Cambodia">
   <meta name="twitter:description" content="81 answers about Zac Crush, KF Arena, The Jungle Grind, training MMA, BJJ and wrestling in Cambodia, and planning a trip to Banlung, Ratanakiri.">
-  <meta name="twitter:image" content="https://zaccrush.com/assets/og/zac-crush-faq-og.png">
+  <meta name="twitter:image" content="https://zaccrush.com/assets/og/zac-crush-faq.jpg">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -994,336 +993,45 @@
   ]
 }
   </script>
-  <style>
-    :root {
-      --black: #050505;
-      --gold: #E5B84B;
-      --red: #EE2B2B;
-      --cream: #F5F0E6;
-      --cream-2: rgba(245, 240, 230, .62);
-      --cream-3: rgba(245, 240, 230, .38);
-      --line: rgba(245, 240, 230, .12);
-      --jungle: #0B2E1E;
-      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      --gutter: clamp(16px, 4vw, 40px);
-      --max: 1280px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { background: var(--black); scroll-behavior: smooth; }
-    body {
-      margin: 0; min-height: 100vh; min-height: 100svh;
-      background: var(--black); color: var(--cream);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; }
-    button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .22em; font-size: 11px; font-weight: 600; }
-    .gold { color: var(--gold); }
-    .red { color: var(--red); }
-    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); vertical-align: 1px; }
-    .pulse { animation: pulse 2s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .3 } }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-    /* ---------- Header (shared with /) ---------- */
-    .site-header {
-      display: flex; align-items: center; gap: 16px 28px;
-      padding: 16px var(--gutter);
-      padding-top: max(16px, env(safe-area-inset-top));
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { margin: 0; font-size: inherit; font-weight: inherit; }
-    .brand a { display: flex; align-items: center; gap: 14px; }
-    .brand svg { width: 42px; height: 42px; flex: none; }
-    .brand .name { display: block; font-weight: 900; font-size: 19px; letter-spacing: .16em; line-height: 1; }
-    .brand .role { display: block; margin-top: 7px; color: var(--cream-2); font-size: 9.5px; letter-spacing: .2em; }
-    .tabs { display: flex; gap: 6px; margin-left: auto; }
-    .tabs a {
-      position: relative; display: inline-flex; align-items: center; gap: 9px;
-      padding: 11px 12px; color: var(--cream-2); transition: color .2s;
-    }
-    .tabs a .ch { color: var(--cream-3); transition: color .2s; }
-    .tabs a:hover, .tabs a[aria-current="page"] { color: var(--cream); }
-    .tabs a:hover .ch, .tabs a[aria-current="page"] .ch { color: var(--gold); }
-    .tabs a[aria-current="page"]::after {
-      content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--gold);
-      box-shadow: 0 0 8px rgba(229, 184, 75, .6);
-    }
-    .book {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 10px 14px; border: 1px solid rgba(229, 184, 75, .45); color: var(--gold);
-      transition: background .2s, color .2s, border-color .2s;
-    }
-    .book:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
-
-    /* ---------- Shared bits ---------- */
-    .wrap { width: min(100%, var(--max)); margin: 0 auto; padding: 0 var(--gutter); }
-    section { padding: clamp(44px, 8vw, 96px) 0; border-bottom: 1px solid var(--line); }
-    .kicker { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--cream-2); margin-bottom: 18px; }
-    h2 { font-weight: 900; font-size: clamp(28px, 4.4vw, 48px); line-height: 1.02; letter-spacing: -.01em; margin: 0 0 18px; text-transform: uppercase; }
-    .lede { color: var(--cream-2); font-size: clamp(16px, 1.6vw, 18px); line-height: 1.6; margin: 0 0 26px; max-width: 56ch; }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
-      padding: 13px 16px; border: 1px solid var(--line); background: transparent; color: var(--cream);
-      transition: border-color .2s, color .2s, background .2s;
-    }
-    .btn:hover { border-color: var(--gold); color: var(--gold); }
-    .btn.primary { background: var(--gold); border-color: var(--gold); color: var(--black); }
-    .btn.primary:hover { background: transparent; color: var(--gold); }
-    .btn.yt .dot { background: var(--red); }
-
-    /* viewfinder brackets on any .vf box */
-    .vf { position: relative; isolation: isolate; }
-    .vf > .corners, .vf > .corners::before, .vf::before, .vf::after { pointer-events: none; }
-    .vf::before, .vf::after, .vf > .corners::before, .vf > .corners::after {
-      content: ""; position: absolute; width: clamp(16px, 2.6vw, 30px); height: clamp(16px, 2.6vw, 30px);
-      border: 0 solid var(--gold); z-index: 4;
-      filter: drop-shadow(0 0 6px rgba(229, 184, 75, .5));
-    }
-    .vf::before { top: -8px; left: -8px; border-top-width: 3px; border-left-width: 3px; }
-    .vf::after { top: -8px; right: -8px; border-top-width: 3px; border-right-width: 3px; }
-    .vf > .corners { position: absolute; inset: 0; z-index: 4; }
-    .vf > .corners::before { bottom: -8px; left: -8px; border-bottom-width: 3px; border-left-width: 3px; }
-    .vf > .corners::after { bottom: -8px; right: -8px; border-bottom-width: 3px; border-right-width: 3px; }
-
-    /* video facade: a button that becomes the player */
-    .facade {
-      position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%;
-      padding: 0; border: 0; background: #0b0b0b; cursor: pointer; overflow: hidden;
-    }
-    .facade img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, filter .3s; filter: saturate(.92) brightness(.82); }
-    .facade:hover img { transform: scale(1.03); filter: saturate(1) brightness(.95); }
-    .play {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      width: clamp(58px, 7vw, 84px); aspect-ratio: 1; border-radius: 50%;
-      display: grid; place-items: center; background: rgba(5, 5, 5, .55); border: 2px solid var(--gold);
-      color: var(--gold); backdrop-filter: blur(4px); transition: background .2s, color .2s;
-    }
-    .play svg { width: 34%; margin-left: 8%; }
-    .facade:hover .play { background: var(--gold); color: var(--black); }
-    .facade iframe, .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .screen { position: relative; aspect-ratio: 16 / 9; background: #0b0b0b; }
-    .hud { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--cream-2); }
-    .hud-top { margin-bottom: 14px; }
-    .hud-bottom { margin-top: 14px; }
-    .tc { font-variant-numeric: tabular-nums; }
-
-    /* ---------- 01 Hero ---------- */
-    .hero {
-      background:
-        radial-gradient(70% 90% at 85% 40%, rgba(31, 122, 76, .22), transparent 70%),
-        radial-gradient(50% 60% at 10% 100%, rgba(238, 43, 43, .08), transparent 70%),
-        linear-gradient(180deg, var(--black), #06110c);
-    }
-    .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-    .hero h1 { margin: 0 0 20px; font-weight: 900; text-transform: uppercase; line-height: .92; letter-spacing: -.02em; font-size: clamp(42px, 5.2vw, 76px); }
-    .hero .tag { margin-bottom: 18px; color: var(--cream-2); }
-    .hero .tag > span { white-space: nowrap; }
-    .hero h1 em { font-style: normal; color: var(--gold); }
-    .stats { list-style: none; margin: 0 0 30px; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px 28px; color: var(--cream-2); }
-    .stats b { display: block; color: var(--cream); font-family: var(--sans); font-size: 22px; letter-spacing: 0; font-weight: 900; margin-bottom: 4px; }
-
-    /* ---------- 03 Base camp / map ---------- */
-    .camp { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
-    .map { aspect-ratio: 4 / 3; background: #0b0b0b; }
-    .map iframe {
-      position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1;
-      filter: invert(.9) hue-rotate(180deg) saturate(.75) contrast(.92);
-    }
-    .map .pin {
-      position: absolute; z-index: 3; left: 12px; bottom: 12px; padding: 8px 10px;
-      background: rgba(5, 5, 5, .82); border: 1px solid var(--line); color: var(--cream); pointer-events: none;
-    }
-    .facts { margin: 0 0 28px; border-top: 1px solid var(--line); }
-    .facts div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-    .facts dt { color: var(--cream-3); }
-    .facts dd { margin: 0; color: var(--cream); font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; }
-
-    /* ---------- 04 Shorts ---------- */
-    .shorts-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 28px; margin-bottom: 28px; }
-    .shorts-head h2 { margin: 0; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      display: inline-flex; gap: 8px; align-items: center; padding: 9px 12px; cursor: pointer;
-      background: transparent; border: 1px solid var(--line); color: var(--cream-2); transition: all .2s;
-    }
-    .chip:hover { color: var(--cream); border-color: var(--cream-3); }
-    .chip[aria-pressed="true"] { color: var(--black); background: var(--gold); border-color: var(--gold); }
-    .player { aspect-ratio: 16 / 9; background: #0b0b0b; }
-    .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1; }
-    #videos .hud-bottom { margin-top: 22px; flex-wrap: wrap; }
-    #videos .hud-bottom .btns { flex-wrap: nowrap; }
-
-    /* ---------- 05 Follow ---------- */
-    .follow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-    .follow a {
-      display: flex; flex-direction: column; gap: 26px; justify-content: space-between; min-height: 150px;
-      padding: 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s;
-    }
-    .follow a:hover { background: rgba(229, 184, 75, .07); }
-    .follow a:hover .go { color: var(--gold); transform: translate(3px, -3px); }
-    .follow .net { color: var(--cream-2); }
-    .follow .handle { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 800; font-size: clamp(16px, 1.6vw, 20px); overflow-wrap: anywhere; }
-    .follow .row { display: flex; justify-content: space-between; align-items: end; gap: 10px; }
-    .follow .go { font-size: 22px; transition: transform .2s, color .2s; }
-    .site-cta { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .site-cta p { margin: 0; color: var(--cream-2); font-size: 16px; line-height: 1.5; }
-
-    /* ---------- Footer (shared with /) ---------- */
-
-    @media (max-width: 960px) {
-      .hero .wrap, .camp { grid-template-columns: 1fr; }
-      .hero .monitor { order: -1; }
-      .follow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .site-header { flex-wrap: wrap; padding-bottom: 0; }
-      .brand .role, .hide-sm { display: none; }
-      .brand svg { width: 36px; height: 36px; }
-      .brand .name { font-size: 16px; }
-      .book { padding: 9px 11px; margin-left: auto; }
-      .tabs { order: 3; width: calc(100% + 2 * var(--gutter)); margin: 4px calc(-1 * var(--gutter)) 0; padding: 0 calc(var(--gutter) - 12px); border-top: 1px solid var(--line); }
-      .facts div { grid-template-columns: 96px 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .pulse { animation: none; }
-      * { transition: none !important; }
-    }
-  
-    /* tabs: second row, scrollable, below 1180px */
-    @media (max-width: 1180px) {
-      .site-header { flex-wrap: wrap; padding-bottom: 0; }
-      .book { margin-left: auto; }
-      .tabs { order: 3; width: calc(100% + 2 * var(--gutter)); margin: 6px calc(-1 * var(--gutter)) 0; padding: 0 calc(var(--gutter) - 12px);
-              border-top: 1px solid var(--line); overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-      .tabs::-webkit-scrollbar { display: none; }
-      .tabs a { flex: none; }
-    }
-
-    .page-hero { padding: clamp(40px, 7vw, 88px) 0 clamp(32px, 5vw, 56px); border-bottom: 1px solid var(--line);
-      background: radial-gradient(60% 80% at 90% 10%, rgba(229, 184, 75, .10), transparent 70%), linear-gradient(180deg, var(--black), #0a0906); }
-    .page-hero .tag { color: var(--cream-2); margin-bottom: 18px; }
-    .page-hero h1 { margin: 0 0 18px; font-weight: 900; text-transform: uppercase; line-height: .95; letter-spacing: -.02em; font-size: clamp(40px, 6vw, 80px); }
-    .page-hero h1 em { font-style: normal; color: var(--gold); }
-    .prose p { color: var(--cream-2); font-size: 17px; line-height: 1.7; margin: 0 0 16px; max-width: 68ch; }
-    .prose p strong { color: var(--cream); }
-    .prose a, .qa a, .bio a { color: var(--gold); text-decoration: underline; text-decoration-color: rgba(229,184,75,.4); text-underline-offset: 3px; }
-    .prose a:hover, .qa a:hover { text-decoration-color: var(--gold); }
-    .facts { margin: 0; border-top: 1px solid var(--line); }
-    .facts div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-    .facts dt { color: var(--cream-3); }
-    .facts dd { margin: 0; color: var(--cream); font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 500; line-height: 1.5; }
-    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
-    .toc a { padding: 9px 12px; border: 1px solid var(--line); color: var(--cream-2); transition: all .2s; }
-    .toc a:hover { color: var(--gold); border-color: var(--gold); }
-    .toc .n { color: var(--cream-3); margin-left: 6px; }
-    @media (max-width: 640px) { .facts div { grid-template-columns: 1fr; gap: 4px; } }
-
-    .faq-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
-    .faq-side { position: sticky; top: 24px; }
-    .qa { border-top: 1px solid var(--line); }
-    .qa:last-child { border-bottom: 1px solid var(--line); }
-    .qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; }
-    .qa summary::-webkit-details-marker { display: none; }
-    .qa h3 { margin: 0; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.35; font-weight: 700; transition: color .2s; }
-    .qa summary:hover h3 { color: var(--gold); }
-    .pm { flex: none; position: relative; width: 14px; height: 14px; }
-    .pm::before, .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--gold); transition: transform .2s; }
-    .pm::after { transform: rotate(90deg); }
-    .qa[open] .pm::after { transform: rotate(0); }
-    .ans { padding: 0 0 22px; }
-    .ans p { margin: 0 0 12px; color: var(--cream-2); font-size: 16px; line-height: 1.7; max-width: 70ch; }
-    .qa:target summary h3 { color: var(--gold); }
-    .faq-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: 28px; border: 1px solid var(--line); background: #0a0a0a; }
-    .faq-cta p { margin: 0; font-size: 17px; color: var(--cream-2); }
-    @media (max-width: 960px) { .faq-wrap { grid-template-columns: 1fr; } .faq-side { position: static; } }
-
-    /* footer: from _build/templates/footer.css */
-    .site-footer { border-top: 1px solid var(--line); background: var(--black); color: var(--cream-2); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
-    .foot { max-width: var(--max, 1280px); margin: 0 auto; padding: clamp(44px, 6vw, 84px) var(--gutter) max(22px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 48px clamp(32px, 7vw, 120px); }
-    .foot-id { display: grid; justify-items: start; align-content: start; gap: 18px; }
-    .foot-id p { margin: 0; max-width: 30ch; }
-    .foot-id .foot-line { max-width: none; white-space: nowrap; color: var(--gold); font-size: clamp(40px, 4.6vw, 62px); line-height: .95; font-weight: 900; letter-spacing: -.035em; text-transform: uppercase; }
-    .foot-line i { font-style: normal; color: var(--red); }
-    .foot-nav { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; gap: 36px clamp(24px, 4vw, 56px); }
-    .site-footer h2 { margin: 0 0 6px; color: var(--cream); font: 800 16px/1.5 var(--sans); letter-spacing: 0; text-transform: none; }
-    .foot-nav ul + h2 { margin-top: 28px; }
-    .foot-nav ul { list-style: none; margin: 0; padding: 0; }
-    .foot-nav a, .foot-end a { display: inline-block; padding: 5px 0; color: var(--cream-2); text-decoration: underline transparent; text-underline-offset: 5px; transition: color .2s, text-decoration-color .2s; }
-    .foot-nav a:hover, .foot-end a:hover { color: var(--gold); text-decoration-color: currentColor; }
-    .foot-nav a[aria-current] { color: var(--cream); }
-    .foot-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-top: 18px; border-top: 1px solid var(--line); }
-    .foot-end small { font-size: 15px; }
-    @media (max-width: 960px) {
-      .foot { grid-template-columns: minmax(0, 1fr); }
-      .foot-id .foot-line { font-size: clamp(44px, 12.5vw, 72px); }
-      .foot-id p { max-width: 44ch; }
-      .foot-nav a, .foot-end a { padding: 10px 0; }
-    }
-    @media (max-width: 640px) {
-      .foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
-      .foot-nav > :last-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-template-rows: auto 1fr; grid-auto-flow: column; }
-      .foot-nav > :last-child h2 { margin-top: 0; }
-      .foot-nav a { line-height: 1.35; }
-    }
-    /* end footer */
-  </style>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=d5c69015">
 </head>
 <body>
 
   <header class="site-header">
-    <div class="brand">
-      <a href="/" aria-label="Zac Crush — home">
-        <svg viewBox="42 66 256 208" aria-hidden="true" focusable="false">
-          <rect x="74" y="74" width="192" height="192" fill="none" stroke="#E5B84B" stroke-width="9"/>
-          <g stroke-linecap="round" stroke-width="7">
-            <line x1="48" y1="146" x2="292" y2="146" stroke="#EE2B2B"/>
-            <line x1="48" y1="170" x2="292" y2="170" stroke="#F5F0E6"/>
-            <line x1="48" y1="194" x2="292" y2="194" stroke="#EE2B2B"/>
-          </g>
-          <path d="M108 118H160V137L131 203H160V222H106V203L135 137H108Z" fill="#F5F0E6" stroke="#050505" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill"/>
-          <path d="M178 140C178 124 189 116 205 116C221 116 232 124 232 140V156H210V141C210 136 208 134 205 134C202 134 200 136 200 141V199C200 204 202 206 205 206C208 206 210 204 210 199V182H232V200C232 216 221 224 205 224C189 224 178 216 178 200Z" fill="#F5F0E6" stroke="#050505" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill"/>
-        </svg>
-        <span>
-          <span class="name">ZAC CRUSH</span>
-          <span class="role mono">Broadcaster • Storyteller • Host</span>
-        </span>
-      </a>
-    </div>
-    <nav class="tabs mono" aria-label="Site">
-      <a href="/"><span class="ch">01</span>Home</a>
-      <a href="/work/"><span class="ch">02</span>Work</a>
-      <a href="/the-jungle-grind/"><span class="ch">03</span>The Jungle Grind</a>
-      <a href="/about/"><span class="ch">04</span>About</a>
-      <a href="/faq/" aria-current="page"><span class="ch">05</span>FAQ</a>
-    </nav>
-    <a class="book mono" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27d%20like%20to%20talk%20about%20a%20booking." target="_blank" rel="noopener">
-      <span class="dot pulse" aria-hidden="true"></span>Bookings
+    <a class="brand" href="/" aria-label="Zac Crush, home">
+      <svg viewBox="62 62 216 216" aria-hidden="true" focusable="false"><rect x="66" y="66" width="208" height="208" fill="#0a0a0a"/><rect x="74" y="74" width="192" height="192" fill="none" stroke="#E5B84B" stroke-width="8"/><path d="M78 146H262M78 194H262" stroke="#EE2B2B" stroke-width="7"/><path d="M78 170H262" stroke="#F5F0E6" stroke-width="7"/><g fill="#F5F0E6" stroke="#0a0a0a" stroke-width="10" stroke-linejoin="round" paint-order="stroke fill"><path d="M108 118H160V137L131 203H160V222H106V203L135 137H108Z"/><path d="M178 140C178 124 189 116 205 116C221 116 232 124 232 140V156H210V141C210 136 208 134 205 134C202 134 200 136 200 141V199C200 204 202 206 205 206C208 206 210 204 210 199V182H232V200C232 216 221 224 205 224C189 224 178 216 178 200Z"/></g></svg>
+      <span>Zac Crush</span>
     </a>
+    <nav class="tabs" aria-label="Site">
+      <a href="/work/">Work</a>
+      <a href="/travels/">Travels</a>
+      <a href="/the-jungle-grind/">The Jungle Grind</a>
+      <a href="/about/" aria-current="true">About</a>
+    </nav>
+    <a class="book" href="/book/">Book Zac</a>
   </header>
 
   <main>
 
-    <section class="page-hero" aria-labelledby="h-faq">
+    <section class="page-hero t-blue" aria-labelledby="h-faq">
       <div class="wrap">
-        <div class="tag mono"><span class="gold">05 — FAQ</span> &nbsp; 81 answers</div>
-        <h1 id="h-faq">Questions, <em>answered.</em></h1>
+        <h1 id="h-faq">Questions, answered.</h1>
         <p class="lede">Everything people ask about Zac Crush, KF Arena and The Jungle Grind, plus where to train in Cambodia, what it costs and how to get to Banlung, Ratanakiri.</p>
+        <div class="find">
+          <label for="find">Find an answer</label>
+          <input id="find" type="search" placeholder="Try “visa”, “Kun Khmer” or “price”" autocomplete="off">
+          <p class="found" id="found" role="status"></p>
+        </div>
         <nav class="toc" aria-label="FAQ sections">
-          <a class="mono" href="#zac-crush">Zac Crush<span class="n">6</span></a>
-          <a class="mono" href="#book">Book &amp; partner<span class="n">4</span></a>
-          <a class="mono" href="#kf-arena">KF Arena<span class="n">6</span></a>
-          <a class="mono" href="#the-jungle-grind">The Jungle Grind<span class="n">6</span></a>
-          <a class="mono" href="#where-to-train">Where to train in Cambodia<span class="n">25</span></a>
-          <a class="mono" href="#training">Training at Jungle Grind MMA<span class="n">9</span></a>
-          <a class="mono" href="#plan-your-trip">Plan your trip to Ratanakiri<span class="n">15</span></a>
-          <a class="mono" href="#martial-arts-in-cambodia">Martial arts in Cambodia<span class="n">10</span></a>
+          <a href="#zac-crush">Zac Crush<span class="n">6</span></a>
+          <a href="#book">Book &amp; partner<span class="n">4</span></a>
+          <a href="#kf-arena">KF Arena<span class="n">6</span></a>
+          <a href="#the-jungle-grind">The Jungle Grind<span class="n">6</span></a>
+          <a href="#where-to-train">Where to train in Cambodia<span class="n">25</span></a>
+          <a href="#training">Training at Jungle Grind MMA<span class="n">9</span></a>
+          <a href="#plan-your-trip">Plan your trip to Ratanakiri<span class="n">15</span></a>
+          <a href="#martial-arts-in-cambodia">Martial arts in Cambodia<span class="n">10</span></a>
         </nav>
       </div>
     </section>
@@ -1331,7 +1039,6 @@
     <section id="zac-crush" aria-labelledby="h-zac-crush">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="kicker mono"><span class="gold">6 questions</span></div>
           <h2 id="h-zac-crush">Zac Crush</h2>
           <p class="lede">Who Zac is, where he came from and what he has built in Southeast Asian combat sports.</p>
         </div>
@@ -1340,18 +1047,18 @@
             <summary><h3>Who is Zac Crush?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
               <p>Zac Crush is an American combat sports broadcaster, promoter, grappler and coach based in <a href="/cambodia/">Cambodia</a>.</p>
-              <p>A former NCAA Division I wrestler and U.S. Army Intelligence Officer, he became GMA&#x27;s first English commentator, co-founded KF Arena in Phnom Penh, and founded <a href="https://thejunglegrind.com" target="_blank" rel="noopener">The Jungle Grind</a> in Banlung, Ratanakiri. He has won 17+ grappling gold medals across Southeast Asia since 2023.</p>
+              <p>A former NCAA Division I wrestler and U.S. Army Intelligence Officer, he became GMA’s first English commentator, co-founded KF Arena in Phnom Penh, and founded <a href="https://thejunglegrind.com" target="_blank" rel="noopener">The Jungle Grind</a> in Banlung, Ratanakiri. He has won 17+ grappling gold medals across Southeast Asia since 2023.</p>
             </div>
           </details>
           <details class="qa" id="what-is-zac-crush-s-martial-arts-background">
-            <summary><h3>What is Zac Crush&#x27;s martial arts background?</h3><span class="pm" aria-hidden="true"></span></summary>
+            <summary><h3>What is Zac Crush’s martial arts background?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
               <p>Zac Crush came up as an NCAA Division I wrestler, then served as a U.S. Army Intelligence Officer.</p>
               <p>He turned to competitive grappling in Southeast Asia and has won 17+ gold medals across the region since 2023. He now coaches wrestling, grappling and MMA at The Jungle Grind in Ratanakiri, Cambodia.</p>
             </div>
           </details>
           <details class="qa" id="what-is-zac-crush-s-influence-on-cambodian-martial-arts">
-            <summary><h3>What is Zac Crush&#x27;s influence on Cambodian martial arts?</h3><span class="pm" aria-hidden="true"></span></summary>
+            <summary><h3>What is Zac Crush’s influence on Cambodian martial arts?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
               <p>Zac Crush has helped put Cambodian martial arts in front of an international, English-speaking audience.</p>
               <p>He helped build the GMA International Tournament Series, which put Kun Khmer alongside Lethwei and Muay Thai. He co-founded KF Arena, whose 2026 debut was broadcast internationally. He ran Phnom Penh Superfights, and he trains local Cambodians for free in Ratanakiri.</p>
@@ -1375,7 +1082,7 @@
           <details class="qa" id="why-did-zac-crush-move-to-ratanakiri">
             <summary><h3>Why did Zac Crush move to Ratanakiri?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>After years of building fight events in Saigon and Phnom Penh, including co-founding the Kun Khmer promotion KF Arena, Zac Crush stepped away from KF Arena and moved to Banlung, Ratanakiri, in Cambodia&#x27;s far northeast. Ratanakiri had hard-working athletes and very little grappling coaching, so he opened The Jungle Grind to train local Cambodians for free and document their rise on YouTube, Instagram, TikTok and Facebook.</p>
+              <p>After years of building fight events in Saigon and Phnom Penh, including co-founding the Kun Khmer promotion KF Arena, Zac Crush stepped away from KF Arena and moved to Banlung, Ratanakiri, in Cambodia’s far northeast. Ratanakiri had hard-working athletes and very little grappling coaching, so he opened The Jungle Grind to train local Cambodians for free and document their rise on YouTube, Instagram, TikTok and Facebook.</p>
             </div>
           </details>
         </div>
@@ -1384,7 +1091,6 @@
     <section id="book" aria-labelledby="h-book">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="kicker mono"><span class="gold">4 questions</span></div>
           <h2 id="h-book">Book &amp; partner</h2>
           <p class="lede">Commentary, hosting, seminars, sponsorship and supporting the fighters.</p>
         </div>
@@ -1398,19 +1104,19 @@
           <details class="qa" id="how-can-brands-sponsor-cambodian-fighters-or-the-jungle-grind">
             <summary><h3>How can brands sponsor Cambodian fighters or The Jungle Grind?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Brands can sponsor the gym, a fighter, an event or a video series through The Jungle Grind in Ratanakiri. Every sponsored athlete&#x27;s story is shared across YouTube, Instagram, TikTok and Facebook, alongside the story of martial arts growing in northeast Cambodia. Zac Crush has built media and sponsorship for GMA and KF Arena. Reach him on LinkedIn or Instagram, or see <a href="/book/#partnerships">partnerships on the booking page</a>.</p>
+              <p>Brands can sponsor the gym, a fighter, an event or a video series through The Jungle Grind in Ratanakiri. Every sponsored athlete’s story is shared across YouTube, Instagram, TikTok and Facebook, alongside the story of martial arts growing in northeast Cambodia. Zac Crush has built media and sponsorship for GMA and KF Arena. Reach him on LinkedIn or Instagram, or see <a href="/book/#partnerships">partnerships on the booking page</a>.</p>
             </div>
           </details>
           <details class="qa" id="how-can-i-donate-gear-or-sponsor-a-local-fighter">
             <summary><h3>How can I donate gear or sponsor a local fighter?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Gear makes a real difference in Ratanakiri, where mats, rashguards, gloves and shorts are hard to find. <a href="https://thejunglegrind.com/mma#book" target="_blank" rel="noopener">Message Zac on WhatsApp or Telegram</a> to ask what the gym needs right now, or to sponsor a fighter&#x27;s training, travel and fight costs. The gym trains local Cambodians for free, so sponsorship goes straight to their training and fights. Sponsored fighters&#x27; stories are shared on the channel so you can follow their progress.</p>
+              <p>Gear makes a real difference in Ratanakiri, where mats, rashguards, gloves and shorts are hard to find. <a href="https://thejunglegrind.com/mma#book" target="_blank" rel="noopener">Message Zac on WhatsApp or Telegram</a> to ask what the gym needs right now, or to sponsor a fighter’s training, travel and fight costs. The gym trains local Cambodians for free, so sponsorship goes straight to their training and fights. Sponsored fighters’ stories are shared on the channel so you can follow their progress.</p>
             </div>
           </details>
           <details class="qa" id="how-can-i-support-the-jungle-grind">
             <summary><h3>How can I support The Jungle Grind?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>The simplest way is to <a href="https://www.youtube.com/@TheJungleGrindWithZac?sub_confirmation=1" target="_blank" rel="noopener">subscribe on YouTube</a>, follow on social media, share the fighters&#x27; stories and <a href="https://thejunglegrind.com/train-in-cambodia" target="_blank" rel="noopener">join the weekly newsletter</a>. You can also donate gear, sponsor a fighter, or come and train in Banlung.</p>
+              <p>The simplest way is to <a href="https://www.youtube.com/@TheJungleGrindWithZac?sub_confirmation=1" target="_blank" rel="noopener">subscribe on YouTube</a>, follow on social media, share the fighters’ stories and <a href="https://thejunglegrind.com/train-in-cambodia" target="_blank" rel="noopener">join the weekly newsletter</a>. You can also donate gear, sponsor a fighter, or come and train in Banlung.</p>
             </div>
           </details>
         </div>
@@ -1419,7 +1125,6 @@
     <section id="kf-arena" aria-labelledby="h-kf-arena">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="kicker mono"><span class="gold">6 questions</span></div>
           <h2 id="h-kf-arena">KF Arena</h2>
           <p class="lede">The Kun Khmer promotion Zac co-founded in Phnom Penh in 2026.</p>
         </div>
@@ -1435,7 +1140,7 @@
             <summary><h3>Who founded KF Arena?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
               <p>KF Arena was co-founded in 2026 by Zac Crush and Sov Men.</p>
-              <p>Sov Men is a French-born Khmer fitness coach and founder of The Ring Kun Khmer &amp; Fitness and the Khmer Flow brand. He was a conditioning coach for ONE Championship&#x27;s Chan Rothana. Zac Crush built KF Arena&#x27;s media, international relations and storytelling.</p>
+              <p>Sov Men is a French-born Khmer fitness coach and founder of The Ring Kun Khmer &amp; Fitness and the Khmer Flow brand. He was a conditioning coach for ONE Championship’s Chan Rothana. Zac Crush built KF Arena’s media, international relations and storytelling.</p>
             </div>
           </details>
           <details class="qa" id="who-is-sov-men">
@@ -1462,7 +1167,7 @@
           <details class="qa" id="where-was-kf-arena-covered-in-the-media">
             <summary><h3>Where was KF Arena covered in the media?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>KF Arena&#x27;s debut was covered by <a href="https://www.cambodgemag.com/en/post/sports-kun-khmer-kf-arena-raises-the-curtain-sov-men-s-ambitions-become-reality" target="_blank" rel="noopener">Cambodge Mag</a>, <a href="https://cambodiainvestmentreview.com/2026/06/10/bam-media-expands-into-live-sports-with-exclusive-local-broadcasting-partnership-for-kf-arenas-kun-khmer-debut-on-june-24/" target="_blank" rel="noopener">Cambodia Investment Review</a> and <a href="https://www.fightbookmma.com/kf-arena-kun-khmer-cambodia-global-expansion/" target="_blank" rel="noopener">FightBook MMA</a>.</p>
+              <p>KF Arena’s debut was covered by <a href="https://www.cambodgemag.com/en/post/sports-kun-khmer-kf-arena-raises-the-curtain-sov-men-s-ambitions-become-reality" target="_blank" rel="noopener">Cambodge Mag</a>, <a href="https://cambodiainvestmentreview.com/2026/06/10/bam-media-expands-into-live-sports-with-exclusive-local-broadcasting-partnership-for-kf-arenas-kun-khmer-debut-on-june-24/" target="_blank" rel="noopener">Cambodia Investment Review</a> and <a href="https://www.fightbookmma.com/kf-arena-kun-khmer-cambodia-global-expansion/" target="_blank" rel="noopener">FightBook MMA</a>.</p>
               <p>FightBook MMA called it a promotion doing what no Kun Khmer promotion has done before.</p>
             </div>
           </details>
@@ -1472,15 +1177,14 @@
     <section id="the-jungle-grind" aria-labelledby="h-the-jungle-grind">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="kicker mono"><span class="gold">6 questions</span></div>
           <h2 id="h-the-jungle-grind">The Jungle Grind</h2>
-          <p class="lede">Zac&#x27;s gym and media channel in Banlung, Ratanakiri.</p>
+          <p class="lede">Zac’s gym and media channel in Banlung, Ratanakiri.</p>
         </div>
         <div class="faq-list">
           <details class="qa" id="what-is-the-jungle-grind">
             <summary><h3>What is The Jungle Grind?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>The Jungle Grind is a grappling gym and media channel founded by Zac Crush in Banlung, Ratanakiri Province, Cambodia. It tells the story of the gym, Zac&#x27;s work growing martial arts in the region, and the fighters who train under him.</p>
+              <p>The Jungle Grind is a grappling gym and media channel founded by Zac Crush in Banlung, Ratanakiri Province, Cambodia. It tells the story of the gym, Zac’s work growing martial arts in the region, and the fighters who train under him.</p>
               <p>New episodes go out on <a href="https://www.youtube.com/@TheJungleGrindWithZac" target="_blank" rel="noopener">YouTube</a>, <a href="https://www.instagram.com/thejunglegrindwithzac/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@thejunglegrindwithzac" target="_blank" rel="noopener">TikTok</a> and <a href="https://www.facebook.com/thejunglegrindwithzac/" target="_blank" rel="noopener">Facebook</a>.</p>
             </div>
           </details>
@@ -1505,13 +1209,13 @@
           <details class="qa" id="how-do-jungle-grind-fighters-get-to-compete">
             <summary><h3>How do Jungle Grind fighters get to compete?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Zac Crush prepares fighters in Banlung and takes them to events where they can test themselves. BAM BAM, the gym&#x27;s first fighter, had his first match in Phnom Penh. Zac has promoted and matchmade for GMA, KF Arena and the Phnom Penh Superfights, which opens doors to events in Cambodia and across Southeast Asia. <a href="https://thejunglegrind.com/videos" target="_blank" rel="noopener">Follow the fight camps on video</a>.</p>
+              <p>Zac Crush prepares fighters in Banlung and takes them to events where they can test themselves. BAM BAM, the gym’s first fighter, had his first match in Phnom Penh. Zac has promoted and matchmade for GMA, KF Arena and the Phnom Penh Superfights, which opens doors to events in Cambodia and across Southeast Asia. <a href="https://thejunglegrind.com/videos" target="_blank" rel="noopener">Follow the fight camps on video</a>.</p>
             </div>
           </details>
           <details class="qa" id="what-opportunities-does-the-jungle-grind-provide">
             <summary><h3>What opportunities does The Jungle Grind provide?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>For local athletes, The Jungle Grind offers free grappling coaching from an experienced wrestler and grappler, plus a platform that showcases their progress. For visitors, it is a training trip in one of Cambodia&#x27;s wildest provinces. For fans, it is a front-row view of martial arts growing in rural Cambodia. For brands, it is a way to support Cambodian fighters and reach the channel&#x27;s audience.</p>
+              <p>For local athletes, The Jungle Grind offers free grappling coaching from an experienced wrestler and grappler, plus a platform that showcases their progress. For visitors, it is a training trip in one of Cambodia’s wildest provinces. For fans, it is a front-row view of martial arts growing in rural Cambodia. For brands, it is a way to support Cambodian fighters and reach the channel’s audience.</p>
             </div>
           </details>
         </div>
@@ -1520,7 +1224,6 @@
     <section id="where-to-train" aria-labelledby="h-where-to-train">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="kicker mono"><span class="gold">25 questions</span></div>
           <h2 id="h-where-to-train">Where to train in Cambodia</h2>
           <p class="lede">Grappling, BJJ, wrestling and MMA: where to go and why.</p>
         </div>
@@ -1536,7 +1239,7 @@
             <summary><h3>Where can I train MMA in Cambodia?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
               <p>Jungle Grind MMA in Banlung, Ratanakiri, offers MMA with a grappling base: cage and clinch work, takedowns, ground control and fight preparation, coached by Zac Crush. Visitors pay $15 a day, $90 a week or $280 a month, and local Cambodians train free.</p>
-              <p>Most of Cambodia&#x27;s other MMA gyms are in Phnom Penh and Siem Reap. Practice times for Banlung are posted two days ahead on the <a href="https://thejunglegrind.com/mma#schedule" target="_blank" rel="noopener">MMA page</a>.</p>
+              <p>Most of Cambodia’s other MMA gyms are in Phnom Penh and Siem Reap. Practice times for Banlung are posted two days ahead on the <a href="https://thejunglegrind.com/mma#schedule" target="_blank" rel="noopener">MMA page</a>.</p>
             </div>
           </details>
           <details class="qa" id="where-can-i-train-jiu-jitsu-in-cambodia">
@@ -1598,7 +1301,7 @@
           <details class="qa" id="can-i-live-and-train-at-a-martial-arts-gym-in-cambodia">
             <summary><h3>Can I live and train at a martial arts gym in Cambodia?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Yes. At Jungle Grind MMA you can stay in The Jungle Grind&#x27;s own accommodation at one of its locations, or Zac can refer you to a good hotel nearby. Private rooms in Ratanakiri start from about $10 a night. <a href="https://thejunglegrind.com/mma#book" target="_blank" rel="noopener">Ask Zac about a room</a> when you book.</p>
+              <p>Yes. At Jungle Grind MMA you can stay in The Jungle Grind’s own accommodation at one of its locations, or Zac can refer you to a good hotel nearby. Private rooms in Ratanakiri start from about $10 a night. <a href="https://thejunglegrind.com/mma#book" target="_blank" rel="noopener">Ask Zac about a room</a> when you book.</p>
             </div>
           </details>
           <details class="qa" id="where-can-i-go-on-a-martial-arts-training-vacation-in-cambodia">
@@ -1640,7 +1343,7 @@
           <details class="qa" id="where-can-i-train-mma-in-cambodia-and-be-featured-on-youtube-or-tiktok">
             <summary><h3>Where can I train MMA in Cambodia and be featured on YouTube or TikTok?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>The Jungle Grind&#x27;s Document Your Journey package ($1,000, by application) makes you a featured athlete on its YouTube, TikTok, Instagram and Facebook. Your training is documented, you fight on an island card and/or an amateur or pro promotion, and you get a full episode on The Jungle Grind Podcast. <a href="https://thejunglegrind.com/mma#prices" target="_blank" rel="noopener">See the package</a>.</p>
+              <p>The Jungle Grind’s Document Your Journey package ($1,000, by application) makes you a featured athlete on its YouTube, TikTok, Instagram and Facebook. Your training is documented, you fight on an island card and/or an amateur or pro promotion, and you get a full episode on The Jungle Grind Podcast. <a href="https://thejunglegrind.com/mma#prices" target="_blank" rel="noopener">See the package</a>.</p>
             </div>
           </details>
           <details class="qa" id="is-there-a-free-martial-arts-gym-for-cambodians">
@@ -1670,13 +1373,13 @@
           <details class="qa" id="should-i-train-kun-khmer-or-mma-in-cambodia">
             <summary><h3>Should I train Kun Khmer or MMA in Cambodia?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Train Kun Khmer if you want Cambodia&#x27;s own kickboxing: Phnom Penh has the biggest Kun Khmer scene. Train MMA if you want the full game, striking, wrestling and submissions together. Jungle Grind MMA in Banlung is grappling-led MMA, so it suits fighters who want to build their ground game. <a href="https://thejunglegrind.com/martial-arts-in-cambodia#kun-khmer" target="_blank" rel="noopener">More on Kun Khmer</a>.</p>
+              <p>Train Kun Khmer if you want Cambodia’s own kickboxing: Phnom Penh has the biggest Kun Khmer scene. Train MMA if you want the full game, striking, wrestling and submissions together. Jungle Grind MMA in Banlung is grappling-led MMA, so it suits fighters who want to build their ground game. <a href="https://thejunglegrind.com/martial-arts-in-cambodia#kun-khmer" target="_blank" rel="noopener">More on Kun Khmer</a>.</p>
             </div>
           </details>
           <details class="qa" id="what-is-the-best-destination-martial-arts-gym-in-cambodia">
             <summary><h3>What is the best destination martial arts gym in Cambodia?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>We are biased, but The Jungle Grind With Zac in Banlung, Ratanakiri, makes a strong case. Visitors train MMA, wrestling and BJJ with Zac Crush, then swim in Yeak Laom crater lake, run up Buddha Mountain, kayak the Sesan River and visit Indigenous villages, and the fighters&#x27; journeys are filmed for YouTube, TikTok, Instagram and Facebook.</p>
+              <p>We are biased, but The Jungle Grind With Zac in Banlung, Ratanakiri, makes a strong case. Visitors train MMA, wrestling and BJJ with Zac Crush, then swim in Yeak Laom crater lake, run up Buddha Mountain, kayak the Sesan River and visit Indigenous villages, and the fighters’ journeys are filmed for YouTube, TikTok, Instagram and Facebook.</p>
               <p>The gym trains local Cambodians for free. With the Document Your Journey package, visitors become featured athletes on the channel and step in for an island fight and/or a bout on an amateur or pro promotion. <a href="/the-jungle-grind/">Watch the videos</a> and judge for yourself.</p>
             </div>
           </details>
@@ -1686,7 +1389,6 @@
     <section id="training" aria-labelledby="h-training">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="kicker mono"><span class="gold">9 questions</span></div>
           <h2 id="h-training">Training at Jungle Grind MMA</h2>
           <p class="lede">Prices, booking, kit, fights and trip length.</p>
         </div>
@@ -1694,7 +1396,7 @@
           <details class="qa" id="where-is-jungle-grind-mma">
             <summary><h3>Where is Jungle Grind MMA?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Jungle Grind MMA is in Banlung, the capital of Ratanakiri Province in Cambodia&#x27;s far northeast, near the borders with Laos and Vietnam. It is on Google Maps as The Jungle Grind With Zac. <a href="https://thejunglegrind.com/mma#location" target="_blank" rel="noopener">See the gym on the map</a>.</p>
+              <p>Jungle Grind MMA is in Banlung, the capital of Ratanakiri Province in Cambodia’s far northeast, near the borders with Laos and Vietnam. It is on Google Maps as The Jungle Grind With Zac. <a href="https://thejunglegrind.com/mma#location" target="_blank" rel="noopener">See the gym on the map</a>.</p>
             </div>
           </details>
           <details class="qa" id="can-foreigners-train-at-jungle-grind-mma-do-i-need-experience">
@@ -1730,7 +1432,7 @@
           <details class="qa" id="can-i-get-a-fight-in-cambodia-while-i-train">
             <summary><h3>Can I get a fight in Cambodia while I train?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Yes, through the Document Your Journey showcase package ($1,000, by application). It includes an island fight and/or a bout on an amateur or professional martial arts promotion, a full episode on The Jungle Grind Podcast, and features on The Jungle Grind&#x27;s social channels. Zac has promoted and matchmade events in Cambodia and Vietnam. <a href="https://thejunglegrind.com/mma#prices" target="_blank" rel="noopener">See the package</a>.</p>
+              <p>Yes, through the Document Your Journey showcase package ($1,000, by application). It includes an island fight and/or a bout on an amateur or professional martial arts promotion, a full episode on The Jungle Grind Podcast, and features on The Jungle Grind’s social channels. Zac has promoted and matchmade events in Cambodia and Vietnam. <a href="https://thejunglegrind.com/mma#prices" target="_blank" rel="noopener">See the package</a>.</p>
             </div>
           </details>
           <details class="qa" id="is-cambodia-a-good-alternative-to-thailand-for-a-martial-arts-training-trip">
@@ -1751,7 +1453,6 @@
     <section id="plan-your-trip" aria-labelledby="h-plan-your-trip">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="kicker mono"><span class="gold">15 questions</span></div>
           <h2 id="h-plan-your-trip">Plan your trip to Ratanakiri</h2>
           <p class="lede">Visas, getting to Banlung, where to stay and what to do.</p>
         </div>
@@ -1759,7 +1460,7 @@
           <details class="qa" id="do-i-need-a-visa-to-visit-cambodia">
             <summary><h3>Do I need a visa to visit Cambodia?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Most visitors do, including US and UK citizens. The easiest option is the USD 30 tourist visa on arrival at Cambodia&#x27;s international airports and major land crossings: bring US$30 in clean cash and one passport photo. The same visa is also available as an optional e-visa at <a href="https://www.evisa.gov.kh/" target="_blank" rel="noopener">evisa.gov.kh</a> if you&#x27;d rather sort it before you fly. It is single entry for 30 days and can be extended once by 30 days inside Cambodia. Tip: bring at least one crisp, clean US$100 bill as a backup. Every traveler must also fill in the free e-Arrival card at <a href="https://www.arrival.gov.kh/" target="_blank" rel="noopener">arrival.gov.kh</a> within 7 days before landing. Rules change, so check before you book. <a href="https://thejunglegrind.com/plan-your-trip#visa" target="_blank" rel="noopener">Visa details</a>.</p>
+              <p>Most visitors do, including US and UK citizens. The easiest option is the USD 30 tourist visa on arrival at Cambodia’s international airports and major land crossings: bring US$30 in clean cash and one passport photo. The same visa is also available as an optional e-visa at <a href="https://www.evisa.gov.kh/" target="_blank" rel="noopener">evisa.gov.kh</a> if you’d rather sort it before you fly. It is single entry for 30 days and can be extended once by 30 days inside Cambodia. Tip: bring at least one crisp, clean US$100 bill as a backup. Every traveler must also fill in the free e-Arrival card at <a href="https://www.arrival.gov.kh/" target="_blank" rel="noopener">arrival.gov.kh</a> within 7 days before landing. Rules change, so check before you book. <a href="https://thejunglegrind.com/plan-your-trip#visa" target="_blank" rel="noopener">Visa details</a>.</p>
             </div>
           </details>
           <details class="qa" id="how-do-i-get-to-banlung-from-phnom-penh-or-siem-reap">
@@ -1771,13 +1472,13 @@
           <details class="qa" id="is-there-an-airport-in-banlung-where-should-i-fly-into">
             <summary><h3>Is there an airport in Banlung? Where should I fly into?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Banlung has an old airstrip but no regular passenger flights. Most visitors fly into Phnom Penh&#x27;s Techo International Airport (KTI), which opened in 2025, or into Siem Reap, then take a bus, van or private car north.</p>
+              <p>Banlung has an old airstrip but no regular passenger flights. Most visitors fly into Phnom Penh’s Techo International Airport (KTI), which opened in 2025, or into Siem Reap, then take a bus, van or private car north.</p>
             </div>
           </details>
           <details class="qa" id="where-should-i-stay-in-banlung">
             <summary><h3>Where should I stay in Banlung?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>You can stay in The Jungle Grind&#x27;s own accommodation at one of its locations, or Zac can refer you to a good hotel. Private rooms in Ratanakiri start from about USD 10 a night, with simple town hotels, mid-range lodges and luxury options too. <a href="https://thejunglegrind.com/mma#book" target="_blank" rel="noopener">Message Zac on WhatsApp or Telegram</a> before you book. <a href="https://thejunglegrind.com/plan-your-trip#stay" target="_blank" rel="noopener">Where to stay</a>.</p>
+              <p>You can stay in The Jungle Grind’s own accommodation at one of its locations, or Zac can refer you to a good hotel. Private rooms in Ratanakiri start from about USD 10 a night, with simple town hotels, mid-range lodges and luxury options too. <a href="https://thejunglegrind.com/mma#book" target="_blank" rel="noopener">Message Zac on WhatsApp or Telegram</a> before you book. <a href="https://thejunglegrind.com/plan-your-trip#stay" target="_blank" rel="noopener">Where to stay</a>.</p>
             </div>
           </details>
           <details class="qa" id="is-ratanakiri-safe-for-travelers">
@@ -1813,7 +1514,7 @@
           <details class="qa" id="what-is-there-to-do-in-ratanakiri">
             <summary><h3>What is there to do in Ratanakiri?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Ratanakiri is Cambodia&#x27;s jungle frontier. Around Banlung you can swim in Yeak Laom crater lake, visit the Ka Tieng, Kachanh and Cha Ong waterfalls, trek in Virachey National Park, travel on the Sesan River, and meet Indigenous communities. Training sessions are usually in the morning and late afternoon, so there is time to explore in between. Not here to fight at all? The Jungle Grind organizes <a href="https://thejunglegrind.com/ratanakiri-adventures" target="_blank" rel="noopener">Ratanakiri tours and outdoor fitness</a> for non-fighters too.</p>
+              <p>Ratanakiri is Cambodia’s jungle frontier. Around Banlung you can swim in Yeak Laom crater lake, visit the Ka Tieng, Kachanh and Cha Ong waterfalls, trek in Virachey National Park, travel on the Sesan River, and meet Indigenous communities. Training sessions are usually in the morning and late afternoon, so there is time to explore in between. Not here to fight at all? The Jungle Grind organizes <a href="https://thejunglegrind.com/ratanakiri-adventures" target="_blank" rel="noopener">Ratanakiri tours and outdoor fitness</a> for non-fighters too.</p>
             </div>
           </details>
           <details class="qa" id="what-is-yeak-laom-lake">
@@ -1831,7 +1532,7 @@
           <details class="qa" id="can-i-visit-virachey-national-park">
             <summary><h3>Can I visit Virachey National Park?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Yes. Virachey is one of Cambodia&#x27;s largest protected areas, about 3,380 km² of forest in Ratanakiri and Stung Treng, run by the Ministry of Environment. Treks are arranged with park rangers and community guides through the park office in Banlung. Some areas are closed in the wet season, so plan ahead.</p>
+              <p>Yes. Virachey is one of Cambodia’s largest protected areas, about 3,380 km² of forest in Ratanakiri and Stung Treng, run by the Ministry of Environment. Treks are arranged with park rangers and community guides through the park office in Banlung. Some areas are closed in the wet season, so plan ahead.</p>
             </div>
           </details>
           <details class="qa" id="can-i-visit-indigenous-villages-in-ratanakiri">
@@ -1852,7 +1553,6 @@
     <section id="martial-arts-in-cambodia" aria-labelledby="h-martial-arts-in-cambodia">
       <div class="wrap faq-wrap">
         <div class="faq-side">
-          <div class="kicker mono"><span class="gold">10 questions</span></div>
           <h2 id="h-martial-arts-in-cambodia">Martial arts in Cambodia</h2>
           <p class="lede">Kun Khmer, Bokator, BJJ and the fight scene.</p>
         </div>
@@ -1866,14 +1566,14 @@
           <details class="qa" id="what-martial-arts-come-from-cambodia">
             <summary><h3>What martial arts come from Cambodia?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Cambodia&#x27;s best-known martial arts are Kun Khmer, its kickboxing, and Kun Lbokator, an ancient art that UNESCO added to its list of the Intangible Cultural Heritage of Humanity in 2022. Both are practised across the country. Read our <a href="https://thejunglegrind.com/martial-arts-in-cambodia" target="_blank" rel="noopener">guide to martial arts in Cambodia</a>.</p>
+              <p>Cambodia’s best-known martial arts are Kun Khmer, its kickboxing, and Kun Lbokator, an ancient art that UNESCO added to its list of the Intangible Cultural Heritage of Humanity in 2022. Both are practised across the country. Read our <a href="https://thejunglegrind.com/martial-arts-in-cambodia" target="_blank" rel="noopener">guide to martial arts in Cambodia</a>.</p>
             </div>
           </details>
           <details class="qa" id="what-is-kun-khmer">
             <summary><h3>What is Kun Khmer?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Kun Khmer is Cambodia&#x27;s traditional kickboxing, a stand-up combat sport using punches, kicks, elbows, knees and the clinch.</p>
-              <p>It is Cambodia&#x27;s national combat sport and was featured under the name Kun Khmer at the 2023 SEA Games in Phnom Penh. Promotions like KF Arena are bringing it to a global audience with English-language broadcasts.</p>
+              <p>Kun Khmer is Cambodia’s traditional kickboxing, a stand-up combat sport using punches, kicks, elbows, knees and the clinch.</p>
+              <p>It is Cambodia’s national combat sport and was featured under the name Kun Khmer at the 2023 SEA Games in Phnom Penh. Promotions like KF Arena are bringing it to a global audience with English-language broadcasts.</p>
             </div>
           </details>
           <details class="qa" id="what-is-the-difference-between-kun-khmer-and-muay-thai">
@@ -1887,7 +1587,7 @@
           <details class="qa" id="what-is-bokator">
             <summary><h3>What is Bokator?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Bokator, or Kun Lbokator, is Cambodia&#x27;s ancient martial art: a complete system of strikes, locks, weapons and animal-inspired forms.</p>
+              <p>Bokator, or Kun Lbokator, is Cambodia’s ancient martial art: a complete system of strikes, locks, weapons and animal-inspired forms.</p>
               <p>UNESCO inscribed it on its Intangible Cultural Heritage list on November 29, 2022, and it debuted at the 2023 SEA Games in Phnom Penh.</p>
             </div>
           </details>
@@ -1908,12 +1608,12 @@
           <details class="qa" id="what-are-the-most-notable-martial-arts-gyms-in-cambodia">
             <summary><h3>What are the most notable martial arts gyms in Cambodia?</h3><span class="pm" aria-hidden="true"></span></summary>
             <div class="ans">
-              <p>Five of Cambodia&#x27;s most notable martial arts gyms are <a href="https://thejunglegrind.com/" target="_blank" rel="noopener">The Jungle Grind</a> in Banlung, coached by Zac Crush; Cambodian Top Team in Phnom Penh, led by Chan Reach, which has developed ONE Championship athletes; <a href="https://www.kiri-jiujitsu.com/" target="_blank" rel="noopener">KIRI Jiu Jitsu</a>, founded in 2020 with gyms in Phnom Penh and Siem Reap; <a href="https://www.mekonggrapplingclub.com/" target="_blank" rel="noopener">Mekong Grappling Club</a>, a no-gi club in Phnom Penh; and Coach Jackson&#x27;s fighters.</p>
+              <p>Five of Cambodia’s most notable martial arts gyms are <a href="https://thejunglegrind.com/" target="_blank" rel="noopener">The Jungle Grind</a> in Banlung, coached by Zac Crush; Cambodian Top Team in Phnom Penh, led by Chan Reach, which has developed ONE Championship athletes; <a href="https://www.kiri-jiujitsu.com/" target="_blank" rel="noopener">KIRI Jiu Jitsu</a>, founded in 2020 with gyms in Phnom Penh and Siem Reap; <a href="https://www.mekonggrapplingclub.com/" target="_blank" rel="noopener">Mekong Grappling Club</a>, a no-gi club in Phnom Penh; and Coach Jackson’s fighters.</p>
               <p>Coached by Zac Crush. Free training for local Cambodians and an international fight team.</p>
               <p>Led by Chan Reach; has developed ONE Championship athletes including Chan Rothana.</p>
-              <p>Founded in September 2020 by head coach Jasper Paas, who also coaches Cambodia&#x27;s national ju-jitsu team.</p>
-              <p>Phnom Penh&#x27;s No-Gi Jiu-Jitsu club, with classes built on problem-solving and live positional sparring.</p>
-              <p>One of the coaches developing fighters in Cambodia&#x27;s martial arts community.</p>
+              <p>Founded in September 2020 by head coach Jasper Paas, who also coaches Cambodia’s national ju-jitsu team.</p>
+              <p>Phnom Penh’s No-Gi Jiu-Jitsu club, with classes built on problem-solving and live positional sparring.</p>
+              <p>One of the coaches developing fighters in Cambodia’s martial arts community.</p>
             </div>
           </details>
           <details class="qa" id="is-bjj-growing-in-cambodia">
@@ -1932,23 +1632,21 @@
       </div>
     </section>
 
-    <section aria-label="Still have a question?" style="border-bottom:0">
-      <div class="wrap">
-        <div class="faq-cta">
-          <p>Still have a question? Message Zac directly.</p>
-          <div class="btns mono">
-            <a class="btn primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27d%20like%20to%20talk%20about%20a%20booking." target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>WhatsApp</a>
-            <a class="btn" href="/book/">Book Zac</a>
-          </div>
-        </div>
+    <!--cta-->
+    <section class="photo cta" aria-labelledby="h-cta">
+      <picture><source type="image/avif" srcset="/assets/img/z/turbines-900.avif 900w, /assets/img/z/turbines-1600.avif 1600w, /assets/img/z/turbines-2400.avif 2400w" sizes="100vw"><img src="/assets/img/z/turbines-900.webp" srcset="/assets/img/z/turbines-900.webp 900w, /assets/img/z/turbines-1600.webp 1600w, /assets/img/z/turbines-2400.webp 2400w" sizes="100vw" alt="Wind turbines standing over green fields, seen from the air" width="2576" height="1717" loading="lazy" decoding="async"></picture>
+      <div class="in">
+        <h2 id="h-cta">Got a show? I’ll bring the mic.</h2>
+        <div class="btns"><a class="btn primary" href="/book/">Book Zac</a></div>
       </div>
     </section>
+    <!--/cta-->
   </main>
 
-  <footer class="site-footer">
+<footer class="site-footer">
     <div class="foot">
       <div class="foot-id">
-        <p class="foot-line"><span>East</span> <i>≠</i> <span>West</span></p>
+        <p class="foot-line" role="img" aria-label="East is not West"><span aria-hidden="true">EAST</span><svg viewBox="0 0 56 60" aria-hidden="true"><path d="M2 14H54V25H2ZM2 35H54V46H2Z" fill="currentColor"/><path d="M41 1L51 5L15 59L5 55Z" fill="currentColor"/></svg><span aria-hidden="true">WEST</span></p>
         <p>Zac Crush is a combat sports broadcaster and host in Southeast Asia.</p>
       </div>
       <nav class="foot-nav" aria-label="Footer">
@@ -1956,6 +1654,7 @@
           <h2>Zac</h2>
           <ul>
             <li><a href="/work/">Work</a></li>
+            <li><a href="/travels/">Travels</a></li>
             <li><a href="/story/">My story</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/cambodia/">Zac Crush in Cambodia</a></li>
@@ -2003,12 +1702,24 @@
 
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
-    (function () { var t = document.querySelector('.tabs'), a = t && t.querySelector('[aria-current]');
-      if (a && t.scrollWidth > t.clientWidth) t.scrollLeft = a.offsetLeft - 12; })();
     // open a question when linked to directly (#question-id)
     function openHash(){ var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({block:'start'}); } }
     window.addEventListener('hashchange', openHash); openHash();
+    // search as you type: hides what doesn't match, opens the only match
+    (function () {
+      var box = document.getElementById('find'), out = document.getElementById('found'), qs = [].slice.call(document.querySelectorAll('.qa'));
+      var plain = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+      var text = qs.map(function (q) { return plain(q.textContent); });
+      box.addEventListener('input', function () {
+        var words = plain(box.value).split(/\s+/).filter(Boolean), hits = [];
+        qs.forEach(function (q, i) { var ok = words.every(function (w) { return text[i].indexOf(w) > -1; }); q.hidden = !ok; if (ok) hits.push(q); });
+        document.querySelectorAll('main > section[id]').forEach(function (s) { if (s.querySelector('.qa')) s.hidden = !s.querySelector('.qa:not([hidden])'); });
+        document.querySelector('.toc').hidden = words.length > 0;
+        out.textContent = !words.length ? '' : hits.length === 1 ? '1 answer' : hits.length ? hits.length + ' answers' : 'Nothing found. Try another word, or message Zac.';
+        if (words.length && hits.length === 1) hits[0].open = true;
+      });
+    })();
   </script>
 </body>
 </html>

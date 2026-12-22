@@ -7,12 +7,13 @@ import importlib, sys
 sys.dont_write_bytecode = True
 import nav
 
-SECTIONS = ["work", "cambodia", "story", "beyond", "podcast", "superfights", "texts"]
+SECTIONS = ["home", "travels", "work", "cambodia", "story", "beyond", "podcast", "superfights", "texts"]
 
-nav.sync("about/index.html")            # every other page borrows its header, footer and CSS from About
+nav.sync("about/index.html")            # every other page borrows its Person data from About
 for name in SECTIONS:
     importlib.import_module(name)
 for rel in nav.site_pages():            # same menu, footer links and Person data everywhere
     nav.sync(rel)
+nav.sync("404.html")
 importlib.import_module("finish")       # dates and sitemap
 importlib.import_module("check")        # stops here if anything is broken

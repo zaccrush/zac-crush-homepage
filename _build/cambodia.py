@@ -1,6 +1,7 @@
 """Builds /cambodia/ from templates/cambodia.html."""
 import html, json, re
-from shell import HERE, ROOT
+from nav import css_tag, footer_html, header_html
+from shell import HERE, ROOT, expand
 TODAY = "2026-12-22"
 U = "https://zaccrush.com/cambodia/"
 Z = {"@id": "https://zaccrush.com/#zac"}
@@ -37,10 +38,6 @@ def faq_html():
     return "\n".join(out)
 
 about = (ROOT / "about/index.html").read_text()
-css = re.search(r"<style>\n(.*?)\n  </style>", about, re.S).group(1).split("    .about-hero .wrap")[0].rstrip()
-header = re.search(r"(  <header class=\"site-header\">.*?</header>)", about, re.S).group(1)
-header = header.replace(' aria-current="page"', '')
-footer = re.search(r"(  <footer class=\"site-footer.*?</footer>)", about, re.S).group(1)
 g = json.loads(re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', about, re.S).group(1))["@graph"]
 person = next(n for n in g if n.get("@type") == "Person")
 website = next(n for n in g if n.get("@type") == "WebSite")
@@ -69,7 +66,7 @@ graph = [
   "about": [Z, {"@id": U + "#cambodia"}, {"@id": U + "#kun-khmer"}], "mainEntity": Z,
   "mentions": [{"@id": "https://kf-arena.com/#org"}, {"@id": "https://thejunglegrind.com/#org"}, {"@id": U + "#jungle-grind-mma"}, {"@id": U + "#banlung"}, {"@id": U + "#phnom-penh"}],
   "contentLocation": {"@id": U + "#banlung"}, "spatialCoverage": {"@id": U + "#cambodia"},
-  "breadcrumb": {"@id": U + "#breadcrumb"}, "primaryImageOfPage": "https://zaccrush.com/assets/og/zac-crush-cambodia-og.png",
+  "breadcrumb": {"@id": U + "#breadcrumb"}, "primaryImageOfPage": "https://zaccrush.com/assets/og/zac-crush-cambodia.jpg",
   "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#h-kh", ".kh-hero .prose p:first-child"]}},
  {"@type": "BreadcrumbList", "@id": U + "#breadcrumb", "itemListElement": [
    {"@type": "ListItem", "position": 1, "name": "Zac Crush", "item": "https://zaccrush.com/"},
@@ -88,7 +85,7 @@ m = re.search(r'"uploadDate":\s*"([^"]+)"', tjg)
 if m: graph[3]["uploadDate"] = m.group(1)
 ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
 t = (HERE / "templates/cambodia.html").read_text()
-t = t.replace("__SHARED_CSS__", css).replace("__JSONLD__", ld).replace("__HEADER__", header).replace("__FOOTER__", footer).replace("__FAQ__", faq_html())
+t = expand(t).replace("__CSS__", css_tag()).replace("__JSONLD__", ld).replace("__HEADER__", header_html("/cambodia/")).replace("__FOOTER__", footer_html("/cambodia/")).replace("__FAQ__", faq_html())
 (ROOT / "cambodia").mkdir(exist_ok=True)
 (ROOT / "cambodia/index.html").write_text(t)
 print("built", len(t), "uploadDate" in ld)

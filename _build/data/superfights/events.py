@@ -64,7 +64,7 @@ dict(key="i", num="I", name="Saigon Superfights I", date="2024-05-04", when="Sat
           ("5", "Daniel Anderson", OU, "Dien Wally", "", "blue", "On points", "ae7L9CmQdB4"),
           ("6", "Huy Anh", ARK, "Tú The", "Ohana MMA", "blue", "", None),
           ("7", "Phạm Tuấn Anh", "Over Limit", "Theo", OU, "red", "", None),
-          ("8 · Gi", "Cory Ou", OU, "Zac Crush", "", "red", "", "pXC1csavOVg")])],
+          ("8, gi", "Cory Ou", OU, "Zac Crush", "", "red", "", "pXC1csavOVg")])],
  note="The card is the one printed on the event poster, and the winners come from Zac. Yero vs Quốc Bảo is still to be confirmed. The full event is in the video at the top.",
  films=["pXC1csavOVg", "ae7L9CmQdB4"],
  h_ideas="How it went",
@@ -96,7 +96,7 @@ dict(key="ii", num="II", name="Saigon Superfights II", date="2024-09-21", start=
           ("77 kg final", "Lê Hoàng Thông", SOI, "Trần Khánh Huân", SOI, "red", "3–1 on points", None),
           ("88 kg final", "Nguyễn Nguyên Long", D3, "Phạm Thế Vinh", D3, "red", "By submission", None)]),
         ("Superfights", [
-          ("7 · Main event", "Jovidon", "", "Phạm Lê Hoàng Linh", "Vietnam Top Team", "blue", "", None),
+          ("7, main event", "Jovidon", "", "Phạm Lê Hoàng Linh", "Vietnam Top Team", "blue", "", None),
           ("6", "Alex Jung", SHARK, "Vũ Đình Tiến", SOI, "red", "2–0 in overtime", None),
           ("5", "Armando De Crescenzo", ARK, "Đào Nguyễn Đức Tuấn", D3, "red", "On two days’ notice", None),
           ("4", "Bach Duong", SHARK, "Lâm Thị Đoan Trang", ARK, "red", "On points, in overtime", None),
