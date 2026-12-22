@@ -150,6 +150,8 @@ h2 + :is(.press, .crew, .chapters, .answers, .themes, .eps-grid, .srcs, .pn, .ch
 .head-row p { max-width: 25em; font-size: 20px; line-height: 1.4; }
 .places { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(236px, 1fr); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 .places::-webkit-scrollbar { display: none; }
+/* While the strip scrolls, the last card in view is always cut near its middle, so it's clear there is more. */
+@media (max-width: 1415px) { .places { grid-auto-columns: 22vw; } } @media (max-width: 1100px) { .places { grid-auto-columns: 27vw; } } @media (max-width: 800px) { .places { grid-auto-columns: 38vw; } } @media (max-width: 560px) { .places { grid-auto-columns: 66vw; } }
 .place { display: flex; flex-direction: column; scroll-snap-align: start; overflow: hidden; }
 .place .pic { overflow: hidden; }
 .place img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .5s var(--glide); }
