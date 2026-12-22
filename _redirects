@@ -52,3 +52,9 @@
 # Story aliases
 /my-story            /story/               301
 /journey             /story/               301
+
+# Beyond The Fight aliases
+/btf                       /beyond-the-fight/          301
+/beyondthefight            /beyond-the-fight/          301
+/gma-beyond-the-fight      /beyond-the-fight/          301
+/sov-men                   /beyond-the-fight/sov-men/  301
