@@ -5,8 +5,8 @@ CHAPTERS = [
   "I wrestled through school and at NCAA Division I level. Everything I've done since, on the mat or behind a microphone, started there.",
  ]),
  ("service", "Service", "U.S. Army", [
-  "Before combat sports became my job, I served as a U.S. Army Intelligence Officer.",
-  "It’s the shortest chapter in this story, and that’s on purpose.",
+  "Before combat sports became my job, I served as a U.S. Army Intelligence Officer. I worked with many countries, too many to list.",
+  "It’s also not that important. That’s why this is the shortest chapter in the story.",
  ]),
  ("southeast-asia", "Southeast Asia", "Vietnam", [
   "I came to Southeast Asia to compete, and I stayed because I fell in love with it. Vietnam is still my favorite country in the region. Some of my best days have been on a motorbike between one gym and the next.",
