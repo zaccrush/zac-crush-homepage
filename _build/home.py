@@ -1,5 +1,5 @@
 """Builds the inside of the homepage (<main>) from templates/home.html. The head and structured data in index.html are edited by hand."""
-import json, re, sys
+import hashlib, json, re, sys
 from shell import DATA, HERE, PLAY, ROOT, day, e_, expand, iso, pic
 sys.path.insert(0, str(DATA))
 from latest import LATEST as N, LESSON as L
@@ -38,7 +38,9 @@ latest = f'''    <section class="half t-violet latest{' duo' if L else ''}" id="
         <div class="btns">{watch}<a class="btn" href="#people">Meet the others</a></div>
       </div>{lesson}
     </section>'''
-main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__LATEST__", latest).replace("__MATCHES__", "\n".join(match(*m) for m in MATCHES)).rstrip()
+# One stamp for the opening film and its stills: it changes with the files, so nobody keeps an old cut from a cache.
+FILM = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/video").glob("film-*")))).hexdigest()[:8]
+main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__LATEST__", latest).replace("__FILM__", FILM).replace("__MATCHES__", "\n".join(match(*m) for m in MATCHES)).rstrip()
 SCRIPT = '''  <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     // The opening film: a still first, then the loop starts by itself, for everyone (Zac's call; the pause button stays on screen).
@@ -50,7 +52,7 @@ SCRIPT = '''  <script>
       v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.disableRemotePlayback = true;
       function load() {
         if (v.parentNode) return;
-        [['.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']].forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0]; s.type = t[1]; v.appendChild(s); });
+        [['.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']].forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0] + '?v=__FILM__'; s.type = t[1]; v.appendChild(s); });
         film.querySelector('.reel').appendChild(v);
       }
       function show(on) { film.classList.toggle('on', on); hold.setAttribute('aria-label', on ? 'Pause the video' : 'Play the video'); }
@@ -96,7 +98,7 @@ SCRIPT = '''  <script>
   </script>'''
 p = ROOT / "index.html"; s = p.read_text()
 s = re.sub(r"<main>.*?</main>", lambda m: "<main>\n" + main + "\n  </main>", s, count=1, flags=re.S)
-s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT, s, count=1, flags=re.S)
+s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM), s, count=1, flags=re.S)
 # the latest interview and the lesson, for search engines
 SITE = "https://zaccrush.com"
 def node(v, me):

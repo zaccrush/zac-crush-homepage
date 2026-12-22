@@ -34,7 +34,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bam
         <div class="meta"><span>Phnom Penh</span><span>In Khmer</span><span>183K on Facebook</span><span>50K on TikTok</span></div>
         <div class="btns"><a class="btn primary" href="{BAM_LINKS[0][1]}" target="_blank" rel="noopener">Follow BAM on TikTok</a><a class="btn" href="{BAM_LINKS[1][1]}" target="_blank" rel="noopener">Facebook</a></div>
         </div>
-        {pic("couch", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+        {pic("bam-zip", "(max-width: 960px) 100vw, 50vw", "", "eager")}
       </div>
     </section>
 
@@ -98,5 +98,5 @@ from shell import g as ABOUT
 tjg = [n for n in ABOUT if n.get("@id") == "https://thejunglegrind.com/#org"]
 nodes = [person, website, page, org, items, *tjg, crumbs([("Home", SITE + "/"), ("The Jungle Grind", SITE + "/the-jungle-grind/"), ("BAM", U)])]
 SCRIPT = ""
-render("the-jungle-grind/bam/index.html", U, TITLE, DESC, "website", f"{SITE}/assets/og/bam-media.jpg", "Zac Crush on the red couch at BAM Media in Phnom Penh", nodes, main, SCRIPT, "a-blue")
+render("the-jungle-grind/bam/index.html", U, TITLE, DESC, "website", f"{SITE}/assets/og/bam-media.jpg", "Zac Crush laughing on a zip line over a lake in Ratanakiri, in a BAM video", nodes, main, SCRIPT, "a-blue")
 print("built the BAM page")

@@ -12,6 +12,7 @@
 @font-face { font-family: Marker; src: url("/assets/fonts/marker.woff2") format("woff2"); font-display: swap; }
 
 :root {
+  color-scheme: only light;
   /* Colours come from Zac's own photos: deep water at Vũng Rô, the sea, the rice boats. Red is Zac’s pick; never with black or gold. No pink either. */
   --ink: #07294d; --paper: #fff;
   --lemon: #ffe84f; --sky: #7ccbff;      /* light grounds, dark words. No orange: Zac doesn’t like it */

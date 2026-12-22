@@ -172,16 +172,6 @@
   ],
   "alt": "Zac Crush laughing on a rooftop above Phnom Penh"
  },
- "couch": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush on the red couch at BAM Media"
- },
  "yard": {
   "w": 1080,
   "h": 1920,
@@ -740,5 +730,29 @@
    847
   ],
   "alt": "A BAM presenter talking to camera in the studio, a BAM sign behind him"
+ },
+ "bam-zip": {
+  "w": 2160,
+  "h": 2642,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Zac Crush in a green helmet, laughing on a zip line over a lake in Ratanakiri, in a BAM video",
+  "pos": "44% 30%"
+ },
+ "pp-host": {
+  "w": 2560,
+  "h": 1440,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Zac Crush on the microphone in the ring at Phnom Penh Superfights, a full gym behind him",
+  "pos": "68% 40%"
  }
 }

@@ -23,6 +23,7 @@ White ground, deep-water blue ink, full-width photos and flat blocks of colour. 
 - **The point of the site:** Zac can tell anyone’s story. Lead with the people he has interviewed, let the variety show how good he is, and never write “best”, “top” or “leading”.
 - **Photos:** `assets/img/z/NAME-WIDTH.avif|webp`, listed with alt text (and `pos`, where the face is) in `_build/data/images.json`. In a template write `{{pic NAME|SIZES|CLASS|eager}}`; in a hand-edited page `<!--pic NAME|SIZES|CLASS|eager--><!--/pic-->`. Location data is stripped before photos go in; name towns, never exact spots.
 - **Showcase episode: Liam Resnekov (Ep. 6), not Sov Men.** Zac’s call. The Sov Men episode stays on its own page, in the Cambodia page and in My story, but isn’t promoted elsewhere.
+- **Always light.** The pages opt out of forced dark mode (`color-scheme: only light` and `darkreader-lock` in every head), because browser extensions were turning the white pages black.
 - **Real footage only.** No AI-generated video of Zac (he asked for the “NEW INTRO” clip to be taken out of the opening film).
 - Zac should be on nearly every screen, preferably somewhere: on a bike, in the water, on the mat, at the mic.
 
@@ -48,7 +49,7 @@ White ground, deep-water blue ink, full-width photos and flat blocks of colour. 
 - Header tabs (Work · Travels · The Jungle Grind · About, plus the Book Zac button): change them in `_build/nav.py` and build; every page is updated.
 - **Co-founder order:** wherever KF Arena's co-founders are named, Zac Crush comes before Sov Men, in text and in structured data (the build stops otherwise).
 - Facts must match across zaccrush.com, thejunglegrind.com and kf-arena.com (same Person `@id`, same wording for titles, dates, medal count, location).
-- `assets/video/film-wide.*` and `film-tall.*` — the opening film (30 s, silent, loops): AV1 `.webm`, H.264 `.mp4`, first frame as `.avif` and `.jpg`. Phones get `tall`. It starts by itself for everyone, reduced motion included (Zac’s call, so the pause button must stay visible); only data saver waits for a tap. It pauses off screen.
+- `assets/video/film-wide.*` and `film-tall.*` — the opening film (wide 32.5 s, tall 30 s, silent, loops): AV1 `.webm`, H.264 `.mp4`, first frame as `.avif` and `.jpg`. Phones get `tall`. It starts by itself for everyone, reduced motion included (Zac’s call, so the pause button must stay visible); only data saver waits for a tap. It pauses off screen. The build stamps the film and still addresses with `?v=`, so a new cut shows at once. Clips Zac wants in it: the beach match in Vũng Tàu, the lake, the motorbike, hosting Phnom Penh Superfights, the pool. He asked for the washed-out yellow clips from Hội An to go.
 - `assets/og/*.jpg` — 1200×630 share cards, drawn by `_build/cards.py`. The build adds `?v=` to their addresses, which changes with the picture. The old PNG names redirect.
 - Icon links carry a `?v=` that changes with the file (`_build/nav.py`), because Cloudflare keeps old icons for days.
 - `favicon.svg` / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` — from `_build/logo.py`.
