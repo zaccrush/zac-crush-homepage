@@ -19,7 +19,7 @@ img{position:absolute;object-fit:cover}.side{right:0;top:0;width:var(--w,500px);
 h1{font-weight:900;font-stretch:92%;letter-spacing:-.03em;word-spacing:.04em;line-height:.9;text-wrap:balance}p{margin-top:22px;font-size:29px;line-height:1.25;font-weight:600;text-wrap:balance}.u{display:flex;align-items:center;gap:14px;font-weight:800;font-size:26px}.u img{position:static;width:54px;height:54px}.wall{position:absolute;right:0;top:0;width:690px;height:630px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:#fff;border-left:6px solid #fff}.wall img{position:static;width:100%;height:100%;object-position:50% 18%}
 .no{position:absolute;left:0;bottom:0}"""
 I = "#07294d"
-COL = {"lotus": ("#ff9ec4", I), "lemon": ("#ffe84f", I), "sky": ("#7ccbff", I), "paddy": ("#a4e02a", I), "pink": ("#cf1a80", "#fff"), "violet": ("#5e35c8", "#fff"), "blue": ("#1560de", "#fff"), "sea": ("#00808f", "#fff"), "deep": (I, "#fff")}
+COL = {"lotus": ("#ff9ec4", I), "lemon": ("#ffe84f", I), "sky": ("#7ccbff", I), "red": ("#e6142e", "#fff"), "pink": ("#cf1a80", "#fff"), "violet": ("#5e35c8", "#fff"), "blue": ("#1560de", "#fff"), "sea": ("#00808f", "#fff"), "deep": (I, "#fff")}
 GUEST = {3: "lepont", 4: "lytle", 5: "belfer", 6: "resnekov", 7: "sovmen", 8: "eaton", 9: "khunsa", 10: "hayden", 11: "oliveira", 12: "wass", 13: "kayoom"}
 VGP_SUB = {17:"What people want from a coach",18:"How grappling grew in Hanoi",19:"From rugby to the mats",20:"Teaching kids’ jiu-jitsu in Saigon",21:"A black belt with opinions",22:"From New York to Saigon’s mats",24:"Muay Thai, jiu-jitsu and stray dogs",25:"Tech work, Bali and heel hooks",27:"Building a community with a backpack",28:"More women on the mats",40:"A first night at GMA, and a wrestling Halloween",43:"The podcast, the events and the academy",46:"How Saigon’s gyms learned to share",47:"Grappling in Kuching, Malaysia",50:"Saigon grappling in 2024 and 2025"}
 BTF_SUB = {1: "The first episode", 2: "How grappling grew up in Vietnam", 3: "From bank accountant to the cage", 4: "An MMA debut at 42", 5: "120 gyms, 35 countries", 6: "What it takes to build fighters in Vietnam", 7: "Taking Kun Khmer global", 8: "From Apple to Muay Thai", 9: "Taking Lethwei to the world", 10: "From the UFC to building fighters", 11: "The Monkey King’s road to Vietnam", 12: "How to put on a show people remember", 13: "Win with your gas tank"}
@@ -36,7 +36,7 @@ def scene(photo, title, sub, size, ink="#fff", extra="", style=""):
 def fit(t):
     long = max(len(w) for w in html.unescape(t).replace("<br>", " ").split()); n = len(html.unescape(t))
     return min(112 if n < 14 else 96 if n < 24 else 78 if n < 34 else 66, int(1120 / long))
-def wall(title, sub, size, faces, colour="paddy"):
+def wall(title, sub, size, faces, colour="red"):
     b, f = COL[colour]; pics = "".join(f'<img src="{src(n)}" style="object-position:{pos}">' for n, pos in faces)
     return f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body style="--b:{b};--f:{f};--w:660px"><div class="wall">{pics}</div><div class="t"><div><h1 style="font-size:{size}px">{title}</h1><p>{sub}</p></div><div class="u">{URL}</div></div>'
 SHADE = '<i style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,28,62,.62),rgba(3,28,62,.18) 62%,transparent)"></i>'
@@ -51,8 +51,8 @@ def jobs(which):
         yield "zac-crush-story", card("lotus", "From the mat to the mic", "Zac Crush tells his own story", "helmet", 104)
         yield "zac-crush-book", card("lotus", "Book<br>Zac Crush", "Commentary, hosting, matchmaking, seminars and partnerships", "host", 112, "--p:78% 50%")
         yield "zac-crush-faq", card("blue", "Questions, answered", "81 answers on Zac Crush, KF Arena, The Jungle Grind and training in Cambodia", "palms", 92)
-        yield "zac-crush-cambodia", card("paddy", "Zac Crush in Cambodia", "Kun Khmer, KF Arena and a free gym in Ratanakiri", "swim", 100)
-        yield "the-jungle-grind", card("paddy", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)
+        yield "zac-crush-cambodia", card("red", "Zac Crush in Cambodia", "Kun Khmer, KF Arena and a free gym in Ratanakiri", "swim", 100)
+        yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)
     if which in ("beyond", "all"):
         yield "beyond-the-fight", card("blue", "GMA Beyond The Fight", "13 episodes, hosted by Zac Crush", "laugh", 108)
         for x in EPS: yield f"beyond-the-fight-{x['n']:02d}", card("blue", e(names(x)), f"{BTF_SUB[x['n']]}<br>GMA Beyond The Fight, Ep. {x['n']}", "g-" + GUEST[x["n"]] if x["n"] in GUEST else {1: "e-01", 2: "host"}[x["n"]], None, "--p:50% 0" if x["n"] in GUEST else "--p:54% 50%" if x["n"] == 1 else "--p:78% 50%")

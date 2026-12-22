@@ -12,7 +12,7 @@ The outlines live in data/brand.json. Signature: Rock Salt; tape: Permanent Mark
 import json, pathlib, re
 D = json.loads((pathlib.Path(__file__).resolve().parent / "data/brand.json").read_text())
 INK = "#07294d"
-I, B, S, W, P = '#07294d','#1560de','#7ccbff','#ffffff','#a4e02a'; SK, SK2, SK3, LN = '#f0b88d','#dba077','#c9835a','#8b5638'
+I, B, S, W, P = '#07294d','#1560de','#7ccbff','#ffffff','#e6142e'; SK, SK2, SK3, LN = '#f0b88d','#dba077','#c9835a','#8b5638'
 def face(mic=True,small=False):
     o=[]
     o.append(f'<path d="M58 170C60 204 88 226.500 120 226.500C152 226.500 180 204 182 170" fill="none" stroke="{I}" stroke-width="8"/>')               # chin strap
