@@ -680,5 +680,26 @@
    1280
   ],
   "alt": "Adam Kayoom laughing on GMA Beyond The Fight"
+ },
+ "chris": {
+  "w": 1620,
+  "h": 2026,
+  "widths": [
+   480,
+   720,
+   1080,
+   1620
+  ],
+  "alt": "Zac Crush grinning and Chris Kennedy laughing, side by side on the mat in Phnom Penh"
+ },
+ "chris-lesson": {
+  "w": 1728,
+  "h": 2306,
+  "widths": [
+   600,
+   900,
+   1280
+  ],
+  "alt": "Chris Kennedy down on one knee, both arms around Zac Crush’s waist, showing a takedown"
  }
 }

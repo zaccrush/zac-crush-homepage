@@ -77,9 +77,9 @@ for m in MATCHES:
 graph.append({"@type": "ItemList", "@id": W + "#match-film", "name": "Zac Crush match film", "numberOfItems": len(videos),
     "itemListElement": [{"@type": "ListItem", "position": k, "item": {"@id": v["@id"]}} for k, v in enumerate(videos, 1)]})
 graph.extend(videos)
-EPISODES = [("8k8LayMChXE", 7, "Sov Men: Taking Kun Khmer Global", "2025-06-01", "Sov Men, a Cambodian-French fight team manager and entrepreneur"),
+EPISODES = [("6teQ-U7zbQI", 6, "Liam Resnekov: How Vietnam’s Heritage Could Reshape Combat Sports", "2025-05-18", "Liam Resnekov, a Brazilian jiu-jitsu black belt and MMA coach"),
             ("SLMkuglan28", 10, "Tommy Hayden: The Architect of Thailand MMA", "2025-07-13", "Tommy Hayden, a former UFC fighter")]
-BTFU = {7: "https://zaccrush.com/beyond-the-fight/sov-men/", 10: "https://zaccrush.com/beyond-the-fight/tommy-hayden/"}
+BTFU = {6: "https://zaccrush.com/beyond-the-fight/liam-resnekov/", 10: "https://zaccrush.com/beyond-the-fight/tommy-hayden/"}
 for i, num, t, up, guest in EPISODES:
     vid = {"@type": "VideoObject", "@id": BTFU[num] + "#video", "name": "GMA Beyond The Fight Ep. %d: %s" % (num, t),
            "description": "Zac Crush hosts %s, on GMA Beyond The Fight." % guest, "uploadDate": up,

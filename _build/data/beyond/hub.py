@@ -19,6 +19,6 @@ HUB_QA = [
  ("Who hosts GMA Beyond The Fight?", "Zac Crush. He was GMA’s first English commentator, its Head of International Relations and its matchmaker, and he hosted all 13 episodes."),
  ("How many episodes are there?", "Thirteen. They were streamed live every two weeks from March 9 to August 24, 2025, and run from 25 to 88 minutes."),
  ("Where can I watch it?", "On this site, or on GMA’s YouTube channel. Episode 1 has an age limit, so it only plays on YouTube after you sign in."),
- ("Which episode should I watch first?", "Ep. 7 with Sov Men. It’s a clear introduction to Kun Khmer, Cambodia’s national fighting art, and the conversation that led Zac to move to Cambodia."),
+ ("Which episode should I watch first?", "Ep. 6 with Liam Resnekov. He explains why most new promotions fold, gives fighters his five Cs, and gets Zac to talk about losing most of his first 50 matches."),
  ("Is it in English?", "Yes. Zac hosts it in English for an international audience."),
 ]

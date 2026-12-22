@@ -170,7 +170,7 @@ hub = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-hub"
         <h1 id="h-hub">GMA Beyond The Fight</h1>
         <p class="lede">{e_(HUB_LEDE)}</p>
         <div class="meta"><span>{len(EPS)} episodes</span><span>{total // 3600} hours</span><span>March to August 2025</span><span>Hosted by Zac Crush</span></div>
-        <div class="btns"><a class="btn primary" href="/beyond-the-fight/sov-men/">Start with Ep. 7: Sov Men</a><a class="btn" href="#episodes">All episodes</a></div>
+        <div class="btns"><a class="btn primary" href="/beyond-the-fight/liam-resnekov/">Start with Ep. 6: Liam Resnekov</a><a class="btn" href="#episodes">All episodes</a></div>
         </div>
         {{{{pic laugh|(max-width: 960px) 100vw, 50vw||eager}}}}
       </div>

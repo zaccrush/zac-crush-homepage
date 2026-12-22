@@ -125,7 +125,7 @@ for k, e in enumerate(EVENTS):
     trail = "" if e.get("path") else f'<a href="{HUB}">Saigon Superfights</a><span aria-hidden="true">/</span>'
     here = e["name"] if e.get("path") else "Thursday Night" if side else num
     dated_event = len(e["date"]) == 10
-    m = [f'''    <section class="page-hero ep-hero {"t-lemon" if e.get("path") else "t-lotus"}" aria-labelledby="h-ev">
+    m = [f'''    <section class="page-hero ep-hero {"t-lemon" if e.get("path") else "t-viet"}" aria-labelledby="h-ev">
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span>{trail}<span aria-current="page">{here}</span></nav>
@@ -210,7 +210,7 @@ for k, e in enumerate(EVENTS):
       </div>
     </section>''')
     m.append(CTA)
-    render(href(e).strip("/") + "/index.html", U, e["title"], e["desc"], "article", og(e), f"{e['name']}: {e['venue']['name']}, {city(e)}", nodes, "\n\n".join(m), JS, "a-lotus")
+    render(href(e).strip("/") + "/index.html", U, e["title"], e["desc"], "article", og(e), f"{e['name']}: {e['venue']['name']}, {city(e)}", nodes, "\n\n".join(m), JS, "a-viet")
 
 # ---------- hub ----------
 TITLE = "Saigon Superfights: All 5 Events, Results and Video"
@@ -239,9 +239,10 @@ HUB_FILMS = ["U9AjTGtJJS8", "la3lHRmBw2k", "WUjgGc3LJL4", "iDCKg2yT3FY", "eUUcM7
 tn, vgi = (next(e for e in EVENTS if e["key"] == k) for k in ("thursday-night", "vietnam-grappling-invitational"))
 CHAMPS = [("Trần Triệu Vĩ", "66 kg, Saigon Superfights I"), ("Quách Vĩ Minh", "66 kg, Saigon Superfights II"), ("Lê Hoàng Thông", "77 kg, Saigon Superfights II"), ("Nguyễn Nguyên Long", "88 kg, Saigon Superfights II")]
 hub_og = f"{SITE}/assets/og/saigon-superfights.jpg"
-hub = f'''    <section class="page-hero hero-pic t-lotus" aria-labelledby="h-hub">
+hub = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-hub">
       <div class="wrap">
         <div>
+        <span class="star" aria-hidden="true"></span>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Saigon Superfights</span></nav>
         <h1 id="h-hub">Saigon Superfights</h1>
         <p class="lede">{e_(LEDE)}</p>
@@ -341,5 +342,5 @@ nodes = [{"@type": "CollectionPage", "@id": BASE + "#page", "url": BASE, "name":
   crumbs([("Zac Crush", SITE + "/"), ("Work", W), ("Saigon Superfights", BASE)]),
   {"@type": "ItemList", "@id": BASE + "#list", "name": "Saigon Superfights events", "numberOfItems": len(OURS), "itemListElement": [{"@type": "ListItem", "position": i, "url": url(e), "name": e["name"]} for i, e in enumerate(OURS, 1)]},
   series, *[event_node(e, full=False) for e in OURS], faq(BASE, QA), person, website, *press]
-render("saigon-superfights/index.html", BASE, TITLE, DESC, "website", hub_og, "Saigon Superfights: five grappling events in Ho Chi Minh City, created by Zac Crush", nodes, hub, JS, "a-lotus")
+render("saigon-superfights/index.html", BASE, TITLE, DESC, "website", hub_og, "Saigon Superfights: five grappling events in Ho Chi Minh City, created by Zac Crush", nodes, hub, JS, "a-viet")
 print("built", len(EVENTS), "Superfights pages + hub")

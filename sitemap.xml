@@ -4,6 +4,22 @@
     <loc>https://zaccrush.com/</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy.jpg</video:thumbnail_loc>
+      <video:title>Chris Kennedy on teaching jiu-jitsu in Cambodia, with Zac Crush</video:title>
+      <video:description>Zac Crush sits down with grappling and wrestling coach Chris Kennedy on the mat in Phnom Penh, Cambodia: 25 years of grappling, wrestling in New Jersey and Utah, how he teaches beginners, and what Cambodian grappling needs next.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/chris-kennedy.mp4</video:content_loc>
+      <video:duration>580</video:duration>
+      <video:publication_date>2026-12-22T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy-teaching.jpg</video:thumbnail_loc>
+      <video:title>Chris Kennedy teaches Zac Crush: two moves for every position</video:title>
+      <video:description>Before their interview, coach Chris Kennedy rolls with Zac Crush in Phnom Penh, Cambodia, and stops to teach: turning wrestling into submissions, and having two moves ready for every position.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/chris-kennedy-teaching.mp4</video:content_loc>
+      <video:duration>363</video:duration>
+      <video:publication_date>2026-12-22T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/work/</loc>
