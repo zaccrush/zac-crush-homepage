@@ -9,11 +9,16 @@ from photos import refresh
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TABS = [("/work/", "Work"), ("/travels/", "Travels"), ("/the-jungle-grind/", "The Jungle Grind"), ("/about/", "About")]
 # pages that light up a tab they sit under
-UNDER = {"/cambodia/": "/travels/", "/story/": "/about/", "/faq/": "/about/"}
+UNDER = {"/the-jungle-grind/bam/": "/the-jungle-grind/", "/cambodia/": "/travels/", "/story/": "/about/", "/faq/": "/about/"}
+
+# BAM Media, The Jungle Grind's media partner: used in the footer and on /the-jungle-grind/bam/
+BAM_LINKS = [("BAM on TikTok", "https://www.tiktok.com/@bamkhmer01"), ("BAM on Facebook", "https://www.facebook.com/profile.php?id=61575654457813"),
+             ("BAM Originals on Facebook", "https://www.facebook.com/profile.php?id=61591349822205"), ("bamcambodia.com", "https://www.bamcambodia.com/")]
 
 TPL = ROOT / "_build/templates"
 HEADER = (TPL / "header.html").read_text().rstrip()
 FOOTER = (TPL / "footer.html").read_text().rstrip()
+FOOTER = FOOTER.replace("__BAM__", "\n".join(f'            <li><a href="{u}" target="_blank" rel="noopener">{n.replace(" on Facebook", "") if "Originals" in n else n}</a></li>' for n, u in BAM_LINKS[:3]))
 
 def header_html(path):
     def tab(href, label):

@@ -52,6 +52,7 @@ def jobs(which):
         yield "zac-crush-book", card("red", "Book<br>Zac Crush", "Commentary, hosting, matchmaking, seminars and partnerships", "host", 112, "--p:78% 50%")
         yield "zac-crush-faq", card("blue", "Questions, answered", "81 answers on Zac Crush, KF Arena, The Jungle Grind and training in Cambodia", "palms", 92)
         yield "zac-crush-cambodia", card("red", "Zac Crush in Cambodia", "Kun Khmer, KF Arena and a free gym in Ratanakiri", "swim", 100)
+        yield "bam-media", card("blue", "BAM ×<br>The Jungle Grind", "Our media partner in Phnom Penh", "couch", 104)
         yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)
     if which in ("beyond", "all"):
         yield "beyond-the-fight", card("blue", "GMA Beyond The Fight", "13 episodes, hosted by Zac Crush", "laugh", 108)

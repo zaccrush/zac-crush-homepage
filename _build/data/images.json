@@ -701,5 +701,44 @@
    1280
   ],
   "alt": "Chris Kennedy down on one knee, both arms around Zac Crush’s waist, showing a takedown"
+ },
+ "bam-coffee": {
+  "w": 1080,
+  "h": 1680,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush with a morning coffee in Ratanakiri, in a BAM video"
+ },
+ "bam-team": {
+  "w": 1080,
+  "h": 1680,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush with his arm around Bam Bam, both in shirts with BAM across the chest, under a Khmer title that says first match"
+ },
+ "bam-river": {
+  "w": 1080,
+  "h": 1680,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush and Bam Bam wrestling on a river sandbank in Ratanakiri, in a BAM video"
+ },
+ "bam-host": {
+  "w": 847,
+  "h": 1059,
+  "widths": [
+   480,
+   847
+  ],
+  "alt": "A BAM presenter talking to camera in the studio, a BAM sign behind him"
  }
 }
