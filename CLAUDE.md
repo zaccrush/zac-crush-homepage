@@ -46,7 +46,7 @@ White ground, deep-water blue ink, full-width photos and flat blocks of colour. 
 - **Co-founder order:** wherever KF Arena's co-founders are named, Zac Crush comes before Sov Men, in text and in structured data (the build stops otherwise).
 - Facts must match across zaccrush.com, thejunglegrind.com and kf-arena.com (same Person `@id`, same wording for titles, dates, medal count, location).
 - `assets/video/film-wide.*` and `film-tall.*` — the opening film (30 s, silent, loops): AV1 `.webm`, H.264 `.mp4`, first frame as `.avif` and `.jpg`. Phones get `tall`. It starts by itself for everyone, reduced motion included (Zac’s call, so the pause button must stay visible); only data saver waits for a tap. It pauses off screen.
-- `assets/og/*.jpg` — 1200×630 share cards, drawn by `_build/cards.py`. The old PNG names redirect.
+- `assets/og/*.jpg` — 1200×630 share cards, drawn by `_build/cards.py`. The build adds `?v=` to their addresses, which changes with the picture. The old PNG names redirect.
 - `favicon.svg` / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` — from `_build/logo.py`.
 - `robots.txt`, `sitemap.xml` (with video extension), `site.webmanifest`, `_redirects` (old Crush Combat Agency pages → `/` 301), `_headers`, `404.html`.
 
