@@ -198,7 +198,7 @@ for k, e in enumerate(EVENTS):
     </section>''']
     m.append(f'''    <section id="card" aria-labelledby="h-card">
       <div class="wrap">
-        <h2 id="h-card">{"Results so far" if e["key"] == "iii" else "Results" if e["key"] == "ii" else "The fight card" if not side else "The matches"}</h2>
+        <h2 id="h-card">{"Results so far" if e["key"] == "iii" else "Results" if e["key"] in ("i", "ii") else "The fight card" if not side else "The matches"}</h2>
 ''' + "\n".join((f'        <h3 class="sub">{e_(h)}</h3>\n' if len(e["cards"]) > 1 or h not in ("The card", "On film") else "") + '        <ol class="bouts">\n' + "\n".join(bout(b) for b in bs) + "\n        </ol>" for h, bs in e["cards"]) + f'''
         <p class="note">{e_(e['note'])}</p>
       </div>
