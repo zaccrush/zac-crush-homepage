@@ -52,7 +52,10 @@ SCRIPT = '''  <script>
       v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.disableRemotePlayback = true;
       function load() {
         if (v.parentNode) return;
-        [['.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']].forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0] + '?v=__FILM__'; s.type = t[1]; v.appendChild(s); });
+        // 1440p in AV1, or HEVC for Apple devices without it; H.264 for the rest. A slow connection gets the light one.
+        var c = navigator.connection || {}, slow = /^(slow-2g|2g|3g)$/.test(c.effectiveType);   // not c.downlink: Chrome guesses it low on a first visit
+        (slow ? [['-lite.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']]
+              : [['.webm', 'video/webm; codecs="av01.0.12M.08"'], ['-hevc.mp4', 'video/mp4; codecs="hvc1.1.6.L150.B0"'], ['.mp4', 'video/mp4']]).forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0] + '?v=__FILM__'; s.type = t[1]; v.appendChild(s); });
         film.querySelector('.reel').appendChild(v);
       }
       function show(on) { film.classList.toggle('on', on); hold.setAttribute('aria-label', on ? 'Pause the video' : 'Play the video'); }

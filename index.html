@@ -174,7 +174,7 @@
         "https://zaccrush.com/story/"
       ],
       "description": "The people Zac Crush has interviewed, his road through Vietnam and Cambodia, and the shows and events he has built: GMA Beyond The Fight, the Vietnam Grappling Podcast, Saigon Superfights, KF Arena and The Jungle Grind.",
-      "dateModified": "2026-12-22",
+      "dateModified": "2026-12-23",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -342,10 +342,10 @@
     <section class="film" id="film" aria-labelledby="h-hero">
       <div class="reel" role="img" aria-label="A moving collage: Zac Crush interviewing, commentating and laughing with fighters in Vietnam and Cambodia, with a match on the beach, a backflip into a lake, a motorbike on a red dirt road and a full gym in Phnom Penh">
         <picture>
-          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/video/film-tall.avif?v=258912b8">
-          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" srcset="/assets/video/film-tall.jpg?v=258912b8">
-          <source type="image/avif" srcset="/assets/video/film-wide.avif?v=258912b8">
-          <img src="/assets/video/film-wide.jpg?v=258912b8" alt="" width="1600" height="900" fetchpriority="high">
+          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/video/film-tall.avif?v=60418c2d">
+          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" srcset="/assets/video/film-tall.jpg?v=60418c2d">
+          <source type="image/avif" srcset="/assets/video/film-wide.avif?v=60418c2d">
+          <img src="/assets/video/film-wide.jpg?v=60418c2d" alt="" width="1600" height="900" fetchpriority="high">
         </picture>
       </div>
       <button class="hold" type="button" hidden aria-label="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M6 4H10V20H6ZM14 4H18V20H14Z"/><path class="pl" d="M7 3L20 12L7 21Z"/></svg></button>
@@ -616,7 +616,10 @@
       v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.disableRemotePlayback = true;
       function load() {
         if (v.parentNode) return;
-        [['.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']].forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0] + '?v=258912b8'; s.type = t[1]; v.appendChild(s); });
+        // 1440p in AV1, or HEVC for Apple devices without it; H.264 for the rest. A slow connection gets the light one.
+        var c = navigator.connection || {}, slow = /^(slow-2g|2g|3g)$/.test(c.effectiveType);   // not c.downlink: Chrome guesses it low on a first visit
+        (slow ? [['-lite.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']]
+              : [['.webm', 'video/webm; codecs="av01.0.12M.08"'], ['-hevc.mp4', 'video/mp4; codecs="hvc1.1.6.L150.B0"'], ['.mp4', 'video/mp4']]).forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0] + '?v=60418c2d'; s.type = t[1]; v.appendChild(s); });
         film.querySelector('.reel').appendChild(v);
       }
       function show(on) { film.classList.toggle('on', on); hold.setAttribute('aria-label', on ? 'Pause the video' : 'Play the video'); }
