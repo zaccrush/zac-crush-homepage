@@ -25,8 +25,22 @@
   </url>
   <url>
     <loc>https://zaccrush.com/work/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work-og.png</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/8k8LayMChXE/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 7: Sov Men, Taking Kun Khmer Global</video:title>
+      <video:description>Zac Crush hosts Sov Men on GMA Beyond The Fight, the Gods of Martial Arts show.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/8k8LayMChXE</video:player_loc>
+      <video:publication_date>2025-06-01</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/SLMkuglan28/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 10: Tommy Hayden, The Architect of Thailand MMA</video:title>
+      <video:description>Zac Crush hosts Tommy Hayden on GMA Beyond The Fight, the Gods of Martial Arts show.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/SLMkuglan28</video:player_loc>
+      <video:publication_date>2025-07-13</video:publication_date>
+    </video:video>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LUoRhPot8Fc/hqdefault.jpg</video:thumbnail_loc>
       <video:title>Zac Crush vs Larry Marsella | UFC Fight Pass · Saigon Grappling vs Bangkok Fight Lab</video:title>

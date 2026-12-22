@@ -780,6 +780,74 @@
       },
       "genre": "Grappling",
       "inLanguage": "en"
+    },
+    {
+      "@type": "PodcastEpisode",
+      "@id": "https://zaccrush.com/work/#btf-ep-7",
+      "name": "GMA Beyond The Fight Ep. 7: Sov Men: Taking Kun Khmer Global",
+      "episodeNumber": 7,
+      "datePublished": "2025-06-01",
+      "url": "https://zaccrush.com/work/#beyond-the-fight",
+      "partOfSeries": {
+        "@id": "https://zaccrush.com/work/#gma-beyond-the-fight"
+      },
+      "actor": {
+        "@id": "https://zaccrush.com/#zac"
+      },
+      "video": {
+        "@id": "https://zaccrush.com/work/#btf-ep-7-video"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://zaccrush.com/work/#btf-ep-7-video",
+      "name": "GMA Beyond The Fight Ep. 7: Sov Men: Taking Kun Khmer Global",
+      "description": "Zac Crush hosts Sov Men, a Cambodian-French fight team manager and entrepreneur, on GMA Beyond The Fight.",
+      "uploadDate": "2025-06-01",
+      "thumbnailUrl": "https://i.ytimg.com/vi/8k8LayMChXE/maxresdefault.jpg",
+      "embedUrl": "https://www.youtube.com/embed/8k8LayMChXE",
+      "url": "https://www.youtube.com/watch?v=8k8LayMChXE",
+      "inLanguage": "en",
+      "actor": {
+        "@id": "https://zaccrush.com/#zac"
+      },
+      "publisher": {
+        "@id": "https://zaccrush.com/work/#gma"
+      }
+    },
+    {
+      "@type": "PodcastEpisode",
+      "@id": "https://zaccrush.com/work/#btf-ep-10",
+      "name": "GMA Beyond The Fight Ep. 10: Tommy Hayden: The Architect of Thailand MMA",
+      "episodeNumber": 10,
+      "datePublished": "2025-07-13",
+      "url": "https://zaccrush.com/work/#beyond-the-fight",
+      "partOfSeries": {
+        "@id": "https://zaccrush.com/work/#gma-beyond-the-fight"
+      },
+      "actor": {
+        "@id": "https://zaccrush.com/#zac"
+      },
+      "video": {
+        "@id": "https://zaccrush.com/work/#btf-ep-10-video"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://zaccrush.com/work/#btf-ep-10-video",
+      "name": "GMA Beyond The Fight Ep. 10: Tommy Hayden: The Architect of Thailand MMA",
+      "description": "Zac Crush hosts Tommy Hayden, a former UFC fighter, on GMA Beyond The Fight.",
+      "uploadDate": "2025-07-13",
+      "thumbnailUrl": "https://i.ytimg.com/vi/SLMkuglan28/maxresdefault.jpg",
+      "embedUrl": "https://www.youtube.com/embed/SLMkuglan28",
+      "url": "https://www.youtube.com/watch?v=SLMkuglan28",
+      "inLanguage": "en",
+      "actor": {
+        "@id": "https://zaccrush.com/#zac"
+      },
+      "publisher": {
+        "@id": "https://zaccrush.com/work/#gma"
+      }
     }
   ]
 }
@@ -1061,6 +1129,15 @@
     .mics b { display: block; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 17px; font-weight: 800; color: var(--cream); margin-bottom: 6px; }
     .mics span { color: var(--cream-2); }
 
+    .eps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px clamp(28px, 3vw, 40px); margin-top: 40px; scroll-margin-top: 24px; }
+    .ep { margin: 0; }
+    .ep .vf { aspect-ratio: 16 / 9; background: #0b0b0b; }
+    .ep .vf iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 1; }
+    .ep figcaption { display: grid; gap: 6px; margin-top: 16px; color: var(--cream-2); }
+    .ep figcaption b { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 16px; line-height: 1.35; font-weight: 800; color: var(--cream); }
+    .ep figcaption a { color: var(--gold); }
+    .ep figcaption a:hover { text-decoration: underline; }
+    .ep figcaption small { color: var(--cream-3); font-size: 10px; }
     .philo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 8px; }
     .philo div { padding: 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .philo b { font-family: var(--sans); text-transform: none; letter-spacing: -.01em; display: block; font-size: clamp(30px, 3.4vw, 44px); font-weight: 900; line-height: 1; margin-bottom: 12px; color: var(--gold); }
@@ -1106,7 +1183,7 @@
       .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .mics { grid-template-columns: 1fr; }
+      .mics, .eps { grid-template-columns: 1fr; }
       .crew { grid-template-columns: 1fr; }
       .runsheet a { grid-template-columns: 30px 1fr; }
       .runsheet .y { grid-column: 2; }
@@ -1339,13 +1416,35 @@
           <div class="prose">
             <p>Brought in by Johnny Tri Nguyen, Zac became the <strong>first English commentator</strong> for Gods of Martial Arts, opening GMA's broadcasts to international fans. He also hosted the promotion's show and podcast, <strong>GMA Beyond The Fight</strong>.</p>
             <p>Behind the camera he served as GMA's first Head of International Relations and its matchmaker, and helped build the <strong>GMA International Tournament Series (2024–25)</strong>, which put Kun Khmer, Lethwei, Muay Thai and grappling on one stage.</p>
-            <p>It was a Beyond The Fight episode with Kun Khmer fighter and promoter Sov Men, in June 2025, that showed Zac how much Khmer fight culture deserved a bigger stage. That conversation led to Cambodia, and to KF Arena.</p>
+            <p>It was a Beyond The Fight episode with Sov Men, a Cambodian-French fight team manager and entrepreneur, in June 2025, that showed Zac how much Khmer fight culture deserved a bigger stage. That conversation led to Cambodia, and to KF Arena.</p>
           </div>
           <dl class="facts mono">
             <div><dt>On air</dt><dd>First English commentator; host, GMA Beyond The Fight</dd></div>
             <div><dt>Off air</dt><dd>Head of International Relations; matchmaker</dd></div>
             <div><dt>Built</dt><dd>GMA International Tournament Series, 2024–25: Kun Khmer, Lethwei, Muay Thai and grappling</dd></div>
           </dl>
+          <div class="eps" id="beyond-the-fight">
+            <figure class="ep">
+              <div class="vf">
+                <button class="facade" type="button" data-id="8k8LayMChXE" data-title="GMA Beyond The Fight Ep. 7: Sov Men, Taking Kun Khmer Global" aria-label="Play: GMA Beyond The Fight Ep. 7: Sov Men, Taking Kun Khmer Global">
+                  <img src="https://i.ytimg.com/vi/8k8LayMChXE/mqdefault.jpg" srcset="https://i.ytimg.com/vi/8k8LayMChXE/mqdefault.jpg 320w, https://i.ytimg.com/vi/8k8LayMChXE/maxresdefault.jpg 1280w" sizes="(max-width: 640px) 90vw, 380px" alt="" width="320" height="180" loading="lazy">
+                  <span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span>
+                </button>
+                <span class="corners" aria-hidden="true"></span>
+              </div>
+              <figcaption class="mono"><b>Sov Men: Taking Kun Khmer Global</b><span>Beyond The Fight · Ep. 7</span><a href="https://www.youtube.com/watch?v=8k8LayMChXE" target="_blank" rel="noopener">Watch on YouTube ↗</a><small>Video: GMA</small></figcaption>
+            </figure>
+            <figure class="ep">
+              <div class="vf">
+                <button class="facade" type="button" data-id="SLMkuglan28" data-title="GMA Beyond The Fight Ep. 10: Tommy Hayden, The Architect of Thailand MMA" aria-label="Play: GMA Beyond The Fight Ep. 10: Tommy Hayden, The Architect of Thailand MMA">
+                  <img src="https://i.ytimg.com/vi/SLMkuglan28/mqdefault.jpg" srcset="https://i.ytimg.com/vi/SLMkuglan28/mqdefault.jpg 320w, https://i.ytimg.com/vi/SLMkuglan28/maxresdefault.jpg 1280w" sizes="(max-width: 640px) 90vw, 380px" alt="" width="320" height="180" loading="lazy">
+                  <span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span>
+                </button>
+                <span class="corners" aria-hidden="true"></span>
+              </div>
+              <figcaption class="mono"><b>Tommy Hayden: The Architect of Thailand MMA</b><span>Beyond The Fight · Ep. 10</span><a href="https://www.youtube.com/watch?v=SLMkuglan28" target="_blank" rel="noopener">Watch on YouTube ↗</a><small>Video: GMA</small></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
