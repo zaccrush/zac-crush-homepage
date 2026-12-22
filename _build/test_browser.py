@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Opens every page in Chrome at three sizes and presses the players. Optional, needs Playwright and Chrome:  python3 _build/test_browser.py"""
+import asyncio, functools, http.server, sys, threading
+sys.dont_write_bytecode = True
+from playwright.async_api import async_playwright
+from nav import ROOT, site_pages
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+class Server(http.server.ThreadingHTTPServer):
+    def handle_error(self, *a): pass          # the browser drops downloads when it leaves a page
+srv = Server(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+HOST = f"http://127.0.0.1:{srv.server_port}/"
+SIZES = ((1440, 900), (820, 1100), (390, 844))
+
+async def tap(pg, loc):
+    await loc.scroll_into_view_if_needed(); await pg.wait_for_timeout(150); await loc.click(); await pg.wait_for_timeout(350)
+async def on_screen(pg, sel):
+    return await pg.evaluate("s=>{const r=document.querySelector(s).getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}", sel)
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(channel="chrome", args=["--no-sandbox"]); plays = 0
+        for w, h in SIZES:
+            pg = await b.new_page(viewport={"width": w, "height": h}, reduced_motion="reduce"); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            await pg.route("**/*youtube*/**", lambda r: r.fulfill(status=200, content_type="text/html", body="ok"))
+            await pg.route("**/i.ytimg.com/**", lambda r: r.abort())
+            for rel in site_pages():
+                path = rel.replace("index.html", ""); await pg.goto(HOST + path, wait_until="load")
+                assert not await pg.evaluate("document.documentElement.scrollWidth>innerWidth"), (w, path, "page is wider than the screen")
+                if await pg.locator("#player .facade").count() and await pg.get_attribute("#player", "data-id"):
+                    vid = await pg.get_attribute("#player", "data-id"); await tap(pg, pg.locator("#player .facade"))
+                    assert vid in await pg.get_attribute("#player iframe", "src"), (w, path, "main player"); plays += 1
+                n = await pg.locator(".chapters a").count()
+                if n:
+                    a = pg.locator(".chapters a").nth(min(3, n - 1)); await tap(pg, a)
+                    assert "start=" + await a.get_attribute("data-t") in await pg.get_attribute("#player iframe", "src"), (w, path, "chapters")
+                if path.startswith("saigon-superfights/"):
+                    for a in await pg.locator("[data-play]").all():
+                        await tap(pg, a); src = await pg.get_attribute("#player iframe", "src")
+                        assert await a.get_attribute("data-play") in src and await on_screen(pg, "#player"), (w, path, src); plays += 1
+                        assert await pg.inner_text("#showing") == await a.get_attribute("data-title"), (w, path, "caption")
+                assert len(pg.context.pages) == 1, (w, path, "opened a new tab")
+            await pg.goto(HOST + "vietnam-grappling-podcast/?ep=15"); assert await pg.get_attribute("#deck", "data-id") == "1EvRyxYTqNY"
+            await pg.goto(HOST + "beyond-the-fight/khun-sa/?t=2113"); assert "start=2113" in await pg.get_attribute("#player iframe", "src")
+            assert not errs, (w, errs[:3]); print(w, "ok"); await pg.close()
+        await b.close(); print("browser test passed:", len(site_pages()), "pages,", plays, "videos started")
+asyncio.run(main())

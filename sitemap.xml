@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zaccrush.com/</loc>
     <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-og.png</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/zac-crush-brand-reel-poster.jpg</video:thumbnail_loc>
       <video:title>Zac Crush — Brand Reel</video:title>
@@ -14,6 +14,69 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/work/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work-og.png</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LUoRhPot8Fc/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs Larry Marsella — UFC Fight Pass · Saigon Grappling vs Bangkok Fight Lab</video:title>
+      <video:description>Grappling match film: Zac Crush vs Larry Marsella. UFC Fight Pass · Saigon Grappling vs Bangkok Fight Lab. Video by Vietnam Grappling Podcast.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LUoRhPot8Fc</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/x8qRViODQzk/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs Leonardo Souza — ADCC Thailand · −80 kg</video:title>
+      <video:description>Grappling match film: Zac Crush vs Leonardo Souza. ADCC Thailand · −80 kg. Video by ADCC Thailand.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/x8qRViODQzk</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/MOakDTVDxVM/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush beats Vietnam's champion — No-gi jiu-jitsu · Absolute division</video:title>
+      <video:description>Grappling match film: Zac Crush beats Vietnam's champion. No-gi jiu-jitsu · Absolute division · Win. Video by VietnamSport.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/MOakDTVDxVM</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/-iZd_s33PlY/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs Rafael Raimond (Dagestan) — Jiu-Jitsu Wave Warrior · Superfight</video:title>
+      <video:description>Grappling match film: Zac Crush vs Rafael Raimond (Dagestan). Jiu-Jitsu Wave Warrior · Superfight. Video by SEA Combat.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/-iZd_s33PlY</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/wNddH1HgB14/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs Rafael Raimond — Saigon Fight Factory 008 · Main event</video:title>
+      <video:description>Grappling match film: Zac Crush vs Rafael Raimond. Saigon Fight Factory 008 · Main event. Video by Vietnam Grappling Podcast.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/wNddH1HgB14</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/NEWBPBOIaxs/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs Ricardo Marte — Roll Pro 1 · Submission only</video:title>
+      <video:description>Grappling match film: Zac Crush vs Ricardo Marte. Roll Pro 1 · Submission only. Video by ED2 Timebox.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/NEWBPBOIaxs</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/_kTdlWF3VBk/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs Hiep Nguyen — C88 Jiu-Jitsu Championship · No-gi 77 kg</video:title>
+      <video:description>Grappling match film: Zac Crush vs Hiep Nguyen. C88 Jiu-Jitsu Championship · No-gi 77 kg. Video by C88 Jiu-Jitsu Championship.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/_kTdlWF3VBk</video:player_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/z4XI1MNfCf8/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs a fellow wrestler — BJJ rules · ELAB Sport, Vũng Tàu</video:title>
+      <video:description>Grappling match film: Zac Crush vs a fellow wrestler. BJJ rules · ELAB Sport, Vũng Tàu. Video by ELAB Sport Vung Tau.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/z4XI1MNfCf8</video:player_loc>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/about/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-about-og.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/the-jungle-grind/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/the-jungle-grind-og.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/story/</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-story-og.png</image:loc></image:image>
@@ -22,109 +85,33 @@
     <loc>https://zaccrush.com/cambodia/</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-cambodia-og.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/work/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work-og.png</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/8k8LayMChXE/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 7: Sov Men, Taking Kun Khmer Global</video:title>
-      <video:description>Zac Crush hosts Sov Men on GMA Beyond The Fight, the Gods of Martial Arts show.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/8k8LayMChXE</video:player_loc>
-      <video:publication_date>2025-06-01</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/SLMkuglan28/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 10: Tommy Hayden, The Architect of Thailand MMA</video:title>
-      <video:description>Zac Crush hosts Tommy Hayden on GMA Beyond The Fight, the Gods of Martial Arts show.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/SLMkuglan28</video:player_loc>
-      <video:publication_date>2025-07-13</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/LUoRhPot8Fc/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Larry Marsella | UFC Fight Pass · Saigon Grappling vs Bangkok Fight Lab</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs Larry Marsella, UFC Fight Pass · Saigon Grappling vs Bangkok Fight Lab. Video by Vietnam Grappling Podcast.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/LUoRhPot8Fc</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/x8qRViODQzk/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Leonardo Souza | ADCC Thailand · −80 kg</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs Leonardo Souza, ADCC Thailand · −80 kg. Video by ADCC Thailand.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/x8qRViODQzk</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/MOakDTVDxVM/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush beats Vietnam's champion | No-gi jiu-jitsu · Absolute division</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush beats Vietnam's champion, No-gi jiu-jitsu · Absolute division. Video by VietnamSport.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/MOakDTVDxVM</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/-iZd_s33PlY/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Rafael Raimond (Dagestan) | Jiu-Jitsu Wave Warrior · Superfight</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs Rafael Raimond (Dagestan), Jiu-Jitsu Wave Warrior · Superfight. Video by SEA Combat.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/-iZd_s33PlY</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/wNddH1HgB14/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Rafael Raimond | Saigon Fight Factory 008 · Main event</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs Rafael Raimond, Saigon Fight Factory 008 · Main event. Video by Vietnam Grappling Podcast.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/wNddH1HgB14</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/NEWBPBOIaxs/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Ricardo Marte | Roll Pro 1 · Submission only</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs Ricardo Marte, Roll Pro 1 · Submission only. Video by ED2 Timebox.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/NEWBPBOIaxs</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/_kTdlWF3VBk/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Hiep Nguyen | C88 Jiu-Jitsu Championship · No-gi 77 kg</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs Hiep Nguyen, C88 Jiu-Jitsu Championship · No-gi 77 kg. Video by C88 Jiu-Jitsu Championship.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/_kTdlWF3VBk</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/pXC1csavOVg/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Cory Ou | Saigon Superfights · The Saigon Saga</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs Cory Ou, Saigon Superfights · The Saigon Saga. Video by Vietnam Grappling Podcast.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/pXC1csavOVg</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/iDCKg2yT3FY/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Michael Cox | Saigon Grappling Thursday Night Superfights · RAM Muay Thai</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs Michael Cox, Saigon Grappling Thursday Night Superfights · RAM Muay Thai. Video by Vietnam Grappling Podcast.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/iDCKg2yT3FY</video:player_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/z4XI1MNfCf8/hqdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs a fellow wrestler | BJJ rules · ELAB Sport, Vũng Tàu</video:title>
-      <video:description>Grappling match film of Zac Crush: Zac Crush vs a fellow wrestler, BJJ rules · ELAB Sport, Vũng Tàu. Video by ELAB Sport Vung Tau.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/z4XI1MNfCf8</video:player_loc>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/the-jungle-grind/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/5tVYYxE5B3c/hqdefault.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/5tVYYxE5B3c/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>A Coconut Farmer, a River Swim, and a Big Dream: Welcome to The Jungle Grind!</video:title>
-      <video:description>The trailer for The Jungle Grind With Zac: Zac Crush building a grappling gym and fight team in Banlung, Ratanakiri, Cambodia.</video:description>
+      <video:description>Trailer for The Jungle Grind With Zac, filmed in Ratanakiri, Cambodia.</video:description>
       <video:player_loc>https://www.youtube.com/embed/5tVYYxE5B3c</video:player_loc>
       <video:duration>61</video:duration>
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/about/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/img/zac-crush.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/faq/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq-og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/book/</loc>
     <lastmod>2026-12-21</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-book-og.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/saigon-superfights/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/</loc>
@@ -132,21 +119,16 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://zaccrush.com/beyond-the-fight/vu-dinh-tien-tran-khanh-huan/</loc>
+    <loc>https://zaccrush.com/beyond-the-fight/adam-kayoom/</loc>
     <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-01.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/beyond-the-fight/pierre-desdevises/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-13.jpg</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/x0bNg4wrBJs/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 2: The Evolution of Grappling &amp; MMA in Vietnam</video:title>
-      <video:description>Thao Dien BJJ head coach Pierre Desdevises tells host Zac Crush how Vietnam went from three black belts in Saigon to a real grappling scene, and what it needs next.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/x0bNg4wrBJs</video:player_loc>
-      <video:duration>3939</video:duration>
-      <video:publication_date>2025-03-23</video:publication_date>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/pmqp-Ap3whY/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 13: Kill Them with Cardio: The Adam “Shogun” Shahir Kayoom Method</video:title>
+      <video:description>Jiu-jitsu black belt Adam “Shogun” Kayoom beat Gregor Gracie in 2012 and coached a GMA champion. He tells host Zac Crush why fitness is a weapon in MMA.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/pmqp-Ap3whY</video:player_loc>
+      <video:duration>3256</video:duration>
+      <video:publication_date>2025-08-24T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -159,20 +141,7 @@
       <video:description>ONE Championship veteran Arnaud Lepont tells host Zac Crush about leaving a bank job in Paris, facing his hero Shinya Aoki, and helping build MMA in Vietnam.</video:description>
       <video:player_loc>https://www.youtube.com/embed/39GGU5Vgwcc</video:player_loc>
       <video:duration>3763</video:duration>
-      <video:publication_date>2025-04-06</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/beyond-the-fight/johnathan-lytle/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-04.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/Y3Z7DodhmQ8/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 4: Combat Unites: Vegas Investor Sees Gold in Vietnam MMA</video:title>
-      <video:description>Las Vegas grappler Johnathan Lytle flew to Saigon and made his MMA debut at 42. He tells host Zac Crush how he prepared, what went wrong, and why he said yes.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/Y3Z7DodhmQ8</video:player_loc>
-      <video:duration>3867</video:duration>
-      <video:publication_date>2025-04-20</video:publication_date>
+      <video:publication_date>2025-04-06T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -185,85 +154,7 @@
       <video:description>Jiu-jitsu black belt Bar Belfer has trained in 120 gyms across 35 countries. He tells host Zac Crush what they taught him, and argues for the gi.</video:description>
       <video:player_loc>https://www.youtube.com/embed/Je9g6Baa62Q</video:player_loc>
       <video:duration>3917</video:duration>
-      <video:publication_date>2025-05-04</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/beyond-the-fight/liam-resnekov/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-06.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/6teQ-U7zbQI/sddefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 6: Liam Resnekov: How Vietnam’s Heritage Could Reshape Combat Sports</video:title>
-      <video:description>UFC-experienced coach Liam Resnekov tells host Zac Crush why new promotions fold, why grappling comes before MMA, and the five Cs every fighter has to master.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/6teQ-U7zbQI</video:player_loc>
-      <video:duration>4673</video:duration>
-      <video:publication_date>2025-05-18</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/beyond-the-fight/sov-men/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-07.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/8k8LayMChXE/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 7: Sov Men: Taking Kun Khmer Global</video:title>
-      <video:description>Sov Men left France for Cambodia and made Kun Khmer his mission. His talk with host Zac Crush covers history, rules and safety, and led Zac to move there.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/8k8LayMChXE</video:player_loc>
-      <video:duration>3830</video:duration>
-      <video:publication_date>2025-06-01</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/beyond-the-fight/zahir-eaton/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-08.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/oA_urL3c5_0/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 8: Zahir Eaton: From Apple Employee to Apex Predator</video:title>
-      <video:description>Zahir Eaton left a job at Apple to fight in Thailand. Now a Muay Thai coach in Saigon, he explains the clinch, Thai scoring and Kun Khmer to host Zac Crush.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/oA_urL3c5_0</video:player_loc>
-      <video:duration>4475</video:duration>
-      <video:publication_date>2025-06-15</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/beyond-the-fight/khun-sa/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-09.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/4VxOQbrOIyU/sddefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 9: Young Blood, Old Soul: Khun Sa’s Myanmar Lethwei Journey</video:title>
-      <video:description>Khun Sa left the Lethwei ring to promote Myanmar’s fighters. At 20, he tells host Zac Crush how the sport works, what it pays and why respect comes first.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/4VxOQbrOIyU</video:player_loc>
-      <video:duration>5295</video:duration>
-      <video:publication_date>2025-06-29</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/beyond-the-fight/tommy-hayden/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-10.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/SLMkuglan28/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 10: Tommy Hayden: The Architect of Thailand MMA</video:title>
-      <video:description>UFC veteran Tommy “Wild Card” Hayden tells host Zac Crush what a UFC walkout feels like, what GMA got right and why young fighters need to build a following.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/SLMkuglan28</video:player_loc>
-      <video:duration>1500</video:duration>
-      <video:publication_date>2025-07-13</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/beyond-the-fight/robson-oliveira/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-11.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/hebkVEQ8wnQ/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 11: Robson “The Monkey King” and His Cross-Cultural Blueprint</video:title>
-      <video:description>Robson “The Monkey King” Oliveira tells host Zac Crush how free jiu-jitsu classes in Fortaleza led to MMA titles in Vietnam, and how he prepares to fight.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/hebkVEQ8wnQ</video:player_loc>
-      <video:duration>4016</video:duration>
-      <video:publication_date>2025-07-27</video:publication_date>
+      <video:publication_date>2025-05-04T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -276,44 +167,255 @@
       <video:description>Carey Wass helped build Vietnam Pro Wrestling from a judo mat to sold-out shows. He tells host Zac Crush how to win a crowd and why rivals should work together.</video:description>
       <video:player_loc>https://www.youtube.com/embed/EakU9F1GJ8A</video:player_loc>
       <video:duration>3158</video:duration>
-      <video:publication_date>2025-08-10</video:publication_date>
+      <video:publication_date>2025-08-10T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/beyond-the-fight/adam-kayoom/</loc>
+    <loc>https://zaccrush.com/beyond-the-fight/johnathan-lytle/</loc>
     <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-13.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-04.jpg</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/pmqp-Ap3whY/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>GMA Beyond The Fight Ep. 13: Kill Them with Cardio: The Adam “Shogun” Shahir Kayoom Method</video:title>
-      <video:description>Jiu-jitsu black belt Adam “Shogun” Kayoom beat Gregor Gracie in 2012 and coached a GMA champion. He tells host Zac Crush why fitness is a weapon in MMA.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/pmqp-Ap3whY</video:player_loc>
-      <video:duration>3256</video:duration>
-      <video:publication_date>2025-08-24</video:publication_date>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Y3Z7DodhmQ8/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 4: Combat Unites: Vegas Investor Sees Gold in Vietnam MMA</video:title>
+      <video:description>Las Vegas grappler Johnathan Lytle flew to Saigon and made his MMA debut at 42. He tells host Zac Crush how he prepared, what went wrong, and why he said yes.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Y3Z7DodhmQ8</video:player_loc>
+      <video:duration>3867</video:duration>
+      <video:publication_date>2025-04-20T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/</loc>
+    <loc>https://zaccrush.com/beyond-the-fight/khun-sa/</loc>
     <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/liam-resnekov/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-17.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/dung-pham/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-18.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-09.jpg</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/xl1F5X-1uFg/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Vietnam Grappling Podcast Ep. 18: Dung Pham: how grappling grew in Hanoi</video:title>
-      <video:description>Dung Pham moved from Germany to Vietnam in 2014 and found one jiu-jitsu gym in Hanoi. He tells the show how the city’s grappling scene grew.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/xl1F5X-1uFg</video:player_loc>
-      <video:duration>1310</video:duration>
-      <video:publication_date>2024-05-30</video:publication_date>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/4VxOQbrOIyU/sddefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 9: Young Blood, Old Soul: Khun Sa’s Myanmar Lethwei Journey</video:title>
+      <video:description>Khun Sa left the Lethwei ring to promote Myanmar’s fighters. At 20, he tells host Zac Crush how the sport works, what it pays and why respect comes first.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/4VxOQbrOIyU</video:player_loc>
+      <video:duration>5295</video:duration>
+      <video:publication_date>2025-06-29T00:00:00+07:00</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/beyond-the-fight/liam-resnekov/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-06.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/6teQ-U7zbQI/sddefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 6: Liam Resnekov: How Vietnam’s Heritage Could Reshape Combat Sports</video:title>
+      <video:description>UFC-experienced coach Liam Resnekov tells host Zac Crush why new promotions fold, why grappling comes before MMA, and the five Cs every fighter has to master.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/6teQ-U7zbQI</video:player_loc>
+      <video:duration>4673</video:duration>
+      <video:publication_date>2025-05-18T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/beyond-the-fight/pierre-desdevises/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-02.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/x0bNg4wrBJs/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 2: The Evolution of Grappling &amp; MMA in Vietnam</video:title>
+      <video:description>Thao Dien BJJ head coach Pierre Desdevises tells host Zac Crush how Vietnam went from three black belts in Saigon to a real grappling scene, and what it needs next.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/x0bNg4wrBJs</video:player_loc>
+      <video:duration>3939</video:duration>
+      <video:publication_date>2025-03-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/beyond-the-fight/robson-oliveira/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-11.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/hebkVEQ8wnQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 11: Robson “The Monkey King” and His Cross-Cultural Blueprint</video:title>
+      <video:description>Robson “The Monkey King” Oliveira tells host Zac Crush how free jiu-jitsu classes in Fortaleza led to MMA titles in Vietnam, and how he prepares to fight.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/hebkVEQ8wnQ</video:player_loc>
+      <video:duration>4016</video:duration>
+      <video:publication_date>2025-07-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/beyond-the-fight/sov-men/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-07.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/8k8LayMChXE/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 7: Sov Men: Taking Kun Khmer Global</video:title>
+      <video:description>Sov Men left France for Cambodia and made Kun Khmer his mission. His talk with host Zac Crush covers history, rules and safety, and led Zac to move there.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/8k8LayMChXE</video:player_loc>
+      <video:duration>3830</video:duration>
+      <video:publication_date>2025-06-01T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/beyond-the-fight/tommy-hayden/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-10.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/SLMkuglan28/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 10: Tommy Hayden: The Architect of Thailand MMA</video:title>
+      <video:description>UFC veteran Tommy “Wild Card” Hayden tells host Zac Crush what a UFC walkout feels like, what GMA got right and why young fighters need to build a following.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/SLMkuglan28</video:player_loc>
+      <video:duration>1500</video:duration>
+      <video:publication_date>2025-07-13T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/beyond-the-fight/vu-dinh-tien-tran-khanh-huan/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-01.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/beyond-the-fight/zahir-eaton/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-08.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/oA_urL3c5_0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>GMA Beyond The Fight Ep. 8: Zahir Eaton: From Apple Employee to Apex Predator</video:title>
+      <video:description>Zahir Eaton left a job at Apple to fight in Thailand. Now a Muay Thai coach in Saigon, he explains the clinch, Thai scoring and Kun Khmer to host Zac Crush.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/oA_urL3c5_0</video:player_loc>
+      <video:duration>4475</video:duration>
+      <video:publication_date>2025-06-15T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/saigon-superfights/i/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-i.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/uKvlMoGJFkY/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Saigon Superfights I: the livestream</video:title>
+      <video:description>The whole first event at Dragon MMA.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/uKvlMoGJFkY</video:player_loc>
+      <video:duration>3824</video:duration>
+      <video:publication_date>2024-05-05T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/pXC1csavOVg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Cory Ou vs Zac Crush | Saigon Superfights</video:title>
+      <video:description>Superfight #8, in the gi, with the promoter on the mat.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/pXC1csavOVg</video:player_loc>
+      <video:publication_date>2024-05-17T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ae7L9CmQdB4/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Daniel Anderson vs Dien Wally | Saigon Superfights</video:title>
+      <video:description>Superfight #5 from the first card.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/ae7L9CmQdB4</video:player_loc>
+      <video:publication_date>2024-05-12T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/saigon-superfights/ii/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-ii.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/oeg1JEVvbsg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Trần Vĩnh Lộc vs Khoa Trần | Saigon Superfights</video:title>
+      <video:description>“Big Boy” against “Tyson”, superfight #3.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/oeg1JEVvbsg</video:player_loc>
+      <video:publication_date>2024-11-20T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/fgjeU__rFCA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Theo vs Chang Khánh Trung | Saigon Superfights</video:title>
+      <video:description>The match that opened the second event.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/fgjeU__rFCA</video:player_loc>
+      <video:publication_date>2024-11-12T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/tHj2v3tgonA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>The announcement at Vietnam Pro Wrestling | Saigon Superfights</video:title>
+      <video:description>Zac takes the ring at a sold-out wrestling show to announce the date.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/tHj2v3tgonA</video:player_loc>
+      <video:publication_date>2024-08-19T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/saigon-superfights/iii/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-iii.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/eUUcM7Vgf2U/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Saigon Superfights III: the recap</video:title>
+      <video:description>The day in short.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/eUUcM7Vgf2U</video:player_loc>
+      <video:publication_date>2025-04-05T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/saigon-superfights/iv/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-iv.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/vrNz-ul0RQ8/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Saigon Superfights IV: the livestream</video:title>
+      <video:description>Filmed ringside at RAM Muay Thai.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/vrNz-ul0RQ8</video:player_loc>
+      <video:duration>3132</video:duration>
+      <video:publication_date>2025-06-16T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/saigon-superfights/thursday-night/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-thursday-night.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/iDCKg2yT3FY/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs Michael Cox | Saigon Superfights</video:title>
+      <video:description>Two American wrestlers, submission only, in a boxing ring.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/iDCKg2yT3FY</video:player_loc>
+      <video:publication_date>2025-03-13T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LWScJf9Ek6U/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Thursday Night Superfights</video:title>
+      <video:description>What a Thursday night at RAM looks like.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LWScJf9Ek6U</video:player_loc>
+      <video:publication_date>2025-02-22T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/saigon-superfights/v/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-v.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/la3lHRmBw2k/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Trần Nguyễn Bảo Anh vs Omar Allag | Saigon Superfights</video:title>
+      <video:description>The kickboxing match that opened the show.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/la3lHRmBw2k</video:player_loc>
+      <video:duration>827</video:duration>
+      <video:publication_date>2025-12-02T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/alex-jung/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-20.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/borneo/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-47.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/n6JFvvz1-ZY/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Vietnam Grappling Podcast Ep. 47: Borneo’s grapplers</video:title>
+      <video:description>Zac Crush meets the grapplers of Kuching, on Malaysian Borneo: Swee, Lorna of SBG Borneo, Fatima Zira and Ken, president of Hornbill Grappling.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/n6JFvvz1-ZY</video:player_loc>
+      <video:duration>2834</video:duration>
+      <video:publication_date>2024-12-17T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/brian-saigon-ruck/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-27.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/chelsey-cashwell/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-28.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/daniel-anderson/</loc>
@@ -325,18 +427,57 @@
       <video:description>South African rugby player Daniel Anderson now competes in jiu-jitsu in Vietnam. He compares the two sports and talks about mindset with Zac Crush.</video:description>
       <video:player_loc>https://www.youtube.com/embed/ssE7MrtbJII</video:player_loc>
       <video:duration>3383</video:duration>
-      <video:publication_date>2024-06-05</video:publication_date>
+      <video:publication_date>2024-06-05T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/alex-jung/</loc>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/dharma/</loc>
     <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-20.jpg</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-46.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/T9Gwvl6Xy90/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Vietnam Grappling Podcast Ep. 46: Dharma: how Saigon’s gyms learned to share</video:title>
+      <video:description>Coach and gym owner Dharma moved from Hawaii to Saigon and watched its jiu-jitsu scene grow. He explains how gyms here came to work together.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/T9Gwvl6Xy90</video:player_loc>
+      <video:duration>3007</video:duration>
+      <video:publication_date>2024-12-11T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/dien-wally/</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-21.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/dung-pham/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-18.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/xl1F5X-1uFg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Vietnam Grappling Podcast Ep. 18: Dung Pham: how grappling grew in Hanoi</video:title>
+      <video:description>Dung Pham moved from Germany to Vietnam in 2014 and found one jiu-jitsu gym in Hanoi. He tells the show how the city’s grappling scene grew.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/xl1F5X-1uFg</video:player_loc>
+      <video:duration>1310</video:duration>
+      <video:publication_date>2024-05-30T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/gma-and-pro-wrestling/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-40.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/4Rozr6I8ovc/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Vietnam Grappling Podcast Ep. 40: A first night at GMA, and a wrestling Halloween</video:title>
+      <video:description>Zac Crush describes his first Gods of Martial Arts event and Adam goes ringside at Vietnam Pro Wrestling’s sold-out Halloween show. Episode 40.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/4Rozr6I8ovc</video:player_loc>
+      <video:duration>1016</video:duration>
+      <video:publication_date>2024-10-30T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam-grappling-podcast/liam-resnekov/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-17.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/paul/</loc>
@@ -354,29 +495,6 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-25.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/brian-saigon-ruck/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-27.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/chelsey-cashwell/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-28.jpg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/gma-and-pro-wrestling/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-40.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/4Rozr6I8ovc/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Vietnam Grappling Podcast Ep. 40: A first night at GMA, and a wrestling Halloween</video:title>
-      <video:description>Zac Crush describes his first Gods of Martial Arts event and Adam goes ringside at Vietnam Pro Wrestling’s sold-out Halloween show. Episode 40.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/4Rozr6I8ovc</video:player_loc>
-      <video:duration>1016</video:duration>
-      <video:publication_date>2024-10-30</video:publication_date>
-    </video:video>
-  </url>
-  <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/what-is-the-saigon-saga/</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-43.jpg</image:loc></image:image>
@@ -386,33 +504,7 @@
       <video:description>Zac Crush sits down with Daniel to explain The Saigon Saga: a podcast, an event series and a grappling academy with one goal, growing the sport in Vietnam.</video:description>
       <video:player_loc>https://www.youtube.com/embed/VFABG7dJZf0</video:player_loc>
       <video:duration>1911</video:duration>
-      <video:publication_date>2024-11-19</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/dharma/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-46.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/T9Gwvl6Xy90/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Vietnam Grappling Podcast Ep. 46: Dharma: how Saigon’s gyms learned to share</video:title>
-      <video:description>Coach and gym owner Dharma moved from Hawaii to Saigon and watched its jiu-jitsu scene grow. He explains how gyms here came to work together.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/T9Gwvl6Xy90</video:player_loc>
-      <video:duration>3007</video:duration>
-      <video:publication_date>2024-12-11</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/borneo/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-47.jpg</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/n6JFvvz1-ZY/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Vietnam Grappling Podcast Ep. 47: Borneo’s grapplers</video:title>
-      <video:description>Zac Crush meets the grapplers of Kuching, on Malaysian Borneo: Swee, Lorna of SBG Borneo, Fatima Zira and Ken, president of Hornbill Grappling.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/n6JFvvz1-ZY</video:player_loc>
-      <video:duration>2834</video:duration>
-      <video:publication_date>2024-12-17</video:publication_date>
+      <video:publication_date>2024-11-19T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -425,7 +517,7 @@
       <video:description>The 50th episode looks back at a big 2024 for grappling in Vietnam and ahead to 2025: seminars, Gods of Martial Arts, pickleball and pro wrestling.</video:description>
       <video:player_loc>https://www.youtube.com/embed/0uetnFk7dt4</video:player_loc>
       <video:duration>850</video:duration>
-      <video:publication_date>2025-01-08</video:publication_date>
+      <video:publication_date>2025-01-08T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
 </urlset>

@@ -1,3 +1,7 @@
+# Build files and notes live in the repo but are not part of the site
+/_build/*            /404.html             404!
+/CLAUDE.md           /404.html             404!
+
 # Retired Crush Combat Agency pages -> new homepage (permanent, keeps link equity)
 /roster                          /  301
 /roster/*                        /  301
@@ -10,8 +14,8 @@
 /join-fighter/*                  /  301
 /gmaregistration                 /  301
 /gmaregistration/*               /  301
-/saigon-superfights-registration    /  301
-/saigon-superfights-registration/*  /  301
+/saigon-superfights-registration    /saigon-superfights/  301
+/saigon-superfights-registration/*  /saigon-superfights/  301
 /admin.html                      /  301
 /SEA%20GRAPPLING%20UNITED/*      /  301
 
@@ -65,3 +69,15 @@
 /saigon-saga               /vietnam-grappling-podcast/  301
 /saigonsaga                /vietnam-grappling-podcast/  301
 /the-saigon-saga           /vietnam-grappling-podcast/  301
+
+# Saigon Superfights aliases
+/ssf                       /saigon-superfights/                 301
+/superfights               /saigon-superfights/                 301
+/saigonsuperfights         /saigon-superfights/                 301
+/saigon-superfights/1      /saigon-superfights/i/               301
+/saigon-superfights/2      /saigon-superfights/ii/              301
+/saigon-superfights/3      /saigon-superfights/iii/             301
+/saigon-superfights/4      /saigon-superfights/iv/              301
+/saigon-superfights/5      /saigon-superfights/v/               301
+/tnsf                      /saigon-superfights/thursday-night/  301
+/thursday-night-superfights  /saigon-superfights/thursday-night/  301

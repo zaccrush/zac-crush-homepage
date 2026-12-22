@@ -1,0 +1,51 @@
+"""Keeps the show and event sections of llms.txt and llms-full.txt in step with the pages. Everything else in those files is written by hand."""
+import re
+from beyond import EPS, names, url as btf_url, yt as btf_yt
+from podcast import ALL, FULL, PAGE, YT, url as vgp_url, yt as vgp_yt
+from shell import ROOT, SITE, mins
+from superfights import BASE as SSF, EVENTS, QA as SSF_QA, url as ssf_url, yt as ssf_yt
+
+def qa(e): return "\n".join(f"- Q: {q[0]} A: {q[1]}" for q in e["qa"])
+def section(text, head, new, before):
+    """Replace the '## head…' section, or add it in front of the '## before' section."""
+    m = re.search(rf"^## {re.escape(head)}.*?(?=^## )", text, re.S | re.M)
+    if m: return text[:m.start()] + new.rstrip() + "\n\n" + text[m.end():]
+    i = text.index(f"## {before}")
+    return text[:i] + new.rstrip() + "\n\n" + text[i:]
+
+def bouts(e):
+    out = []
+    for head, rows in e["cards"]:
+        out.append(f"{head}:")
+        for label, red, rt, blue, bt, win, how, vid in rows:
+            a, b = f"{red} ({rt})" if rt else red, f"{blue} ({bt})" if bt else blue
+            line = f"{red}. Also in the bracket: {blue}" if win == "field" else f"{a} beat {b}" if win == "red" else f"{b} beat {a}" if win == "blue" else f"{a} vs {b}"
+            out.append(f"- {label}: {line}" + (f", {how[0].lower() + how[1:]}" if how else "") + (f". Video: {ssf_yt(vid)}" if vid else ""))
+    return "\n".join(out)
+
+BTF_H, VGP_H, SSF_H = "GMA Beyond The Fight, all 13 episodes", "Vietnam Grappling Podcast, all 54 episodes", "Saigon Superfights, every event"
+short = [
+ (BTF_H, f"## {BTF_H} ({SITE}/beyond-the-fight/)\nThe Gods of Martial Arts podcast, hosted by Zac Crush, March to August 2025. Each page has the video, chapters and answers.\n"
+  + "\n".join(f"- [Ep. {e['n']}: {names(e)}]({btf_url(e)}) ({e['date']}, {mins(e['secs'])} min): {e['desc']}" for e in EPS)),
+ (VGP_H, f"## {VGP_H} ({SITE}/vietnam-grappling-podcast/)\nZac Crush's first show, launched in 2024 as The Saigon Saga Podcast. 54 episodes, about 32 hours, on jiu-jitsu, grappling and combat sports in Vietnam and Southeast Asia. Co-hosted on many episodes by his friend Adam.\n"
+  + "\n".join(f"- [Ep. {n}: {ALL[n][0]}]({vgp_url(PAGE[n]) if n in PAGE else vgp_yt(YT[n]['id'])}) ({mins(YT[n]['secs'])} min): {ALL[n][1]}" for n in range(1, 55))),
+ (SSF_H, f"## {SSF_H} ({SSF})\nGrassroots grappling events in Ho Chi Minh City, created by Zac Crush in 2024. Five numbered events and a Thursday-night series. Each page has the card or results, video and answers.\n"
+  + "\n".join(f"- [{e['name']}]({ssf_url(e)}) ({e['when']}, {e['venue']['name']}): {e['desc']}" for e in EVENTS)),
+]
+full = [
+ (BTF_H, f"## {BTF_H} ({SITE}/beyond-the-fight/)\nThe Gods of Martial Arts podcast, hosted by Zac Crush, March to August 2025. Answers below summarize what each guest said on the show.\n\n"
+  + "\n\n".join(f"### Ep. {e['n']}: {names(e)} ({btf_url(e)})\nStreamed {e['date']}, {mins(e['secs'])} minutes. Guest: {'; '.join(g['job'] for g in e['guests'])}. Video: {btf_yt(e)}\n{e['dek']}\n{qa(e)}" for e in EPS)),
+ (VGP_H, None),
+ (SSF_H, f"## {SSF_H} ({SSF})\nGrassroots grappling events in Ho Chi Minh City, created by Zac Crush in 2024.\n{qa(dict(qa=SSF_QA))}\n\n"
+  + "\n\n".join(f"### {e['name']} ({ssf_url(e)})\n{e['when']}, {e['venue']['name']}, {e['venue']['area']}. Video: {ssf_yt(e['video'])}\n{e['dek']}\n{bouts(e)}\n{e['note']}\n{qa(e)}" for e in EVENTS)),
+]
+t = (ROOT / "llms-full.txt").read_text()
+m = re.search(rf"^## {re.escape(VGP_H)}[^\n]*\n(.*?)\n\n### ", t, re.S | re.M)
+full[1] = (VGP_H, f"## {VGP_H} ({SITE}/vietnam-grappling-podcast/)\n{m[1]}\n\n"
+  + "\n\n".join(f"### Ep. {e['n']}: {ALL[e['n']][0]} ({vgp_url(e)})\n{e['dek']}\n{qa(e)}" for e in FULL)
+  + "\n\n### Other episodes\n" + "\n".join(f"- Ep. {n}: {ALL[n][0]}. {ALL[n][1]} {vgp_yt(YT[n]['id'])}" for n in range(1, 55) if n not in PAGE))
+for name, parts in (("llms.txt", short), ("llms-full.txt", full)):
+    p = ROOT / name; t = old = p.read_text()
+    for head, new in parts: t = section(t, head, new, "Match film")
+    if t != old: p.write_text(t)
+print("llms files in step")
