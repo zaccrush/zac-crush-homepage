@@ -366,10 +366,17 @@
     }
     /* hero headline: stacked on phones/tablets, beside the reel on wide screens */
     .intro { width: min(100%, 1280px); }
-    .intro .tag { margin: 0 0 14px; color: var(--cream-2); }
+    .now { display: inline-flex; align-items: center; gap: 0; margin: 0 0 18px; border: 1px solid var(--line); background: #0a0a0a; max-width: 100%; transition: border-color .2s; }
+    .now:hover { border-color: var(--gold); }
+    .stage > * { min-width: 0; max-width: 100%; }
+    @media (max-width: 640px) { .now { display: flex; } .now-v { white-space: normal; overflow: visible; line-height: 1.4; } }
+    .now-k { padding: 8px 10px; border-right: 1px solid var(--line); color: var(--gold); white-space: nowrap; }
+    .now-v { padding: 8px 10px; color: var(--cream); text-transform: none; letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .now-go { padding: 8px 10px 8px 0; color: var(--cream-3); transition: transform .2s, color .2s; }
+    .now:hover .now-go { color: var(--gold); transform: translateX(3px); }
     .intro h1 { margin: 0 0 16px; font-weight: 900; text-transform: uppercase; line-height: .95; letter-spacing: -.02em;
       font-size: clamp(30px, 4.6vw, 56px); text-wrap: balance; max-width: 18ch; }
-    @media (min-width: 1100px) { .intro h1 { font-size: clamp(34px, min(3.5vw, 6.2svh), 56px); max-width: 16ch; } .intro .tag { display: none; } }
+    @media (min-width: 1100px) { .intro h1 { font-size: clamp(34px, min(3.5vw, 6.2svh), 56px); max-width: 16ch; }  }
     .intro h1 em { font-style: normal; color: var(--gold); }
     .h1-name { display: block; margin-bottom: 12px; color: var(--gold); font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .3em; }
     .intro-lede { margin: 0 0 22px; color: var(--cream-2); font-size: clamp(15px, 1.4vw, 17px); line-height: 1.6; max-width: 52ch; }
@@ -475,6 +482,12 @@
     .record b small { font-size: .45em; color: var(--gold); letter-spacing: .02em; margin-left: 4px; }
     .record span { color: var(--cream-2); line-height: 1.6; display: block; }
 
+    .creds { list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
+    .creds li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .creds li > span { color: var(--gold); font-size: 11px; }
+    .creds p { margin: 0; color: var(--cream-2); font-size: clamp(15px, 1.4vw, 17px); line-height: 1.5; }
+    .creds strong { color: var(--cream); font-weight: 800; }
+    @media (max-width: 760px) { .creds { grid-template-columns: 1fr; } }
     .work-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 28px; margin-bottom: 28px; }
     .work-head h2, .work-head .lede { margin-bottom: 0; }
     .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -631,12 +644,12 @@
   <main>
     <section class="stage" aria-labelledby="h-hero">
       <div class="intro">
-        <p class="tag mono"><span class="dot pulse" aria-hidden="true"></span>&nbsp; On air across Southeast Asia</p>
+        <a class="now mono" href="/the-jungle-grind/"><span class="now-k"><span class="dot pulse" aria-hidden="true"></span>&nbsp; Now</span><span class="now-v">Building The Jungle Grind in Ratanakiri, Cambodia</span><span class="now-go" aria-hidden="true">→</span></a>
         <h1 id="h-hero"><span class="h1-name mono">Zac Crush</span> Combat sports broadcaster &amp; host in <em>Southeast Asia.</em></h1>
-        <p class="intro-lede">GMA's first English commentator, KF Arena co-founder and founder of The Jungle Grind. A grappler with 250+ matches who tells fighters' stories from the inside, from Vietnam to <a href="/cambodia/" style="color:var(--cream);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px">Cambodia</a> and beyond.</p>
+        <p class="intro-lede">I call fights, coach grapplers and tell Southeast Asia's fight stories in English, from Vietnam to <a href="/cambodia/" style="color:var(--cream);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px">Cambodia</a> and beyond. I had 250+ matches on the mat before I ever picked up a mic.</p>
         <div class="btns mono">
           <a class="btn primary" href="/book/">Book Zac</a>
-          <a class="btn" href="/work/">See the work</a>
+          <a class="btn" href="/story/">Read my story</a>
         </div>
         <ul class="proof mono" aria-label="Highlights">
           <li>250+ matches</li><li>17+ golds</li><li>ADCC Thailand</li><li>UFC Fight Pass</li>
@@ -694,6 +707,15 @@
           <li><b>1<small>st</small></b><span>English commentator for Gods of Martial Arts (GMA)</span></li>
           <li><b>150<small>M VND</small></b><span>Raised for Vietnamese grapplers by Saigon Superfights in 2024</span></li>
         </ul>
+        <ol class="creds">
+          <li><span class="mono">01</span><p><strong>First English commentator</strong> for Gods of Martial Arts (GMA), and host of GMA Beyond The Fight</p></li>
+          <li><span class="mono">02</span><p><strong>Co-founder of KF Arena</strong>, the premium Kun Khmer promotion in Phnom Penh</p></li>
+          <li><span class="mono">03</span><p><strong>Founder &amp; head coach of The Jungle Grind</strong>, free MMA training for Cambodians in Ratanakiri</p></li>
+          <li><span class="mono">04</span><p><strong>250+ matches, 17+ golds since 2023</strong>, including ADCC Thailand and UFC Fight Pass</p></li>
+          <li><span class="mono">05</span><p><strong>NCAA Division I wrestler</strong> and U.S. Army Intelligence Officer</p></li>
+          <li><span class="mono">06</span><p><strong>Founder of the Vietnam Grappling Podcast</strong>; creator of Saigon &amp; Phnom Penh Superfights</p></li>
+        </ol>
+        <div class="btns mono" style="margin-top:26px"><a class="btn" href="/story/">Read my story</a><a class="btn" href="/about/">Full bio</a></div>
       </div>
     </section>
 
@@ -892,6 +914,7 @@
     <nav aria-label="Site pages">
       <ul>
         <li><a href="/work/">Work</a></li>
+        <li><a href="/story/">My story</a></li>
         <li><a href="/cambodia/">Zac Crush in Cambodia</a></li>
         <li><a href="/about/">About</a></li>
         <li><a href="/about/#media-kit">Media kit</a></li>
