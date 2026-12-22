@@ -20,7 +20,7 @@ Z = {"@id": "https://zaccrush.com/#zac"}
 W = "https://zaccrush.com/work/"
 gma = {"@type": "SportsOrganization", "@id": W + "#gma", "name": "Gods of Martial Arts", "alternateName": "GMA",
        "url": "https://gmafight.com/", "sport": "Mixed martial arts",
-       "founder": {"@type": "Person", "name": "Johnny Tri Nguyen"},
+       "founder": {"@type": "Person", "@id": "https://zaccrush.com/johnny-tri-nguyen/#johnny", "name": "Johnny Tri Nguyen"},
        "location": {"@type": "Place", "name": "Ho Chi Minh City, Vietnam"}}
 works = [
     {"@type": "PodcastSeries", "@id": W + "#vietnam-grappling-podcast", "name": "Vietnam Grappling Podcast",

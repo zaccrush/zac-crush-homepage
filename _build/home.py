@@ -18,7 +18,7 @@ def player(v, sizes, label):
 def paras(v, pad): return "\n".join(f"{pad}<p>{e_(w)}</p>" for w in v["words"])
 length = lambda v: f"{round(v['secs'] / 60)} min"
 lesson = f'''
-      <div class="lesson t-lemon">
+      <div class="lesson t-mist">
         <div class="pic">{player(L, "(max-width: 800px) 100vw, (max-width: 1100px) 50vw, 31vw", "Play the lesson with " + L["guest"])}</div>
         <div>
           <h3>{e_(L['head'])}</h3>
@@ -27,7 +27,7 @@ lesson = f'''
         </div>
       </div>''' if L else ""
 watch = f'''<a class="btn primary" href="https://www.youtube.com/watch?v={N['id']}" target="_blank" rel="noopener">Watch on YouTube</a>''' if N.get("id") else '''<button class="btn primary" type="button" data-plays="latest">Play the interview</button>'''
-latest = f'''    <section class="half t-violet latest{' duo' if L else ''}" id="latest" aria-labelledby="h-latest">
+latest = f'''    <section class="half t-deep latest{' duo' if L else ''}" id="latest" aria-labelledby="h-latest">
       <div class="pic">{player(N, "(max-width: 800px) 100vw, 50vw", "Play the interview with " + N["guest"])}</div>
       <div>
         <h2 id="h-latest">Latest interview</h2>

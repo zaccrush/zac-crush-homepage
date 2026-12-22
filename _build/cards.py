@@ -18,8 +18,8 @@ img{position:absolute;object-fit:cover}.side{right:0;top:0;width:var(--w,500px);
 .t{position:absolute;left:56px;top:52px;bottom:48px;width:calc(1200px - var(--w,500px) - 100px);display:flex;flex-direction:column;justify-content:space-between}
 h1{font-weight:900;font-stretch:92%;letter-spacing:-.03em;word-spacing:.04em;line-height:.9;text-wrap:balance}p{margin-top:22px;font-size:29px;line-height:1.25;font-weight:600;text-wrap:balance}.u{display:flex;align-items:center;gap:14px;font-weight:800;font-size:26px}.u img{position:static;width:54px;height:54px}.wall{position:absolute;right:0;top:0;width:690px;height:630px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:#fff;border-left:6px solid #fff}.wall img{position:static;width:100%;height:100%;object-position:50% 18%}
 .no{position:absolute;left:0;bottom:0}"""
-I = "#07294d"
-COL = {"viet": ("#cf0f1e", "#ffed00"), "lemon": ("#ffe84f", I), "sky": ("#7ccbff", I), "red": ("#e6142e", "#fff"), "vn": ("#cf0f1e", "#fff"), "violet": ("#5e35c8", "#fff"), "blue": ("#1560de", "#fff"), "sea": ("#00808f", "#fff"), "deep": (I, "#fff")}
+I = "#0a1f3a"
+COL = {"viet": ("#d2142c", "#fff000"), "red": ("#d2142c", "#fff"), "blue": ("#1249c6", "#fff"), "deep": (I, "#fff"), "mist": ("#f1f4f8", I)}
 GUEST = {3: "lepont", 4: "lytle", 5: "belfer", 6: "resnekov", 7: "sovmen", 8: "eaton", 9: "khunsa", 10: "hayden", 11: "oliveira", 12: "wass", 13: "kayoom"}
 VGP_SUB = {17:"What people want from a coach",18:"How grappling grew in Hanoi",19:"From rugby to the mats",20:"Teaching kids’ jiu-jitsu in Saigon",21:"A black belt with opinions",22:"From New York to Saigon’s mats",24:"Muay Thai, jiu-jitsu and stray dogs",25:"Tech work, Bali and heel hooks",27:"Building a community with a backpack",28:"More women on the mats",40:"A first night at GMA, and a wrestling Halloween",43:"The podcast, the events and the academy",46:"How Saigon’s gyms learned to share",47:"Grappling in Kuching, Malaysia",50:"Saigon grappling in 2024 and 2025"}
 BTF_SUB = {1: "The first episode", 2: "How grappling grew up in Vietnam", 3: "From bank accountant to the cage", 4: "An MMA debut at 42", 5: "120 gyms, 35 countries", 6: "What it takes to build fighters in Vietnam", 7: "Taking Kun Khmer global", 8: "From Apple to Muay Thai", 9: "Taking Lethwei to the world", 10: "From the UFC to building fighters", 11: "The Monkey King’s road to Vietnam", 12: "How to put on a show people remember", 13: "Win with your gas tank"}
@@ -32,41 +32,42 @@ def card(colour, title, sub, photo, size=None, style=""):
     b, f = COL[colour]; size = size or fit(title)
     return (f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body style="--b:{b};--f:{f};{style}"><img class="side" src="{src(photo)}"><div class="t"><div><h1 style="font-size:{size}px">{title}</h1><p>{sub}</p></div><div class="u">{URL}</div></div>')
 def scene(photo, title, sub, size, ink="#fff", extra="", style=""):
-    return f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body style="--b:#07294d;--f:{ink};--w:200px;{style}"><img class="full" src="{src(photo)}">{extra}<div class="t"><div><h1 style="font-size:{size}px">{title}</h1><p>{sub}</p></div><div class="u">{URL}</div></div>'
+    return f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body style="--b:#0a1f3a;--f:{ink};--w:200px;{style}"><img class="full" src="{src(photo)}">{extra}<div class="t"><div><h1 style="font-size:{size}px">{title}</h1><p>{sub}</p></div><div class="u">{URL}</div></div>'
 def fit(t):
     long = max(len(w) for w in html.unescape(t).replace("<br>", " ").split()); n = len(html.unescape(t))
     return min(112 if n < 14 else 96 if n < 24 else 78 if n < 34 else 66, int(1120 / long))
 def wall(title, sub, size, faces, colour="red"):
     b, f = COL[colour]; pics = "".join(f'<img src="{src(n)}" style="object-position:{pos}">' for n, pos in faces)
     return f'<!doctype html><meta charset=utf-8><style>{CSS}</style><body style="--b:{b};--f:{f};--w:660px"><div class="wall">{pics}</div><div class="t"><div><h1 style="font-size:{size}px">{title}</h1><p>{sub}</p></div><div class="u">{URL}</div></div>'
-SHADE = '<i style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,28,62,.62),rgba(3,28,62,.18) 62%,transparent)"></i>'
+SHADE = '<i style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,31,58,.62),rgba(10,31,58,.18) 62%,transparent)"></i>'
 
 def jobs(which):
     e = html.escape
     if which in ("pages", "all"):
         yield "zac-crush", wall("Zac Crush", "Combat sports broadcaster and host in Southeast Asia", 128, [("g-lytle", "50% 0"), ("laugh", "56% 40%"), ("g-khunsa", "50% 0"), ("g-resnekov", "50% 0"), ("g-eaton", "50% 0"), ("g-lepont", "50% 0")])
         yield "zac-crush-travels", scene("bay", "Zac Crush’s<br>travels", "Motorbikes, drones and fights<br>in Southeast Asia", 124, extra=SHADE)
-        yield "zac-crush-work", card("lemon", "Everything Zac Crush has built", "Shows, events, broadcasts and a free gym", "ropes", 88, "--p:36% 50%")
-        yield "zac-crush-about", card("lemon", "About<br>Zac Crush", "Broadcaster, promoter, grappler and coach", "dalat", 108)
-        yield "zac-crush-story", card("red", "From the mat to the mic", "Zac Crush tells his own story", "helmet", 104)
+        yield "zac-crush-work", card("mist", "Everything Zac Crush has built", "Shows, events, broadcasts and a free gym", "ropes", 88, "--p:36% 50%")
+        yield "zac-crush-about", card("mist", "About<br>Zac Crush", "Broadcaster, promoter, grappler and coach", "dalat", 108)
+        yield "zac-crush-story", card("blue", "From the mat to the mic", "Zac Crush tells his own story", "helmet", 104)
         yield "zac-crush-book", card("red", "Book<br>Zac Crush", "Commentary, hosting, matchmaking, seminars and partnerships", "host", 112, "--p:78% 50%")
         yield "zac-crush-faq", card("blue", "Questions, answered", "81 answers on Zac Crush, KF Arena, The Jungle Grind and training in Cambodia", "palms", 92)
-        yield "zac-crush-cambodia", card("red", "Zac Crush in Cambodia", "Kun Khmer, KF Arena and a free gym in Ratanakiri", "swim", 100)
+        yield "zac-crush-cambodia", card("blue", "Zac Crush in Cambodia", "Kun Khmer, KF Arena and a free gym in Ratanakiri", "swim", 100)
         yield "bam-media", card("blue", "BAM ×<br>The Jungle Grind", "Our media partner in Phnom Penh", "bam-zip", 104)
+        yield "johnny-tri-nguyen", card("blue", "Johnny Tri Nguyen", "Two interviews with the man behind Gods of Martial Arts, by Zac Crush", "jtn", 104, "--p:50% 34%")
         yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)
     if which in ("beyond", "all"):
         yield "beyond-the-fight", card("blue", "GMA Beyond The Fight", "13 episodes, hosted by Zac Crush", "laugh", 108)
         for x in EPS: yield f"beyond-the-fight-{x['n']:02d}", card("blue", e(names(x)), f"{BTF_SUB[x['n']]}<br>GMA Beyond The Fight, Ep. {x['n']}", "g-" + GUEST[x["n"]] if x["n"] in GUEST else {1: "e-01", 2: "host"}[x["n"]], None, "--p:50% 0" if x["n"] in GUEST else "--p:54% 50%" if x["n"] == 1 else "--p:78% 50%")
     if which in ("podcast", "all"):
-        yield "vietnam-grappling-podcast", card("vn", "Vietnam Grappling Podcast", "54 episodes, hosted by Zac Crush", "mic", 96, "--p:30% 50%")
-        for k, x in enumerate(FULL): yield f"vietnam-grappling-podcast-{x['n']:02d}", card("vn", e(x["short"]), f"{VGP_SUB[x['n']]}<br>Vietnam Grappling Podcast, Ep. {x['n']}", ("mic", "ringside")[k % 2], None, "--p:30% 50%" if k % 2 == 0 else "--p:50% 50%")
+        yield "vietnam-grappling-podcast", card("red", "Vietnam Grappling Podcast", "54 episodes, hosted by Zac Crush", "mic", 96, "--p:30% 50%")
+        for k, x in enumerate(FULL): yield f"vietnam-grappling-podcast-{x['n']:02d}", card("red", e(x["short"]), f"{VGP_SUB[x['n']]}<br>Vietnam Grappling Podcast, Ep. {x['n']}", ("mic", "ringside")[k % 2], None, "--p:30% 50%" if k % 2 == 0 else "--p:50% 50%")
     if which in ("superfights", "all"):
         yield "saigon-superfights", card("viet", "Saigon<br>Superfights", f"{len(NUMBERED)} grappling events, created by Zac Crush", "mcring", 100, "--p:60% 50%")
         pics = {"i": ("saigon", "50% 20%"), "ii": ("mic", "30% 50%"), "iii": ("ringside", "50% 50%"), "iv": ("mcring", "60% 50%"), "v": ("ropes", "36% 50%"), "thursday-night": ("corner", "100% 50%"), "vietnam-grappling-invitational": ("hoian", "40% 50%")}
         for x in EVENTS:
             own = x.get("path"); pic, pos = pics[x["key"]]
             head = "Vietnam Grappling Invitational" if own else "Thursday Night Superfights" if x.get("side") else f"Saigon<br>Superfights<br>{x['num']}"
-            yield og(x).split("/")[-1][:-4], card("lemon" if own else "viet", head, f"{SSF_SUB[x['key']]}<br>{e(x['when']) if own or not x.get('side') else 'Early 2025'}", pic, 88 if own else 98, f"--p:{pos}")
+            yield og(x).split("/")[-1][:-4], card("mist" if own else "viet", head, f"{SSF_SUB[x['key']]}<br>{e(x['when']) if own or not x.get('side') else 'Early 2025'}", pic, 88 if own else 98, f"--p:{pos}")
 
 async def main(which):
     page = ""

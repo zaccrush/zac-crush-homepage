@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "c503d12fd763",
+  "content": "ef013f612cee",
   "updated": "2026-12-22"
  },
  "beyond-the-fight/adam-kayoom/index.html": {
@@ -60,11 +60,11 @@
   "updated": "2026-12-22"
  },
  "book/index.html": {
-  "content": "8b5f61d67fab",
+  "content": "8822406e9eb0",
   "updated": "2026-12-22"
  },
  "cambodia/index.html": {
-  "content": "8418acf0b081",
+  "content": "8c8a4b5c09b0",
   "updated": "2026-12-22"
  },
  "faq/index.html": {
@@ -72,7 +72,11 @@
   "updated": "2026-12-22"
  },
  "index.html": {
-  "content": "b65150e0e241",
+  "content": "c28d7550ca95",
+  "updated": "2026-12-22"
+ },
+ "johnny-tri-nguyen/index.html": {
+  "content": "f40df66c7da8",
   "updated": "2026-12-22"
  },
  "saigon-superfights/i/index.html": {
@@ -104,11 +108,11 @@
   "updated": "2026-12-22"
  },
  "story/index.html": {
-  "content": "6f27c3eafeb8",
+  "content": "089e775ac28e",
   "updated": "2026-12-22"
  },
  "the-jungle-grind/bam/index.html": {
-  "content": "5312ca656c96",
+  "content": "ee41872720d6",
   "updated": "2026-12-22"
  },
  "the-jungle-grind/index.html": {
@@ -116,11 +120,11 @@
   "updated": "2026-12-22"
  },
  "travels/index.html": {
-  "content": "ef21d3c9fbbd",
+  "content": "5762b2d22b46",
   "updated": "2026-12-22"
  },
  "vietnam-grappling-invitational/index.html": {
-  "content": "9d6cda51e2fb",
+  "content": "faa204a899ab",
   "updated": "2026-12-22"
  },
  "vietnam-grappling-podcast/alex-jung/index.html": {
@@ -156,7 +160,7 @@
   "updated": "2026-12-22"
  },
  "vietnam-grappling-podcast/gma-and-pro-wrestling/index.html": {
-  "content": "8b022e61e66d",
+  "content": "1f8ccbb9d921",
   "updated": "2026-12-22"
  },
  "vietnam-grappling-podcast/index.html": {
@@ -188,7 +192,7 @@
   "updated": "2026-12-22"
  },
  "work/index.html": {
-  "content": "e7bb637af12d",
+  "content": "cd07131cdf1b",
   "updated": "2026-12-22"
  }
 }

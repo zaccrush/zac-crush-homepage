@@ -11,11 +11,11 @@ The outlines live in data/brand.json. Signature: Rock Salt; tape: Permanent Mark
 """
 import json, pathlib, re
 D = json.loads((pathlib.Path(__file__).resolve().parent / "data/brand.json").read_text())
-INK = "#07294d"
-I, B, S, W, P = '#07294d','#1560de','#7ccbff','#ffffff','#e6142e'; SK, SK2, SK3, LN = '#f0b88d','#dba077','#c9835a','#8b5638'
-def face(mic=True,small=False):
+INK = "#0a1f3a"
+I, B, S, W, P = '#0a1f3a','#1249c6','#8fb4ee','#ffffff','#d2142c'; SK, SK2, SK3, LN = '#f0b88d','#dba077','#c9835a','#8b5638'
+def face(mic=True,small=False,strap=None):
     o=[]
-    o.append(f'<path d="M58 170C60 204 88 226.500 120 226.500C152 226.500 180 204 182 170" fill="none" stroke="{I}" stroke-width="8"/>')               # chin strap
+    o.append(f'<path d="M58 170C60 204 88 226.500 120 226.500C152 226.500 180 204 182 170" fill="none" stroke="{strap or I}" stroke-width="8"/>')               # chin strap
     o.append(f'<path d="M54 104H186V172H54Z" fill="{LN}"/>')                                                                                    # lining
     o.append(f'<path d="M68 106H172V152C172 191 149 218 120 218C91 218 68 191 68 152Z" fill="{SK}"/>')                                           # face
     o.append(f'<path d="M68 152C68 191 91 218 120 218C149 218 172 191 172 152C169 168 162 176 152 172C141 167 131 170 120 170C109 170 99 167 88 172C78 176 71 168 68 152Z" fill="{SK2}"/>')   # stubble
@@ -27,7 +27,7 @@ def face(mic=True,small=False):
     o.append(f'<path d="M80 130H95L83 152C79 148 77 141 77 134Z M134 130H149L137 152C133 148 131 141 131 134Z" fill="{S}" opacity=".62"/>')
     if not small: o.append(f'<path d="M121 156C117 165 115 170 119 172.500C121 173.500 124 173.500 126 172.500" fill="none" stroke="{SK3}" stroke-width="4.500" stroke-linecap="round"/>')
     o.append(f'<path d="M90 181C107 188 135 188 153 178C152 199 139 209 122 209C104 209 93 199 90 181Z" fill="{I}"/><path d="M95 184.500C110 189.500 132 189 148 182.500L146 190.500C131 196 111 196 97 191.500Z" fill="{W}"/>')
-    if not small: o.append('<path d="M107 204C113 199 130 199 136 203.500C131 207.500 127 209 122 209C116 209 111 207.500 107 204Z" fill="#ff7d9c"/>')
+    if not small: o.append('<path d="M107 204C113 199 130 199 136 203.500C131 207.500 127 209 122 209C116 209 111 207.500 107 204Z" fill="#e88592"/>')
     if mic: o.append(f'<g transform="translate(186 196) rotate(-32)"><path d="M-9 20H9L6 74H-6Z" fill="{I}"/><rect x="-13" y="14" width="26" height="12" rx="3" fill="{P}"/><circle r="21" fill="{I}"/><path d="M-19 -7H19M-19 7H19M-7 -19V19M7 -19V19" stroke="{S}" stroke-width="2.600" opacity=".7"/></g>')
     return ''.join(o)
 
@@ -40,10 +40,10 @@ def tape():
     d, x = D["tape"]; e = lambda a, y0, y1, s: " ".join(f"L{a + s * (4 if i % 2 else -4):.0f} {y0 + (y1 - y0) * i / 12:.1f}" for i in range(13))
     ribs = "".join(f"M30 {y}H{x + 46:.0f}" for y in range(70, 190, 8))
     return doc(round(x + 76), 186, f'<g transform="rotate(-4 330 130)"><path d="M30 62 {e(x + 48, 62, 190, 1)} {e(30, 190, 62, -1)}Z" fill="#fff"/><path d="{ribs}" stroke="#dbe3ea" stroke-width="1.6"/><path d="{d}" fill="{I}"/></g>', x=0, y=34)
-def icon(bg=S, small=False): return doc(240, 240, f'<rect width="240" height="240" fill="{bg}"/><g transform="translate(120 124) scale(.96) translate(-120 -122)">{face(False, small)}</g>')
+def icon(bg="#f1f4f8", small=False): return doc(240, 240, f'<rect width="240" height="240" fill="{bg}"/><g transform="translate(120 124) scale(.96) translate(-120 -122)">{face(False, small)}</g>')
 def lockup(ink=B):
     w, h, d = D["signature"]; k = 1.55
-    return doc(round(238 + w * k), 240, f'{face(False)}<g transform="translate(236 {120 - h * k / 2:.0f}) scale({k})"><path d="{d}" fill="{ink}" stroke="{ink}" stroke-width="2.4" stroke-linejoin="round"/></g>')
+    return doc(round(238 + w * k), 240, f'{face(False, strap=W if ink == W else None)}<g transform="translate(236 {120 - h * k / 2:.0f}) scale({k})"><path d="{d}" fill="{ink}" stroke="{ink}" stroke-width="2.4" stroke-linejoin="round"/></g>')
 
 if __name__ == "__main__":
     import io, cairosvg

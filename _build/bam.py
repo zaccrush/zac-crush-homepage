@@ -50,7 +50,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bam
       </ul>
     </section>
 
-    <section class="half t-violet" id="kf-arena" aria-labelledby="h-kf">
+    <section class="half t-deep" id="kf-arena" aria-labelledby="h-kf">
       <div class="pic">{pic("rooftop", "(max-width: 800px) 100vw, 47vw")}</div>
       <div>
         <h2 id="h-kf">It started with a fight night.</h2>

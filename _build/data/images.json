@@ -754,5 +754,38 @@
   ],
   "alt": "Zac Crush on the microphone in the ring at Phnom Penh Superfights, a full gym behind him",
   "pos": "68% 40%"
+ },
+ "jtn": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Johnny Tri Nguyen smiling as Zac Crush talks into the mic, beside the GMA ring in Ho Chi Minh City",
+  "pos": "50% 38%"
+ },
+ "jtn-final": {
+  "w": 1080,
+  "h": 826,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush and Johnny Tri Nguyen laughing under blue stage lights at the GMA finals"
+ },
+ "gma-stage": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   720,
+   1080,
+   1600,
+   1920
+  ],
+  "alt": "Zac Crush in a black suit on the mic in the ring at GMA 09, interviewing Rin Saroth beside the Cambodian flag",
+  "pos": "66% 50%"
  }
 }

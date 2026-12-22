@@ -125,7 +125,7 @@ for k, e in enumerate(EVENTS):
     trail = "" if e.get("path") else f'<a href="{HUB}">Saigon Superfights</a><span aria-hidden="true">/</span>'
     here = e["name"] if e.get("path") else "Thursday Night" if side else num
     dated_event = len(e["date"]) == 10
-    m = [f'''    <section class="page-hero ep-hero {"t-lemon" if e.get("path") else "t-viet"}" aria-labelledby="h-ev">
+    m = [f'''    <section class="page-hero ep-hero {"t-mist" if e.get("path") else "t-viet"}" aria-labelledby="h-ev">
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span>{trail}<span aria-current="page">{here}</span></nav>
