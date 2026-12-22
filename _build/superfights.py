@@ -113,7 +113,7 @@ CSS = '''
     .night p { margin: 0; color: var(--cream-2); font-size: 16.5px; line-height: 1.55; max-width: 54ch; }
     .night .pic { aspect-ratio: 16 / 9; overflow: hidden; background: #0b0b0b; border: 1px solid var(--line); }
     .night .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .champs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); border-top: 1px solid var(--line); }
+    .champs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); border-top: 1px solid var(--line); }
     .champs li { padding: 20px 0; border-bottom: 1px solid var(--line); }
     .champs b { display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; font-weight: 900; }
     .champs span { display: block; margin-top: 6px; color: var(--cream-2); font-size: 15px; line-height: 1.5; }
@@ -126,6 +126,7 @@ CSS = '''
       .bout .end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; justify-content: flex-start; text-align: left; }
       .night { grid-template-columns: 96px minmax(0, 1fr); align-items: start; }
       .night .pic { grid-column: 2; max-width: 440px; }
+      .champs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
       .night { grid-template-columns: 1fr; gap: 14px; padding: 30px 0; }
@@ -260,7 +261,7 @@ QA = [
  ("How many events have there been?", "Five numbered events, from May 4, 2024 to November 9, 2025. There was also a weekly spin-off, Thursday Night Superfights, in early 2025."),
  ("Where does it take place?", "The first two were at Dragon MMA in Phú Nhuận. The next three were in the ring at RAM Muay Thai in Thảo Điền."),
  ("What are the rules?", "They’ve changed over time. The second event used ADCC rules. The third moved to submission only in a boxing ring, with judges if nobody tapped. The fifth added boxing and kickboxing."),
- ("Who are the tournament champions?", "Trần Triệu Vĩ won at 66 kg at the first event. At the second, Quách Vĩ Minh won at 66 kg and Lê Hoàng Thông at 77 kg."),
+ ("Who are the tournament champions?", "Trần Triệu Vĩ won at 66 kg at the first event. At the second, Quách Vĩ Minh won at 66 kg, Lê Hoàng Thông at 77 kg and Nguyễn Nguyên Long at 88 kg."),
  ("How much did it give back?", "In 2024 it put 150 million VND of support into Vietnamese grapplers, with sponsors including Shade Protocol and RAM Muay Thai."),
  ("Has Zac Crush competed in it?", "Yes. He faced Cory Ou in the gi at the first event, and Michael Cox and Baochimp at Thursday Night Superfights. All three are on video here."),
 ]
@@ -275,7 +276,7 @@ def night(e):
 NIGHT_PIC = {"iii": "ECje4ouAGU8"}
 HUB_FILMS = ["U9AjTGtJJS8", "la3lHRmBw2k", "WUjgGc3LJL4", "iDCKg2yT3FY", "eUUcM7Vgf2U", "oeg1JEVvbsg", "fgjeU__rFCA", "pXC1csavOVg", "ae7L9CmQdB4"]
 tn = EVENTS[-1]
-CHAMPS = [("Trần Triệu Vĩ", "66 kg, Saigon Superfights I"), ("Quách Vĩ Minh", "66 kg, Saigon Superfights II"), ("Lê Hoàng Thông", "77 kg, Saigon Superfights II")]
+CHAMPS = [("Trần Triệu Vĩ", "66 kg, Saigon Superfights I"), ("Quách Vĩ Minh", "66 kg, Saigon Superfights II"), ("Lê Hoàng Thông", "77 kg, Saigon Superfights II"), ("Nguyễn Nguyên Long", "88 kg, Saigon Superfights II")]
 hub_og = f"{SITE}/assets/og/saigon-superfights.jpg"
 hub = f'''    <section class="page-hero" aria-labelledby="h-hub">
       <div class="wrap">
@@ -316,7 +317,6 @@ hub = f'''    <section class="page-hero" aria-labelledby="h-hub">
         <ul class="champs">
 {chr(10).join(f"          <li><b>{e_(n)}</b><span>{e_(t)}</span></li>" for n, t in CHAMPS)}
         </ul>
-        <p class="note">The 88 kg final at Saigon Superfights II was between two D3 Submission Grappling teammates. We’re confirming the winner’s name.</p>
       </div>
     </section>
 

@@ -295,7 +295,7 @@
           "name": "Who won Saigon Superfights II?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Quách Vĩ Minh won at 66 kg and Lê Hoàng Thông won at 77 kg, both for Sói Jiu-Jitsu. Kai Bro was the 66 kg runner-up. The 88 kg final was between two D3 teammates, Nguyễn Nguyên Long and Phạm Thế Vinh, and ended by submission."
+            "text": "Quách Vĩ Minh won at 66 kg and Lê Hoàng Thông won at 77 kg, both for Sói Jiu-Jitsu. Nguyễn Nguyên Long of D3 won at 88 kg by submission. In the main event, Phạm Lê Hoàng Linh beat Jovidon."
           }
         },
         {
@@ -812,7 +812,7 @@
     .night p { margin: 0; color: var(--cream-2); font-size: 16.5px; line-height: 1.55; max-width: 54ch; }
     .night .pic { aspect-ratio: 16 / 9; overflow: hidden; background: #0b0b0b; border: 1px solid var(--line); }
     .night .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .champs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); border-top: 1px solid var(--line); }
+    .champs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); border-top: 1px solid var(--line); }
     .champs li { padding: 20px 0; border-bottom: 1px solid var(--line); }
     .champs b { display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; font-weight: 900; }
     .champs span { display: block; margin-top: 6px; color: var(--cream-2); font-size: 15px; line-height: 1.5; }
@@ -825,6 +825,7 @@
       .bout .end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; justify-content: flex-start; text-align: left; }
       .night { grid-template-columns: 96px minmax(0, 1fr); align-items: start; }
       .night .pic { grid-column: 2; max-width: 440px; }
+      .champs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
       .night { grid-template-columns: 1fr; gap: 14px; padding: 30px 0; }
@@ -917,11 +918,11 @@
             <li class="bout"><span class="lb mono">66 kg final</span><span class="f win"><b>Quách Vĩ Minh</b><small>Sói Jiu-Jitsu</small></span><span class="vs mono won">beat</span><span class="f"><b>Kai Bro</b><small>Thao Dien BJJ</small></span><span class="end"><span class="how">3–2 on points</span></span></li>
             <li class="bout"><span class="lb mono">66 kg semifinal</span><span class="f win"><b>Kai Bro</b><small>Thao Dien BJJ</small></span><span class="vs mono won">beat</span><span class="f"><b>Trần Triệu Vĩ</b><small>Over/Under Submission Grappling</small></span><span class="end"></span></li>
             <li class="bout"><span class="lb mono">77 kg final</span><span class="f win"><b>Lê Hoàng Thông</b><small>Sói Jiu-Jitsu</small></span><span class="vs mono won">beat</span><span class="f"><b>Trần Khánh Huân</b><small>Sói Jiu-Jitsu</small></span><span class="end"><span class="how">3–1 on points</span></span></li>
-            <li class="bout"><span class="lb mono">88 kg final</span><span class="f"><b>Nguyễn Nguyên Long</b><small>D3 Submission Grappling</small></span><span class="vs mono">vs</span><span class="f"><b>Phạm Thế Vinh</b><small>D3 Submission Grappling</small></span><span class="end"><span class="how">Ended by submission</span></span></li>
+            <li class="bout"><span class="lb mono">88 kg final</span><span class="f win"><b>Nguyễn Nguyên Long</b><small>D3 Submission Grappling</small></span><span class="vs mono won">beat</span><span class="f"><b>Phạm Thế Vinh</b><small>D3 Submission Grappling</small></span><span class="end"><span class="how">By submission</span></span></li>
         </ol>
         <h3 class="sub">Superfights</h3>
         <ol class="bouts">
-            <li class="bout"><span class="lb mono">7 · Main event</span><span class="f"><b>Jovidon</b></span><span class="vs mono">vs</span><span class="f"><b>Phạm Lê Hoàng Linh</b><small>Vietnam Top Team</small></span><span class="end"></span></li>
+            <li class="bout"><span class="lb mono">7 · Main event</span><span class="f win"><b>Phạm Lê Hoàng Linh</b><small>Vietnam Top Team</small></span><span class="vs mono won">beat</span><span class="f"><b>Jovidon</b></span><span class="end"></span></li>
             <li class="bout"><span class="lb mono">6</span><span class="f win"><b><a href="/vietnam-grappling-podcast/alex-jung/">Alex Jung</a></b><small>Team Shark Saigon</small></span><span class="vs mono won">beat</span><span class="f"><b><a href="/beyond-the-fight/vu-dinh-tien-tran-khanh-huan/">Vũ Đình Tiến</a></b><small>Sói Jiu-Jitsu</small></span><span class="end"><span class="how">2–0 in overtime</span></span></li>
             <li class="bout"><span class="lb mono">5</span><span class="f win"><b>Armando De Crescenzo</b><small>Arkain Grappling</small></span><span class="vs mono won">beat</span><span class="f"><b>Đào Nguyễn Đức Tuấn</b><small>D3 Submission Grappling</small></span><span class="end"><span class="how">On two days’ notice</span></span></li>
             <li class="bout"><span class="lb mono">4</span><span class="f win"><b>Bach Duong</b><small>Team Shark Saigon</small></span><span class="vs mono won">beat</span><span class="f"><b>Lâm Thị Đoan Trang</b><small>Arkain Grappling</small></span><span class="end"><span class="how">On points, in overtime</span></span></li>
@@ -929,7 +930,7 @@
             <li class="bout"><span class="lb mono">2</span><span class="f"><b>Alexandros</b><small>RAM Muay Thai</small></span><span class="vs mono">vs</span><span class="f"><b>Phạm Tuấn Anh</b><small>Over Limit</small></span><span class="end"></span></li>
             <li class="bout"><span class="lb mono">1</span><span class="f"><b><a href="/vietnam-grappling-podcast/theo/">Theo</a></b><small>Over/Under Submission Grappling</small></span><span class="vs mono">vs</span><span class="f"><b>Chang Khánh Trung</b><small>Sói Jiu-Jitsu</small></span><span class="end"><a class="ts" href="https://www.youtube.com/watch?v=fgjeU__rFCA" data-play="fgjeU__rFCA" data-title="Theo vs Chang Khánh Trung" target="_blank" rel="noopener" aria-label="Watch Theo vs Chang Khánh Trung">▶ Watch</a></span></li>
         </ol>
-        <p class="note">Results come from the announcements on the event recording and from Zac’s records. Where no winner is shown, we’re still confirming it.</p>
+        <p class="note">Results come from Zac and from the announcements on the event recording. Superfights 1 and 2 are still to be confirmed.</p>
       </div>
     </section>
 
@@ -980,7 +981,7 @@
       <div class="wrap">
         <h2 id="h-qa">Quick answers</h2>
         <div class="answers">
-          <div><h3>Who won Saigon Superfights II?</h3><p>Quách Vĩ Minh won at 66 kg and Lê Hoàng Thông won at 77 kg, both for Sói Jiu-Jitsu. Kai Bro was the 66 kg runner-up. The 88 kg final was between two D3 teammates, Nguyễn Nguyên Long and Phạm Thế Vinh, and ended by submission.</p></div>
+          <div><h3>Who won Saigon Superfights II?</h3><p>Quách Vĩ Minh won at 66 kg and Lê Hoàng Thông won at 77 kg, both for Sói Jiu-Jitsu. Nguyễn Nguyên Long of D3 won at 88 kg by submission. In the main event, Phạm Lê Hoàng Linh beat Jovidon.</p></div>
           <div><h3>When and where was it?</h3><p>On Saturday, September 21, 2024, from 10:00 to 13:00, at Dragon MMA in Phú Nhuận, Ho Chi Minh City.</p></div>
           <div><h3>How much prize money was there?</h3><p>45 million VND in cash. Each bracket winner earned 10 million, plus entries to ADCC Malaysia and ASJJF Malaysia.</p></div>
           <div><h3>Who sponsored it?</h3><p>Shade Protocol was the main sponsor. Local businesses including Eddie’s Diner and Recover Thao Dien gave goods and vouchers worth 50 million VND.</p></div>
