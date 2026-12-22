@@ -443,10 +443,11 @@ The card is the one printed on the event poster. Where no winner is shown, we’
 ### Saigon Superfights II (https://zaccrush.com/saigon-superfights/ii/)
 Saturday, September 21, 2024, Dragon MMA, Phú Nhuận, Ho Chi Minh City. Video: https://www.youtube.com/watch?v=O1mOScdFwQE
 Three brackets, seven superfights and 45 million VND in cash. Four months after the first card, the event came back to Dragon MMA with a bigger show and a bigger crowd.
-Finals:
-- 66 kg: Quách Vĩ Minh (Sói Jiu-Jitsu) beat Kai Bro (Thao Dien BJJ), 3–2 on points
-- 77 kg: Lê Hoàng Thông (Sói Jiu-Jitsu) beat Trần Khánh Huân (Sói Jiu-Jitsu), 3–1 on points
-- 88 kg: Nguyễn Nguyên Long (D3 Submission Grappling) vs Phạm Thế Vinh (D3 Submission Grappling), ended by submission
+Brackets:
+- 66 kg final: Quách Vĩ Minh (Sói Jiu-Jitsu) beat Kai Bro (Thao Dien BJJ), 3–2 on points
+- 66 kg semifinal: Kai Bro (Thao Dien BJJ) beat Trần Triệu Vĩ (Over/Under Submission Grappling)
+- 77 kg final: Lê Hoàng Thông (Sói Jiu-Jitsu) beat Trần Khánh Huân (Sói Jiu-Jitsu), 3–1 on points
+- 88 kg final: Nguyễn Nguyên Long (D3 Submission Grappling) vs Phạm Thế Vinh (D3 Submission Grappling), ended by submission
 Superfights:
 - 7 · Main event: Jovidon vs Phạm Lê Hoàng Linh (Vietnam Top Team)
 - 6: Alex Jung (Team Shark Saigon) beat Vũ Đình Tiến (Sói Jiu-Jitsu), 2–0 in overtime
@@ -456,7 +457,7 @@ Superfights:
 - 2: Alexandros (RAM Muay Thai) vs Phạm Tuấn Anh (Over Limit)
 - 1: Theo (Over/Under Submission Grappling) vs Chang Khánh Trung (Sói Jiu-Jitsu). Video: https://www.youtube.com/watch?v=fgjeU__rFCA
 Results come from the announcements on the event recording and from Zac’s records. Where no winner is shown, we’re still confirming it.
-- Q: Who won Saigon Superfights II? A: Quách Vĩ Minh won at 66 kg and Lê Hoàng Thông won at 77 kg, both for Sói Jiu-Jitsu. The 88 kg final was between two D3 teammates, Nguyễn Nguyên Long and Phạm Thế Vinh, and ended by submission.
+- Q: Who won Saigon Superfights II? A: Quách Vĩ Minh won at 66 kg and Lê Hoàng Thông won at 77 kg, both for Sói Jiu-Jitsu. Kai Bro was the 66 kg runner-up. The 88 kg final was between two D3 teammates, Nguyễn Nguyên Long and Phạm Thế Vinh, and ended by submission.
 - Q: When and where was it? A: On Saturday, September 21, 2024, from 10:00 to 13:00, at Dragon MMA in Phú Nhuận, Ho Chi Minh City.
 - Q: How much prize money was there? A: 45 million VND in cash. Each bracket winner earned 10 million, plus entries to ADCC Malaysia and ASJJF Malaysia.
 - Q: Who sponsored it? A: Shade Protocol was the main sponsor. Local businesses including Eddie’s Diner and Recover Thao Dien gave goods and vouchers worth 50 million VND.
@@ -468,8 +469,9 @@ No points to count. The third event moved into a boxing ring, brought in live DJ
 From the prelims:
 - 6 min: Turkey (Saigon Grappling Academy) beat Michael White (Thao Dien BJJ), unanimous decision
 - 6 min: David (D3 Submission Grappling) beat Ivan (ACE Martial Arts), unanimous decision
-These two results were announced in the ring. We’re still putting the full list together, and both parts of the livestream are on this page.
+These two results were announced in the ring, out of about 29 matches. We’re still putting the full list together. Both parts of the livestream are on this page.
 - Q: When and where was Saigon Superfights III? A: On Sunday, March 16, 2025, at RAM Muay Thai in Thảo Điền, Ho Chi Minh City.
+- Q: How many matches were there? A: About 29, split between a prelim card and a main card.
 - Q: What were the rules? A: Submission only, with black belt rules on what’s allowed. Matches lasted six minutes on the prelims and eight on the main card. If nobody tapped, three judges chose the winner.
 - Q: What did winners get? A: 1 million VND in cash for a prelim win and 1.5 million VND on the main card, paid straight after the match.
 - Q: Why a boxing ring? A: RAM Muay Thai offered its ring. Thursday Night Superfights had been using it since February.
