@@ -13,7 +13,7 @@ LINKS = {"the-podcast": [("/vietnam-grappling-podcast/", "All 54 episodes of the
          "gods-of-martial-arts": [("/beyond-the-fight/", "All 13 episodes of Beyond The Fight")], "the-episode": [("/beyond-the-fight/sov-men/", "Watch the episode with Sov Men")]}
 # a photo and a colour for each chapter
 LOOK = {"the-mat": ("beach", "t-sky"), "service": (None, "t-deep"), "southeast-asia": ("helmet", "t-sea"), "the-podcast": ("ringside", "t-pink"), "gods-of-martial-arts": ("host", "t-blue"),
-        "the-episode": ("g-sovmen-wide", "t-lemon"), "kf-arena": ("rooftop", "t-violet"), "the-jungle-grind": ("dusty", "t-paddy"), "now": ("float", "t-coral")}
+        "the-episode": ("g-sovmen-wide", "t-lemon"), "kf-arena": ("rooftop", "t-violet"), "the-jungle-grind": ("dusty", "t-paddy"), "now": ("float", "t-lotus")}
 toc, chs = [], []
 for i, (slug, title, when, paras) in enumerate(CHAPTERS, 1):
     toc.append(f'        <li><a href="#{slug}">{html.escape(title)}</a></li>')

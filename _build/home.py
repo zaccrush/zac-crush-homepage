@@ -32,6 +32,12 @@ SCRIPT = '''  <script>
       if (still || net.saveData || /2g/.test(net.effectiveType || '')) { held = true; return; }
       new IntersectionObserver(function (e) { if (e[0].isIntersecting) { if (!held) play(); } else if (v.parentNode) v.pause(); }).observe(film);
     })();
+    // The passport stamps land one after another the first time the road comes into view.
+    (function () {
+      var r = document.querySelector('.places'); if (!r || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      r.classList.add('wait');
+      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); r.classList.add('go'); requestAnimationFrame(function () { r.classList.remove('wait'); }); } }, { threshold: .55 }).observe(r);
+    })();
     // A YouTube video loads only when someone presses play.
     document.querySelectorAll('.facade').forEach(function (b) {
       b.addEventListener('click', function () {
