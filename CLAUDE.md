@@ -38,3 +38,6 @@ Nothing to update by hand: the player embeds the channel's own upload playlists,
 
 ## Press
 Press links live in three places: `/work/#press`, the homepage press row, and `llms.txt`/`llms-full.txt`. The `Person` node's `subjectOf` and the KF Arena node's `subjectOf` point to the press nodes (`https://zaccrush.com/work/#press-*`), which are repeated in each page's graph that references them.
+
+## Crush Combat links (temporary, Dec 2026)
+crushcombat.com is showing a GoDaddy parking page, so every Crush Combat link (footer on every page, homepage Watch button, Work `#next` button and its JSON-LD `url`) points to https://www.linkedin.com/company/crush-combat-agency/ for now. When the domain is back, switch them all to https://crushcombat.com/ and rename the Work button back to "crushcombat.com".
