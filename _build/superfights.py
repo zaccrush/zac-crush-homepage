@@ -10,13 +10,16 @@ from podcast import PAGE as EP_PAGES
 HUB = "/saigon-superfights/"; BASE = SITE + HUB; SERIES = {"@id": W + "#saigon-superfights"}
 TODAY = "2026-12-22"
 NUMBERED = [e for e in EVENTS if not e.get("side")]
+OURS = [e for e in EVENTS if not e.get("path")]          # events in the Saigon Superfights series; the rest are sister events
 PLAYLIST = "https://www.youtube.com/playlist?list=PLAiMPJ7S0_cLqpe_GSnZb30L4y477RqaI"
 CHANNEL = {"@type": "Organization", "name": "Vietnam Grappling Podcast", "url": "https://www.youtube.com/@vietnam-grappling-podcast"}
 
 def yt(i): return "https://www.youtube.com/watch?v=" + i
 def thumb(i, size=None): return f"https://i.ytimg.com/vi/{i}/{size or VIDEOS[i][4]}.jpg"
-def url(e): return BASE + e["key"] + "/"
-def og(e): return f"{SITE}/assets/og/saigon-superfights-{e['key']}.jpg"
+def url(e): return SITE + e["path"] if e.get("path") else BASE + e["key"] + "/"
+def href(e): return url(e)[len(SITE):]
+def og(e): return f"{SITE}/assets/og/" + ("" if e.get("path") else "saigon-superfights-") + e["key"] + ".jpg"
+def city(e): return e["venue"].get("city", "Ho Chi Minh City")
 def play_attrs(i): return f'href="{yt(i)}" data-play="{i}" data-title="{e_(VIDEOS[i][0])}" target="_blank" rel="noopener"'
 def year(e): return e["date"][:4]
 
@@ -66,18 +69,19 @@ def video_node(i, page):
     return n
 
 def place(v):
-    p = {"@type": "Place", "name": v["name"], "address": {"@type": "PostalAddress", "streetAddress": v["street"], "addressLocality": "Ho Chi Minh City", "addressCountry": "VN"}}
+    p = {"@type": "Place", "name": v["name"], "address": {"@type": "PostalAddress", **({"streetAddress": v["street"]} if v.get("street") else {}), "addressLocality": v.get("city", "Ho Chi Minh City"), "addressCountry": "VN"}}
     if v.get("url"): p["url"] = v["url"]
     return p
 
 def event_node(e, full=True):
     st = e["date"] + (f"T{e['start']}:00+07:00" if e.get("start") else "")
     n = {"@type": "SportsEvent", "@id": url(e) + "#event", "name": e["name"], "url": url(e), "startDate": st, "sport": "Submission grappling",
-         "location": place(e["venue"]), "organizer": Z, "superEvent": SERIES, "image": og(e), "description": e["desc"]}
-    if not e.get("side"): n["endDate"] = e["date"] + (f"T{e['end']}:00+07:00" if e.get("end") else "")
+         "location": place(e["venue"]), "organizer": Z, "image": og(e), "description": e["desc"]}
+    if not e.get("path"): n["superEvent"] = SERIES
+    if len(e["date"]) == 10: n["endDate"] = e["date"] + (f"T{e['end']}:00+07:00" if e.get("end") else "")
     if full:
         n.update({"eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "inLanguage": "en"})
-        names = dict.fromkeys(x for h, bs in e["cards"] if "plan" not in h for b in bs for y in (b[1], b[3]) for x in y.split(", "))
+        names = dict.fromkeys(x for h, bs in e["cards"] if "plan" not in h for b in bs for y in (b[1], b[3]) for x in y.split(", ") if "to be confirmed" not in (b[2] if y == b[1] else b[4]))
         n["competitor"] = [Z if x == "Zac Crush" else {"@type": "Person", "name": x} for x in names]
     return n
 
@@ -117,6 +121,9 @@ CSS = '''
     .champs li { padding: 20px 0; border-bottom: 1px solid var(--line); }
     .champs b { display: block; font-size: clamp(20px, 2vw, 26px); line-height: 1.15; font-weight: 900; }
     .champs span { display: block; margin-top: 6px; color: var(--cream-2); font-size: 15px; line-height: 1.5; }
+    .shot figure { margin: 0; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { margin-top: 12px; color: var(--cream-2); font-size: 15px; line-height: 1.5; }
     .watch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
     .watch .show { max-width: 960px; }
     @media (max-width: 960px) {
@@ -168,17 +175,20 @@ for k, e in enumerate(EVENTS):
     nodes = [{"@type": "WebPage", "@id": U + "#page", "url": U, "name": e["title"], "description": e["desc"], "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"},
               "datePublished": TODAY, "dateModified": TODAY, "author": Z, "mainEntity": {"@id": U + "#event"}, "breadcrumb": {"@id": U + "#breadcrumb"}, "primaryImageOfPage": og(e),
               "hasPart": {"@id": U + "#answers"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#h-ev", ".ep-hero .lede"]}},
-             crumbs([("Zac Crush", SITE + "/"), ("Work", W), ("Saigon Superfights", BASE), (e["name"], U)]), ev,
-             {"@type": "EventSeries", "@id": SERIES["@id"], "name": "Saigon Superfights", "url": BASE, "organizer": Z},
+             crumbs([("Zac Crush", SITE + "/"), ("Work", W), *([] if e.get("path") else [("Saigon Superfights", BASE)]), (e["name"], U)]), ev,
+             *([] if e.get("path") else [{"@type": "EventSeries", "@id": SERIES["@id"], "name": "Saigon Superfights", "url": BASE, "organizer": Z}]),
              *[video_node(i, U) for i in dated], faq(U, e["qa"]), person, website, *press]
-    h1 = f"Saigon Superfights <em>{num}</em>" if not side else "Thursday Night <em>Superfights</em>"
+    h1 = e.get("h1") or (f"Saigon Superfights <em>{num}</em>" if not side else "Thursday Night <em>Superfights</em>")
+    trail = "" if e.get("path") else f'<a href="{HUB}">Saigon Superfights</a><span aria-hidden="true">/</span>'
+    here = e["name"] if e.get("path") else "Thursday Night" if side else num
+    dated_event = len(e["date"]) == 10
     m = [f'''    <section class="page-hero ep-hero" aria-labelledby="h-ev">
       <div class="wrap">
         <div>
-          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><a href="{HUB}">Saigon Superfights</a><span aria-hidden="true">/</span><span class="gold" aria-current="page">{num if not side else "Thursday Night"}</span></nav>
+          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span>{trail}<span class="gold" aria-current="page">{here}</span></nav>
           <h1 id="h-ev">{h1}</h1>
           <p class="lede">{e_(e['dek'])}</p>
-          <div class="meta mono"><span>{f'<time datetime="{e["date"]}">{day(e["date"], True)}</time>' if not side else "Early 2025"}</span><span>{e_(e['venue']['name'])}</span>{"".join(f"<span>{e_(x)}</span>" for x in e["meta"] if x != "Early 2025")}</div>
+          <div class="meta mono"><span>{f'<time datetime="{e["date"]}">{day(e["date"], True)}</time>' if dated_event else "Early 2025"}</span><span>{e_(e['venue']['name'])}</span>{"".join(f"<span>{e_(x)}</span>" for x in e["meta"] if x != "Early 2025")}</div>
         </div>
         {player(e['video'])}
       </div>
@@ -197,10 +207,17 @@ for k, e in enumerate(EVENTS):
         </dl>
       </div>
     </section>''']
+    if e.get("photo"):
+        f, w, h, alt, cap = e["photo"]
+        m.append(f'''    <section class="shot" aria-label="Photo">
+      <div class="wrap">
+        <figure><picture><source type="image/webp" srcset="/assets/img/{f}-800.webp 800w, /assets/img/{f}.webp {w}w" sizes="(max-width: 1280px) 100vw, 1200px"><img src="/assets/img/{f}.jpg" alt="{e_(alt)}" width="{w}" height="{h}" loading="lazy"></picture><figcaption>{e_(cap)}</figcaption></figure>
+      </div>
+    </section>''')
     m.append(f'''    <section id="card" aria-labelledby="h-card">
       <div class="wrap">
-        <h2 id="h-card">{"Results so far" if e["key"] == "iii" else "Results" if e["key"] in ("i", "ii") else "The fight card" if not side else "The matches"}</h2>
-''' + "\n".join((f'        <h3 class="sub">{e_(h)}</h3>\n' if len(e["cards"]) > 1 or h not in ("The card", "On film") else "") + '        <ol class="bouts">\n' + "\n".join(bout(b) for b in bs) + "\n        </ol>" for h, bs in e["cards"]) + f'''
+        <h2 id="h-card">{"The matches" if e["key"] == "thursday-night" else "The fight card" if e["key"] == "v" else "Results" if e["key"] in ("i", "ii") else "Results so far"}</h2>
+''' + "\n".join((f'        <h3 class="sub">{e_(h)}</h3>\n' if len(e["cards"]) > 1 or h not in ("The card", "On film", "Results") else "") + '        <ol class="bouts">\n' + "\n".join(bout(b) for b in bs) + "\n        </ol>" for h, bs in e["cards"]) + f'''
         <p class="note">{e_(e['note'])}</p>
       </div>
     </section>''')
@@ -239,8 +256,9 @@ for k, e in enumerate(EVENTS):
       </div>
     </section>''')
     prev, nxt = (EVENTS[k - 1] if k else None), (EVENTS[k + 1] if k + 1 < len(EVENTS) else None)
-    pn = (f'<a class="pv" href="{HUB}{prev["key"]}/"><span class="dir mono">← Previous</span><b>{e_(prev["name"])}</b></a>' if prev else "") + \
-         (f'<a class="nx" href="{HUB}{nxt["key"]}/"><span class="dir mono">Next →</span><b>{e_(nxt["name"])}</b></a>' if nxt else "")
+    if e.get("near"): prev, nxt = (next(x for x in EVENTS if x["key"] == n) for n in e["near"])
+    pn = (f'<a class="pv" href="{href(prev)}"><span class="dir mono">← Previous</span><b>{e_(prev["name"])}</b></a>' if prev else "") + \
+         (f'<a class="nx" href="{href(nxt)}"><span class="dir mono">Next →</span><b>{e_(nxt["name"])}</b></a>' if nxt else "")
     m.append(f'''    <section aria-labelledby="h-next">
       <div class="wrap">
         <h2 id="h-next">More events</h2>
@@ -249,7 +267,7 @@ for k, e in enumerate(EVENTS):
       </div>
     </section>''')
     m.append(CTA)
-    render(f"saigon-superfights/{e['key']}/index.html", U, e["title"], e["desc"], "article", og(e), f"{e['name']}: {e['venue']['name']}, Ho Chi Minh City", nodes, "\n\n".join(m), JS, CSS)
+    render(href(e).strip("/") + "/index.html", U, e["title"], e["desc"], "article", og(e), f"{e['name']}: {e['venue']['name']}, {city(e)}", nodes, "\n\n".join(m), JS, CSS)
 
 # ---------- hub ----------
 TITLE = "Saigon Superfights: All 5 Events, Results and Video"
@@ -275,7 +293,7 @@ def night(e):
           </a></li>'''
 NIGHT_PIC = {"iii": "ECje4ouAGU8"}
 HUB_FILMS = ["U9AjTGtJJS8", "la3lHRmBw2k", "WUjgGc3LJL4", "iDCKg2yT3FY", "eUUcM7Vgf2U", "oeg1JEVvbsg", "fgjeU__rFCA", "pXC1csavOVg", "ae7L9CmQdB4"]
-tn = EVENTS[-1]
+tn, vgi = (next(e for e in EVENTS if e["key"] == k) for k in ("thursday-night", "vietnam-grappling-invitational"))
 CHAMPS = [("Trần Triệu Vĩ", "66 kg, Saigon Superfights I"), ("Quách Vĩ Minh", "66 kg, Saigon Superfights II"), ("Lê Hoàng Thông", "77 kg, Saigon Superfights II"), ("Nguyễn Nguyên Long", "88 kg, Saigon Superfights II")]
 hub_og = f"{SITE}/assets/og/saigon-superfights.jpg"
 hub = f'''    <section class="page-hero" aria-labelledby="h-hub">
@@ -330,11 +348,11 @@ hub = f'''    <section class="page-hero" aria-labelledby="h-hub">
             <h3>Thursday Night Superfights</h3>
             <p>{e_(tn['line'])}</p>
           </a>
-          <a class="epc" {play_attrs('0YW7pBj_JG4')}>
-            <span class="pic"><img src="{thumb('0YW7pBj_JG4', 'sddefault')}" alt="" width="640" height="360" loading="lazy">{PLAY}<span class="len">{tc(VIDEOS['0YW7pBj_JG4'][2])}</span></span>
+          <a class="epc" href="{href(vgi)}">
+            <span class="pic"><img src="/assets/img/{vgi['photo'][0]}-800.webp" alt="" width="800" height="408" loading="lazy"></span>
             <span class="top mono"><span class="gold">Jun 22, 2025</span><span>Hội An</span></span>
             <h3>Vietnam Grappling Invitational</h3>
-            <p>Zac co-founded and hosted the first edition at BJJ Hoi An, a week after Saigon Superfights IV. Tap to watch.</p>
+            <p>{e_(vgi['line'])}</p>
           </a>
           <a class="epc" href="/cambodia/">
             <span class="pic"><img src="/assets/og/zac-crush-cambodia-og.png" alt="" width="640" height="336" loading="lazy"></span>
@@ -372,11 +390,11 @@ hub = f'''    <section class="page-hero" aria-labelledby="h-hub">
 {CTA}'''
 series = {"@type": "EventSeries", "@id": SERIES["@id"], "name": "Saigon Superfights", "url": BASE, "description": DESC, "startDate": NUMBERED[0]["date"], "endDate": NUMBERED[-1]["date"],
           "organizer": Z, "sponsor": [{"@type": "Organization", "name": "Shade Protocol"}, {"@type": "Organization", "name": "RAM Muay Thai", "url": "https://rammuaythai.com/"}],
-          "location": {"@type": "Place", "name": "Ho Chi Minh City, Vietnam"}, "sameAs": PLAYLIST, "subEvent": [{"@id": url(e) + "#event"} for e in EVENTS]}
+          "location": {"@type": "Place", "name": "Ho Chi Minh City, Vietnam"}, "sameAs": PLAYLIST, "subEvent": [{"@id": url(e) + "#event"} for e in OURS]}
 nodes = [{"@type": "CollectionPage", "@id": BASE + "#page", "url": BASE, "name": TITLE, "description": DESC, "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"},
     "datePublished": TODAY, "dateModified": TODAY, "author": Z, "about": SERIES, "mainEntity": {"@id": BASE + "#list"}, "breadcrumb": {"@id": BASE + "#breadcrumb"}, "primaryImageOfPage": hub_og},
   crumbs([("Zac Crush", SITE + "/"), ("Work", W), ("Saigon Superfights", BASE)]),
-  {"@type": "ItemList", "@id": BASE + "#list", "name": "Saigon Superfights events", "numberOfItems": len(EVENTS), "itemListElement": [{"@type": "ListItem", "position": i, "url": url(e), "name": e["name"]} for i, e in enumerate(EVENTS, 1)]},
-  series, *[event_node(e, full=False) for e in EVENTS], faq(BASE, QA), person, website, *press]
+  {"@type": "ItemList", "@id": BASE + "#list", "name": "Saigon Superfights events", "numberOfItems": len(OURS), "itemListElement": [{"@type": "ListItem", "position": i, "url": url(e), "name": e["name"]} for i, e in enumerate(OURS, 1)]},
+  series, *[event_node(e, full=False) for e in OURS], faq(BASE, QA), person, website, *press]
 render("saigon-superfights/index.html", BASE, TITLE, DESC, "website", hub_og, "Saigon Superfights: five grappling events in Ho Chi Minh City, created by Zac Crush", nodes, hub, JS, CSS)
 print("built", len(EVENTS), "Superfights pages + hub")

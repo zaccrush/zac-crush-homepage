@@ -37,7 +37,7 @@ async def main():
                 if n:
                     a = pg.locator(".chapters a").nth(min(3, n - 1)); await tap(pg, a)
                     assert "start=" + await a.get_attribute("data-t") in await pg.get_attribute("#player iframe", "src"), (w, path, "chapters")
-                if path.startswith("saigon-superfights/"):
+                if path.startswith(("saigon-superfights/", "vietnam-grappling-invitational/")):
                     for a in await pg.locator("[data-play]").all():
                         await tap(pg, a); src = await pg.get_attribute("#player iframe", "src")
                         assert await a.get_attribute("data-play") in src and await on_screen(pg, "#player"), (w, path, src); plays += 1

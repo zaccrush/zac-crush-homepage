@@ -1,6 +1,6 @@
 """What every generated page shares: paths, header, footer, CSS, structured data and small helpers.
 
-The shared shell (header, footer, CSS, Zac's Person node) is read from /about/index.html, so edit it there.
+The shared shell (header, CSS, Zac's Person node) is read from /about/index.html, so edit it there. The footer comes from templates/footer.html and footer.css.
 """
 import datetime, html, json, pathlib, re
 

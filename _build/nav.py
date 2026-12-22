@@ -1,6 +1,6 @@
-"""Menu, footer links and shared structured data. sync() writes them into a finished page.
+"""Menu, footer and shared structured data. sync() writes them into a finished page.
 
-To add a page to the footer or a tab to the header, edit TABS or SITE_PAGES here and run the build.
+Header tabs: edit TABS here. Footer: edit templates/footer.html and footer.css. Then run the build.
 """
 import json, pathlib, re
 
@@ -15,22 +15,9 @@ def tabs_html(current):
     out.append('    </nav>')
     return "\n".join(out)
 
-SITE_PAGES = '''<nav aria-label="Site pages">
-      <ul>
-        <li><a href="/work/">Work</a></li>
-        <li><a href="/beyond-the-fight/">Beyond The Fight</a></li>
-        <li><a href="/vietnam-grappling-podcast/">Vietnam Grappling Podcast</a></li>
-        <li><a href="/saigon-superfights/">Saigon Superfights</a></li>
-        <li><a href="/story/">My story</a></li>
-        <li><a href="/cambodia/">Zac Crush in Cambodia</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/about/#media-kit">Media kit</a></li>
-        <li><a href="/faq/">FAQ</a></li>
-        <li><a href="/book/">Book Zac</a></li>
-        <li><a class="ext" href="https://thejunglegrind.com/" target="_blank" rel="noopener">The Jungle Grind ↗</a></li>
-        <li><a class="ext" href="https://kf-arena.com/" target="_blank" rel="noopener">KF Arena ↗</a></li>
-      </ul>
-    </nav>'''
+TPL = ROOT / "_build/templates"
+FOOTER = (TPL / "footer.html").read_text().rstrip()
+FOOTER_CSS = (TPL / "footer.css").read_text()
 
 PRESS = [
     {"@type": "PodcastEpisode", "@id": "https://zaccrush.com/work/#press-cavness",
@@ -77,10 +64,15 @@ def fix_jsonld(html, extra_nodes_by_page=None):
         return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + '\n  </script>'
     return re.sub(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', repl, html, flags=re.S)
 
-def renav(html, current):
-    html = re.sub(r'<nav class="tabs mono" aria-label="Site">.*?</nav>', tabs_html(current), html, count=1, flags=re.S)
-    html = re.sub(r'<nav aria-label="Site pages">.*?</nav>', SITE_PAGES, html, count=1, flags=re.S)
-    return html
+def footer_html(path):
+    """The footer, with the link to the page you're on marked as current."""
+    return FOOTER.replace(f'<li><a href="{path}">', f'<li><a href="{path}" aria-current="page">') if path != "/" else FOOTER
+
+def renav(html, current, path=""):
+    html = re.sub(r'<nav class="tabs mono" aria-label="Site">.*?</nav>', lambda m: tabs_html(current), html, count=1, flags=re.S)
+    html = re.sub(r'<footer class="site-footer.*?</footer>', lambda m: footer_html(path), html, count=1, flags=re.S)
+    html = re.sub(r" *\/\* footer: from .*?/\* end footer \*/\n", "", html, flags=re.S)
+    return html.replace("  </style>", FOOTER_CSS + "  </style>", 1)
 
 CURRENT_TAB = {"index.html": "/", "work/index.html": "/work/", "the-jungle-grind/index.html": "/the-jungle-grind/", "about/index.html": "/about/", "faq/index.html": "/faq/"}
 
@@ -90,5 +82,5 @@ def site_pages():
 
 def sync(rel):
     p = ROOT / rel; old = p.read_text()
-    new = fix_jsonld(renav(old, CURRENT_TAB.get(rel)))
+    new = fix_jsonld(renav(old, CURRENT_TAB.get(rel), "/" + rel.replace("index.html", "")))
     if new != old: p.write_text(new)

@@ -29,7 +29,7 @@ short = [
   + "\n".join(f"- [Ep. {e['n']}: {names(e)}]({btf_url(e)}) ({e['date']}, {mins(e['secs'])} min): {e['desc']}" for e in EPS)),
  (VGP_H, f"## {VGP_H} ({SITE}/vietnam-grappling-podcast/)\nZac Crush's first show, launched in 2024 as The Saigon Saga Podcast. 54 episodes, about 32 hours, on jiu-jitsu, grappling and combat sports in Vietnam and Southeast Asia. Co-hosted on many episodes by his friend Adam.\n"
   + "\n".join(f"- [Ep. {n}: {ALL[n][0]}]({vgp_url(PAGE[n]) if n in PAGE else vgp_yt(YT[n]['id'])}) ({mins(YT[n]['secs'])} min): {ALL[n][1]}" for n in range(1, 55))),
- (SSF_H, f"## {SSF_H} ({SSF})\nGrassroots grappling events in Ho Chi Minh City, created by Zac Crush in 2024. Five numbered events and a Thursday-night series. Each page has the card or results, video and answers.\n"
+ (SSF_H, f"## {SSF_H} ({SSF})\nGrassroots grappling events in Ho Chi Minh City, created by Zac Crush in 2024. Five numbered events, a Thursday-night series and a sister event in Hội An, the Vietnam Grappling Invitational. Each page has the card or results, video and answers.\n"
   + "\n".join(f"- [{e['name']}]({ssf_url(e)}) ({e['when']}, {e['venue']['name']}): {e['desc']}" for e in EVENTS)),
 ]
 full = [

@@ -88,15 +88,15 @@
   "updated": "2026-12-22"
  },
  "saigon-superfights/index.html": {
-  "content": "c3bde7860bb1",
+  "content": "db5ea9634813",
   "updated": "2026-12-22"
  },
  "saigon-superfights/iv/index.html": {
-  "content": "3358bae1e3cc",
+  "content": "7769dc6b9af3",
   "updated": "2026-12-22"
  },
  "saigon-superfights/thursday-night/index.html": {
-  "content": "3cefa9f98e8c",
+  "content": "4ce17519bd89",
   "updated": "2026-12-22"
  },
  "saigon-superfights/v/index.html": {
@@ -110,6 +110,10 @@
  "the-jungle-grind/index.html": {
   "content": "9a2de32f7e40",
   "updated": "2026-12-21"
+ },
+ "vietnam-grappling-invitational/index.html": {
+  "content": "79021f196001",
+  "updated": "2026-12-22"
  },
  "vietnam-grappling-podcast/alex-jung/index.html": {
   "content": "b16ab433f068",
@@ -176,7 +180,7 @@
   "updated": "2026-12-22"
  },
  "work/index.html": {
-  "content": "5249019bd363",
+  "content": "1e14f71a4502",
   "updated": "2026-12-22"
  }
 }
