@@ -26,7 +26,7 @@ for p, s in src.items():
     canon = re.search(r'<link rel="canonical" href="([^"]+)"', s); want = "https://zaccrush.com/" + p.replace("index.html", "")
     if not canon or canon[1] != want: flag(p, "canonical address is wrong or missing")
     og = re.search(r'<meta property="og:image" content="https://zaccrush.com/([^"]+)"', s)
-    if not og or not (ROOT / og[1]).exists(): flag(p, "share image is missing")
+    if not og or not (ROOT / og[1].split("?")[0]).exists(): flag(p, "share image is missing")
 redirects = {l.split()[0] for l in (ROOT / "_redirects").read_text().splitlines() if l.strip() and not l.startswith("#")}
 for p, s in src.items():
     for h in set(re.findall(r'(?:href|src)="(/[^"]*)"', s)):

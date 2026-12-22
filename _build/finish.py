@@ -23,6 +23,9 @@ def graph(s):
 store = DATA / "dates.json"
 dates = json.loads(store.read_text()) if store.exists() else {}
 today = datetime.date.today().isoformat()
+def card(m):
+    """A share card's address changes with the picture, so Facebook, WhatsApp and Cloudflare never show an old one."""
+    f = ROOT / m[2]; return m[1] + m[2] + (f"?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}" if f.exists() else "")
 for rel in site_pages():
     p = ROOT / rel; s = p.read_text()
     main = re.search(r"<main.*?</main>", s, re.S).group(0)
@@ -30,6 +33,7 @@ for rel in site_pages():
     if dates.get(rel, {}).get("content") != h:
         dates[rel] = {"content": h, "updated": today if rel in dates else dates.get(rel, {}).get("updated", today)}
     new = re.sub(r'("dateModified": ")\d{4}-\d\d-\d\d(")', rf"\g<1>{dates[rel]['updated']}\2", s)
+    new = re.sub(r'(https://zaccrush\.com/)(assets/og/[\w.-]+\.jpg)(?:\?v=\w+)?', card, new)
     if new != s: p.write_text(new)
 dates = {k: dates[k] for k in sorted(dates) if (ROOT / k).exists()}
 store.write_text(json.dumps(dates, indent=1) + "\n")
