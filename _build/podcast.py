@@ -178,7 +178,7 @@ hub = f'''    <section class="page-hero hero-pic t-pink" aria-labelledby="h-hub"
       </div>
     </section>
 
-    <section id="episodes" class="t-ink" aria-labelledby="h-eps">
+    <section id="episodes" class="t-deep" aria-labelledby="h-eps">
       <div class="wrap">
         <h2 id="h-eps">Pick an episode</h2>
         <div class="deck">

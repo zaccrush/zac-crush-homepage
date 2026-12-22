@@ -12,6 +12,9 @@ def names(e): return " and ".join(g["name"] for g in e["guests"])
 def url(e): return BASE + e["slug"] + "/"
 def yt(e, t=None): return f"https://www.youtube.com/watch?v={e['id']}" + (f"&t={t}s" if t else "")
 def thumb(e): return f"https://i.ytimg.com/vi/{e['id']}/{'sddefault' if e['n'] in SMALL else 'maxresdefault'}.jpg"
+def still(e, sizes, eager="", alt=None):
+    """A frame from the episode. Ep. 2 has only frames of Zac."""
+    return pic("host" if e["n"] == 2 else f"e-{e['n']:02d}", sizes, "", eager, alt)
 def ts(e, t): return f'<a class="ts" href="{e_(yt(e, t))}" data-t="{t}" target="_blank" rel="noopener" aria-label="Play from {tc(t)}">{tc(t)}</a>'
 
 workg = json.loads(re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', (ROOT / "work/index.html").read_text(), re.S).group(1))["@graph"]
@@ -50,14 +53,14 @@ for i, e in enumerate(EPS):
     if locked:
         player = f'''<div class="screen" id="player">
           <a class="facade" href="{yt(e)}" target="_blank" rel="noopener" aria-label="Watch Ep. {e['n']} on YouTube, sign-in needed">
-            <img src="{thumb(e)}" alt="Episode {e['n']} artwork: {e_(names(e))} with host Zac Crush" width="1280" height="720" fetchpriority="high">
+            {still(e, "(max-width: 960px) 100vw, 52vw", "eager")}
             {PLAY}<span class="tip">Watch on YouTube (sign-in needed)</span>
           </a>
         </div>'''
     else:
         player = f'''<div class="screen" id="player" data-id="{e['id']}" data-start="{start}" data-title="{e_(full)}">
           <button class="facade" type="button" aria-label="Play: {e_(full)}">
-            <img src="{thumb(e)}" alt="Episode {e['n']} artwork: {e_(names(e))} with host Zac Crush" width="1280" height="720" fetchpriority="high">
+            {still(e, "(max-width: 960px) 100vw, 52vw", "eager")}
             {PLAY}
           </button>
         </div>'''
@@ -145,11 +148,11 @@ for i, e in enumerate(EPS):
 from hub import *
 total = sum(e["secs"] for e in EPS)
 cards = "\n".join(f'''          <a class="epc" href="/beyond-the-fight/{e['slug']}/">
-            <span class="pic"><img src="https://i.ytimg.com/vi/{e['id']}/sddefault.jpg" alt="" width="640" height="360" loading="{'eager' if k < 3 else 'lazy'}"><span class="len">{tc(e['secs'])}</span></span>
+            <span class="pic">{still(e, "(max-width: 680px) 100vw, (max-width: 960px) 50vw, 32vw", "", "")}<span class="len">{tc(e['secs'])}</span></span>
             <span class="top"><span>Ep. {e['n']}</span><time datetime="{e['date']}">{day(e['date'], True)}</time></span>
             <h3>{e_(names(e))}</h3>
             <p>{e_(BLURB[e['n']])}</p>
-          </a>''' for k, e in enumerate(reversed(EPS)))
+          </a>''' for e in reversed(EPS))
 byn = {e["n"]: e for e in EPS}
 themes = "\n".join(f'''          <div><h3>{e_(t)}</h3><ul>
 ''' + "\n".join(f'            <li><a href="/beyond-the-fight/{byn[n]["slug"]}/"><span class="ts">Ep. {n}</span><span>{e_(x)}</span></a></li>' for n, x in items) + "\n          </ul></div>" for t, items in THEMES)

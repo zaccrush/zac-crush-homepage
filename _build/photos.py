@@ -21,7 +21,8 @@ def _pic(spec): return pic(*[x.strip() for x in spec.split("|")])
 CTA = '''    <section class="photo cta" aria-labelledby="h-cta">
       {{pic turbines|100vw}}
       <div class="in">
-        <h2 id="h-cta">Got a show? I’ll bring the mic.</h2>
+        <h2 id="h-cta">So, what’s your story?</h2>
+        <p>Interviews, commentary, fight nights. I’ll bring the mic.</p>
         <div class="btns"><a class="btn primary" href="/book/">Book Zac</a></div>
       </div>
     </section>'''

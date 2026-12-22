@@ -16,13 +16,15 @@ Always run the build before committing. It ends with checks (dead links, missing
 - When crushcombat.com is back: `python3 _build/crush_link.py https://crushcombat.com/`, then build.
 
 ## The look (redesign, Dec 2026)
-White ground, near-black ink, full-width photos and flat blocks of colour. One stylesheet for every page: `assets/css/site.css`. One typeface: **Archivo** (variable, self-hosted, Latin + Vietnamese), whose width axis does the big headlines. Square corners. No small uppercase labels, no monospace, no arrows on buttons, no middots between facts.
-- **Colour belongs to a place or project:** Saigon / Saigon Superfights red, Hà Giang teal, Hội An / Invitational yellow, Thailand / competing orange, Phnom Penh / KF Arena violet, Banlung / The Jungle Grind green, GMA blue, Vietnam Grappling Podcast pink. Classes: `t-red t-orange t-yellow t-green t-teal t-blue t-violet t-pink t-ink` on any block; `a-red` etc. on `<body>` for a page's accent.
+White ground, deep-water blue ink, full-width photos and flat blocks of colour. The palette was sampled from Zac’s own photos. **No black, no gold, no red**: that was the old brand, and Zac asked for it to go. One stylesheet for every page: `assets/css/site.css`. One typeface: **Archivo** (variable, self-hosted, Latin + Vietnamese), whose width axis does the big headlines. Square corners. No small uppercase labels, no monospace, no arrows on buttons, no middots between facts.
+- **Colour belongs to a place or project:** Saigon / Saigon Superfights coral, Hà Giang sea, Hội An / Invitational lemon, Thailand / competing sky, Phnom Penh / KF Arena violet, Banlung / The Jungle Grind paddy, GMA blue, Vietnam Grappling Podcast pink. Classes: `t-coral t-lemon t-sky t-paddy` (dark words) and `t-sea t-blue t-violet t-pink t-deep` (white words) on any block; `a-coral` etc. on `<body>` for a page’s accent.
+- **Logo:** being chosen (Dec 2026). Until then the header is Zac’s name in Archivo and the icon is a plain Z (`_build/logo.py`). He turned down a geometric Z / “not equal” mark: too clean and corporate for him.
+- **The point of the site:** Zac can tell anyone’s story. Lead with the people he has interviewed, let the variety show how good he is, and never write “best”, “top” or “leading”.
 - **Photos:** `assets/img/z/NAME-WIDTH.avif|webp`, listed with alt text (and `pos`, where the face is) in `_build/data/images.json`. In a template write `{{pic NAME|SIZES|CLASS|eager}}`; in a hand-edited page `<!--pic NAME|SIZES|CLASS|eager--><!--/pic-->`. Location data is stripped before photos go in; name towns, never exact spots.
 - Zac should be on nearly every screen, preferably somewhere: on a bike, in the water, on the mat, at the mic.
 
 ## What's here
-- `index.html` — homepage (`_build/templates/home.html`, `_build/home.py`): cover with ZAC CRUSH behind a cut-out of Zac over his own drone photo, the road so far (one panel per place), drone band, photo quilt linking to short videos, suit + credentials, Press play (Jungle Grind playlist, brand reel, three matches), what I've built, press, booking band.
+- `index.html` — homepage (`_build/templates/home.html`, `_build/home.py`): the opening film (a moving collage of his own footage) with a paddy tile, the people wall (11 Beyond The Fight guests, each linking to an episode page, plus an empty chair that links to /book/), the Sov Men episode that moved him to Cambodia, the road so far, short videos, drone band, suit + credentials, Press play, what I’ve built, press, booking band.
 - `travels/index.html` — tab **Travels** (`_build/templates/travels.html`, `_build/travels.py`): Hà Giang, a week on Highway 1 (Mũi Né to Đà Nẵng and back; dates and towns from Zac's camera roll), Mom and Dad's visit, Hội An, Banlung, the Sesan River, gong night.
 - `work/index.html` — tab **Work**: every project as a colour block with a photo, then the details (`#competitor`, `#vietnam-grappling-podcast`, `#superfights`, `#gods-of-martial-arts`, `#on-the-mic`, `#kf-arena`, `#the-jungle-grind`, `#next`), press, worked-with grid, booking CTA. JSON-LD: CollectionPage + ItemList of the projects (PodcastSeries, EventSeries, SportsEvent, Project) + press nodes. Share card: `assets/og/zac-crush-work.jpg`. Add new projects here first (`_build/templates/work.html`, `_build/work.py`), then the homepage cards, llms.txt and llms-full.txt. The GMA case embeds Beyond The Fight Ep. 7 and Ep. 10 (`#beyond-the-fight`) from the GMA Origins Archive channel, because the copies on @GMAFightingChampionship have embedding disabled. Sov Men is a Cambodian-French fight team manager and entrepreneur, not a fighter.
 - `beyond-the-fight/index.html` — hub for all 13 episodes of **GMA Beyond The Fight** (not a header tab; linked from every footer, Work GMA case, homepage record + Watch, Story, Cambodia). One page per episode at `beyond-the-fight/<guest-slug>/index.html`: hero player that starts where the show starts, tappable chapters and timestamps (`data-t`, also `?t=SECONDS` links), why it matters, ideas, one short quote, quick answers, sources, prev/next. JSON-LD: PodcastEpisode (`#episode`), VideoObject with Clip chapters (`#video`), FAQPage (`#answers`), guest Person; the series node keeps the id `https://zaccrush.com/work/#gma-beyond-the-fight`. Share cards `assets/og/beyond-the-fight-NN.jpg`. **Ep. 1 is age-restricted by GMA on YouTube, so it can't be embedded**: its page links out and has no chapters. If GMA lifts that, add the player and chapters. Videos play from the GMA Origins Archive channel because the copies on @GMAFightingChampionship have embedding disabled. Rules for these pages: summarize in our own words, one quote under 15 words per page, attribute claims to the speaker, leave out guests' health, family and private details.
@@ -40,21 +42,19 @@ White ground, near-black ink, full-width photos and flat blocks of colour. One s
 - Header tabs (Work · Travels · The Jungle Grind · About, plus the Book Zac button): change them in `_build/nav.py` and build; every page is updated.
 - **Co-founder order:** wherever KF Arena's co-founders are named, Zac Crush comes before Sov Men, in text and in structured data (the build stops otherwise).
 - Facts must match across zaccrush.com, thejunglegrind.com and kf-arena.com (same Person `@id`, same wording for titles, dates, medal count, location).
-- `assets/video/zac-crush-brand-reel.mp4` + `-poster.jpg` — the reel. It plays from the "Zac Crush in 24 seconds" tile in Press play.
+- `assets/video/film-wide.*` and `film-tall.*` — the opening film (30 s, silent, loops): AV1 `.webm`, H.264 `.mp4`, first frame as `.avif` and `.jpg`. Phones get `tall`. It waits for the still, pauses off screen, has a pause button, and doesn’t start for reduced motion or data saver.
 - `assets/og/*.jpg` — 1200×630 share cards, drawn by `_build/cards.py`. The old PNG names redirect.
-- `favicon.svg` / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` — from logo **02 Tally App Badge**.
+- `favicon.svg` / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` — from `_build/logo.py`.
 - `robots.txt`, `sitemap.xml` (with video extension), `site.webmanifest`, `_redirects` (old Crush Combat Agency pages → `/` 301), `_headers`, `404.html`.
 
 ## Brand tokens
-Ink `#0a0a0a` · White `#ffffff` · Yellow `#ffbe2e` · Red `#d4281a` · Green `#0b7247` · Orange `#ff7a1a` · Pink `#d61a75` · Violet `#5a2bb0` · Blue `#1a62d6` · Teal `#006f7b`. All in `:root` of `assets/css/site.css`. The ZC mark keeps its original gold and red.
+Deep `#07294d` (words, dark blocks) · Paddy `#a4e02a` (signature) · Lemon `#ffe84f` · Coral `#ff6240` · Sky `#7ccbff` · Sea `#00808f` · Blue `#1560de` · Violet `#5e35c8` · Pink `#cf1a80` · White. All in `:root` of `assets/css/site.css`. White never goes on coral, lemon, sky or paddy.
 
-## Swapping the reel
-Encode for web, then replace the two files (keep the names, or update index.html and its JSON-LD together; the build redoes the sitemap):
+## Swapping the opening film
+Keep the names and the loop: the last frame must run into the first, and the still must be the first frame.
 
-    ffmpeg -i reel.mp4 -c:v libx264 -preset slow -crf 23 -profile:v high -pix_fmt yuv420p -vf scale=1920:-2 -c:a aac -b:a 128k -movflags +faststart assets/video/zac-crush-brand-reel.mp4
-    ffmpeg -ss 3 -i reel.mp4 -frames:v 1 -q:v 3 assets/video/zac-crush-brand-reel-poster.jpg
-
-If the duration changes, update `PT24S` in the JSON-LD and the `00:24` label, then build.
+    ffmpeg -i film.mov -an -vf scale=1600:-2 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart assets/video/film-wide.mp4
+    ffmpeg -i film.mov -an -vf scale=1600:-2 -c:v libsvtav1 -preset 5 -crf 40 -pix_fmt yuv420p assets/video/film-wide.webm
 
 ## The Jungle Grind videos
 Nothing to update by hand: the player embeds the channel's own upload playlists, so every new short or video appears there automatically, newest first. To change the trailer, swap the video ID in the hero `.facade` (data-id + thumbnail URL) and the trailer entry in sitemap.xml.

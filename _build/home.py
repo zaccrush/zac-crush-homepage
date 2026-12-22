@@ -13,16 +13,31 @@ def match(i, t, sub):
 main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__MATCHES__", "\n".join(match(*m) for m in MATCHES)).rstrip()
 SCRIPT = '''  <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
-    // A video loads only when someone presses play.
+    // The opening film: a still first, then the loop, unless the visitor asked for less motion or less data.
+    (function () {
+      var film = document.getElementById('film'), hold = film.querySelector('.hold'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, net = navigator.connection || {};
+      var v = document.createElement('video'), base = '/assets/video/film-' + (matchMedia('(max-width: 800px), (max-aspect-ratio: 1/1)').matches ? 'tall' : 'wide');
+      v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
+      function load() {
+        if (v.parentNode) return;
+        [['.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']].forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0]; s.type = t[1]; v.appendChild(s); });
+        film.querySelector('.reel').appendChild(v);
+      }
+      function show(on) { film.classList.toggle('on', on); hold.setAttribute('aria-label', on ? 'Pause the video' : 'Play the video'); }
+      var held = false;
+      function play() { load(); var p = v.play(); if (p) p.catch(function () { show(false); }); }
+      v.addEventListener('playing', function () { v.classList.add('in'); show(true); }); v.addEventListener('pause', function () { show(false); });
+      hold.hidden = false; show(false);
+      hold.addEventListener('click', function () { held = !v.paused; if (held) v.pause(); else play(); });
+      if (still || net.saveData || /2g/.test(net.effectiveType || '')) { held = true; return; }
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) { if (!held) play(); } else if (v.parentNode) v.pause(); }).observe(film);
+    })();
+    // A YouTube video loads only when someone presses play.
     document.querySelectorAll('.facade').forEach(function (b) {
       b.addEventListener('click', function () {
-        var d = b.dataset, f;
-        if (d.src) { f = document.createElement('video'); f.src = d.src; f.controls = f.autoplay = f.playsInline = true; f.style.cssText = 'width:100%;height:100%'; f.setAttribute('aria-label', d.title); }
-        else {
-          f = document.createElement('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/' + (d.list ? 'videoseries?list=' + d.list + '&' : d.id + '?') + 'autoplay=1&playsinline=1&rel=0';
-          f.title = d.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-        }
+        var d = b.dataset, f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + (d.list ? 'videoseries?list=' + d.list + '&' : d.id + '?') + (d.start ? 'start=' + d.start + '&' : '') + 'autoplay=1&playsinline=1&rel=0';
+        f.title = d.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
         b.replaceWith(f); f.focus();
       });
     });

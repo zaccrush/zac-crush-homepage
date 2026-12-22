@@ -12,14 +12,14 @@ press = [n for n in g if str(n.get("@id","")).startswith("https://zaccrush.com/w
 LINKS = {"the-podcast": [("/vietnam-grappling-podcast/", "All 54 episodes of the podcast"), ("/saigon-superfights/", "Every Saigon Superfights event")],
          "gods-of-martial-arts": [("/beyond-the-fight/", "All 13 episodes of Beyond The Fight")], "the-episode": [("/beyond-the-fight/sov-men/", "Watch the episode with Sov Men")]}
 # a photo and a colour for each chapter
-LOOK = {"the-mat": ("beach", "t-orange"), "service": (None, "t-ink"), "southeast-asia": ("helmet", "t-teal"), "the-podcast": ("ringside", "t-pink"), "gods-of-martial-arts": ("host", "t-blue"),
-        "the-episode": ("laugh", "t-yellow"), "kf-arena": ("rooftop", "t-violet"), "the-jungle-grind": ("dusty", "t-green"), "now": ("float", "t-red")}
+LOOK = {"the-mat": ("beach", "t-sky"), "service": (None, "t-deep"), "southeast-asia": ("helmet", "t-sea"), "the-podcast": ("ringside", "t-pink"), "gods-of-martial-arts": ("host", "t-blue"),
+        "the-episode": ("g-sovmen-wide", "t-lemon"), "kf-arena": ("rooftop", "t-violet"), "the-jungle-grind": ("dusty", "t-paddy"), "now": ("float", "t-coral")}
 toc, chs = [], []
 for i, (slug, title, when, paras) in enumerate(CHAPTERS, 1):
     toc.append(f'        <li><a href="#{slug}">{html.escape(title)}</a></li>')
     body = "\n".join(f"        <p>{html.escape(p)}</p>" for p in paras)
     lk = '\n        <div class="btns">' + "".join(f'<a class="btn" href="{u}">{t}</a>' for u, t in LINKS[slug]) + "</div>" if slug in LINKS else ""
-    photo, theme = LOOK.get(slug, (None, "t-ink"))
+    photo, theme = LOOK.get(slug, (None, "t-deep"))
     img = "\n      " + pic(photo, "(max-width: 800px) 100vw, 50vw") if photo else ""
     chs.append(f'''    <article class="chapter {theme}{"" if photo else " solo"}" id="{slug}" aria-labelledby="h-{slug}">{img}
       <div>

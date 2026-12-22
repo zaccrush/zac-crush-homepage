@@ -451,5 +451,234 @@
    1080
   ],
   "alt": "Tiled roofs and palms wrapped in rice fields, seen from straight above"
+ },
+ "g-lepont": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Arnaud Lepont telling a story with both hands on GMA Beyond The Fight"
+ },
+ "g-lytle": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Johnathan Lytle in a blue bow tie, laughing on GMA Beyond The Fight"
+ },
+ "g-belfer": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Bar Belfer, both fists up, telling a story on GMA Beyond The Fight"
+ },
+ "g-resnekov": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Liam Resnekov talking on GMA Beyond The Fight"
+ },
+ "g-sovmen": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Sov Men laughing on GMA Beyond The Fight"
+ },
+ "g-eaton": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Zahir Eaton laughing on GMA Beyond The Fight"
+ },
+ "g-khunsa": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Khun Sa smiling on GMA Beyond The Fight"
+ },
+ "g-hayden": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Tommy Hayden making a point on GMA Beyond The Fight"
+ },
+ "g-oliveira": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Robson Oliveira laughing on GMA Beyond The Fight"
+ },
+ "g-wass": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Carey Wass in a blue suit and bow tie on GMA Beyond The Fight"
+ },
+ "g-kayoom": {
+  "w": 576,
+  "h": 720,
+  "widths": [
+   400,
+   576
+  ],
+  "alt": "Adam Kayoom smiling on GMA Beyond The Fight"
+ },
+ "g-sovmen-wide": {
+  "w": 1126,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1126
+  ],
+  "alt": "Sov Men laughing across the table from Zac Crush on GMA Beyond The Fight"
+ },
+ "e-01": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "The guest on episode 1 of GMA Beyond The Fight, laughing"
+ },
+ "e-03": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Arnaud Lepont with both arms wide on GMA Beyond The Fight"
+ },
+ "e-04": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Johnathan Lytle in a blue bow tie on GMA Beyond The Fight"
+ },
+ "e-05": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Bar Belfer telling a story on GMA Beyond The Fight"
+ },
+ "e-06": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Liam Resnekov making a point on GMA Beyond The Fight"
+ },
+ "e-07": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Sov Men laughing on GMA Beyond The Fight"
+ },
+ "e-08": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zahir Eaton laughing on GMA Beyond The Fight"
+ },
+ "e-09": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Khun Sa smiling on GMA Beyond The Fight"
+ },
+ "e-10": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Tommy Hayden making a point on GMA Beyond The Fight"
+ },
+ "e-11": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Robson Oliveira laughing on GMA Beyond The Fight"
+ },
+ "e-12": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Carey Wass in a blue suit on GMA Beyond The Fight"
+ },
+ "e-13": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Adam Kayoom laughing on GMA Beyond The Fight"
  }
 }

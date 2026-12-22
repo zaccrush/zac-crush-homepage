@@ -1,32 +1,78 @@
-    <section class="cover" aria-labelledby="h-hero">
-      <picture>
-        <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/img/z/field-tall-720.avif 720w, /assets/img/z/field-tall-1080.avif 1080w" sizes="100vw">
-        <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" type="image/webp" srcset="/assets/img/z/field-tall-720.webp 720w, /assets/img/z/field-tall-1080.webp 1080w" sizes="100vw">
-        <source type="image/avif" srcset="/assets/img/z/field-1000.avif 1000w, /assets/img/z/field-1600.avif 1600w, /assets/img/z/field-2400.avif 2400w" sizes="100vw">
-        <img src="/assets/img/z/field-1600.webp" srcset="/assets/img/z/field-1000.webp 1000w, /assets/img/z/field-1600.webp 1600w, /assets/img/z/field-2400.webp 2400w" sizes="100vw" alt="Bright green rice fields running to the mountains at Bồng Sơn, Vietnam" width="2576" height="1717" fetchpriority="high">
-      </picture>
-      <h1 class="name" id="h-hero"><span>ZAC</span> <span>CRUSH</span></h1>
-      {{pic zac|(max-width: 800px) 122vw, 58vw|me|eager}}
-      <p class="say">I go where the fighters are.</p>
-      <div class="act">
-        <p>Combat sports broadcaster and host in Southeast&nbsp;Asia.</p>
-        <a class="btn primary" href="/book/">Book Zac</a>
+    <section class="film" id="film" aria-labelledby="h-hero">
+      <div class="reel" role="img" aria-label="A moving collage: Zac Crush interviewing, commentating and laughing with fighters in Vietnam and Cambodia, between rice fields, bamboo rings and gyms">
+        <picture>
+          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/video/film-tall.avif">
+          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" srcset="/assets/video/film-tall.jpg">
+          <source type="image/avif" srcset="/assets/video/film-wide.avif">
+          <img src="/assets/video/film-wide.jpg" alt="" width="1600" height="900" fetchpriority="high">
+        </picture>
       </div>
+      <button class="hold" type="button" hidden aria-label="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M6 4H10V20H6ZM14 4H18V20H14Z"/><path class="pl" d="M7 3L20 12L7 21Z"/></svg></button>
+      <div class="tile t-paddy">
+        <h1 id="h-hero"><span>You’ve got a story. </span><span>I’ve got a mic.</span></h1>
+        <p id="hero-line">I’m Zac Crush, a combat sports broadcaster and host in Southeast&nbsp;Asia.</p>
+        <div class="btns"><a class="btn primary" href="#people">Meet the people</a><a class="btn" href="/book/">Book Zac</a></div>
+      </div>
+    </section>
+
+    <section class="flush people" id="people" aria-labelledby="h-people">
+      <div class="wrap head-row">
+        <h2 id="h-people">Sit down.<br>Tell me everything.</h2>
+        <p>A drama teacher. A bank accountant. A man who has trained in 120 gyms. 67 episodes so far, on <a class="lnk" href="/beyond-the-fight/">GMA Beyond The Fight</a> and the <a class="lnk" href="/vietnam-grappling-podcast/">Vietnam Grappling Podcast</a>.</p>
+      </div>
+      <ul class="wall">
+        <li><a class="who" href="/beyond-the-fight/johnathan-lytle/"><span class="pic">{{pic g-lytle|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Johnathan Lytle</h3><p>Landed in Vietnam. Four days later, at 42, he had his first MMA fight.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/arnaud-lepont/"><span class="pic">{{pic g-lepont|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Arnaud Lepont</h3><p>Two master’s degrees, a job in a bank, then a cage.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/khun-sa/"><span class="pic">{{pic g-khunsa|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Khun Sa</h3><p>More than 40 Lethwei fights. Retired at 20.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/zahir-eaton/"><span class="pic">{{pic g-eaton|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Zahir Eaton</h3><p>Sold everything, ran out of money, talked his way into a gym. Two days later he fought in a stadium.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/carey-wass/"><span class="pic">{{pic g-wass|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Carey Wass</h3><p>Came to teach drama. Became the ring announcer at Vietnam Pro Wrestling.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/sov-men/"><span class="pic">{{pic g-sovmen|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Sov Men</h3><p>Grew up in France not knowing Cambodia had its own martial arts.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/bar-belfer/"><span class="pic">{{pic g-belfer|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Bar Belfer</h3><p>Left the army, then trained in 120 gyms across 35 countries.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/robson-oliveira/"><span class="pic">{{pic g-oliveira|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Robson Oliveira</h3><p>From a free kids’ class in Fortaleza to Vietnam’s Monkey King.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/tommy-hayden/"><span class="pic">{{pic g-hayden|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Tommy Hayden</h3><p>Fought in the UFC. Now he builds fighters in Thailand.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/adam-kayoom/"><span class="pic">{{pic g-kayoom|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Adam Kayoom</h3><p>Started judo at five. Became one of Malaysian MMA’s first big names.</p></a></li>
+        <li><a class="who" href="/beyond-the-fight/liam-resnekov/"><span class="pic">{{pic g-resnekov|(max-width: 680px) 50vw, (max-width: 1100px) 33vw, 17vw||}}</span><h3>Liam Resnekov</h3><p>Has cornered fighters in the UFC. Can tell you why most promotions fold.</p></a></li>
+        <li><a class="who you t-coral" href="/book/"><span class="pic"><b>You?</b></span><h3>Your name here</h3><p>Fighter, coach, promoter, somebody’s mom. The chair’s free.</p></a></li>
+      </ul>
+    </section>
+
+    <section class="half flip t-violet hinge" aria-labelledby="h-hinge">
+      <div>
+        <h2 id="h-hinge">One of these stories moved me to Cambodia.</h2>
+        <p class="lede">In June 2025 Sov Men sat across from me and talked about Kun Khmer. Somewhere in that hour it hit me how special it is, and how few Cambodian fighters ever get a fair shot. Not long after, I packed.</p>
+        <div class="btns"><a class="btn primary" href="/beyond-the-fight/sov-men/">Read the episode</a><a class="btn" href="/story/">Read my story</a></div>
+      </div>
+      <div class="pic"><button class="facade" type="button" data-id="8k8LayMChXE" data-start="20" data-title="GMA Beyond The Fight Ep. 7: Sov Men" aria-label="Play: Zac Crush talks with Sov Men on GMA Beyond The Fight">{{pic g-sovmen-wide|(max-width: 800px) 100vw, 53vw||}}{{play}}</button></div>
     </section>
 
     <section class="flush" id="places" aria-labelledby="h-places" style="padding-bottom:0">
       <div class="wrap head-row">
         <h2 id="h-places">The road so far</h2>
-        <p>Some of my best days have been on a motorbike, between one gym and the next. <a class="lnk" href="/travels/">See the travels</a></p>
+        <p>You find the good stories by going to them. Mostly on a motorbike. <a class="lnk" href="/travels/">See the travels</a></p>
       </div>
       <div class="places">
-        <a class="place t-red" href="/saigon-superfights/"><span class="pic">{{pic saigon|(max-width: 1500px) 268px, 18vw}}</span><div><h3>Saigon</h3><p>A podcast, five Saigon Superfights and the first English commentary seat at Gods of Martial Arts.</p></div></a>
-        <a class="place t-teal" href="/travels/#ha-giang"><span class="pic">{{pic helmet|(max-width: 1500px) 268px, 18vw}}</span><div><h3>Hà Giang</h3><p>Two wheels in the far north. Helmet: borrowed. Confidence: not.</p></div></a>
-        <a class="place t-yellow" href="/vietnam-grappling-invitational/"><span class="pic">{{pic hoian|(max-width: 1500px) 600px, 40vw}}</span><div><h3>Hội An</h3><p>A bamboo ring under the trees and the first Vietnam Grappling Invitational.</p></div></a>
-        <a class="place t-orange" href="/work/#competitor"><span class="pic">{{pic adcc|(max-width: 1500px) 300px, 20vw}}</span><div><h3>Thailand</h3><p>Head to head at ADCC Thailand, under the big lights.</p></div></a>
+        <a class="place t-coral" href="/saigon-superfights/"><span class="pic">{{pic saigon|(max-width: 1500px) 268px, 18vw}}</span><div><h3>Saigon</h3><p>A podcast, five Saigon Superfights and the first English commentary seat at Gods of Martial Arts.</p></div></a>
+        <a class="place t-sea" href="/travels/#ha-giang"><span class="pic">{{pic helmet|(max-width: 1500px) 268px, 18vw}}</span><div><h3>Hà Giang</h3><p>Two wheels in the far north. Helmet: borrowed. Confidence: not.</p></div></a>
+        <a class="place t-lemon" href="/vietnam-grappling-invitational/"><span class="pic">{{pic hoian|(max-width: 1500px) 600px, 40vw}}</span><div><h3>Hội An</h3><p>A bamboo ring under the trees and the first Vietnam Grappling Invitational.</p></div></a>
+        <a class="place t-sky" href="/work/#competitor"><span class="pic">{{pic adcc|(max-width: 1500px) 300px, 20vw}}</span><div><h3>Thailand</h3><p>Head to head at ADCC Thailand, under the big lights.</p></div></a>
         <a class="place t-violet" href="/work/#kf-arena"><span class="pic">{{pic rooftop|(max-width: 1500px) 268px, 18vw}}</span><div><h3>Phnom Penh</h3><p>Phnom Penh Superfights, then KF Arena 01, live from the Aquation Theatre.</p></div></a>
-        <a class="place t-green" href="/the-jungle-grind/"><span class="pic">{{pic dusty|(max-width: 1500px) 268px, 18vw}}</span><div><h3>Banlung</h3><p>Home. A gym that trains local Cambodians for free, eight hours from the nearest airport.</p></div></a>
+        <a class="place t-paddy" href="/the-jungle-grind/"><span class="pic">{{pic dusty|(max-width: 1500px) 268px, 18vw}}</span><div><h3>Banlung</h3><p>Home. A gym that trains local Cambodians for free, eight hours from the nearest airport.</p></div></a>
       </div>
+    </section>
+
+    <section class="quilt" aria-label="Life on the road, in short videos">
+      <a href="https://www.youtube.com/watch?v=PI5goKbDnvY" target="_blank" rel="noopener" aria-label="Watch: Phuket vs. Ratanakiri, what does a fighter really need?">{{pic float|(max-width: 800px) 50vw, 25vw}}</a>
+      <p class="t-blue">Phuket or Ratanakiri: what does a fighter really need?</p>
+      <a href="https://www.youtube.com/watch?v=YNafA7hH878" target="_blank" rel="noopener" aria-label="Watch: Proof that noodles and a fried egg can’t save you from a 2-on-1 ambush">{{pic noodles|(max-width: 800px) 50vw, 25vw}}</a>
+      <p class="t-lemon"><span>Proof that noodles and a fried egg can’t save you from a <span style="white-space:nowrap">2-on-1</span> ambush.</span></p>
+      <p class="t-violet">Gong night in Ratanakiri.</p>
+      <a href="https://www.youtube.com/watch?v=x8fInPmtigk" target="_blank" rel="noopener" aria-label="Watch: Traditional gong dance at night in Ratanakiri">{{pic gong|(max-width: 800px) 50vw, 25vw}}</a>
+      <p class="t-paddy">Coffee, one kitten, then training.</p>
+      <div>{{pic kitten|(max-width: 800px) 50vw, 25vw}}</div>
+      <a href="https://www.youtube.com/watch?v=BRkm3U8KRhk" target="_blank" rel="noopener" aria-label="Watch: Kayaking to a remote island to fight a Krav Maga black belt">{{pic kayak|(max-width: 800px) 50vw, 25vw}}</a>
+      <p class="t-coral">10 km down the Sesan to a river island. For a fight, obviously.</p>
+      <a href="/travels/#mom-and-dad" aria-label="Watch: Mom and Dad visit Vietnam">{{pic parents|(max-width: 800px) 50vw, 25vw}}</a>
+      <p class="t-pink">Mom and Dad’s first trip outside America. Helmets on.</p>
     </section>
 
     <section class="photo on-photo sky high" aria-labelledby="h-sky">
@@ -38,22 +84,7 @@
       </div>
     </section>
 
-    <section class="quilt" aria-label="Life on the road, in short videos">
-      <a href="https://www.youtube.com/watch?v=PI5goKbDnvY" target="_blank" rel="noopener" aria-label="Watch: Phuket vs. Ratanakiri, what does a fighter really need?">{{pic float|(max-width: 800px) 50vw, 25vw}}</a>
-      <p class="t-blue">Phuket or Ratanakiri: what does a fighter really need?</p>
-      <a href="https://www.youtube.com/watch?v=YNafA7hH878" target="_blank" rel="noopener" aria-label="Watch: Proof that noodles and a fried egg can’t save you from a 2-on-1 ambush">{{pic noodles|(max-width: 800px) 50vw, 25vw}}</a>
-      <p class="t-yellow"><span>Proof that noodles and a fried egg can’t save you from a <span style="white-space:nowrap">2-on-1</span> ambush.</span></p>
-      <p class="t-violet">Gong night in Ratanakiri.</p>
-      <a href="https://www.youtube.com/watch?v=x8fInPmtigk" target="_blank" rel="noopener" aria-label="Watch: Traditional gong dance at night in Ratanakiri">{{pic gong|(max-width: 800px) 50vw, 25vw}}</a>
-      <p class="t-green">Coffee, one kitten, then training.</p>
-      <div>{{pic kitten|(max-width: 800px) 50vw, 25vw}}</div>
-      <a href="https://www.youtube.com/watch?v=BRkm3U8KRhk" target="_blank" rel="noopener" aria-label="Watch: Kayaking to a remote island to fight a Krav Maga black belt">{{pic kayak|(max-width: 800px) 50vw, 25vw}}</a>
-      <p class="t-red">10 km down the Sesan to a river island. For a fight, obviously.</p>
-      <a href="/travels/#mom-and-dad" aria-label="Watch: Mom and Dad visit Vietnam">{{pic parents|(max-width: 800px) 50vw, 25vw}}</a>
-      <p class="t-pink">Mom and Dad’s first trip outside America. Helmets on.</p>
-    </section>
-
-    <section class="half t-yellow" aria-labelledby="h-suit">
+    <section class="half t-lemon" aria-labelledby="h-suit">
       {{pic suit|(max-width: 800px) 100vw, 47vw}}
       <div>
         <h2 id="h-suit">Yes, I own a suit.</h2>
@@ -65,11 +96,11 @@
           <li>250+ matches and 17+ golds across Southeast Asia</li>
           <li>NCAA Division I wrestler and U.S. Army Intelligence Officer</li>
         </ul>
-        <div class="btns"><a class="btn primary" href="/story/">Read my story</a><a class="btn" href="/about/">Full bio</a></div>
+        <div class="btns"><a class="btn primary" href="/about/">Full bio</a><a class="btn" href="/work/">All the work</a></div>
       </div>
     </section>
 
-    <section class="t-ink theatre" id="watch" aria-labelledby="h-watch">
+    <section class="t-deep theatre" id="watch" aria-labelledby="h-watch">
       <div class="wrap">
         <div class="head-row">
           <h2 id="h-watch">Press play</h2>
@@ -82,27 +113,23 @@
           </button>
         </div>
         <div class="strip" id="match-film">
-          <figure id="reel">
-            <div class="screen"><button class="facade" type="button" data-src="/assets/video/zac-crush-brand-reel-720.mp4" data-title="Zac Crush brand reel" aria-label="Play: Zac Crush in 24 seconds"><img src="/assets/video/zac-crush-brand-reel-poster.jpg" alt="" width="1920" height="1080" loading="lazy">{{play}}</button></div>
-            <figcaption><h3>Zac Crush in 24 seconds</h3><p>Brand reel, 2026</p></figcaption>
-          </figure>
 __MATCHES__
         </div>
         <div class="btns"><a class="btn" href="/work/#match-film">All 10 matches</a><a class="btn" href="/the-jungle-grind/">Every episode</a></div>
       </div>
     </section>
 
-    <section id="work" class="t-ink" aria-labelledby="h-work" style="padding-top:0">
+    <section id="work" class="t-deep" aria-labelledby="h-work" style="padding-top:0">
       <div class="wrap">
         <div class="head-row"><h2 id="h-work">What I’ve built</h2><p><a class="lnk" href="/work/">All the work</a></p></div>
         <div class="cards">
-          <a class="fc t-green" href="/the-jungle-grind/"><b>The Jungle Grind</b><span>Founder and head coach, Banlung</span><div class="pic">{{pic yard|250px}}</div></a>
+          <a class="fc t-paddy" href="/the-jungle-grind/"><b>The Jungle Grind</b><span>Founder and head coach, Banlung</span><div class="pic">{{pic yard|250px}}</div></a>
           <a class="fc t-violet" href="/work/#kf-arena"><b>KF Arena</b><span>Co-founder, Phnom Penh</span><div class="pic">{{pic couch|250px}}</div></a>
-          <a class="fc t-red" href="/saigon-superfights/"><b>Saigon Superfights</b><span>Creator, five events</span><div class="pic">{{pic saigon|250px}}</div></a>
+          <a class="fc t-coral" href="/saigon-superfights/"><b>Saigon Superfights</b><span>Creator, five events</span><div class="pic">{{pic saigon|250px}}</div></a>
           <a class="fc t-blue" href="/beyond-the-fight/"><b>GMA Beyond The Fight</b><span>Host, 13 episodes</span><div class="pic">{{pic laugh|400px}}</div></a>
           <a class="fc t-pink" href="/vietnam-grappling-podcast/"><b>Vietnam Grappling Podcast</b><span>Founder and host</span><div class="pic">{{pic ringside|400px}}</div></a>
-          <a class="fc t-yellow" href="/vietnam-grappling-invitational/"><b>Vietnam Grappling Invitational</b><span>Co-founder, Hội An</span><div class="pic">{{pic hoian|500px}}</div></a>
-          <a class="fc t-orange" href="/work/#next"><b>Kun Khmer × Muay Thai</b><span>Next up, Đà Nẵng</span><div class="pic">{{pic host|400px}}</div></a>
+          <a class="fc t-lemon" href="/vietnam-grappling-invitational/"><b>Vietnam Grappling Invitational</b><span>Co-founder, Hội An</span><div class="pic">{{pic hoian|500px}}</div></a>
+          <a class="fc t-sky" href="/work/#next"><b>Kun Khmer × Muay Thai</b><span>Next up, Đà Nẵng</span><div class="pic">{{pic host|400px}}</div></a>
         </div>
       </div>
     </section>
