@@ -32,6 +32,7 @@ Always run the build before committing. It ends with checks (dead links, missing
 - `llms.txt` / `llms-full.txt` — plain-text summary and full text (bios + every FAQ answer) for AI assistants. Regenerate when facts change.
 - `robots.txt` explicitly allows search engines and AI crawlers. `1d07c0cfc9f61d96ac8af60080f973a7.txt` is the IndexNow key; `.github/workflows/indexnow.yml` pings IndexNow after each push to main. Don't delete the key file.
 - Header tabs (01 Home · 02 Work · 03 The Jungle Grind · 04 About · 05 FAQ): change them in `_build/nav.py` and build; every page is updated.
+- **Co-founder order:** wherever KF Arena's co-founders are named, Zac Crush comes before Sov Men, in text and in structured data (the build stops otherwise).
 - Facts must match across zaccrush.com, thejunglegrind.com and kf-arena.com (same Person `@id`, same wording for titles, dates, medal count, location).
 - `assets/video/zac-crush-brand-reel.mp4` + `-poster.jpg` — the reel. The page shows a branded "Signal incoming" slate if the MP4 is missing or can't play.
 - `assets/og/zac-crush-og.png` — 1200×630 share card.

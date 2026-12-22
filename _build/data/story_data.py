@@ -25,7 +25,7 @@ CHAPTERS = [
   "And how few Cambodian fighters ever get a fair shot. I couldn't un-see it. Not long after, I moved to Cambodia.",
  ]),
  ("kf-arena", "KF Arena", "Phnom Penh, 2026", [
-  "Sov and I co-founded KF Arena in Phnom Penh to present Kun Khmer the way it deserves: premium, and for the world. I built the media, the international relations and the storytelling.",
+  "I co-founded KF Arena with Sov in Phnom Penh to present Kun Khmer the way it deserves: premium, and for the world. I built the media, the international relations and the storytelling.",
   "On June 26, 2026, KF Arena 01: Day One went live at the Aquation Theatre, broadcast in Cambodia by BAM Media and internationally by FightBookMMA. After Day One, I knew my part was somewhere else: further out, closer to the fighters who had nothing.",
  ]),
  ("the-jungle-grind", "The Jungle Grind", "Banlung, Ratanakiri", [

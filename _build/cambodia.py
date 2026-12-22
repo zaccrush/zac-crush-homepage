@@ -15,7 +15,7 @@ FAQ = [
  ("what-is-zac-crush-s-connection-to-kun-khmer", "What is Zac Crush's connection to Kun Khmer?",
   ["Zac co-founded KF Arena, a Kun Khmer promotion in Phnom Penh, with Sov Men, and built its media, international relations and storytelling. Earlier, as Head of International Relations at Gods of Martial Arts, he helped put Kun Khmer on the GMA International Tournament Series in Vietnam."]),
  ("what-is-kf-arena", "What is KF Arena?",
-  ["KF Arena is a Kun Khmer promotion in Phnom Penh, Cambodia, co-founded by Sov Men and Zac Crush to present Cambodia's national fighting art as a premium, international product. KF Arena 01: Day One took place on June 26, 2026 at the Aquation Theatre in Phnom Penh, with BAM Media as exclusive local broadcaster and FightBookMMA as international partner."]),
+  ["KF Arena is a Kun Khmer promotion in Phnom Penh, Cambodia, co-founded by Zac Crush and Sov Men to present Cambodia's national fighting art as a premium, international product. KF Arena 01: Day One took place on June 26, 2026 at the Aquation Theatre in Phnom Penh, with BAM Media as exclusive local broadcaster and FightBookMMA as international partner."]),
  ("what-is-the-jungle-grind-in-cambodia", "What is The Jungle Grind?",
   ["The Jungle Grind is Zac Crush's gym, fight team and YouTube channel in Banlung, Ratanakiri. Jungle Grind MMA trains local Cambodians for free in MMA, wrestling, BJJ and no-gi grappling, and the channel films their rise, starting with BAM BAM. It is a partner gym of Vortex, the MMA promotion partnered with Cambodian Top Team and supported by BAM Media."]),
  ("can-i-train-with-zac-crush-in-cambodia", "Can I train with Zac Crush in Cambodia?",

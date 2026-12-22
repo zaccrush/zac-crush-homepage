@@ -49,7 +49,7 @@ works = [
      "startDate": "2026-06-26", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
      "location": {"@type": "Place", "name": "Aquation Theatre", "address": {"@type": "PostalAddress", "addressLocality": "Phnom Penh", "addressCountry": "KH"}},
      "organizer": {"@id": "https://kf-arena.com/#org"}, "contributor": Z,
-     "description": "Debut event of KF Arena, the Kun Khmer promotion co-founded by Sov Men and Zac Crush. BAM Media was the exclusive local broadcaster and FightBookMMA the international broadcast partner."},
+     "description": "Debut event of KF Arena, the Kun Khmer promotion co-founded by Zac Crush and Sov Men. BAM Media was the exclusive local broadcaster and FightBookMMA the international broadcast partner."},
     {"@type": "Project", "@id": W + "#kun-khmer-muay-thai-da-nang", "name": "Kun Khmer × Muay Thai, Đà Nẵng",
      "description": "A showcase bringing Cambodia's Kun Khmer and Thailand's Muay Thai together on a neutral stage in Đà Nẵng, Vietnam. Zac Crush is co-founder, event director and head of storytelling.",
      "member": Z, "url": "https://www.linkedin.com/company/crush-combat-agency/", "location": {"@type": "Place", "name": "Đà Nẵng, Vietnam"}},

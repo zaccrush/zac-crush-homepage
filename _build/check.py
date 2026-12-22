@@ -50,5 +50,10 @@ for f in ("llms.txt", "llms-full.txt"):
     for u in set(re.findall(r"https://zaccrush\.com(/[\w/-]*)", (ROOT / f).read_text())):
         t = u.strip("/"); t = t + "/index.html" if t else "index.html"
         if u.endswith("/") and not (ROOT / t).exists(): flag(f, f"dead link {u}")
+# Zac's rule: he comes before Sov Men wherever the co-founders are named.
+for p, s in [*src.items(), *((f, (ROOT / f).read_text()) for f in ("llms.txt", "llms-full.txt"))]:
+    t = html.unescape(re.sub(r"<(?!/?(?:p|li|h\d|div|dd|dt)\b)[^>]+>", "", s))
+    if re.search(r"\bSov(?: Men)?\s*(?:and|&|,|\+)\s*(?:Zac|I|me)\b|co-?found\w*[^.\n]*\bSov\b[^.\n]*\bwith Zac", t): flag(p, "names Sov Men before Zac Crush")
+    if re.search(r'"founder":\s*\[\s*\{[^}]*"Sov Men"', s): flag(p, "structured data lists Sov Men before Zac Crush")
 if bad: sys.exit("BUILD STOPPED\n" + "\n".join(" - " + b for b in bad))
 print("checks passed:", len(pages), "pages")
