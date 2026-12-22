@@ -42,3 +42,9 @@
 /cv                  /work/                301
 /career              /work/                301
 /press-coverage      /work/#press          301
+
+# Cambodia landing page aliases
+/kh                  /cambodia/            301
+/cambodia.html       /cambodia/            301
+/zac-crush-cambodia  /cambodia/            301
+/ratanakiri          /cambodia/#map        301
