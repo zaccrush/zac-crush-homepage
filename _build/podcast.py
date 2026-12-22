@@ -50,7 +50,7 @@ for i, e in enumerate(FULL):
         if ch: v["hasPart"] = [{"@type": "Clip", "name": t, "startOffset": s, "endOffset": (ch[k + 1][0] if k + 1 < len(ch) else e["secs"]), "url": f"{U}?t={s}"} for k, (s, t) in enumerate(ch)]
         nodes.append(v)
     nodes += [B.faq(U, e["qa"]), *gs, series, B.person, B.website, *B.press]
-    m = [f'''    <section class="page-hero ep-hero t-pink" aria-labelledby="h-ep">
+    m = [f'''    <section class="page-hero ep-hero t-vn" aria-labelledby="h-ep">
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><a href="{HUB}">Vietnam Grappling Podcast</a><span aria-hidden="true">/</span><span aria-current="page">Ep. {n}</span></nav>
@@ -128,7 +128,7 @@ for i, e in enumerate(FULL):
     </section>''')
     m.append(B.CTA)
     alt = f"Vietnam Grappling Podcast episode {n}: {ALL[n][0]}, hosted by Zac Crush"
-    B.render(f"vietnam-grappling-podcast/{e['slug']}/index.html", U, e["title"], e["desc"], "article", og, alt, nodes, "\n\n".join(m), B.SCRIPT, "a-pink")
+    B.render(f"vietnam-grappling-podcast/{e['slug']}/index.html", U, e["title"], e["desc"], "article", og, alt, nodes, "\n\n".join(m), B.SCRIPT, "a-viet")
 
 # ---------- hub ----------
 TITLE = "Vietnam Grappling Podcast: All 54 Episodes | Zac Crush"
@@ -165,7 +165,7 @@ def tl(n): return f'{HUB}{PAGE[n]["slug"]}/' if n in PAGE else f'{HUB}?ep={n}#ep
 themes = "\n".join(f'          <div><h3>{e_(t)}</h3><ul>\n' + "\n".join(f'            <li><a href="{tl(n)}"' + ("" if n in PAGE else f' data-go="{n}"') + f'><span class="ts">Ep. {n}</span><span>{e_(x)}</span></a></li>' for n, x in it) + "\n          </ul></div>" for t, it in THEMES)
 hours = round(sum(x["secs"] for x in YT.values()) / 3600)
 og = "https://zaccrush.com/assets/og/vietnam-grappling-podcast.jpg"
-hub = f'''    <section class="page-hero hero-pic t-pink" aria-labelledby="h-hub">
+hub = f'''    <section class="page-hero hero-pic t-vn" aria-labelledby="h-hub">
       <div class="wrap">
         <div>
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Vietnam Grappling Podcast</span></nav>
@@ -173,6 +173,7 @@ hub = f'''    <section class="page-hero hero-pic t-pink" aria-labelledby="h-hub"
         <p class="lede">{e_(LEDE)}</p>
         <div class="meta"><span>54 episodes</span><span>{hours} hours</span><span>Since 2024</span><span>Hosted by Zac Crush</span></div>
         <div class="btns"><a class="btn primary" href="#episodes">Watch the episodes</a><a class="btn" href="{SPOT}" target="_blank" rel="noopener">Spotify</a></div>
+        <span class="star" aria-hidden="true"></span>
         </div>
         {{{{pic ringside|(max-width: 960px) 100vw, 50vw||eager}}}}
       </div>
@@ -303,5 +304,5 @@ nodes = [{"@type": "CollectionPage", "@id": BASE + "#page", "url": BASE, "name":
   B.crumbs([("Zac Crush", "https://zaccrush.com/"), ("Work", W), ("Vietnam Grappling Podcast", BASE)]),
   {"@type": "ItemList", "@id": BASE + "#list", "name": "Vietnam Grappling Podcast episodes with their own page", "numberOfItems": len(FULL), "itemListElement": [{"@type": "ListItem", "position": k, "url": url(e), "name": f"Ep. {e['n']}: {e['short']}"} for k, e in enumerate(FULL, 1)]},
   {**series, "episode": eps_ld}, B.faq(BASE, QA), B.person, B.website, *B.press]
-B.render("vietnam-grappling-podcast/index.html", BASE, TITLE, DESC, "website", og, "Vietnam Grappling Podcast: 54 episodes hosted by Zac Crush", nodes, hub, JS, "a-pink")
+B.render("vietnam-grappling-podcast/index.html", BASE, TITLE, DESC, "website", og, "Vietnam Grappling Podcast: 54 episodes hosted by Zac Crush", nodes, hub, JS, "a-viet")
 print("built", len(FULL), "podcast pages + hub;", hours, "hours")
