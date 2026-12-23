@@ -150,20 +150,36 @@ h2 + :is(.press, .crew, .chapters, .answers, .themes, .eps-grid, .srcs, .pn, .ch
 .places { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(236px, 1fr); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 .places::-webkit-scrollbar { display: none; }
 /* While the strip scrolls, the last card in view is always cut near its middle, so it's clear there is more. */
-@media (max-width: 1651px) { .places { grid-auto-columns: 18.2vw; } } @media (max-width: 1415px) { .places { grid-auto-columns: 22vw; } } @media (max-width: 1100px) { .places { grid-auto-columns: 27vw; } } @media (max-width: 800px) { .places { grid-auto-columns: 38vw; } } @media (max-width: 560px) { .places { grid-auto-columns: 66vw; } }
+@media (max-width: 1651px) { .places { grid-auto-columns: 18.2vw; } } @media (max-width: 1415px) { .places { grid-auto-columns: 22vw; } } @media (max-width: 1100px) { .places { grid-auto-columns: 27vw; } }
 .place { display: flex; flex-direction: column; scroll-snap-align: start; overflow: hidden; }
 .place .pic { overflow: hidden; }
 .place img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .5s var(--glide); }
 .place:hover img { transform: scale(1.045); }
-.place > div { position: relative; padding: 22px 22px 34px; }
-.place h3 { height: clamp(140px, 12.5vw, 200px); display: flex; align-items: center; } .place .stamp { width: 88%; rotate: -4deg; } .place .st-ha-giang, .place .st-hoi-an, .place .st-banlung, .place .st-malaysia { width: auto; height: 100%; } .place:nth-child(even) .stamp { rotate: 5deg; }
+.leaf { display: contents; } .leaf > div { position: relative; padding: 22px 22px 34px; }
+.place h3 { height: clamp(140px, 12.5vw, 200px); display: flex; align-items: center; } .place .stamp { width: 88%; rotate: -4deg; } .place .st-ha-giang, .place .st-hoi-an, .place .st-banlung, .place .st-malaysia { width: auto; height: 100%; } .place .st-malaysia { height: 82%; } .place:nth-child(even) .stamp { rotate: 5deg; }
 .place p { margin-top: 10px; font-size: 18px; line-height: 1.4; }
 .place { background: var(--mist); } .place .stamp { color: var(--blue); }
 .half.half > div:has(> .stamp) { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; } .half > div > .stamp { position: absolute; top: clamp(16px, 2.6vw, 44px); right: clamp(14px, 2.6vw, 44px); width: clamp(116px, 14vw, 220px); rotate: 9deg; }
 @media (max-width: 800px) { .half > div > .stamp { top: 18px; right: 14px; width: 92px; } }
+/* Phones: no swiping. The road opens downwards like a folded map, one panel at a time, as you scroll. Each panel (.leaf) turns as one sheet, hinged at the top. */
+@media (max-width: 800px) {
+  .places { grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; }
+  .place { display: block; overflow: clip; background: none; view-timeline: --panel block; } .leaf { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); min-height: 296px; background: var(--mist); transform-origin: 50% 0; }
+  .place .pic { position: relative; } .place .pic :is(picture, img) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+  .leaf > div { display: flex; flex-direction: column; justify-content: center; padding: 24px 18px 26px 20px; }
+  .place:nth-child(even) .leaf { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); } .place:nth-child(even) .pic { order: 2; }
+  .place [src*="/adcc-"] { object-position: 18% 50%; }
+  .place h3 { height: auto; } .place .stamp { width: min(100%, 176px); } .place :is(.st-ha-giang, .st-hoi-an, .st-banlung, .st-malaysia) { width: 132px; height: auto; } .place p { margin-top: 14px; font-size: 17px; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .places.wait .stamp { opacity: 0; scale: 1.9; } .places.go .stamp { transition: scale .26s cubic-bezier(.5, 0, .9, .4), opacity .1s; }
-  .places.go .place:nth-child(2) .stamp { transition-delay: .16s; } .places.go .place:nth-child(3) .stamp { transition-delay: .32s; } .places.go .place:nth-child(4) .stamp { transition-delay: .48s; } .places.go .place:nth-child(5) .stamp { transition-delay: .64s; } .places.go .place:nth-child(6) .stamp { transition-delay: .8s; } .places.go .place:nth-child(7) .stamp { transition-delay: .96s; }
+  .place .stamp { transition: scale .26s cubic-bezier(.5, 0, .9, .4) var(--d, 0s), opacity .1s var(--d, 0s); } .places.wait .place:not(.in) .stamp { opacity: 0; scale: 1.9; }
+  @media (max-width: 800px) {
+    @keyframes unfold { from { transform: perspective(1000px) rotateX(-88deg); filter: brightness(.62); } to { transform: perspective(1000px) rotateX(0deg); filter: brightness(1); } }
+    @supports ((animation-timeline: view()) and (animation-range: entry)) { .leaf { animation: unfold auto linear both; animation-timeline: --panel; animation-range: cover 0% cover 32%; } }
+    @supports not ((animation-timeline: view()) and (animation-range: entry)) {   /* older phones: each panel opens by itself when it comes into view */
+      .leaf { transition: transform .7s var(--glide), filter .7s var(--glide); } .places.wait .place:not(.in) .leaf { transform: perspective(1000px) rotateX(-80deg); filter: brightness(.62); }
+    }
+  }
 }
 
 .sky { min-height: clamp(500px, 54vw, 860px); display: grid; align-items: center; }

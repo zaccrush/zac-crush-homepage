@@ -82,11 +82,17 @@ SCRIPT = '''  <script>
       ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (t) { window.addEventListener(t, function (e) { if (!e.target.closest || !e.target.closest('.hold')) nudge(); }, { passive: true }); });
       if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) nudge(); else if (v.parentNode) v.pause(); }).observe(film);
     })();
-    // The passport stamps land one after another the first time the road comes into view.
+    // The passport stamps land one after another as the road comes into view. On phones the panels unfold with the scroll (site.css) and each stamp lands on its own.
     (function () {
       var r = document.querySelector('.places'); if (!r || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var tall = matchMedia('(max-width: 800px)').matches;
       r.classList.add('wait');
-      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); r.classList.add('go'); requestAnimationFrame(function () { r.classList.remove('wait'); }); } }, { threshold: .55 }).observe(r);
+      var o = new IntersectionObserver(function (es) {
+        es.filter(function (e) { return e.isIntersecting; }).forEach(function (e, k) {
+          var p = e.target.closest('.place'); o.unobserve(e.target); p.style.setProperty('--d', k * .16 + 's'); p.classList.add('in');
+        });
+      }, tall ? { threshold: .6, rootMargin: '0px 0px -14% 0px' } : { threshold: .35 });
+      r.querySelectorAll(tall ? '.place' : '.place h3').forEach(function (x) { o.observe(x); });
     })();
     // A video loads only when someone presses play: from YouTube, or one of our own files.
     document.querySelectorAll('.facade').forEach(function (b) {
