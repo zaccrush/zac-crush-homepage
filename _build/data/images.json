@@ -1466,7 +1466,7 @@
    700,
    1080
   ],
-  "alt": "Coach Martin, with bleached hair and a blue We Don’t Play Kun Khmer shirt, sitting in front of bamboo"
+  "alt": "Coach Martin Avery, with bleached hair and a blue We Don’t Play Kun Khmer shirt, sitting in front of bamboo"
  },
  "talk-amanda-meltzer": {
   "w": 1080,
@@ -2140,5 +2140,25 @@
   ],
   "alt": "Zac Crush and an opponent grip fight on mats in front of a clothes shop at Aeon Mall in Kuching, with shoppers watching",
   "pos": "44% 60%"
+ },
+ "talk-dave-leduc": {
+  "w": 950,
+  "h": 950,
+  "widths": [
+   400,
+   700,
+   950
+  ],
+  "alt": "Dave Leduc and Zac Crush laughing in front of the Kong MMA sign on Koh Rong"
+ },
+ "talk-sov-men": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   700,
+   1080
+  ],
+  "alt": "Sov Men talking while Zac Crush holds the mic and grins, on the training floor of The Ring Kun Khmer in Phnom Penh"
  }
 }

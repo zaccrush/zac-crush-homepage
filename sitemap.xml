@@ -536,18 +536,26 @@
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-nick-chapman.jpg</video:thumbnail_loc>
-      <video:title>Nick Chapman, interviewed by Zac Crush</video:title>
-      <video:description>Nick Chapman tells Zac Crush why he’s building a show around Lethwei, Burmese bare-knuckle boxing, and what Kun Khmer has in common with it.</video:description>
+      <video:title>Nick Chapman, interviewed by Zac Crush in Hồ Tràm</video:title>
+      <video:description>On a Sunday morning in Hồ Tràm, Nick Chapman tells Zac Crush why he’s building a show around Lethwei, Burmese bare-knuckle boxing, and what Kun Khmer has in common with it.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/talk-nick-chapman.mp4</video:content_loc>
       <video:duration>294</video:duration>
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-coach-martin.jpg</video:thumbnail_loc>
-      <video:title>Coach Martin, interviewed by Zac Crush in Phnom Penh</video:title>
-      <video:description>Coach Martin of The Ring Kun Khmer in Phnom Penh talks to Zac Crush about training Amanda Meltzer and why women should fight five rounds.</video:description>
+      <video:title>Martin Avery, interviewed by Zac Crush in Phnom Penh</video:title>
+      <video:description>Coach Martin Avery of The Ring Kun Khmer in Phnom Penh talks to Zac Crush about training Amanda Meltzer and why women should fight five rounds.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/talk-coach-martin.mp4</video:content_loc>
       <video:duration>325</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-dave-leduc.jpg</video:thumbnail_loc>
+      <video:title>Dave Leduc, interviewed by Zac Crush in Koh Rong</video:title>
+      <video:description>Lethwei champion Dave Leduc shows Zac Crush around Kong MMA, half built, on the island of Koh Rong in Cambodia, and explains why so few people know Kun Khmer.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-dave-leduc.mp4</video:content_loc>
+      <video:duration>581</video:duration>
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
@@ -564,6 +572,14 @@
       <video:description>Hun Chanreach, who came from Brooklyn to start Cambodian Top Team in Phnom Penh, tells Zac Crush how the team built its own gym, brick by brick.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/talk-hun-chanreach.mp4</video:content_loc>
       <video:duration>617</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-sov-men.jpg</video:thumbnail_loc>
+      <video:title>Sov Men, interviewed by Zac Crush in Phnom Penh</video:title>
+      <video:description>Sov Men talks to Zac Crush at The Ring Kun Khmer in Phnom Penh in February 2026 about taking Cambodia’s martial art abroad, and into MMA.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-sov-men.mp4</video:content_loc>
+      <video:duration>366</video:duration>
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
