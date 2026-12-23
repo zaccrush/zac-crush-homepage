@@ -29,7 +29,9 @@ def header_html(path):
     def tab(href, label):
         cur = ' aria-current="page"' if href == path else ' aria-current="true"' if UNDER.get(path) == href else ""
         return f'      <a href="{href}"{cur}>{label}</a>'
-    return HEADER.replace("__TABS__", "\n".join(tab(*t) for t in TABS))
+    # FightBook MMA, on the homepage only (Zac, Dec 24, 2026). On phones it's a strip under the tabs.
+    fb = f'    <a class="fbk" href="{FIGHTBOOK_LINKS[0][1]}" target="_blank" rel="noopener"><b>FIGHTBOOK MMA</b><span>Our US media partner</span></a>\n' if path == "/" else ""
+    return HEADER.replace("__TABS__", "\n".join(tab(*t) for t in TABS)).replace("__FIGHTBOOK__", fb)
 
 def css_tag():
     """The stylesheet link. The hash changes with the file, so browsers never show an old one."""
@@ -48,6 +50,10 @@ PRESS = [
      "name": "Zac Crush: Wrestling Coach, Events Organizer, Community Builder",
      "url": "https://cavnesshr.silvrback.com/zac-crush-wrestling-coach-events-organizer-community-builder-empowering-martial-arts-in-vietnam-sea-open-to-cross-industry-collaborations",
      "partOfSeries": {"@type": "PodcastSeries", "name": "The Jason Cavness Experience"}},
+    {"@type": "NewsArticle", "@id": "https://zaccrush.com/work/#press-fightbook",
+     "headline": "He Lost Nearly All of His First 50 Matches. Then He Built a Stage for Everyone Else.",
+     "url": "https://www.fightbookmma.com/zac-crush-saigon-superfights-vietnam/", "datePublished": "2026-12-23",
+     "author": {"@type": "Person", "name": "Roberto Villa"}, "publisher": {"@type": "Organization", "name": "FightBook MMA", "url": "https://www.fightbookmma.com/"}},
 ]
 KF_PRESS = [
     {"@type": "NewsArticle", "@id": "https://zaccrush.com/work/#press-cambodgemag",
@@ -61,13 +67,13 @@ KF_PRESS = [
 ]
 
 def update_person(node):
-    node["subjectOf"] = [{"@id": PRESS[0]["@id"]}]
+    node["subjectOf"] = [{"@id": p["@id"]} for p in PRESS]
     node["mainEntityOfPage"] = "https://zaccrush.com/about/"
     node["homeLocation"]["sameAs"] = "https://en.wikipedia.org/wiki/Banlung"
     for w in node.get("workLocation", []):
         if w.get("name") == "Cambodia": w["sameAs"] = "https://en.wikipedia.org/wiki/Cambodia"
         if w.get("name") == "Vietnam": w["sameAs"] = "https://en.wikipedia.org/wiki/Vietnam"
-    node["subjectOf"] = [{"@id": PRESS[0]["@id"]}, {"@id": "https://zaccrush.com/cambodia/#page"}]
+    node["subjectOf"] = [*({"@id": p["@id"]} for p in PRESS), {"@id": "https://zaccrush.com/cambodia/#page"}]
     return node
 
 def fix_jsonld(html, extra_nodes_by_page=None):
