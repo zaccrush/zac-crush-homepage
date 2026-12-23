@@ -291,7 +291,7 @@ h2 + :is(.press, .crew, .chapters, .answers, .themes, .eps-grid, .srcs, .pn, .ch
 .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
 .toc a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--fg); font-weight: 700; font-size: 16.5px; transition: background-color .16s, color .16s; }
 .toc a:hover { background: var(--fg); color: var(--bg); }
-.toc .n { margin-left: 8px; font-weight: 500; }
+.toc .n { margin-left: 8px; font-weight: 500; } .toc[hidden] { display: none; } section.first.first { padding-top: clamp(48px, 5vw, 84px); }
 .stats { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 40px; font-size: 17px; line-height: 1.3; }
 .stats b { display: block; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -.02em; margin-bottom: 6px; }
 @media (max-width: 960px) {
@@ -378,6 +378,9 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 .qa:target summary h3 { color: var(--accent); }
 .pm { flex: none; position: relative; width: 20px; height: 20px; }
 .pm::before, .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; background: var(--accent); transition: transform .2s; } .pm::after { transform: rotate(90deg); } .qa[open] .pm::after { transform: rotate(0); }
+.grp { border-top: 1px solid var(--rule); scroll-margin-top: 16px; } .grp:first-child { border-top: 2px solid var(--fg); } .grp:last-child { border-bottom: 1px solid var(--rule); }
+.grp > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 20px 0; } .grp > summary::-webkit-details-marker { display: none; } .grp > summary h3 { font-weight: 900; } .grp > summary .n { margin-right: auto; color: var(--sub); } .grp > summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .grp[open] > summary .pm::after { transform: rotate(0); }
+.grp .in { margin: 0 0 30px; padding: 0 0 0 clamp(16px, 2vw, 30px); border-left: 4px solid var(--accent); } .grp .qa:first-of-type { border-top: 0; } .qa h4 { margin: 0; font-weight: 700; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.25; } .qa summary:hover h4 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .grp .go { padding-top: 18px; font-weight: 700; } .faq-list .src { font-size: 16.5px; }
 .ans { padding: 0 0 26px; } .ans p { color: var(--sub); max-width: 40em; } .ans p + p { margin-top: 12px; }
 .versus { max-width: 52em; margin: 22px 0 24px; overflow-x: auto; } .versus table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.35; } .versus th, .versus td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); width: 34%; }
 .versus tbody th { width: 32%; padding-left: 0; font-weight: 700; } .versus thead th { font-weight: 900; font-size: 19px; line-height: 1.1; vertical-align: bottom; } .versus tr > :nth-child(2) { background: var(--red); color: #fff; border-bottom-color: rgba(255, 255, 255, .34); font-weight: 700; } .versus thead tr > :nth-child(2) { font-weight: 900; } .versus .sum > :not(:nth-child(2)) { font-weight: 800; } .versus .sum td { font-size: 22px; font-weight: 900; }
