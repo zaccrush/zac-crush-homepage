@@ -149,8 +149,40 @@
   </url>
   <url>
     <loc>https://zaccrush.com/malaysia/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-malaysia.jpg?v=22825539</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/sbg-borneo-lesson.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush teaches wrestling at SBG Borneo</video:title>
+      <video:description>Two minutes from Zac Crush’s wrestling seminar at Straight Blast Gym Borneo in Kuching: the front headlock, blocking the elbow, hip pressure and the duck under.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/sbg-borneo-lesson.mp4</video:content_loc>
+      <video:duration>111</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/sbg-borneo-shark-tank.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush in the shark tank at SBG Borneo, with the gym’s own commentary</video:title>
+      <video:description>Seven rounds from the shark tank after Zac Crush’s seminar in Kuching. A fresh opponent every round, and live commentary by the gym.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/sbg-borneo-shark-tank.mp4</video:content_loc>
+      <video:duration>336</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/aeon-mall-takedowns-1.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush wrestles at Aeon Mall Kuching, rounds 1 to 4</video:title>
+      <video:description>Takedown rounds with SBG Borneo in front of a clothes shop at Aeon Mall in Kuching, December 1, 2024. Part one of two.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/aeon-mall-takedowns-1.mp4</video:content_loc>
+      <video:duration>610</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/aeon-mall-takedowns-2.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush wrestles at Aeon Mall Kuching, rounds 5 to 10</video:title>
+      <video:description>Takedown rounds with SBG Borneo at Aeon Mall in Kuching, December 1, 2024. Part two of two.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/aeon-mall-takedowns-2.mp4</video:content_loc>
+      <video:duration>720</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/adcc-malaysia-2024-match.jpg</video:thumbnail_loc>
       <video:title>Zac Crush at ADCC Malaysia 2024</video:title>

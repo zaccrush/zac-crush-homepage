@@ -1369,5 +1369,41 @@
   ],
   "alt": "Two wrestlers in a tie-up at Bali MMA, with the gym’s mask logo on the black walls",
   "pos": "36% 50%"
+ },
+ "my-lesson": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   1920
+  ],
+  "alt": "Zac Crush teaches a collar tie at Straight Blast Gym Borneo while the class watches from the edge of the mat",
+  "pos": "64% 50%"
+ },
+ "my-tank": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   480,
+   720
+  ],
+  "alt": "Zac Crush sits on the mat at SBG Borneo and applauds the coach who has just choked him",
+  "pos": "64% 45%"
+ },
+ "my-mall": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   1920
+  ],
+  "alt": "Zac Crush and an opponent grip fight on mats in front of a clothes shop at Aeon Mall in Kuching, with shoppers watching",
+  "pos": "44% 60%"
  }
 }
