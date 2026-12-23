@@ -342,10 +342,10 @@
     <section class="film" id="film" aria-labelledby="h-hero">
       <div class="reel" role="img" aria-label="A moving collage: Zac Crush interviewing, commentating and laughing with fighters in Vietnam and Cambodia, with a match on the beach, a backflip into a lake, a motorbike on a red dirt road and a full gym in Phnom Penh">
         <picture>
-          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/video/film-tall.avif?v=60418c2d">
-          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" srcset="/assets/video/film-tall.jpg?v=60418c2d">
-          <source type="image/avif" srcset="/assets/video/film-wide.avif?v=60418c2d">
-          <img src="/assets/video/film-wide.jpg?v=60418c2d" alt="" width="1600" height="900" fetchpriority="high">
+          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="/assets/video/film-tall.avif?v=7b29df4d">
+          <source media="(max-width: 800px), (max-aspect-ratio: 1/1)" srcset="/assets/video/film-tall.jpg?v=7b29df4d">
+          <source type="image/avif" srcset="/assets/video/film-wide.avif?v=7b29df4d">
+          <img src="/assets/video/film-wide.jpg?v=7b29df4d" alt="" width="1600" height="900" fetchpriority="high">
         </picture>
       </div>
       <button class="hold" type="button" hidden aria-label="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M6 4H10V20H6ZM14 4H18V20H14Z"/><path class="pl" d="M7 3L20 12L7 21Z"/></svg></button>
@@ -621,8 +621,20 @@
         // 1440p in AV1, or HEVC for Apple devices without it; H.264 for the rest. A slow connection gets the light one.
         var c = navigator.connection || {}, slow = /^(slow-2g|2g|3g)$/.test(c.effectiveType);   // not c.downlink: Chrome guesses it low on a first visit
         (slow ? [['-lite.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']]
-              : [['.webm', 'video/webm; codecs="av01.0.12M.08"'], ['-hevc.mp4', 'video/mp4; codecs="hvc1.1.6.L150.B0"'], ['.mp4', 'video/mp4']]).forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0] + '?v=60418c2d'; s.type = t[1]; v.appendChild(s); });
+              : [['.webm', 'video/webm; codecs="av01.0.12M.08"'], ['-hevc.mp4', 'video/mp4; codecs="hvc1.1.6.L150.B0"'], ['.mp4', 'video/mp4']]).forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0] + '?v=7b29df4d'; s.type = t[1]; v.appendChild(s); });
         film.querySelector('.reel').appendChild(v);
+        if (!slow) keepUp();
+      }
+      // The film runs at 60 frames a second. A machine that keeps dropping them gets the light one, from the same moment.
+      function keepUp() {
+        var last = null, bad = 0, id = setInterval(function () {
+          var q = v.getVideoPlaybackQuality && v.getVideoPlaybackQuality(); if (!q || v.paused || document.hidden) { last = null; return; }
+          var n = last ? q.totalVideoFrames - last[0] : 0, d = last ? q.droppedVideoFrames - last[1] : 0; last = [q.totalVideoFrames, q.droppedVideoFrames];
+          if (n < 30) return; bad = d / n > .2 ? bad + 1 : 0; if (bad < 2) return;
+          clearInterval(id); var t = v.currentTime; v.classList.remove('in'); while (v.firstChild) v.removeChild(v.firstChild);
+          v.addEventListener('loadedmetadata', function () { v.currentTime = t; play(); }, { once: true });
+          v.src = base + (v.canPlayType('video/webm; codecs="av01.0.08M.08"') ? '-lite.webm' : '.mp4') + '?v=7b29df4d'; v.load();
+        }, 2000);
       }
       function show(on) { film.classList.toggle('on', on); hold.setAttribute('aria-label', on ? 'Pause the video' : 'Play the video'); }
       function play() { load(); var p = v.play(); if (p) p.catch(function () { show(!v.paused); }); }
