@@ -37,6 +37,9 @@
 /calendar            /schedule/            301
 /dates               /schedule/            301
 /competitions        /schedule/            301
+/fight-request       /fights-by-request/   301
+/request-a-fight     /fights-by-request/   301
+/showcase-fights     /fights-by-request/   301
 /dalat               /da-lat-superfights/  301
 /da-lat              /da-lat-superfights/  301
 /dalat-superfights   /da-lat-superfights/  301

@@ -49,5 +49,5 @@ EP = dict(
   ("Where were Johnathan’s hardest rounds?","Colombia and the United Arab Emirates. In the Emirates he was training with black belts brought in from around the world.",2804),
  ],
  sources=[],
- more=[("/saigon-superfights/iv/","The event his Las Vegas guests flew in for"),("/beyond-the-fight/bar-belfer/","Next: Ep. 5 with Bar Belfer")],
+ more=[("/fights-by-request/","Watch the fight, and ask for your own"),("/saigon-superfights/iv/","The event his Las Vegas guests flew in for"),("/beyond-the-fight/bar-belfer/","Next: Ep. 5 with Bar Belfer")],
 )

@@ -1020,5 +1020,28 @@
   ],
   "alt": "Zac Crush on the microphone in the ring at Phnom Penh Superfights",
   "pos": "42% 30%"
+ },
+ "rq-hero": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush in the ring at RAM Muay Thai, arms out between Dirkie and Johnathan Lytle, the referee in front of him",
+  "pos": "60% 40%"
+ },
+ "rq-wall": {
+  "w": 1920,
+  "h": 1015,
+  "widths": [
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Johnathan Lytle, a big man in black, and Dirkie, lean and shirtless, facing each other in the ring while the referee crouches to watch",
+  "pos": "50% 40%"
  }
 }

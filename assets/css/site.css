@@ -503,3 +503,24 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 .talk h1 { font-size: clamp(46px, 5.5vw, 98px); } .talk h2 { font-size: clamp(42px, 4.9vw, 86px); } .latest.talk .lede { margin-top: clamp(18px, 1.8vw, 30px); font-size: clamp(19px, 1.55vw, 24px); line-height: 1.42; } .talk .crumbs { margin-bottom: clamp(18px, 2vw, 32px); }
 @media (max-width: 800px) { .half.talk, .half.talk.flip { grid-template-columns: minmax(0, 1fr); min-height: 0; } .half.latest.talk > .pic { aspect-ratio: 1; } .half.latest.talk > .pic:has(video) { aspect-ratio: 4 / 5; } .half.talk.flip > .pic { order: -1; } .half.latest.talk.pair > .pic:not(:has(video)) { aspect-ratio: 1.3; } }
 @media print { .site-header, .site-footer, .cta, .facade .play { display: none; } }
+
+/* ---------- Fights by Request: the form that writes a WhatsApp message ---------- */
+.half.latest.asked h1 { font-size: clamp(50px, 5vw, 92px); } .half.latest.asked .lede { font-size: clamp(20px, 1.6vw, 25px); line-height: 1.36; } .half.latest.asked .crumbs { margin-bottom: clamp(18px, 2vw, 32px); }
+.half.latest.flip.asked { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .half.latest.flip.asked > div:not(.pic) { max-width: 760px; }
+.half.latest.asked #johnathan-vs-dirkie img { object-position: 78% 50%; } .air .team.whole img { aspect-ratio: auto; }
+.chapters.one { columns: 1; }
+.asking { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .asking > div { position: sticky; top: 24px; }
+.asking h2 { font-size: clamp(56px, 7vw, 124px); }
+.bubble { position: relative; margin: clamp(28px, 3vw, 48px) 0 18px; padding: 18px 22px; max-width: 460px; background: #fff; color: var(--ink); font-size: 18px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; } .bubble::after { content: ""; position: absolute; left: 0; bottom: -17px; border: 9px solid transparent; border-top-color: #fff; border-left-color: #fff; }
+.req { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(16px, 2vw, 28px); } .req .wide { grid-column: 1 / -1; }
+.req > div > label, .req legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 800; } .req small { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; }
+.req :is(input[type="text"], textarea) { display: block; width: 100%; min-height: 58px; padding: 14px 18px; border: 0; border-radius: 0; background: #fff; color: var(--ink); font: inherit; line-height: 1.4; } .req textarea { resize: vertical; }
+.req fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; } .req legend { float: left; width: 100%; }
+.req :is(fieldset, .over) label { position: relative; display: inline-flex; align-items: center; margin: 0; min-height: 52px; cursor: pointer; font-weight: 800; } .req fieldset label { padding: 0 20px; border: 2px solid #fff; }
+.req :is(input[type="radio"], input[type="checkbox"]) { flex: none; width: 22px; height: 22px; margin: 0 12px 0 0; accent-color: var(--ink); } .req fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.req fieldset label:hover, .req fieldset label:has(:checked) { background: #fff; color: var(--red); }
+.req :is(input[type="text"], textarea, input[type="checkbox"]):focus-visible, .req fieldset label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.req :is(input[type="text"], textarea):user-invalid { box-shadow: inset 0 0 0 4px var(--ink); } .req .btn { min-height: 60px; padding-inline: 30px; font-size: 19px; }
+@media (max-width: 960px) { .split.asking { grid-template-columns: minmax(0, 1fr); } .asking > div { position: static; } .bubble { display: none; } }
+@media (max-width: 800px) { .half.latest.flip.asked { grid-template-columns: minmax(0, 1fr); } .half.latest.flip.asked > .pic { aspect-ratio: 4 / 5; } }
+@media (max-width: 560px) { .req { grid-template-columns: minmax(0, 1fr); } .req .btn { width: 100%; } }

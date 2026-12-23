@@ -45,12 +45,14 @@ works = [
      "location": {"@type": "Place", "name": "Aquation Theatre", "address": {"@type": "PostalAddress", "addressLocality": "Phnom Penh", "addressCountry": "KH"}},
      "organizer": {"@id": "https://kf-arena.com/#org"}, "contributor": Z,
      "description": "Debut event of KF Arena, the Kun Khmer promotion co-founded by Zac Crush and Sov Men. BAM Media was the exclusive local broadcaster and FightBookMMA the international broadcast partner."},
+    {"@type": "Service", "@id": "https://zaccrush.com/fights-by-request/#service", "name": "Fights by Request", "serviceType": "Fight matchmaking", "provider": Z, "url": "https://zaccrush.com/fights-by-request/",
+     "description": "Zac Crush sets up a fight for someone who asks: he finds the opponent, the ring and the referee, and films it."},
     {"@type": "SportsEvent", "@id": "https://zaccrush.com/da-lat-superfights/#event", "name": "Da Lat Superfights", "url": "https://zaccrush.com/da-lat-superfights/", "sport": "Grappling",
      "startDate": "2027-02-20", "endDate": "2027-02-20", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
      "location": {"@type": "Place", "name": "Jiu-Jitsu Ocean Club", "address": {"@type": "PostalAddress", "addressLocality": "Tân Hà Lâm Hà", "addressRegion": "Lâm Đồng", "addressCountry": "VN"}},
      "organizer": Z, "image": "https://zaccrush.com/assets/og/da-lat-superfights.jpg", "description": "Grappling superfights in the hills outside Đà Lạt, Vietnam, created by Zac Crush."},
 ]
-list_ids = [w["@id"] for w in works[:5]] + [W + "#gma-beyond-the-fight", W + "#fight-stories-uncut", "https://kf-arena.com/#org", W + "#kf-arena-01-day-one", "https://thejunglegrind.com/#org", "https://zaccrush.com/da-lat-superfights/#event"]
+list_ids = [w["@id"] for w in works[:5]] + [W + "#gma-beyond-the-fight", W + "#fight-stories-uncut", "https://kf-arena.com/#org", W + "#kf-arena-01-day-one", "https://thejunglegrind.com/#org", "https://zaccrush.com/fights-by-request/#service", "https://zaccrush.com/da-lat-superfights/#event"]
 list_ids = list(dict.fromkeys(list_ids))
 graph = [
     {"@type": "CollectionPage", "@id": W + "#page", "url": W, "name": "The Work of Zac Crush",

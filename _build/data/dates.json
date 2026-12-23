@@ -24,8 +24,8 @@
   "updated": "2026-12-22"
  },
  "beyond-the-fight/johnathan-lytle/index.html": {
-  "content": "34983a568796",
-  "updated": "2026-12-22"
+  "content": "d68fe73f578f",
+  "updated": "2026-12-23"
  },
  "beyond-the-fight/khun-sa/index.html": {
   "content": "9c3b06b525bf",
@@ -75,8 +75,12 @@
   "content": "153f0567195b",
   "updated": "2026-12-22"
  },
+ "fights-by-request/index.html": {
+  "content": "5fbd3bba85a5",
+  "updated": "2026-12-23"
+ },
  "index.html": {
-  "content": "3f6f91f17e18",
+  "content": "299e72fa6279",
   "updated": "2026-12-23"
  },
  "johnny-tri-nguyen/index.html": {
@@ -204,7 +208,7 @@
   "updated": "2026-12-22"
  },
  "work/index.html": {
-  "content": "c898976dabab",
+  "content": "59c418aef5ec",
   "updated": "2026-12-23"
  }
 }

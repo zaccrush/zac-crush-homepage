@@ -216,7 +216,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/johnathan-lytle/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-04.jpg?v=2772ded6</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Y3Z7DodhmQ8/maxresdefault.jpg</video:thumbnail_loc>
@@ -350,6 +350,27 @@
       <video:player_loc>https://www.youtube.com/embed/vz1W6jmA-0Q</video:player_loc>
       <video:duration>21</video:duration>
       <video:publication_date>2026-11-30T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/fights-by-request/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/fights-by-request.jpg?v=78605b30</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/johnathan-vs-dirkie.jpg</video:thumbnail_loc>
+      <video:title>Johnathan Lytle vs Dirkie, MMA at RAM Muay Thai in Saigon</video:title>
+      <video:description>Zac Crush introduces, then calls, an MMA fight at RAM Muay Thai in Saigon on April 16, 2025: Johnathan Lytle, around 115 kg, against Dirkie, a 69 kg rugby player with almost no fighting experience. Zac set it up after Johnathan messaged him asking for one.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/johnathan-vs-dirkie.mp4</video:content_loc>
+      <video:duration>257</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/BRkm3U8KRhk/oar2.jpg</video:thumbnail_loc>
+      <video:title>Kayaking to a Remote Island to Fight a Krav Maga Black Belt! (Filmed by Drone!)</video:title>
+      <video:description>Zac Crush takes Bam Bam 10 km down the Sesan River in Ratanakiri, Cambodia, to fight Bong Ah Run on an island.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/BRkm3U8KRhk</video:player_loc>
+      <video:duration>49</video:duration>
+      <video:publication_date>2026-12-16T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
