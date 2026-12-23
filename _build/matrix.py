@@ -2,7 +2,7 @@
 
 His brief: it puts money in fighters' pockets, it gives them a channel to make their social media work for them, and social media is part of a fight career.
 What fighters can sell, who owns the work and the adult-content ban come from combatmatrix.com/terms (last updated Oct 28, 2026), read on CHECKED.
-What Tommy says comes from GMA Beyond The Fight Ep. 10. They publish no rates, so the page says to ask. Recheck the terms before changing any of it.
+What Tommy says comes from GMA Beyond The Fight Ep. 10. They publish no rates, so never state a split. Step two stays one sentence (Zac, Dec 23, 2026). Recheck the terms before changing any of it.
 No logo: their terms ask for written permission. Leave out the old info site's talk of shares and rewards.
 """
 from shell import CTA, PLAY, SITE, W, Z, crumbs, day, e_, faq, person, pic, press, render, tc, website
@@ -17,7 +17,7 @@ MOMENTS = [(1026, "What Combat Matrix does"), (1110, "What promoters look for in
 WAYS = [("Subscriptions", "Fans pay to follow you, and get what everyone else doesn’t."), ("Lessons", "Film your best technique once. Sell it for as long as people want to learn it."),
         ("Locked posts", "Photos and videos that open when a fan pays."), ("Paid messages", "Your inbox can earn too.")]
 STEPS = [("Make an account", f'Go to <a class="lnk" href="{JOIN}" target="_blank" rel="noopener">combatmatrix.com</a>, sign up, choose Train and fill in your profile.'),
-         ("Ask about selling", "Selling is for creators and gyms that sign on with Combat Matrix. Ask what you keep before you agree to anything."),
+         ("Ask about selling", "Selling is for creators and gyms that sign on with Combat Matrix."),
          ("Post your week", "The drills, the weight cut, the ride home, the bad day. People follow a person before they pay a fighter.")]
 QA = [("What is Combat Matrix?", "An online platform made only for combat sports, for fighters, coaches, gyms and fans. Fighters post there like on any social network, and can sell subscriptions, lessons, locked posts and paid messages. It started in 2021."),
       ("How do fighters make money on Combat Matrix?", "Fans pay for a subscription, an instructional video, a locked photo or video, or a paid message. Selling is open to creators and gyms that sign on with Combat Matrix."),
