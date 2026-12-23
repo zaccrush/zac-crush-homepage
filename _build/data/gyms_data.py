@@ -44,12 +44,12 @@ COUNTRIES = [
   h1="Where to train in Cambodia", lede="Full disclosure: one of these is mine. The others are run by people I’d send you to anyway. Kun Khmer is the national sport, and grappling is growing fast behind it.",
   card="Banlung, Phnom Penh, Siem Reap and an island.",
   know=[("Banlung", "swim", "This is home. The nearest crater lake is part of the warm-up.", [
-     g("Jungle Grind MMA", "Banlung, Ratanakiri", "My gym, and I coach it. Local Cambodians train for free, and visitors pay from $15 a day. Bam Bam started here two months before his first pro fight.", "MMA, wrestling, jiu-jitsu and grappling", web="https://thejunglegrind.com/mma", more=[("The Jungle Grind", "/the-jungle-grind/")])]),
+     g("Jungle Grind MMA", "Banlung, Ratanakiri", "My gym, and I coach it. Local Cambodians train for free, and visitors pay from $15 a day. Bam Bam started here two months before his first pro fight.", "MMA, wrestling, jiu-jitsu and grappling", web="https://thejunglegrind.com/mma", more=[("The Jungle Grind", "/the-jungle-grind/"), ("The story on FightBook", "https://www.fightbookmma.com/jungle-grind-free-mma-training-cambodia/")])]),
    ("Phnom Penh", "sch-jasper", "Most of the country’s grappling happens in the capital.", [
      g("Kiri Jiu Jitsu", "Phnom Penh and Siem Reap", "I called it the dopest rooftop gym in Asia. Jasper Paas built it, and he runs Kiri Super Fights and coaches the national team too.", "Jiu-jitsu, kickboxing and MMA", web="https://www.kiri-jiujitsu.com/", more=[("My interview with Jasper", "/interviews/jasper-paas/")]),
      g("The Kick Center", "Phnom Penh", "Chris Kennedy teaches grappling here, on the fifth floor of a shopping mall. I brought the jungle team down to train with him, and he ended up coaching me.", "Grappling and wrestling, plus karate for kids", "Level 5, Sorya Center Point, Street 63", more=[("My interview with Chris", "/interviews/chris-kennedy/")], geo="The Kick Center Sorya Center Point Phnom Penh"),
      g("Mekong Grappling Club", "Phnom Penh", "One of their guys, Meng, slammed Bam Bam and armbarred him in his first official match. So I can tell you the coaching works.", "No-gi jiu-jitsu", "113 Street 105", "https://www.mekonggrapplingclub.com/"),
-     g("Cambodian Top Team", "Toul Tompoung, Phnom Penh", "Hun Chanreach’s team. He also organizes Road to Vortex, where Bam Bam turns pro.", "MMA", "Street 468", more=[("Road to Vortex", "/schedule/")])]),
+     g("Cambodian Top Team", "Toul Tompoung, Phnom Penh", "Hun Chanreach’s team. He also organizes Road to Vortex, where Bam Bam turns pro.", "MMA", "Street 468", more=[("Road to Vortex", "/schedule/"), ("The story on FightBook", "https://www.fightbookmma.com/hun-chanreach-cambodia-vortex-mma/")])]),
    ("Koh Rong", None, "An island with no excuse to skip the morning run.", [
      g("Kong MMA", "Koh Rong", "Dave Leduc’s camp. I took a camera there while it was half built, and he walked me around it.", "Kun Khmer, Lethwei, jiu-jitsu and MMA", web="https://www.kongmma.com/", more=[("The story on FightBook", "https://www.fightbookmma.com/no-bridge-just-brawlers-dave-leduc-kong-mma/"), ("Kong and us, compared", "/faq/#how-much-does-a-month-of-mma-training-in-cambodia-cost")])])],
   more=[g("Kingdom Fight Gym", "Siem Reap and Phnom Penh", "Kun Khmer for complete beginners and experienced fighters.", "Kun Khmer and kickboxing", web="https://www.kingdomfightgym.com/"),
@@ -72,7 +72,7 @@ COUNTRIES = [
       ("Where can I train in Kuala Lumpur?", "Leverage BJJ in TTDI teaches jiu-jitsu. Monarchy MMA has several gyms and also teaches Muay Thai, boxing, wrestling and MMA."),
       ("Has Zac Crush taught in Malaysia?", "Yes. He taught a wrestling seminar at SBG Borneo in Kuching on November 30, 2024.")]),
 
- dict(key="indonesia", name="Indonesia", demonym="Indonesian", wiki="https://en.wikipedia.org/wiki/Indonesia", pic="float", cls="t-deep", tone="a-blue", back=None,
+ dict(key="indonesia", name="Indonesia", demonym="Indonesian", wiki="https://en.wikipedia.org/wiki/Indonesia", pic="float", cls="t-deep", tone="a-blue", back=("/indonesia/", "Zac Crush in Indonesia"),
   title="Martial Arts Gyms in Indonesia | Bali MMA, BJJ & Muay Thai", desc="Where to train in Indonesia: Bali MMA, where Zac Crush has trained, Soma Fight Club, Lions MMA and Woven Jiu-Jitsu around Canggu, plus Alliance Sattva in Jakarta.",
   h1="Where to train in Indonesia", lede="Start in Canggu. Bali MMA has been there since 2014, and there are more gyms a short scooter ride away. Then there’s Jakarta, with a jiu-jitsu scene of its own.",
   card="Bali MMA, more of Canggu, and Jakarta.",

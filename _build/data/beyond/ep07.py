@@ -47,6 +47,7 @@ EP = dict(
   ("What did this episode lead to?","Zac moved to Cambodia, and he and Sov started KF Arena together in 2026. Zac later left to build The Jungle Grind.",3425),
  ],
  sources=[
+  ("The Fight Road Between Saigon and Phnom Penh, FightBook MMA","https://www.fightbookmma.com/cambodia-vietnam-mma-fight-road/"),
   ("Full Q&A from this episode, KF Arena","https://kf-arena.com/sov-men-kun-khmer-podcast"),
   ("Interview of the Week: Sov Men, EuroCham Cambodia","https://eurocham-cambodia.org/interview-of-the-week-sov-men-founder-of-the-ring-kun-khmer-and-khmer-flow/"),
  ],

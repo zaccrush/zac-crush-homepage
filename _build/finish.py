@@ -7,7 +7,7 @@ import datetime, hashlib, html, json, re
 from nav import site_pages
 from shell import DATA, ROOT, SITE
 
-FIRST = ["index.html", "work/index.html", "travels/index.html", "about/index.html", "the-jungle-grind/index.html", "the-jungle-grind/bam/index.html", "fightbook-mma/index.html", "combat-matrix/index.html", "story/index.html", "cambodia/index.html", "vietnam/index.html", "gyms/index.html", "gyms/vietnam/index.html", "gyms/vietnam/lien-phong/index.html", "gyms/cambodia/index.html", "gyms/malaysia/index.html", "gyms/indonesia/index.html", "faq/index.html", "book/index.html",
+FIRST = ["index.html", "work/index.html", "travels/index.html", "about/index.html", "the-jungle-grind/index.html", "the-jungle-grind/bam/index.html", "fightbook-mma/index.html", "combat-matrix/index.html", "story/index.html", "cambodia/index.html", "vietnam/index.html", "thailand/index.html", "malaysia/index.html", "indonesia/index.html", "myanmar/index.html", "gyms/index.html", "gyms/vietnam/index.html", "gyms/vietnam/lien-phong/index.html", "gyms/cambodia/index.html", "gyms/malaysia/index.html", "gyms/indonesia/index.html", "faq/index.html", "book/index.html",
          "interviews/index.html", "bloopers/index.html", "interviews/michael-hillebrand/index.html", "interviews/jasper-paas/index.html", "interviews/chris-kennedy/index.html", "interviews/pato/index.html", "johnny-tri-nguyen/index.html", "saigon-superfights/index.html", "vietnam-grappling-invitational/index.html", "vietnam-grappling-podcast/index.html", "beyond-the-fight/index.html"]
 VIDEO_LAST = {"work/index.html", "cambodia/index.html", "saigon-superfights/index.html"}   # overview pages only list videos that have no page of their own
 

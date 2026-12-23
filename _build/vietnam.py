@@ -56,7 +56,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-vn"
       <div>
         <h2 id="h-ssf">Then I put on a fight night.</h2>
         <p class="lede">Saigon Superfights started on May 4, 2024 at Dragon MMA. Five of them so far, plus Thursday nights in a Muay Thai ring. In 2024 we put 150 million dong into Vietnam’s grapplers.</p>
-        <div class="btns"><a class="btn primary" href="/saigon-superfights/">See every event</a></div>
+        <div class="btns"><a class="btn primary" href="/saigon-superfights/">See every event</a><a class="btn" href="https://www.fightbookmma.com/zac-crush-saigon-superfights-vietnam/" target="_blank" rel="noopener">The story on FightBook</a></div>
       </div>
       <div class="pic wide">{pic("mcring", "(max-width: 800px) 100vw, 53vw")}</div>
     </section>
@@ -66,7 +66,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-vn"
       <div>
         <h2 id="h-gma">Then Johnny noticed.</h2>
         <p class="lede">The podcast got me noticed by Johnny Tri Nguyen. He brought me into Gods of Martial Arts, and I became its first English commentator. It’s still my favorite work I’ve ever done.</p>
-        <div class="btns"><a class="btn primary" href="/johnny-tri-nguyen/">My interviews with Johnny</a><a class="btn" href="/beyond-the-fight/">GMA Beyond The Fight</a></div>
+        <div class="btns"><a class="btn primary" href="/johnny-tri-nguyen/">My interviews with Johnny</a><a class="btn" href="/beyond-the-fight/">GMA Beyond The Fight</a><a class="btn" href="https://www.fightbookmma.com/cambodia-vietnam-mma-fight-road/" target="_blank" rel="noopener">Saigon to Phnom Penh, on FightBook</a></div>
       </div>
     </section>
 
@@ -128,7 +128,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-vn"
         <div class="answers">
 {nl.join(f'          <div><h3>{e_(q)}</h3><p>{e_(a)}</p></div>' for q, a in QA)}
         </div>
-        <p class="note">Want to train here? See <a href="/gyms/vietnam/">the gyms I know in Vietnam</a>. More places: <a href="/cambodia/">Zac Crush in Cambodia</a> and <a href="/malaysia/">Zac Crush in Malaysia</a>.</p>
+        <p class="note">Want to train here? See <a href="/gyms/vietnam/">the gyms I know in Vietnam</a>. More places: <a href="/cambodia/">Cambodia</a>, <a href="/thailand/">Thailand</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/myanmar/">Myanmar</a>.</p>
       </div>
     </section>
 

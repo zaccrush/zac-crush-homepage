@@ -52,5 +52,5 @@ EP = dict(
   ("Adam Shahir Kayoom, BJJ Heroes","https://www.bjjheroes.com/bjj-fighters/adam-shahir-kayoom"),
   ("Adam Kayoom fight history, ESPN","https://www.espn.com/mma/fighter/history/_/id/3020307/adam-kayoom"),
  ],
- more=[("/story/","Zac’s own story"),("/beyond-the-fight/","All 13 episodes")],
+ more=[("/story/","Zac’s own story"),("/thailand/","Zac at Ninja Team in Bangkok"),("/beyond-the-fight/","All 13 episodes")],
 )

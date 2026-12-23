@@ -177,7 +177,7 @@
         "@id": "https://zaccrush.com/vietnam/#breadcrumb"
       },
       "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "hasPart": {
         "@id": "https://zaccrush.com/vietnam/#answers"
       },
@@ -358,7 +358,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=8d81c4ed">
+  <link rel="stylesheet" href="/assets/css/site.css?v=767d2c03">
 </head>
 <body class="a-blue">
 
@@ -403,7 +403,7 @@
       <div>
         <h2 id="h-ssf">Then I put on a fight night.</h2>
         <p class="lede">Saigon Superfights started on May 4, 2024 at Dragon MMA. Five of them so far, plus Thursday nights in a Muay Thai ring. In 2024 we put 150 million dong into Vietnam’s grapplers.</p>
-        <div class="btns"><a class="btn primary" href="/saigon-superfights/">See every event</a></div>
+        <div class="btns"><a class="btn primary" href="/saigon-superfights/">See every event</a><a class="btn" href="https://www.fightbookmma.com/zac-crush-saigon-superfights-vietnam/" target="_blank" rel="noopener">The story on FightBook</a></div>
       </div>
       <div class="pic wide"><picture><source type="image/avif" srcset="/assets/img/z/mcring-480.avif 480w, /assets/img/z/mcring-800.avif 800w, /assets/img/z/mcring-1280.avif 1280w" sizes="(max-width: 800px) 100vw, 53vw"><img src="/assets/img/z/mcring-800.webp" srcset="/assets/img/z/mcring-480.webp 480w, /assets/img/z/mcring-800.webp 800w, /assets/img/z/mcring-1280.webp 1280w" sizes="(max-width: 800px) 100vw, 53vw" alt="Zac Crush on the microphone in the ring at Saigon Superfights, between two fighters" width="1280" height="720" loading="lazy" decoding="async" style="object-position:54% 40%"></picture></div>
     </section>
@@ -413,7 +413,7 @@
       <div>
         <h2 id="h-gma">Then Johnny noticed.</h2>
         <p class="lede">The podcast got me noticed by Johnny Tri Nguyen. He brought me into Gods of Martial Arts, and I became its first English commentator. It’s still my favorite work I’ve ever done.</p>
-        <div class="btns"><a class="btn primary" href="/johnny-tri-nguyen/">My interviews with Johnny</a><a class="btn" href="/beyond-the-fight/">GMA Beyond The Fight</a></div>
+        <div class="btns"><a class="btn primary" href="/johnny-tri-nguyen/">My interviews with Johnny</a><a class="btn" href="/beyond-the-fight/">GMA Beyond The Fight</a><a class="btn" href="https://www.fightbookmma.com/cambodia-vietnam-mma-fight-road/" target="_blank" rel="noopener">Saigon to Phnom Penh, on FightBook</a></div>
       </div>
     </section>
 
@@ -486,7 +486,7 @@
           <div><h3>What is his next event in Vietnam?</h3><p>Da Lat Superfights on February 20, 2027, at Jiu-Jitsu Ocean Club in Lâm Đồng. A week later he’ll be at Street Jiu Jitsu in Saigon.</p></div>
           <div><h3>Can I book Zac Crush in Vietnam?</h3><p>Yes, for commentary, hosting, matchmaking and wrestling seminars. Send your dates from the booking page.</p></div>
         </div>
-        <p class="note">Want to train here? See <a href="/gyms/vietnam/">the gyms I know in Vietnam</a>. More places: <a href="/cambodia/">Zac Crush in Cambodia</a> and <a href="/malaysia/">Zac Crush in Malaysia</a>.</p>
+        <p class="note">Want to train here? See <a href="/gyms/vietnam/">the gyms I know in Vietnam</a>. More places: <a href="/cambodia/">Cambodia</a>, <a href="/thailand/">Thailand</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/myanmar/">Myanmar</a>.</p>
       </div>
     </section>
 
@@ -537,12 +537,20 @@
           </ul>
         </div>
         <div>
+          <h2><a href="/travels/">Zac Crush in</a></h2>
+          <ul>
+            <li><a href="/cambodia/"><span class="sr-only">Zac Crush in </span>Cambodia</a></li>
+            <li><a href="/vietnam/" aria-current="page"><span class="sr-only">Zac Crush in </span>Vietnam</a></li>
+            <li><a href="/thailand/"><span class="sr-only">Zac Crush in </span>Thailand</a></li>
+            <li><a href="/malaysia/"><span class="sr-only">Zac Crush in </span>Malaysia</a></li>
+            <li><a href="/indonesia/"><span class="sr-only">Zac Crush in </span>Indonesia</a></li>
+            <li><a href="/myanmar/"><span class="sr-only">Zac Crush in </span>Myanmar</a></li>
+          </ul>
+        </div>
+        <div>
           <h2>Zac</h2>
           <ul>
             <li><a href="/story/">My story</a></li>
-            <li><a href="/vietnam/" aria-current="page">Zac Crush in Vietnam</a></li>
-            <li><a href="/cambodia/">Zac Crush in Cambodia</a></li>
-            <li><a href="/malaysia/">Zac Crush in Malaysia</a></li>
             <li><a href="/gyms/">Where to train</a></li>
             <li><a href="/faq/">FAQ</a></li>
             <li><a href="/about/#media-kit">Media kit</a></li>
@@ -587,7 +595,7 @@
       }
       var p = document.getElementById('player');
       if (p) p.querySelector('.facade').addEventListener('click', function (e) { e.currentTarget.replaceWith(yt(p.dataset.id, p.dataset.title)); });
-      var box = document.querySelector('.cinema'), hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
+      var box = document.querySelector('.cinema'); if (!box) return; var hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
       document.querySelectorAll('.reels').forEach(function (list) { list.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return; var d = b.dataset, t = d.title; from = b;
         if (!box.showModal) { location.href = d.id ? 'https://www.youtube.com/watch?v=' + d.id : d.src; return; }

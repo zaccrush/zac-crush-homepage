@@ -54,7 +54,10 @@ QA = [("Where can I meet Zac Crush?", "At Road to Vortex in Phnom Penh on Decemb
       ("What is Street Jiu Jitsu?", "A Korean jiu-jitsu promotion that runs tournaments across South Korea. Alex Jung and Team Shark are hosting it in Saigon on February 27, 2027."),
       ("Who runs Cambodia’s jiu-jitsu nationals?", "Jasper Paas. He founded Kiri Jiu Jitsu in Phnom Penh and is vice-president of the Ju-Jitsu Federation of Cambodia."),
       ("Can I compete at Da Lat Superfights?", "Message Zac on WhatsApp with your name, your weight and where you train. The card isn’t set yet.")]
-SOURCES = [("The Road to Vortex fight card, posted by Hun Chanreach (Facebook)", "https://www.facebook.com/kun.khmer.3/posts/the-official-road-to-vortex-fight-card-rtv-dont-forget-to-come-and-join-our-even/29531036316553947/"),
+SOURCES = [("Road to Vortex and its nine fights (FightBook MMA)", "https://www.fightbookmma.com/road-to-vortex-december-28-2026-fight-card/"),
+           ("How Road to Vortex leads to the Vortex Pro League (FightBook MMA)", "https://www.fightbookmma.com/how-to-fight-cambodia-road-to-vortex/"),
+           ("Hun ChanReach, from Brooklyn to Phnom Penh (FightBook MMA)", "https://www.fightbookmma.com/hun-chanreach-cambodia-vortex-mma/"),
+           ("The Road to Vortex fight card, posted by Hun Chanreach (Facebook)", "https://www.facebook.com/kun.khmer.3/posts/the-official-road-to-vortex-fight-card-rtv-dont-forget-to-come-and-join-our-even/29531036316553947/"),
            ("Record entries for Cambodia’s 4th Ju-Jitsu National Championship (Khmer Times)", "https://www.khmertimeskh.com/501855205/record-entries-give-a-fillip-to-upcoming-ju-jitsu-championship/"),
            ("Street Jiu Jitsu’s tournament schedule, in Korean", "https://www.street-jiujitsu.com/"),
            ("Bam Bam’s fighter page (The Jungle Grind)", "https://thejunglegrind.com/bam-bam")]

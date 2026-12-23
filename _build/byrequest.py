@@ -27,7 +27,7 @@ QA = [("What is a fight by request?", "You tell Zac Crush you want to fight. He 
       ("Do I need experience?", "No, but be honest about it, so Zac can look for the right opponent. Johnathan Lytle was making his MMA debut at 42. Dirkie had played rugby and had almost no fighting experience.", ""),
       ("Do we have to weigh the same?", "Johnathan and Dirkie didn’t. One was around 115 kg, the other 69 kg. A fight like that only happens when both people want it.", ""),
       ("Which rules can I fight under?", "You and your opponent agree on them first. Johnathan and Dirkie fought MMA: three rounds of three minutes, shin pads on, no elbows.", ""),
-      ("Where do these fights happen?", "In Vietnam and Cambodia. One was in a Saigon gym, one was on an island in the Sesan River.", ""),
+      ("Where do these fights happen?", "In Vietnam and Cambodia. One was in a Saigon gym, one was on an island in the Sesan River.", 'If you’re in Cambodia and want a place on a real card, FightBook explains <a class="lnk" href="https://www.fightbookmma.com/how-to-fight-cambodia-road-to-vortex/" target="_blank" rel="noopener">how Road to Vortex works</a>.'),
       ("What does it cost?", "It depends on the fight, so ask. If you also want to train at The Jungle Grind and have it filmed, the Document Your Journey package is $1,000, by application, and includes an island fight and/or a bout on a promotion.",
        '<a class="lnk" href="https://thejunglegrind.com/mma#prices" target="_blank" rel="noopener">See the package</a>'),
       ("How old do I have to be?", "18 or older.", ""),

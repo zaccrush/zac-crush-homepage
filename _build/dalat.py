@@ -97,7 +97,7 @@ main = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-dl"
 
     <section aria-labelledby="h-before">
       <div class="wrap">
-        <div class="head-row"><h2 id="h-before">Where it comes from</h2><p><a class="lnk" href="/schedule/">Where I’ll be next</a></p></div>
+        <div class="head-row"><h2 id="h-before">Where it comes from</h2><p>FightBook wrote <a class="lnk" href="https://www.fightbookmma.com/zac-crush-saigon-superfights-vietnam/" target="_blank" rel="noopener">the whole story</a>. Or see <a class="lnk" href="/schedule/">where I’ll be next</a>.</p></div>
         <div class="eps-grid">
           <a class="epc" href="/saigon-superfights/">
             <span class="pic">{pic("mcring", "(max-width: 960px) 100vw, 33vw", alt="")}</span>

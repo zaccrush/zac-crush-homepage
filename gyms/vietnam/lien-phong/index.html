@@ -1064,7 +1064,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=8d81c4ed">
+  <link rel="stylesheet" href="/assets/css/site.css?v=767d2c03">
 </head>
 <body class="a-blue">
 
@@ -1257,12 +1257,20 @@
           </ul>
         </div>
         <div>
+          <h2><a href="/travels/">Zac Crush in</a></h2>
+          <ul>
+            <li><a href="/cambodia/"><span class="sr-only">Zac Crush in </span>Cambodia</a></li>
+            <li><a href="/vietnam/"><span class="sr-only">Zac Crush in </span>Vietnam</a></li>
+            <li><a href="/thailand/"><span class="sr-only">Zac Crush in </span>Thailand</a></li>
+            <li><a href="/malaysia/"><span class="sr-only">Zac Crush in </span>Malaysia</a></li>
+            <li><a href="/indonesia/"><span class="sr-only">Zac Crush in </span>Indonesia</a></li>
+            <li><a href="/myanmar/"><span class="sr-only">Zac Crush in </span>Myanmar</a></li>
+          </ul>
+        </div>
+        <div>
           <h2>Zac</h2>
           <ul>
             <li><a href="/story/">My story</a></li>
-            <li><a href="/vietnam/">Zac Crush in Vietnam</a></li>
-            <li><a href="/cambodia/">Zac Crush in Cambodia</a></li>
-            <li><a href="/malaysia/">Zac Crush in Malaysia</a></li>
             <li><a href="/gyms/">Where to train</a></li>
             <li><a href="/faq/">FAQ</a></li>
             <li><a href="/about/#media-kit">Media kit</a></li>
@@ -1307,7 +1315,7 @@
       }
       var p = document.getElementById('player');
       if (p) p.querySelector('.facade').addEventListener('click', function (e) { e.currentTarget.replaceWith(yt(p.dataset.id, p.dataset.title)); });
-      var box = document.querySelector('.cinema'), hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
+      var box = document.querySelector('.cinema'); if (!box) return; var hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
       document.querySelectorAll('.reels').forEach(function (list) { list.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return; var d = b.dataset, t = d.title; from = b;
         if (!box.showModal) { location.href = d.id ? 'https://www.youtube.com/watch?v=' + d.id : d.src; return; }

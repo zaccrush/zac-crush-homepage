@@ -49,5 +49,5 @@ EP = dict(
   ("How did Zahir end up in Vietnam?","A close friend had shown him around when he was younger. When his money ran out in Thailand, that friend bought him a ticket back.",1674),
  ],
  sources=[],
- more=[("/cambodia/","Zac’s work with Kun Khmer in Cambodia"),("/beyond-the-fight/khun-sa/","Next: Ep. 9 with Khun Sa")],
+ more=[("/cambodia/","Zac’s work with Kun Khmer in Cambodia"),("/thailand/","Zac in Thailand"),("/myanmar/","Zac in Myanmar, for Lethwei"),("/beyond-the-fight/khun-sa/","Next: Ep. 9 with Khun Sa")],
 )
