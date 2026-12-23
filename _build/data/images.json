@@ -1666,16 +1666,6 @@
   ],
   "alt": "Alinka, in glasses and a purple top, laughing into the mic beside Zac Crush"
  },
- "talk-chelsea": {
-  "w": 1015,
-  "h": 1015,
-  "widths": [
-   400,
-   700,
-   1015
-  ],
-  "alt": "Chelsea smiling at Zac Crush as he asks her a question at the women’s open mat"
- },
  "talk-bach-duong": {
   "w": 1015,
   "h": 1015,
@@ -1694,5 +1684,15 @@
    993
   ],
   "alt": "Trinh, in an Arkain Grappling shirt, talking with her hands beside Zac Crush"
+ },
+ "talk-chelsey-cashwell": {
+  "w": 1015,
+  "h": 1015,
+  "widths": [
+   400,
+   700,
+   1015
+  ],
+  "alt": "Chelsey Cashwell smiling at Zac Crush as he asks her a question at the women’s open mat"
  }
 }
