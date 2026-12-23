@@ -41,6 +41,7 @@ async def main():
                     for i in (0, 1): await tap(pg, pg.locator("[data-plays]").nth(i)); await pg.wait_for_timeout(500)
                     got = await pg.evaluate("[!document.querySelector('.asked video').error, document.querySelector('.asked video').paused, !!document.querySelector('#island iframe')]")
                     assert got == [True, True, True], (w, path, got); plays += 2
+                    await tap(pg, pg.locator("#rounds [data-t]").nth(3)); assert await pg.evaluate("!document.querySelector('.asked video').paused"), (w, path, "rounds")
                     await pg.fill("#rq-name", "Test"); assert "Name: Test" in await pg.input_value(".req [name=text]"), (w, path, "form"); continue
                 n = await pg.locator(".chapters a").count()
                 if n:
