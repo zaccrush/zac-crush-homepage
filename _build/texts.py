@@ -45,6 +45,21 @@ full = [
  (SSF_H, f"## {SSF_H} ({SSF})\nGrassroots grappling events in Ho Chi Minh City, created by Zac Crush in 2024.\n{qa(dict(qa=SSF_QA))}\n\n"
   + "\n\n".join(f"### {e['name']} ({ssf_url(e)})\n{e['when']}, {e['venue']['name']}, {e['venue']['area']}. Video: {ssf_yt(e['video'])}\n{e['dek']}\n{bouts(e)}\n{e['note']}\n{qa(e)}" for e in EVENTS)),
 ]
+# Prices: data/packages.py and the shop (shop.py). DRAFT until Zac confirms the prices.
+import sys as _s; _s.path.insert(0, str(ROOT / "_build/data"))
+from packages import GROUPS, PACKAGES, PAY, price as _price
+from shop import PRODUCTS
+from fighters import FIGHTERS
+PR_H = "Packages, prices and shop"
+def prices(full):
+    out = [f"## {PR_H} ({SITE}/book/#services)", "What it costs to book Zac Crush, in US dollars. " + PAY]
+    for k, t in GROUPS:
+        out.append(f"{t}:" if full else f"- {t}: " + "; ".join(f"{p['name']} {_price(p)} {p['unit']}" for p in PACKAGES if p["who"] == k))
+        if full: out += [f"- {p['name']}: {_price(p)} {p['unit']}. " + "; ".join(p["gets"]) + "." + (" " + p["note"] if p.get("note") else "") + f" {SITE}/book/#{p['key']}" for p in PACKAGES if p["who"] == k]
+    out.append(f"Shop ({SITE}/shop/): " + "; ".join(f"{p['name']} ({p['kind'].lower()}) ${p['price']}" for p in PRODUCTS) + ". Made to order and shipped worldwide.")
+    out.append(f"Fighter wall ({SITE}/fighters/): fighters whose stories Zac Crush has told, including " + ", ".join(f["name"] for f in FIGHTERS) + ". Fighters 18 and over can get a profile, an interview or fight-week coverage.")
+    return "\n".join(out)
+short.append((PR_H, prices(False))); full.append((PR_H, prices(True)))
 t = (ROOT / "llms-full.txt").read_text()
 m = re.search(rf"^## {re.escape(VGP_H)}[^\n]*\n(.*?)\n\n### ", t, re.S | re.M)
 full[2] = (VGP_H, f"## {VGP_H} ({SITE}/vietnam-grappling-podcast/)\n{m[1]}\n\n"
