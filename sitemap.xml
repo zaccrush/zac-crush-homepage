@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/cambodia/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-cambodia.jpg?v=cc906c38</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/5tVYYxE5B3c/maxresdefault.jpg</video:thumbnail_loc>
@@ -115,6 +115,11 @@
       <video:player_loc>https://www.youtube.com/embed/5tVYYxE5B3c</video:player_loc>
       <video:duration>61</video:duration>
     </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vietnam/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-vietnam.jpg?v=4fa4bb0b</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/faq/</loc>
@@ -127,8 +132,59 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-book.jpg?v=15209281</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zaccrush.com/interviews/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/face-to-face.jpg?v=6f7e72a6</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/interviews/michael-hillebrand/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/michael-hillebrand.jpg?v=1fca9d7f</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/michael-hillebrand.jpg</video:thumbnail_loc>
+      <video:title>Michael Hillebrand on coaching jiu-jitsu, with Zac Crush in Saigon</video:title>
+      <video:description>After his no-gi seminar in Saigon, 10th Planet Oakland’s Michael Hillebrand tells Zac Crush how he breaks a move down, how he went from fire academy to jiu-jitsu, and what a gym needs before it needs money.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/michael-hillebrand.mp4</video:content_loc>
+      <video:duration>493</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/michael-hillebrand-street.jpg</video:thumbnail_loc>
+      <video:title>Michael Hillebrand on crossing the street in Saigon</video:title>
+      <video:description>Michael Hillebrand of 10th Planet Oakland tells Zac Crush what scares him in Saigon: the traffic.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/michael-hillebrand-street.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/michael-hillebrand-pizza.jpg</video:thumbnail_loc>
+      <video:title>Michael Hillebrand: make the pizza bigger</video:title>
+      <video:description>Michael Hillebrand of 10th Planet Oakland explains to Zac Crush why gyms should train together, with a pizza.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/michael-hillebrand-pizza.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/interviews/jasper-paas/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/jasper-paas.jpg?v=7ac9705d</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XkybGAmyO38/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Jasper Paas and Kiri’s rooftop jiu-jitsu gym, with Zac Crush</video:title>
+      <video:description>Zac Crush visits Kiri Jiu Jitsu, a rooftop gym in Phnom Penh, Cambodia, and talks with its founder, Jasper Paas.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XkybGAmyO38</video:player_loc>
+      <video:publication_date>2026-03-06T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/interviews/chris-kennedy/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/chris-kennedy.jpg?v=81cc7222</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/johnny-tri-nguyen/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/johnny-tri-nguyen.jpg?v=d12b5b33</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/johnny-tri-nguyen-gma-02.jpg</video:thumbnail_loc>

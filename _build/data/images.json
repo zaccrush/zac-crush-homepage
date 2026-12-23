@@ -1067,5 +1067,38 @@
   ],
   "alt": "Johnathan Lytle and Dirkie hugging in the ring after the fight",
   "pos": "50% 60%"
+ },
+ "iv-hillebrand": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush smiling as he holds the microphone for Michael Hillebrand, in a 10th Planet Oakland shirt, against a gym wall in Saigon",
+  "pos": "50% 22%"
+ },
+ "iv-street": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Michael Hillebrand waving a hand as he tells Zac Crush about crossing the street in Saigon",
+  "pos": "40% 30%"
+ },
+ "iv-pizza": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Michael Hillebrand talking into Zac Crush’s microphone",
+  "pos": "40% 30%"
  }
 }

@@ -1,0 +1,292 @@
+"""Builds Face to Face: /interviews/ and the pages for Michael Hillebrand, Jasper Paas and Chris Kennedy. Johnny Tri Nguyen's page is johnny.py.
+
+The people are listed in data/people.py. Two kinds of page: our own video files (own_page, with captions and chapters) and YouTube (Jasper).
+Michael: two takes filmed January 11, 2025 after his seminar in Saigon. The full interview is the second; two short bits come from the first. One swear word is silenced.
+Jasper: we have no transcript, so the page only says who he is, from the sources listed on it. Add chapters once we have the file.
+"""
+import re, sys
+from shell import CTA, DATA, PLAY, ROOT, SCRIPT as YT_SCRIPT, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
+sys.path.insert(0, str(DATA))
+from people import PEOPLE
+from latest import LATEST, LESSON
+
+HUB = f"{SITE}/interviews/"
+nl = "\n"
+WALL = "(max-width: 680px) 50vw, 25vw"
+def at(html, pos): return re.sub(r' style="object-position:[^"]*"', "", html).replace("<img ", f'<img style="object-position:{pos}" ', 1) if pos else html   # a tighter crop just for the card
+def tile(p): return f'''        <li><a class="who" href="{p['url']}"><span class="pic">{at(pic(p['pic'], WALL, alt=""), p.get("pos"))}</span><h3 class="nametape">{e_(p['name'])}</h3><p>{e_(p['line'])}</p></a></li>'''
+def others(key):
+    """The strip at the end of each interview: the other three, and the way to the whole section."""
+    return f'''    <section class="more-people" id="more" aria-labelledby="h-more">
+      <div class="wrap head-row"><h2 id="h-more">Face to Face</h2><p>More people I’ve sat down with, or stood next to. <a class="lnk" href="/interviews/">All the interviews</a></p></div>
+      <ul class="wall four">
+{nl.join(tile(p) for p in PEOPLE if p["key"] != key)}
+        <li><a class="who you" href="/book/"><span class="pic"><b>You?</b></span><h3 class="nametape">Your name here</h3><p>Got something to say? I’ll bring the mic.</p></a></li>
+      </ul>
+    </section>'''
+def trail(name, u): return crumbs([("Zac Crush", SITE + "/"), ("Interviews", HUB), (name, u)])
+def nav(name): return f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/interviews/">Face to Face</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>'
+def ts(s): return f'<a class="ts" href="?t={s}" data-t="{s}" aria-label="Play from {tc(s)}">{tc(s)}</a>'
+def box(key, v, sizes, label, eager=""):
+    vtt = f' data-captions-src="{v["captions"]}"' if v.get("captions") else ""
+    return f'''<div class="pic" id="{key}"><button class="facade" type="button" data-src="{v['src']}"{vtt} data-title="{e_(v['title'])}" aria-label="{e_(label)}">{pic(v['pic'], sizes, "", eager)}{PLAY}</button></div>'''
+def answers(qa): return f'''    <section id="answers" aria-labelledby="h-qa">
+      <div class="wrap">
+        <h2 id="h-qa">Quick answers</h2>
+        <div class="answers">
+{nl.join(f'          <div><h3>{e_(q)}</h3><p>{e_(a)}{(" " + ts(s)) if s is not None else ""}</p></div>' for q, a, s in qa)}
+        </div>
+      </div>
+    </section>'''
+def sources(rows): return f'''    <section aria-labelledby="h-src">
+      <div class="wrap">
+        <h2 id="h-src">Sources</h2>
+        <ul class="srcs">
+{nl.join(f'          <li><a href="{e_(u)}" target="_blank" rel="noopener">{e_(t)}</a></li>' for t, u in rows)}
+        </ul>
+      </div>
+    </section>''' if rows else ""
+def chapters(ms, quote, who, at): return f'''    <section aria-labelledby="h-ch">
+      <div class="wrap">
+        <h2 id="h-ch">Jump to a moment</h2>
+        <ol class="chapters">
+{nl.join(f'          <li><a href="?t={s}" data-t="{s}"><span class="ts">{tc(s)}</span><span>{e_(t)}</span></a></li>' for s, t in ms)}
+        </ol>
+        <figure class="pull"><blockquote>“{e_(quote)}”</blockquote><figcaption>{e_(who)} {ts(at)}</figcaption></figure>
+      </div>
+    </section>'''
+def about(h, paras, facts): return f'''    <section id="who" aria-labelledby="h-who">
+      <div class="wrap two">
+        <div class="prose">
+          <h2 id="h-who">{e_(h)}</h2>
+{nl.join(f"          <p>{p}</p>" for p in paras)}
+        </div>
+        <dl class="facts">
+{nl.join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in facts)}
+        </dl>
+      </div>
+    </section>'''
+def video(u, key, v, guest, clips=None):
+    n = {"@type": "VideoObject", "@id": f"{u}#{key}-video", "name": v["title"], "description": v["desc"], "thumbnailUrl": SITE + v["thumb"], "contentUrl": SITE + v["src"], "url": u if clips else f"{u}#{key}",
+         "uploadDate": v["up"] + "T00:00:00+07:00", "dateCreated": v["date"], "duration": iso(v["secs"]), "inLanguage": "en", "actor": [Z, guest], "about": guest, "author": Z}
+    if clips: n["hasPart"] = [{"@type": "Clip", "name": t, "startOffset": s, "endOffset": clips[k + 1][0] if k + 1 < len(clips) else v["secs"], "url": f"{u}?t={s}"} for k, (s, t) in enumerate(clips)]
+    return n
+def nodes(u, title, desc, name, guest, qa, vids, up):
+    page = {"@type": "WebPage", "@id": u + "#page", "url": u, "name": title, "description": desc, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": {"@id": guest["@id"]}, "author": Z, "breadcrumb": {"@id": u + "#breadcrumb"},
+            "datePublished": up, "dateModified": up, "mainEntity": {"@id": guest["@id"]}, "video": [{"@id": v["@id"]} for v in vids], "hasPart": {"@id": u + "#answers"}}
+    return [person, website, page, guest, *vids, faq(u, qa), *press, trail(name, u)]
+# Our own files, in the .talk blocks: the same player as Johnny's page. The first video in a page is the one that chapters and ?t= links move.
+from johnny_player import own_script
+
+# ---------- Michael Hillebrand ----------
+U = HUB + "michael-hillebrand/"; G = {"@id": U + "#michael-hillebrand"}
+V = lambda f, secs, p, title, desc: dict(src=f"/assets/video/{f}.mp4", captions=f"/assets/video/{f}.vtt", thumb=f"/assets/video/{f}.jpg", secs=secs, pic=p, title=title, desc=desc, date="2025-01-11", up="2026-12-23")
+MAIN = V("michael-hillebrand", 493, "iv-hillebrand", "Michael Hillebrand on coaching jiu-jitsu, with Zac Crush in Saigon",
+         "After his no-gi seminar in Saigon, 10th Planet Oakland’s Michael Hillebrand tells Zac Crush how he breaks a move down, how he went from fire academy to jiu-jitsu, and what a gym needs before it needs money.")
+STREET = V("michael-hillebrand-street", 22, "iv-street", "Michael Hillebrand on crossing the street in Saigon", "Michael Hillebrand of 10th Planet Oakland tells Zac Crush what scares him in Saigon: the traffic.")
+PIZZA = V("michael-hillebrand-pizza", 24, "iv-pizza", "Michael Hillebrand: make the pizza bigger", "Michael Hillebrand of 10th Planet Oakland explains to Zac Crush why gyms should train together, with a pizza.")
+MOMENTS = [(0, "Two days into his first trip to Asia"), (21, "“I’m just a nerd, man”: how he takes a move apart"), (102, "From fire academy to a storage unit with mats"), (203, "The student who didn’t think he could be a world champion"),
+           (301, "Before you open a gym"), (384, "What he saw in Saigon"), (478, "Should you come and train in Vietnam?")]
+QA = [("Who is Michael Hillebrand?", "The founder and head coach of 10th Planet Oakland in California. He’s a third-degree black belt, and he got his black belt from Denny Prokopos, Eddie Bravo’s first black belt.", None),
+      ("How did he start jiu-jitsu?", "He was going through fire academy when somebody asked if he wanted to try cage fighting. The gym was a storage unit and the instructor was a purple belt. He got beaten up, and came back to learn how.", 108),
+      ("How does he think about technique?", "He wants to know why it works, down to which ligament and which grip. He says it comes from his dad, who made him explain his math answers.", 38),
+      ("What’s his advice for opening a gym?", "Do it because you love it. Students can tell when a coach teaches a move and leaves. He puts culture ahead of everything.", 316),
+      ("What did he think of grappling in Saigon?", "That the gyms working together puts the city a step ahead. When he came up in America, training at another gym made you a traitor.", 400),
+      ("When was this filmed?", "January 11, 2025, after his no-gi seminar in Ho Chi Minh City. It was his second day in Asia.", None)]
+TITLE = "Michael Hillebrand Interview in Saigon | Zac Crush"
+DESC = "10th Planet Oakland’s Michael Hillebrand talks to Zac Crush after his January 2025 seminar in Saigon: technique, coaching, opening a gym and Vietnam’s grappling."
+main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
+      {box("interview", MAIN, "(max-width: 800px) 100vw, 53vw", "Play the interview with Michael Hillebrand", "eager")}
+      <div>
+        {nav("Michael Hillebrand")}
+        <h1 id="h-iv">Michael Hillebrand traveled 20 hours for this.</h1>
+        <p class="lede">He came from Oakland to teach a seminar for us in Saigon. It was his second day in Asia, ever. When class was over I got him against the wall and asked how his brain works.</p>
+        <div class="meta"><span>Saigon</span><time datetime="2025-01-11">{day("2025-01-11", True)}</time><span>8 min</span></div>
+        <div class="btns"><button class="btn primary" type="button" data-plays="interview">Play the interview</button><a class="btn" href="#first-take">The first take</a></div>
+      </div>
+    </section>
+
+{chapters(MOMENTS, "The best business advice I could tell anybody is culture over anything.", "Michael, on opening a gym", 359)}
+
+    <section class="half flip t-blue latest talk" id="first-take" aria-labelledby="h-ft">
+      <div>
+        <h2 id="h-ft">The first take missed half of him.</h2>
+        <p>The camera was mostly pointing at me, so we did it all again. But he’d already said two things I wasn’t going to throw away.</p>
+        <p>One is about crossing the street here. Anyone who has tried it will understand.</p>
+        <div class="meta"><span>22 sec</span></div>
+        <div class="btns"><button class="btn primary" type="button" data-plays="street">Play it</button></div>
+      </div>
+      {box("street", STREET, "(max-width: 800px) 100vw, 53vw", "Play: Michael Hillebrand on crossing the street in Saigon")}
+    </section>
+
+    <section class="half t-mist latest talk" id="bigger-pizza" aria-labelledby="h-pz">
+      {box("pizza", PIZZA, "(max-width: 800px) 100vw, 53vw", "Play: Michael Hillebrand on making the pizza bigger")}
+      <div>
+        <h2 id="h-pz">Make the pizza bigger.</h2>
+        <p>The other is why gyms should train together. Saigon’s small gyms already do. That’s what makes the place special.</p>
+        <div class="meta"><span>24 sec</span></div>
+        <div class="btns"><button class="btn primary" type="button" data-plays="pizza">Play it</button></div>
+      </div>
+    </section>
+
+{about("Who he is", ["Michael Hillebrand founded 10th Planet Oakland and leads the 10th Planet Savages team. It’s no-gi jiu-jitsu, in the system Eddie Bravo started.",
+  "He got his black belt from Denny Prokopos, the first person Bravo ever gave one to. His gym says he has produced world champions at every belt level and coached at the Craig Jones Invitational.",
+  "He taught in Saigon with his student Damon Nguyen. The city got its own 10th Planet gym after that. If you want the long version, he’s also on <a href=\"/vietnam-grappling-podcast/?ep=52\">episode 52 of my podcast</a>, for 80 minutes."],
+  [("Gym", "10th Planet Oakland, California"), ("Rank", "Third-degree black belt"), ("Black belt from", "Denny Prokopos"), ("Team", "10th Planet Savages"), ("Before that", "Fire academy")])}
+
+{answers(QA)}
+
+{others("michael-hillebrand")}
+
+{sources([("Michael Hillebrand’s seminar in Vietnam (10th Planet Oakland)", "https://www.10thplanetoakland.com/michael-hillebrand-vietnam-seminar-10th-planet-saigon/"),
+  ("His rank and record as a coach (10th Planet Oakland)", "https://www.10thplanetoakland.com/faqs/"), ("10th Planet Oakland (10th Planet Jiu Jitsu)", "https://www.10thplanetjj.com/locations/oakland/"), ("10th Planet Saigon", "https://10thplanetsaigon.com/en")])}
+
+{CTA}'''
+guest = {"@type": "Person", **G, "name": "Michael Hillebrand", "jobTitle": "Founder and head coach, 10th Planet Oakland", "description": "Third-degree jiu-jitsu black belt, founder and head coach of 10th Planet Oakland.",
+         "worksFor": {"@type": "SportsActivityLocation", "name": "10th Planet Oakland", "url": "https://www.10thplanetoakland.com/"}, "sameAs": ["https://www.youtube.com/@HillebrandJiuJitsu"]}
+render("interviews/michael-hillebrand/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/michael-hillebrand.jpg", "Zac Crush holding the microphone for Michael Hillebrand in Saigon",
+       nodes(U, TITLE, DESC, "Michael Hillebrand", guest, QA, [video(U, "interview", MAIN, G, MOMENTS), video(U, "street", STREET, G), video(U, "pizza", PIZZA, G)], "2026-12-23"), main, own_script("interview"), "a-blue")
+
+# ---------- Chris Kennedy ----------
+U = HUB + "chris-kennedy/"; G = {"@id": U + "#chris-kennedy"}
+MOMENTS = [(0, "Bringing the jungle team to his class"), (51, "Why he keeps it super simple"), (140, "Where most of his jiu-jitsu really came from"), (231, "Wrestling in New Jersey, then Utah"), (339, "What grappling in Cambodia needs"), (467, "My plan for the jungle team"), (541, "Why we need more tournaments")]
+QA = [("Who is Chris Kennedy?", "A grappling and wrestling coach in Phnom Penh, Cambodia. He has been grappling for 25 years and coaching for about 15.", 51),
+      ("How does he teach beginners?", "He shows a basic technique and lets people go. New students drill it until they have it. Everyone else adds their own flavor.", 95),
+      ("Where did he learn most of his game?", "From experimenting. He puts 20 to 30 percent of it down to coaches and the rest to trying things on different partners.", 159),
+      ("Where did he wrestle?", "In New Jersey, then in Utah, where he made it to the state tournament twice. At 18 he found a judo and jiu-jitsu school.", 231),
+      ("What does Cambodian grappling need?", "More gyms and more teachers. His own had been open four weeks when we talked, and nine complete beginners had signed up.", 376),
+      ("When was this filmed?", "November 14, 2026, on the mat in Phnom Penh, after the jungle team trained with him.", None)]
+TITLE = "Chris Kennedy Interview, Phnom Penh | Zac Crush"
+DESC = "Grappling and wrestling coach Chris Kennedy talks to Zac Crush in Phnom Penh: how he teaches beginners, why experimenting works and what Cambodia needs next."
+main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
+      {box("interview", LATEST, "(max-width: 800px) 100vw, 53vw", "Play the interview with Chris Kennedy", "eager")}
+      <div>
+        {nav("Chris Kennedy")}
+        <h1 id="h-iv">Chris Kennedy wants you to mess with it.</h1>
+        <p class="lede">He shows you a move, then tells you to go and play with it. I brought my team down from Ratanakiri to train at his new gym in Phnom Penh. Afterwards we sat against the wall and I asked him why it works.</p>
+        <div class="meta"><span>Phnom Penh</span><time datetime="{LATEST['date']}">{day(LATEST['date'], True)}</time><span>10 min</span></div>
+        <div class="btns"><button class="btn primary" type="button" data-plays="interview">Play the interview</button><a class="btn" href="#the-lesson">The lesson</a></div>
+      </div>
+    </section>
+
+{chapters(MOMENTS, LATEST["quote"], "Chris, on why more gyms will work", 406)}
+
+    <section class="half flip t-blue latest talk" id="the-lesson" aria-labelledby="h-ls">
+      <div>
+        <h2 id="h-ls">First, he coached me.</h2>
+        <p>Before the interview we rolled, and he kept stopping to make me better. How to turn my wrestling into submissions. Why I should have two moves ready for every position.</p>
+        <p>The first one almost never works, he says. That’s what the second one is for.</p>
+        <div class="meta"><span>6 min</span></div>
+        <div class="btns"><button class="btn primary" type="button" data-plays="lesson">Play the lesson</button></div>
+      </div>
+      {box("lesson", LESSON, "(max-width: 800px) 100vw, 53vw", "Play the lesson with Chris Kennedy")}
+    </section>
+
+{about("Who he is", ["Chris was born in California and learned to wrestle in New Jersey, which he calls tough. He finished high school in Utah, made it to state twice, and found jiu-jitsu when he was 18.",
+  "Now he teaches in Phnom Penh. Every class has somebody brand new in it, so he keeps the technique simple and gives everyone else room to experiment.",
+  "And he’s selfless about it. He’ll stop a round to coach whoever is in front of him. That day it was me."],
+  [("Teaches", "Grappling and wrestling, Phnom Penh"), ("On the mat", "25 years"), ("Coaching", "About 15 years"), ("Wrestled in", "New Jersey and Utah")])}
+
+{answers(QA)}
+
+{others("chris-kennedy")}
+
+{CTA}'''
+guest = {"@type": "Person", **G, "name": "Chris Kennedy", "jobTitle": "Grappling and wrestling coach", "description": "Grappling and wrestling coach in Phnom Penh, Cambodia.", "workLocation": {"@type": "City", "name": "Phnom Penh"}}
+render("interviews/chris-kennedy/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/chris-kennedy.jpg", "Zac Crush and Chris Kennedy laughing on the mat in Phnom Penh",
+       nodes(U, TITLE, DESC, "Chris Kennedy", guest, QA, [video(U, "interview", LATEST, G, MOMENTS), video(U, "lesson", LESSON, G)], "2026-12-23"), main, own_script("interview"), "a-blue")
+
+# ---------- Jasper Paas ----------
+U = HUB + "jasper-paas/"; G = {"@id": U + "#jasper-paas"}; YT = "XkybGAmyO38"
+NAME = "Jasper Paas and Kiri’s rooftop jiu-jitsu gym, with Zac Crush"
+VDESC = "Zac Crush visits Kiri Jiu Jitsu, a rooftop gym in Phnom Penh, Cambodia, and talks with its founder, Jasper Paas."
+QA = [("Who is Jasper Paas?", "The founder and head coach of Kiri Jiu Jitsu in Phnom Penh, and vice-president of the Ju-Jitsu Federation of Cambodia.", None),
+      ("What is Kiri Jiu Jitsu?", "A jiu-jitsu gym in Phnom Penh that Jasper opened in September 2020. It’s on a rooftop, with a huge Khmer face painted on the wall.", None),
+      ("How did he get into jiu-jitsu?", "By watching Bas Rutten’s old fights too many times. He started in 2015, and his kickboxing classes soon lost him.", None),
+      ("Does he coach Cambodia’s national team?", "Yes. In 2025 his team took 18 athletes to the Southeast Asian regional championship in Manila and came home with 29 medals.", None),
+      ("How big are the nationals?", "The fourth edition, on March 7 and 8, 2026, drew a record 230 entries, up from 160 the year before.", None),
+      ("Where can I meet him?", "At Cambodia’s jiu-jitsu nationals in early February 2027, and at Street Jiu Jitsu in Saigon on February 27, 2027. Zac will be at both.", None)]
+TITLE = "Jasper Paas Interview, Kiri Jiu Jitsu | Zac Crush"
+DESC = "Zac Crush meets Jasper Paas, founder of Kiri Jiu Jitsu, at his rooftop gym in Phnom Penh. He also helps run Cambodia’s jiu-jitsu federation and national championships."
+main = f'''    <section class="page-hero ep-hero t-blue" aria-labelledby="h-iv">
+      <div class="wrap">
+        <div>
+          {nav("Jasper Paas")}
+          <h1 id="h-iv">Jasper Paas put a jiu-jitsu gym on a roof.</h1>
+          <p class="lede">Kiri is on a rooftop in Phnom Penh, with a giant Khmer face painted on the wall. I called it the dopest rooftop gym in Asia, and I stand by it. This is the man who built it.</p>
+          <div class="meta"><span>Phnom Penh</span><span>On YouTube since <time datetime="2026-03-06">{day("2026-03-06", True)}</time></span></div>
+          <div class="btns"><a class="btn" href="https://www.youtube.com/watch?v={YT}" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </div>
+        <div class="screen" id="player" data-id="{YT}" data-start="0" data-title="{e_(NAME)}">
+          <button class="facade" type="button" aria-label="Play: {e_(NAME)}">
+            {pic("sch-jasper", "(max-width: 960px) 100vw, 52vw", "", "eager")}
+            {PLAY}
+          </button>
+        </div>
+      </div>
+    </section>
+
+{about("Who he is", ["Jasper blames Bas Rutten. He watched the man’s old fights so many times that in 2015 he tried a jiu-jitsu class himself. He was supposed to be doing kickboxing.",
+  "Five years later he opened Kiri Jiu Jitsu in Phnom Penh. He also coaches Cambodia’s national team, and he’s vice-president of the federation that runs the sport.",
+  "The video went up on March 6, 2026. The national championships started the next day, with a record 230 entries."],
+  [("Gym", "Kiri Jiu Jitsu, Phnom Penh"), ("Opened", "September 2020"), ("Federation", "Vice-president, Ju-Jitsu Federation of Cambodia"), ("National team", "29 medals in Manila, 2025"), ("Training since", "2015")])}
+
+    <section class="half t-deep" id="meet-him" aria-labelledby="h-meet">
+      <div class="pic">{pic("sch-host", "(max-width: 800px) 100vw, 47vw")}</div>
+      <div>
+        <h2 id="h-meet">Come and meet him.</h2>
+        <p class="lede">He’s running the nationals in Cambodia in early February. On February 27 he’s bringing Kiri to Street Jiu Jitsu in Saigon. I’ll be at both.</p>
+        <div class="btns"><a class="btn primary" href="/schedule/">See the dates</a><a class="btn" href="/cambodia/">Zac Crush in Cambodia</a></div>
+      </div>
+    </section>
+
+{answers(QA)}
+
+{others("jasper-paas")}
+
+{sources([("Meet the instructors (Kiri Jiu Jitsu)", "https://www.kiri-jiujitsu.com/instructors"), ("Record entries for the fourth national championship (Khmer Times)", "https://www.khmertimeskh.com/501855205/record-entries-give-a-fillip-to-upcoming-ju-jitsu-championship/"),
+  ("The championship’s dates (Cambodianess)", "https://cambodianess.com/article/ju-jitsu-federation-to-host-4th-national-championship-in-march"), ("29 medals in Manila (Cambodianess)", "https://cambodianess.com/article/ju-jitsu-glory-cambodia-scores-29-medals-in-manila")])}
+
+{CTA}'''
+guest = {"@type": "Person", **G, "name": "Jasper Paas", "alternateName": "Jasper Martijn Paas", "jobTitle": ["Founder and head coach, Kiri Jiu Jitsu", "Vice-president, Ju-Jitsu Federation of Cambodia"], "description": "Founder of Kiri Jiu Jitsu in Phnom Penh and vice-president of the Ju-Jitsu Federation of Cambodia.",
+         "worksFor": {"@type": "SportsActivityLocation", "name": "Kiri Jiu Jitsu", "url": "https://www.kiri-jiujitsu.com/"}}
+vid = {"@type": "VideoObject", "@id": U + "#video", "name": NAME, "description": VDESC, "thumbnailUrl": f"https://i.ytimg.com/vi/{YT}/maxresdefault.jpg", "embedUrl": f"https://www.youtube.com/embed/{YT}", "url": f"https://www.youtube.com/watch?v={YT}",
+       "uploadDate": "2026-03-06T00:00:00+07:00", "inLanguage": "en", "actor": [Z, G], "about": G, "author": Z}
+render("interviews/jasper-paas/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/jasper-paas.jpg", "Zac Crush and Jasper Paas on the rooftop mats at Kiri Jiu Jitsu",
+       nodes(U, TITLE, DESC, "Jasper Paas", guest, QA, [vid], "2026-12-23"), main, YT_SCRIPT, "a-blue")
+
+# ---------- the hub ----------
+TITLE = "Face to Face | Interviews by Zac Crush"
+DESC = "Zac Crush interviews Johnny Tri Nguyen, Michael Hillebrand, Jasper Paas and Chris Kennedy: ringside, on a rooftop and on the mat in Vietnam and Cambodia."
+main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff">
+      <div class="wrap">
+        <div>
+          <h1 id="h-ff">Face to Face</h1>
+          <p class="lede">No studio. Just me, a mic and somebody worth listening to. Ringside, on a rooftop, or up against a gym wall while we’re both still sweating.</p>
+          <div class="btns"><a class="btn primary" href="#people">Meet them</a></div>
+        </div>
+        {pic("iv-street", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+      </div>
+    </section>
+
+    <section class="more-people" id="people" aria-labelledby="h-people">
+      <div class="wrap head-row"><h2 id="h-people">Who I’ve talked to</h2><p>Tap a face to watch.</p></div>
+      <ul class="wall four">
+{nl.join(tile(p) for p in PEOPLE)}
+      </ul>
+    </section>
+
+    <section class="half t-deep" id="longer" aria-labelledby="h-long">
+      <div class="pic wide">{pic("host", "(max-width: 800px) 100vw, 47vw")}</div>
+      <div>
+        <h2 id="h-long">Got an hour?</h2>
+        <p class="lede">These are the short ones. The long conversations are on my two shows: 13 episodes of GMA Beyond The Fight and 54 of the Vietnam Grappling Podcast.</p>
+        <div class="btns"><a class="btn" href="/beyond-the-fight/">GMA Beyond The Fight</a><a class="btn" href="/vietnam-grappling-podcast/">Vietnam Grappling Podcast</a></div>
+      </div>
+    </section>
+
+{CTA}'''
+page = {"@type": "CollectionPage", "@id": HUB + "#page", "url": HUB, "name": TITLE, "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "about": Z, "breadcrumb": {"@id": HUB + "#breadcrumb"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntity": {"@id": HUB + "#list"}}
+lst = {"@type": "ItemList", "@id": HUB + "#list", "name": "Face to Face, interviews by Zac Crush", "numberOfItems": len(PEOPLE), "itemListElement": [{"@type": "ListItem", "position": k, "name": p["name"], "url": SITE + p["url"]} for k, p in enumerate(PEOPLE, 1)]}
+render("interviews/index.html", HUB, TITLE, DESC, "website", f"{SITE}/assets/og/face-to-face.jpg", "Zac Crush and Johnny Tri Nguyen laughing under blue stage lights", [person, website, page, lst, *press, crumbs([("Zac Crush", SITE + "/"), ("Interviews", HUB)])], main, "", "a-blue")
+print("built Face to Face:", len(PEOPLE), "people")

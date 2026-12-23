@@ -19,7 +19,7 @@ DATES = [
          name="Cambodia Jiu-Jitsu National Championships", venue="", city="", country="KH", place="Cambodia. Venue and exact dates to come", sport="Jiu-jitsu",
          pic="sch-jasper", pos="50% 30%", line="Run by Jasper Paas",
          words="Run by Jasper Paas, the founder of Kiri Jiu Jitsu in Phnom Penh. The last one drew a record 230 entries.",
-         links=[("Watch my interview with Jasper", "https://www.youtube.com/watch?v=XkybGAmyO38")]),
+         links=[("My interview with Jasper", "/interviews/jasper-paas/")]),
     dict(key="da-lat-superfights", start="2027-02-20", ends="2027-02-20", fixed=True, big="20", rest="February 2027", weekday="Saturday", short="Feb 20", tone="t-viet",
          name="Da Lat Superfights", venue="Jiu-Jitsu Ocean Club", city="Tân Hà Lâm Hà", country="VN", place="Jiu-Jitsu Ocean Club, Lâm Đồng, Vietnam", sport="Grappling",
          pic="dl-coach", pos="42% 16%", line="My next grappling event",

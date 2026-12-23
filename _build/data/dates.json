@@ -64,8 +64,8 @@
   "updated": "2026-12-22"
  },
  "cambodia/index.html": {
-  "content": "8c8a4b5c09b0",
-  "updated": "2026-12-22"
+  "content": "38374beea3c3",
+  "updated": "2026-12-23"
  },
  "da-lat-superfights/index.html": {
   "content": "84d6092f2218",
@@ -76,7 +76,7 @@
   "updated": "2026-12-22"
  },
  "fightbook-mma/index.html": {
-  "content": "19a4e27bcbae",
+  "content": "4de64e2e8b0e",
   "updated": "2026-12-23"
  },
  "fights-by-request/index.html": {
@@ -84,12 +84,28 @@
   "updated": "2026-12-23"
  },
  "index.html": {
-  "content": "af988f2bba42",
+  "content": "a370d81542b4",
+  "updated": "2026-12-23"
+ },
+ "interviews/chris-kennedy/index.html": {
+  "content": "a04c0af78def",
+  "updated": "2026-12-23"
+ },
+ "interviews/index.html": {
+  "content": "2b8c23713001",
+  "updated": "2026-12-23"
+ },
+ "interviews/jasper-paas/index.html": {
+  "content": "fcaad5a213f7",
+  "updated": "2026-12-23"
+ },
+ "interviews/michael-hillebrand/index.html": {
+  "content": "3c6e8c1928d8",
   "updated": "2026-12-23"
  },
  "johnny-tri-nguyen/index.html": {
-  "content": "f40df66c7da8",
-  "updated": "2026-12-22"
+  "content": "e14e2881c4f7",
+  "updated": "2026-12-23"
  },
  "malaysia/index.html": {
   "content": "2c7d2bf95220",
@@ -124,7 +140,7 @@
   "updated": "2026-12-22"
  },
  "schedule/index.html": {
-  "content": "d4d4c7750ba1",
+  "content": "e7162313bceb",
   "updated": "2026-12-23"
  },
  "story/index.html": {
@@ -140,7 +156,7 @@
   "updated": "2026-12-22"
  },
  "travels/index.html": {
-  "content": "e0f26bc9d69e",
+  "content": "99f1ae981300",
   "updated": "2026-12-23"
  },
  "vietnam-grappling-invitational/index.html": {
@@ -211,8 +227,12 @@
   "content": "4caef6ce8c02",
   "updated": "2026-12-22"
  },
+ "vietnam/index.html": {
+  "content": "8d6cec9e5efe",
+  "updated": "2026-12-23"
+ },
  "work/index.html": {
-  "content": "37b60d3a9553",
+  "content": "c5bc4d189c96",
   "updated": "2026-12-23"
  }
 }

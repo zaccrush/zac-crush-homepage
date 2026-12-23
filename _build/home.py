@@ -36,7 +36,7 @@ latest = f'''    <section class="half t-deep latest{' duo' if L else ''}" id="la
         <p class="said">“{e_(N['quote'])}”</p>
 {paras(N, "        ")}
         <div class="meta"><span>{e_(N['place'])}</span><time datetime="{N['date']}">{day(N['date'], True)}</time><span>{length(N)}</span></div>
-        <div class="btns">{watch}<a class="btn" href="#people">Meet the others</a></div>
+        <div class="btns">{watch}<a class="btn" href="/interviews/">More interviews</a></div>
       </div>{lesson}
     </section>'''
 # One stamp for the opening film and its stills: it changes with the files, so nobody keeps an old cut from a cache.

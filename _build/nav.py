@@ -3,15 +3,15 @@
 Header tabs: edit TABS here. Header: templates/header.html. Footer: templates/footer.html.
 All styling is in /assets/css/site.css. Then run the build.
 """
-import hashlib, json, pathlib, re
+import hashlib, json, pathlib, re, sys
 from photos import refresh
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TABS = [("/work/", "Work"), ("/travels/", "Travels"), ("/schedule/", "Schedule"), ("/the-jungle-grind/", '<span class="the">The&nbsp;</span>Jungle Grind'), ("/about/", "About")]
 # pages that light up a tab they sit under
-UNDER = {"/the-jungle-grind/bam/": "/the-jungle-grind/", "/cambodia/": "/travels/", "/malaysia/": "/travels/", "/da-lat-superfights/": "/schedule/", "/fights-by-request/": "/work/", "/fightbook-mma/": "/work/", "/story/": "/about/", "/faq/": "/about/"}
+UNDER = {"/the-jungle-grind/bam/": "/the-jungle-grind/", "/cambodia/": "/travels/", "/malaysia/": "/travels/", "/vietnam/": "/travels/", "/da-lat-superfights/": "/schedule/", "/fights-by-request/": "/work/", "/fightbook-mma/": "/work/", "/interviews/": "/work/", "/interviews/michael-hillebrand/": "/work/", "/interviews/jasper-paas/": "/work/", "/interviews/chris-kennedy/": "/work/", "/johnny-tri-nguyen/": "/work/", "/story/": "/about/", "/faq/": "/about/"}
 
-# BAM Media, The Jungle Grind's media partner: used in the footer and on /the-jungle-grind/bam/
+# BAM Media, The Jungle Grind's media partner: used on /the-jungle-grind/bam/
 BAM_LINKS = [("BAM on TikTok", "https://www.tiktok.com/@bamkhmer01"), ("BAM on Facebook", "https://www.facebook.com/profile.php?id=61575654457813"),
              ("BAM Originals on Facebook", "https://www.facebook.com/profile.php?id=61591349822205"), ("bamcambodia.com", "https://www.bamcambodia.com/")]
 # FightBook MMA, the US media partner: used on /fightbook-mma/
@@ -21,7 +21,9 @@ FIGHTBOOK_LINKS = [("fightbookmma.com", "https://www.fightbookmma.com/"), ("Figh
 TPL = ROOT / "_build/templates"
 HEADER = (TPL / "header.html").read_text().rstrip()
 FOOTER = (TPL / "footer.html").read_text().rstrip()
-FOOTER = FOOTER.replace("__BAM__", "\n".join(f'            <li><a href="{u}" target="_blank" rel="noopener">{n.replace(" on Facebook", "") if "Originals" in n else n}</a></li>' for n, u in BAM_LINKS[:3]))
+sys.path.insert(0, str(ROOT / "_build/data"))
+from people import PEOPLE
+FOOTER = FOOTER.replace("__PEOPLE__", "\n".join(f'            <li><a href="{p["url"]}">{p["name"]}</a></li>' for p in PEOPLE))
 
 def header_html(path):
     def tab(href, label):

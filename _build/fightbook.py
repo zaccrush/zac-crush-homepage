@@ -4,7 +4,9 @@ The page updates itself from /api/fightbook (netlify/functions/fightbook.mjs): t
 The Jungle Grind. What's below is the saved copy that search engines read,
 and what everyone sees while FightBook's firewall refuses our server (403 on Dec 23, 2026; Roberto Villa's team would have to allow it). To refresh the newest six in data/fightbook.json:
     node -e 'import("./netlify/functions/fightbook.mjs").then(async m => console.log(JSON.stringify((await (await m.default()).json()).latest, null, 1)))' > _build/data/fightbook.json
-New story about Zac: add it to STORIES with one line in our own words. Headlines are FightBook's; no photos of theirs are copied here.
+New story about Zac: add it to STORIES with one line in our own words. Headlines are FightBook's. Zac asked for their photos (Dec 23, 2026), but they
+show fighters we have no pictures of, so nothing of theirs is copied: the page uses his own photos, and name tape for the people he interviewed.
+When he sends his own footage of an interview, add the still to data/images.json and name it in PHOTOS: the story gets the picture by itself.
 """
 import json
 from shell import CTA, DATA, SITE, Z, crumbs, day, e_, person, pic, render, website
@@ -29,9 +31,12 @@ STORIES = [
     ("kf", "2026-06-09", "fightbook-mma-official-usa-streaming-partner-kf-arena/", "FightBook MMA Named Official USA Streaming Partner for KF Arena’s Historic Kun Khmer Events", "The streaming deal, announced."),
     ("kf", "2026-06-09", "kf-arena-lethwei-fighting-championship-partnership/", "KF Arena and Lethwei Fighting Championship Unite to Bring Ancient Martial Arts to Global Audiences", "Cambodia and Myanmar’s old arts team up."),
 ]
-GROUPS = [("talks", "They started with my interviews", "I asked the questions. FightBook wrote the story."),
-          ("me", "Roberto interviews me", "Same job, other chair."),
-          ("kf", "KF Arena, fight by fight", "I’m in these as co-founder.")]
+# who the interview is with, for the name tape; and Zac's own stills, once we have them (address: name in data/images.json)
+WHO = {STORIES[0][2]: "Nick Chapman", STORIES[1][2]: "Dave Leduc", STORIES[2][2]: "Dave Leduc", STORIES[3][2]: "Nick Chapman", STORIES[4][2]: "Martin Avery"}
+PHOTOS = {}
+GROUPS = [("talks", "They started with my interviews", "I asked the questions. FightBook wrote the story.", "sch-host"),
+          ("me", "Roberto interviews me", "Same job, other chair.", "laugh"),
+          ("kf", "KF Arena, fight by fight", "I’m in these as co-founder.", "rooftop")]
 WORDS = {13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
 N = len(STORIES); assert len({s[2] for s in STORIES}) == N and {s[0] for s in STORIES} == {g[0] for g in GROUPS}
 talks = sum(s[0] == "talks" for s in STORIES); assert talks == 5
@@ -39,13 +44,13 @@ TITLE = "FightBook MMA x Zac Crush | US media partner"
 DESC = f"FightBook MMA is Zac Crush’s US media partner. Read its latest fight news, and all {N} stories that name him: KF Arena, Kun Khmer, Lethwei and Kong MMA."
 nl = "\n"
 def latest(s):
-    return f'''          <a href="{e_(s["link"])}" target="_blank" rel="noopener"><span class="src">{e_(s["tag"])}</span><span class="hl">{e_(s["title"])}</span><time class="why" datetime="{s["date"]}">{day(s["date"], True)}</time></a>'''
+    return f'''          <a href="{e_(s["link"])}" target="_blank" rel="noopener"><span class="src">{e_(s["tag"])}</span><span class="hl">{e_(s["title"])}</span><time datetime="{s["date"]}">{day(s["date"], True)}</time></a>'''
 def row(s):
     _, d, u, t, line = s
-    return f'''            <li><a href="{F}{u}" target="_blank" rel="noopener"><time datetime="{d}">{day(d, True)}</time><span><b>{e_(t)}</b><span class="line">{e_(line)}</span></span></a></li>'''
-def group(k, head, line):
+    return f'''            <li><a href="{F}{u}" target="_blank" rel="noopener"{' class="has"' if u in PHOTOS else ''}>{pic(PHOTOS[u], "(max-width: 560px) 100vw, 240px", alt="") if u in PHOTOS else ''}<time datetime="{d}">{day(d, True)}</time><span>{f'<span class="nametape">{WHO[u]}</span>' if u in WHO else ''}<b>{e_(t)}</b><span class="line">{e_(line)}</span></span></a></li>'''
+def group(k, head, line, photo):
     return f'''        <div class="fb" id="{k}">
-          <div><h3>{head}</h3><p>{line}</p></div>
+          <div>{pic(photo, "(max-width: 960px) 100vw, 27vw")}<h3>{head}</h3><p>{line}</p></div>
           <ul>
 {nl.join(row(s) for s in STORIES if s[0] == k)}
           </ul>
@@ -69,7 +74,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-fb"
           <h2 id="h-latest">New on FightBook</h2>
           <p>Straight from their newsroom. Tap a headline to read it there.</p>
         </div>
-        <div class="press" id="fb-latest">
+        <div class="wire" id="fb-latest">
 {nl.join(latest(s) for s in saved)}
         </div>
       </div>
@@ -144,7 +149,7 @@ SCRIPT = r'''    (function () {
       fetch('/api/fightbook').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
         var box = document.getElementById('fb-latest');
         if (d.latest.length === 6) box.replaceChildren.apply(box, d.latest.map(function (s) {
-          var a = link(s); a.append(el('span', 'src', s.tag), el('span', 'hl', s.title), when(s, 'why')); return a;
+          var a = link(s); a.append(el('span', 'src', s.tag), el('span', 'hl', s.title), when(s)); return a;
         }));
         var have = [].map.call(document.querySelectorAll('.fb a'), function (a) { return a.href; });
         var fresh = d.zac.filter(function (s) { return have.indexOf(s.link) < 0; }), top = document.getElementById('fb-new');

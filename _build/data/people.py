@@ -1,0 +1,15 @@
+"""Face to Face: the people in the interviews section. This list feeds /interviews/, the strip at the end of each page, and the footer.
+
+New interview: add the person here (newest first), then their page in _build/interviews.py.
+line: one or two short sentences, in Zac's words. length: what the card shows.
+"""
+PEOPLE = [
+    dict(key="chris-kennedy", name="Chris Kennedy", url="/interviews/chris-kennedy/", pic="chris", date="2026-11-14", place="Phnom Penh", length="10 min",
+         line="25 years of grappling. He keeps class simple, then tells you to go and break it."),
+    dict(key="jasper-paas", name="Jasper Paas", url="/interviews/jasper-paas/", pic="sch-jasper", pos="86% 30%", date="2026-03-06", place="Phnom Penh", length="On YouTube",
+         line="Put a jiu-jitsu gym on a rooftop. Helps run the sport for a whole country."),
+    dict(key="michael-hillebrand", name="Michael Hillebrand", url="/interviews/michael-hillebrand/", pic="iv-hillebrand", date="2025-01-11", place="Saigon", length="8 min",
+         line="Wanted to be a firefighter. Walked into a storage unit and got beaten up. Now he coaches champions."),
+    dict(key="johnny-tri-nguyen", name="Johnny Tri Nguyen", url="/johnny-tri-nguyen/", pic="jtn", date="2024-10-26", place="Saigon", length="2 interviews",
+         line="Movie star, martial artist, and the man who gave me the mic at Gods of Martial Arts."),
+]

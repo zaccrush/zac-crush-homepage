@@ -7,6 +7,8 @@ Captions for the first are johnny-tri-nguyen-gma-02.vtt; the second has them in 
 from shell import CTA, PLAY, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
 import json, re
 from shell import ROOT
+from johnny_player import own_script
+from interviews import nav, others
 
 U = f"{SITE}/johnny-tri-nguyen/"
 TITLE = "Johnny Tri Nguyen Interviews with Zac Crush | Gods of Martial Arts"
@@ -37,7 +39,7 @@ nl = "\n"
 main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-jtn">
       {player(V1, "(max-width: 800px) 100vw, 53vw", "Play the interview with Johnny Tri Nguyen at GMA 02", "eager")}
       <div>
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Johnny Tri Nguyen</span></nav>
+        {nav("Johnny Tri Nguyen")}
         <h1 id="h-jtn">Johnny Tri Nguyen gave me the mic.</h1>
         <p class="lede">You may know him from The Rebel. I know him as the man behind Gods of Martial Arts. This was my first night at his show. Not long after, I was working there.</p>
         <div class="meta"><span>Ho Chi Minh City</span><time datetime="{V1['date']}">{day(V1['date'], True)}</time><span>3 min</span></div>
@@ -101,6 +103,8 @@ main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-jtn">
       </div>
     </section>
 
+{others("johnny-tri-nguyen")}
+
     <section aria-labelledby="h-src">
       <div class="wrap">
         <h2 id="h-src">Sources</h2>
@@ -124,33 +128,7 @@ def video(v, clips=None):
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": J, "author": Z, "breadcrumb": {"@id": U + "#breadcrumb"},
         "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntity": J, "video": [{"@id": U + "#gma-02-video"}, {"@id": U + "#finals-video"}], "hasPart": {"@id": U + "#answers"},
         "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#h-jtn", ".talk .lede"]}}
-nodes = [person, website, page, johnny, video(V1, MOMENTS), video(V2), faq(U, QA), gma, *press, crumbs([("Zac Crush", SITE + "/"), ("Work", SITE + "/work/"), ("Johnny Tri Nguyen", U)])]
-SCRIPT = '''    // Our own videos: each loads only when someone presses play, or picks a moment.
-    (function () {
-      function open(box, t) {
-        var v = box.querySelector('video'), b = box.querySelector('.facade');
-        if (!v) {
-          v = document.createElement('video'); v.controls = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.setAttribute('aria-label', b.dataset.title);
-          if (b.dataset.captionsSrc) { var k = document.createElement('track'); k.kind = 'captions'; k.srclang = 'en'; k.label = 'English'; k.src = b.dataset.captionsSrc; k.default = true; v.appendChild(k); }
-          v.addEventListener('play', function () { document.querySelectorAll('.talk video').forEach(function (o) { if (o !== v) o.pause(); }); });
-          v.src = b.dataset.src; b.replaceWith(v);
-        }
-        if (t !== undefined) { if (v.readyState) v.currentTime = t; else v.addEventListener('loadedmetadata', function () { v.currentTime = t; }, { once: true }); }
-        var r = box.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 40) box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        v.focus({ preventScroll: true }); var p = v.play(); if (p) p.catch(function () {});
-      }
-      var first = document.getElementById('gma-02');
-      document.querySelectorAll('.talk .facade').forEach(function (b) { b.addEventListener('click', function () { open(b.parentNode); }); });
-      document.querySelectorAll('[data-plays]').forEach(function (b) { b.addEventListener('click', function () { open(document.getElementById(b.dataset.plays)); }); });
-      document.querySelectorAll('[data-t]').forEach(function (a) {
-        a.addEventListener('click', function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-          e.preventDefault(); open(first, +a.dataset.t);
-          document.querySelectorAll('.chapters a').forEach(function (c) { c.setAttribute('aria-current', c.dataset.t === a.dataset.t ? 'true' : 'false'); });
-        });
-      });
-      var t = parseInt(new URLSearchParams(location.search).get('t'), 10);   // shared links: ?t=150
-      if (t >= 0) open(first, t);
-    })();'''
+nodes = [person, website, page, johnny, video(V1, MOMENTS), video(V2), faq(U, QA), gma, *press, crumbs([("Zac Crush", SITE + "/"), ("Interviews", SITE + "/interviews/"), ("Johnny Tri Nguyen", U)])]
+SCRIPT = own_script("gma-02")
 render("johnny-tri-nguyen/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/johnny-tri-nguyen.jpg", "Zac Crush interviewing Johnny Tri Nguyen beside the GMA ring", nodes, main, SCRIPT, "a-blue")
 print("built the Johnny Tri Nguyen page")
