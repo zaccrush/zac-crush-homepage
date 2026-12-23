@@ -37,6 +37,11 @@ async def main():
                     await tap(pg, pg.locator(".chapters a").first); await tap(pg, pg.locator("#finals .facade")); await pg.wait_for_timeout(800)
                     got = await pg.evaluate("[...document.querySelectorAll('.talk video')].map(v=>[v.id||v.parentNode.id,v.src.endsWith('.mp4'),!v.error,v.paused])")
                     assert got == [["gma-02", True, True, True], ["finals", True, True, False]], (w, path, got); plays += 2; continue
+                if path == "fights-by-request/":           # our own video, a YouTube one, and the form
+                    for i in (0, 1): await tap(pg, pg.locator("[data-plays]").nth(i)); await pg.wait_for_timeout(500)
+                    got = await pg.evaluate("[!document.querySelector('.asked video').error, document.querySelector('.asked video').paused, !!document.querySelector('#island iframe')]")
+                    assert got == [True, True, True], (w, path, got); plays += 2
+                    await pg.fill("#rq-name", "Test"); assert "Name: Test" in await pg.input_value(".req [name=text]"), (w, path, "form"); continue
                 n = await pg.locator(".chapters a").count()
                 if n:
                     a = pg.locator(".chapters a").nth(min(3, n - 1)); await tap(pg, a)
