@@ -18,13 +18,14 @@ def pic(name, sizes="100vw", cls="", eager="", alt=None):
             f'<img src="{base}-{mid}.webp" srcset="{src("webp")}" sizes="{sizes}" alt="{html.escape(m["alt"] if alt is None else alt)}" width="{m["w"]}" height="{m["h"]}" {load}{pos}></picture>')
 def _pic(spec): return pic(*[x.strip() for x in spec.split("|")])
 
-CTA = '''    <section class="photo cta" aria-labelledby="h-cta">
-      {{pic turbines|100vw}}
+# The booking band: white words up in the clouds, no box (Zac, Dec 23, 2026). The photo is there twice: once behind the words and once in front,
+# where turbines-land.webp cuts the sky away, so the words rise from behind the mountains as you scroll. Both copies are one download.
+CTA = '''    <section class="cta" aria-labelledby="h-cta">
       <div class="in">
         <h2 id="h-cta">So, what’s <br>your story?</h2>
-        <p>Interviews, commentary, fight nights. I’ll bring the mic.</p>
-        <div class="btns"><a class="btn primary" href="/book/">Book Zac</a></div>
+        <div class="say"><p>Interviews, commentary, fight nights. I’ll bring the mic.</p><div class="btns"><a class="btn primary" href="/book/">Book Zac</a></div></div>
       </div>
+      <div class="land">{{pic turbines-sky|(max-width: 800px) 215vw, 100vw}}<div class="front" aria-hidden="true">{{pic turbines-sky|(max-width: 800px) 215vw, 100vw}}</div></div>
     </section>'''
 
 def expand(t):

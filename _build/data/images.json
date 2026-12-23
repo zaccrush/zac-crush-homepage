@@ -1122,5 +1122,15 @@
   ],
   "alt": "Pato of Arkain Grappling talking into a microphone, a cup in his other hand",
   "pos": "50% 30%"
+ },
+ "turbines-sky": {
+  "w": 2400,
+  "h": 1600,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "Wind turbines over green fields at Ninh Hải, Vietnam, under a deep blue sky"
  }
 }
