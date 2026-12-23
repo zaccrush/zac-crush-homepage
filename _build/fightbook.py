@@ -95,7 +95,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-fb"
     </section>
 
     <section class="half t-deep" id="how-it-started" aria-labelledby="h-start">
-      <div class="pic">{pic("suit", "(max-width: 800px) 100vw, 47vw")}</div>
+      <div class="pic wide">{pic("suit-hand", "(max-width: 800px) 100vw, 47vw")}</div>
       <div>
         <h2 id="h-start">It started with a podcast.</h2>
         <p class="lede">Roberto found KF Arena through my show, GMA Beyond The Fight. He wrote about it in May 2026, we got talking, and by June FightBook was KF Arena’s official streaming partner in the United States.</p>

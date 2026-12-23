@@ -212,15 +212,16 @@
   ],
   "alt": "Zac Crush in a purple rashguard, taking a selfie"
  },
- "suit": {
-  "w": 900,
-  "h": 1100,
+ "suit-hand": {
+  "w": 1349,
+  "h": 1080,
   "widths": [
    600,
-   900
+   900,
+   1349
   ],
-  "alt": "Zac Crush in a black suit and tie beside the cage",
-  "pos": "50% 20%"
+  "alt": "Zac Crush in a black suit and tie beside the cage, making a point with an open hand",
+  "pos": "62% 50%"
  },
  "host": {
   "w": 1280,
