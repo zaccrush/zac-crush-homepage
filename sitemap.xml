@@ -404,8 +404,8 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/face-to-face.jpg?v=6f7e72a6</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-alexis.jpg</video:thumbnail_loc>
-      <video:title>Alexis, interviewed by Zac Crush in Saigon</video:title>
-      <video:description>Alexis of Thao Dien Jiu Jitsu talks to Zac Crush at a Gods of Martial Arts fight night in Saigon, minutes after his teammate fought for a belt.</video:description>
+      <video:title>Alexis Odiowei, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Alexis Odiowei of Thao Dien Jiu Jitsu talks to Zac Crush at a Gods of Martial Arts fight night in Saigon, minutes after his teammate fought for a belt.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/talk-alexis.mp4</video:content_loc>
       <video:duration>111</video:duration>
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
@@ -448,6 +448,38 @@
       <video:description>Hun Chanreach, who came from Brooklyn to start Cambodian Top Team in Phnom Penh, tells Zac Crush how the team built its own gym, brick by brick.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/talk-hun-chanreach.mp4</video:content_loc>
       <video:duration>617</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-bao.jpg</video:thumbnail_loc>
+      <video:title>Hoàng Đình Bảo, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Hoàng Đình Bảo tells Zac Crush how he won his match at the first Thursday Night Superfights, in the ring at RAM Muay Thai in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-bao.mp4</video:content_loc>
+      <video:duration>180</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-rich.jpg</video:thumbnail_loc>
+      <video:title>Rich, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Rich tells Zac Crush what he learned from losing his first grappling match, at the first Thursday Night Superfights in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-rich.mp4</video:content_loc>
+      <video:duration>126</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-nao.jpg</video:thumbnail_loc>
+      <video:title>Nao, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Nao talks to Zac Crush after the first grappling match of his life, at RAM Muay Thai in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-nao.mp4</video:content_loc>
+      <video:duration>107</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-sava.jpg</video:thumbnail_loc>
+      <video:title>Sava, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Photographer Sava tells Zac Crush what it was like to shoot grappling matches from inside the ring at the first Thursday Night Superfights in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-sava.mp4</video:content_loc>
+      <video:duration>177</video:duration>
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
@@ -499,6 +531,38 @@
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-first-timer.jpg</video:thumbnail_loc>
+      <video:title>The one who dropped Dave, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>A student tells Zac Crush about her first Muay Thai class, at RAM Muay Thai in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-first-timer.mp4</video:content_loc>
+      <video:duration>98</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-pickleball-dave.jpg</video:thumbnail_loc>
+      <video:title>Pickleball Dave, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Pickleball Dave tells Zac Crush how he feels after his first hour of Muay Thai, at RAM Muay Thai in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-pickleball-dave.mp4</video:content_loc>
+      <video:duration>62</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-anna-and-sam.jpg</video:thumbnail_loc>
+      <video:title>Anna and Sam, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Anna and Sam, traveling from England, tell Zac Crush why they went looking for a Muay Thai class in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-anna-and-sam.mp4</video:content_loc>
+      <video:duration>173</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-christian.jpg</video:thumbnail_loc>
+      <video:title>Christian, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Christian, from Denmark, tells Zac Crush what two weeks of Muay Thai at RAM in Saigon have been like, and gives advice to beginners.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-christian.mp4</video:content_loc>
+      <video:duration>281</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-robyn-lucas.jpg</video:thumbnail_loc>
       <video:title>Robyn Lucas, interviewed by Zac Crush in Saigon</video:title>
       <video:description>Robyn Lucas tells Zac Crush why she started a women’s open mat at Over/Under in Saigon, and what to do if you’re nervous about your first class.</video:description>
@@ -515,11 +579,184 @@
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-chelsey-cashwell.jpg</video:thumbnail_loc>
+      <video:title>Chelsey Cashwell, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Chelsey Cashwell tells Zac Crush about getting ready for her professional grappling debut on UFC Fight Pass, at a women’s open mat in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-chelsey-cashwell.mp4</video:content_loc>
+      <video:duration>243</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-bach-duong.jpg</video:thumbnail_loc>
+      <video:title>Bạch Dương, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Bạch Dương tells Zac Crush, in English and Vietnamese, what three months of jiu-jitsu changed for her.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-bach-duong.mp4</video:content_loc>
+      <video:duration>289</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-trinh.jpg</video:thumbnail_loc>
       <video:title>Trinh, interviewed by Zac Crush in Saigon</video:title>
       <video:description>Trinh of Arkain Grappling tells Zac Crush, in English and Vietnamese, why a women’s open mat every two weeks feels different.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/talk-trinh.mp4</video:content_loc>
       <video:duration>186</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/bloopers/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/bloopers.jpg?v=621614dc</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-why.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: His name is Why</video:title>
+      <video:description>It isn’t. It’s Hoài. I’d known him for a month and this was my best effort.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-why.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-take-two.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Take two</video:title>
+      <video:description>Chanreach, about a minute before our interview: “I’m about to sleep.”</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-take-two.mp4</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-glasses.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Where are your glasses?</video:title>
+      <video:description>He couldn’t think of a single word. So we sent for his glasses.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-glasses.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-shy.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: I got shy</video:title>
+      <video:description>Robyn chokes people for fun. Then I pointed a microphone at her.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-shy.mp4</video:content_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-free-drinks.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: We didn’t order these</video:title>
+      <video:description>Nick is explaining the most violent sport he knows. Then the drinks arrive.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-free-drinks.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-dropped-dave.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: What happened to Dave?</video:title>
+      <video:description>She told me Muay Thai is relaxing. Dave was on the floor.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-dropped-dave.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-message.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: A message for young fighters</video:title>
+      <video:description>Sinh took his time with this one. Ten weeks later he won a belt, so he may be right.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-message.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-claim-to-fame.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: His claim to fame</video:title>
+      <video:description>It’s me. I’m as surprised as you are.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-claim-to-fame.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-no-escape.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: You know you can’t get away, right?</video:title>
+      <video:description>Lucky hadn’t slept for 28 hours. I had questions.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-no-escape.mp4</video:content_loc>
+      <video:duration>34</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-yum.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: A question about his coach</video:title>
+      <video:description>“She’s not abusing you, is she?” He had to think about it.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-yum.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-teachers.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: I hope the teachers are not listening</video:title>
+      <video:description>Alinka goes over everything she learned on day one. She’s fairly sure that’s what it was called.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-teachers.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-lost-it.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: I lost what I want to say</video:title>
+      <video:description>Grapplers fell on Sava all night and he kept filming. One question from me and he was gone.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-lost-it.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-monster.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Why I came to Vietnam</video:title>
+      <video:description>Here I’m the biggest guy in the room. Hoài says that used to be him.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-monster.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-no-talking.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Hey! No talking!</video:title>
+      <video:description>Somebody was having fun behind us. Not for long.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-no-talking.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-drink-water.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Five minutes, drink water!</video:title>
+      <video:description>The coach at Liên Phong does his impression of me. It’s perfect.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-drink-water.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-1.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Fixed</video:title>
+      <video:description>3:35 in the afternoon. One broken flip-flop, one vine and a lot of confidence.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-1.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-2.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Not fixed</video:title>
+      <video:description>4:12. Same afternoon, same flip-flop.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-2.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-3.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Gone</video:title>
+      <video:description>Two days later I wore flip-flops on a zip line. Watch the landing too.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-3.mp4</video:content_loc>
+      <video:duration>56</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-straws.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Two drinks, one director</video:title>
+      <video:description>They wanted a sip from each, quickly. It’s harder than it sounds.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-straws.mp4</video:content_loc>
+      <video:duration>26</video:duration>
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
@@ -554,7 +791,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/jasper-paas/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/jasper-paas.jpg?v=7ac9705d</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/XkybGAmyO38/maxresdefault.jpg</video:thumbnail_loc>
@@ -778,7 +1015,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/da-lat-superfights/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/da-lat-superfights.jpg?v=4e2eda03</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-tour.jpg</video:thumbnail_loc>
@@ -976,7 +1213,7 @@
   <url>
     <loc>https://zaccrush.com/schedule/</loc>
     <lastmod>2026-12-24</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-schedule.jpg?v=a962004b</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-schedule.jpg?v=94921b4f</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/alex-jung/</loc>

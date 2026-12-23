@@ -112,7 +112,7 @@ main = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-dl"
             <p>Six matches in a bamboo ring.</p>
           </a>
           <a class="epc" href="/cambodia/">
-            <span class="pic">{pic("pp-host", "(max-width: 960px) 100vw, 33vw", alt="")}</span>
+            <span class="pic">{pic("pp-laugh", "(max-width: 960px) 100vw, 33vw", alt="")}</span>
             <span class="top"><span>Cambodia</span><span>Phnom Penh</span></span>
             <h3>Phnom Penh Superfights</h3>
             <p>The same idea, across the border.</p>

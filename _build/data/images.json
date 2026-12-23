@@ -733,18 +733,6 @@
   "alt": "Zac Crush in a green helmet, laughing on a zip line over a lake in Ratanakiri, in a BAM video",
   "pos": "44% 30%"
  },
- "pp-host": {
-  "w": 2560,
-  "h": 1440,
-  "widths": [
-   480,
-   720,
-   1080,
-   1600
-  ],
-  "alt": "Zac Crush on the microphone in the ring at Phnom Penh Superfights, a full gym behind him",
-  "pos": "68% 40%"
- },
  "jtn": {
   "w": 1080,
   "h": 1350,
@@ -998,18 +986,6 @@
   ],
   "alt": "A BAM presenter in the studio, with the words Bam Bam across the screen",
   "pos": "50% 40%"
- },
- "sch-host": {
-  "w": 1536,
-  "h": 1440,
-  "widths": [
-   480,
-   720,
-   1080,
-   1536
-  ],
-  "alt": "Zac Crush on the microphone in the ring at Phnom Penh Superfights",
-  "pos": "42% 30%"
  },
  "rq-hero": {
   "w": 1920,
@@ -1694,5 +1670,227 @@
    1015
   ],
   "alt": "Chelsey Cashwell smiling at Zac Crush as he asks her a question at the women’s open mat"
+ },
+ "bl-why": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Zac Crush cracking up next to Nguyễn Vũ Phương Hoài at Liên Phong"
+ },
+ "bl-monster": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Nguyễn Vũ Phương Hoài and Zac Crush laughing about who is bigger"
+ },
+ "bl-no-talking": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Zac Crush turning his back to the camera to yell across the gym"
+ },
+ "bl-glasses": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Zac Crush miming a pair of glasses with his fingers"
+ },
+ "bl-drink-water": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "The Liên Phong coach with an arm around a laughing Zac Crush"
+ },
+ "bl-message": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Bùi Trường Sinh thinking very hard about Zac Crush’s question"
+ },
+ "bl-shy": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Robyn Lucas laughing at the start of her interview with Zac Crush"
+ },
+ "bl-teachers": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Zac Crush throwing his head back laughing beside Alinka"
+ },
+ "bl-claim-to-fame": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Zac Crush grinning as Alexis introduces himself at a GMA fight night"
+ },
+ "bl-no-escape": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Lucky telling Zac Crush about 28 hours without sleep at the GMA finals"
+ },
+ "bl-free-drinks": {
+  "w": 662,
+  "h": 662,
+  "widths": [
+   400,
+   662
+  ],
+  "alt": "Zac Crush and Nick Chapman tasting drinks they didn’t order"
+ },
+ "bl-take-two": {
+  "w": 648,
+  "h": 648,
+  "widths": [
+   400,
+   648
+  ],
+  "alt": "Hun Chanreach finishing his iced coffee while Zac Crush sets up the camera"
+ },
+ "bl-flip-flop-1": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   700,
+   1080
+  ],
+  "alt": "Zac Crush in the jungle holding up a flip-flop he fixed with a vine"
+ },
+ "bl-flip-flop-2": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   700,
+   1080
+  ],
+  "alt": "Zac Crush smiling on a jungle road at the end of a long walk"
+ },
+ "bl-flip-flop-3": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   700,
+   1080
+  ],
+  "alt": "Zac Crush in a pink helmet on a zip line over a lake"
+ },
+ "bl-straws": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   400,
+   700,
+   1080
+  ],
+  "alt": "Zac Crush drinking from two iced drinks at once"
+ },
+ "bl-hero": {
+  "w": 1600,
+  "h": 2000,
+  "widths": [
+   480,
+   800,
+   1280,
+   1600
+  ],
+  "alt": "Zac Crush in a pink helmet and a red harness, grinning on a zip line above a green riverbank",
+  "pos": "45% 40%"
+ },
+ "medal": {
+  "w": 960,
+  "h": 992,
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "alt": "Zac Crush grinning on top of the podium at ADCC Malaysia, gold medal around his neck, arms around the other two medalists",
+  "pos": "46% 22%"
+ },
+ "pp-laugh": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush laughing into the camera with a tiny microphone in his hand, next to a guest in a red cap at Phnom Penh Superfights",
+  "pos": "60% 30%"
+ },
+ "kf-amanda": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush laughing beside Amanda Meltzer, who fought in the main event of KF Arena 01, both in We Don’t Play Kun Khmer shirts",
+  "pos": "36% 30%"
+ },
+ "bl-dropped-dave": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Zac Crush asking a first-time Muay Thai student what happened to Dave"
+ },
+ "bl-yum": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Christian thinking about Zac Crush’s question beside the ring"
+ },
+ "bl-lost-it": {
+  "w": 684,
+  "h": 684,
+  "widths": [
+   400,
+   684
+  ],
+  "alt": "Sava lost for words next to Zac Crush in front of the ring"
  }
 }

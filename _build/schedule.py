@@ -66,7 +66,7 @@ main = f'''    <section class="page-hero hero-pic t-mist" aria-labelledby="h-sch
           <p class="lede">This is where the jungle team and I will be next. If you’re there, say hello. Bring your story too, because it could end up on this site.</p>
           <div class="btns"><a class="btn primary" href="#dates">See the dates</a><a class="btn" href="/schedule/zac-crush.ics">Add them to your calendar</a></div>
         </div>
-        {pic("sch-host", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+        {pic("medal", "(max-width: 960px) 100vw, 50vw", "", "eager")}
       </div>
     </section>
 

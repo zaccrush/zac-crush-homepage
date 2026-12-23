@@ -235,7 +235,7 @@ main = f'''    <section class="page-hero ep-hero t-blue" aria-labelledby="h-iv">
   [("Gym", "Kiri Jiu Jitsu, Phnom Penh"), ("Opened", "September 2020"), ("Federation", "Vice-president, Ju-Jitsu Federation of Cambodia"), ("National team", "29 medals in Manila, 2025"), ("Training since", "2015")])}
 
     <section class="half t-deep" id="meet-him" aria-labelledby="h-meet">
-      <div class="pic">{pic("sch-host", "(max-width: 800px) 100vw, 47vw")}</div>
+      <div class="pic">{pic("medal", "(max-width: 800px) 100vw, 47vw")}</div>
       <div>
         <h2 id="h-meet">Come and meet him.</h2>
         <p class="lede">He’s running the nationals in Cambodia in early February. On February 27 he’s bringing Kiri to Street Jiu Jitsu in Saigon. I’ll be at both.</p>
@@ -374,6 +374,15 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff"
     </section>
 
 {(nl + nl).join(order)}
+
+    <section class="half flip t-blue" id="bloopers" aria-labelledby="h-oops">
+      <div>
+        <h2 id="h-oops">And then there are these.</h2>
+        <p class="lede">Forgotten words, free drinks, a gym dog and a pair of flip-flops that didn’t make it.</p>
+        <div class="btns"><a class="btn primary" href="/bloopers/">Watch the bloopers</a></div>
+      </div>
+      <div class="pic">{pic("bl-hero", "(max-width: 800px) 100vw, 47vw")}</div>
+    </section>
 
     <section class="half t-deep" id="longer" aria-labelledby="h-long">
       <div class="pic wide">{pic("host", "(max-width: 800px) 100vw, 47vw")}</div>

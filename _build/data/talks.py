@@ -2,12 +2,12 @@
 
 New one: put talk-KEY.mp4, talk-KEY.jpg and (if you have them) talk-KEY.vtt in assets/video/, a photo called talk-KEY in images.json, and a line here.
 name and role: only what the guest or Zac says on camera. date: YYYY-MM-DD, YYYY-MM or None when nobody is sure. tall: filmed upright. cc: "auto" when the captions come from speech recognition and haven't been checked by a person.
-No ages, no health, no family. Hun Chanreach's camera had the wrong clock, so his date is left out until Zac confirms it. Swear words are silenced.
+No ages, no health, no family. Hun Chanreach's camera had the wrong clock: his date comes from phone clips of the same afternoon, same clothes and sofa. Swear words are silenced.
 """
 GROUPS = [
     dict(id="on-the-road", h="Still warm", p="This year’s, from Saigon, Bangkok and Phnom Penh.", cols="three", talks=[
-        dict(key="alexis", name="Alexis", role="Thao Dien Jiu Jitsu", place="Saigon", date="2026-09-26", secs=111, tall=1, cc="auto", line="I asked who he is. He said his claim to fame is knowing me. Then he talked about his fighter, who’d just come up short in a fight for the belt. “He’ll be back.”",
-             alt="Zac Crush holding a tiny microphone for Alexis, who is laughing in a black suit, at a Gods of Martial Arts fight night in Saigon", desc="Alexis of Thao Dien Jiu Jitsu talks to Zac Crush at a Gods of Martial Arts fight night in Saigon, minutes after his teammate fought for a belt."),
+        dict(key="alexis", name="Alexis Odiowei", role="Thao Dien Jiu Jitsu", place="Saigon", date="2026-09-26", secs=111, tall=1, cc="auto", line="I asked who he is. He said his claim to fame is knowing me. Then he talked about his fighter, who’d just come up short in a fight for the belt. “He’ll be back.”",
+             alt="Zac Crush holding a tiny microphone for Alexis Odiowei, who is laughing in a black suit, at a Gods of Martial Arts fight night in Saigon", desc="Alexis Odiowei of Thao Dien Jiu Jitsu talks to Zac Crush at a Gods of Martial Arts fight night in Saigon, minutes after his teammate fought for a belt."),
         dict(key="patrick-simon", name="Patrick Simon", role="Ninja Team Thailand", place="Bangkok", date="2026-09-19", secs=287, tall=1, cc="auto", line="Grown men hear “Ninja Academy” and think it’s a joke. He doesn’t mind. The kids’ classes are what pay for his fighters.",
              alt="Patrick Simon, in a white gi, talking to Zac Crush under a rack of medals and a championship belt", desc="Patrick Simon of Ninja Team Thailand tells Zac Crush in Bangkok how the kids’ program pays for a team of professional fighters."),
         dict(key="nick-chapman", name="Nick Chapman", role="Lethwei FC", place=None, date="2026-06-21", secs=294, cc="auto", line="In Lethwei you can headbutt, and you only win by knockout. He’s taking it to the rest of the world, and he’s not going to apologize for it.",
@@ -16,7 +16,7 @@ GROUPS = [
              alt="Coach Martin, with bleached hair and a blue We Don’t Play Kun Khmer shirt, sitting in front of bamboo", desc="Coach Martin of The Ring Kun Khmer in Phnom Penh talks to Zac Crush about training Amanda Meltzer and why women should fight five rounds."),
         dict(key="amanda-meltzer", name="Amanda Meltzer", role="Kun Khmer fighter", place="Phnom Penh", date="2026-06-12", secs=958, cc="auto", line="Martin asked what she had to lose. “Maybe my teeth.” She took the fight, and won it in the second round.",
              alt="Amanda Meltzer looking up and laughing beside Zac Crush, both in We Don’t Play Kun Khmer shirts", desc="Kun Khmer fighter Amanda Meltzer tells Zac Crush about her first fight, nerves, her coach and rescuing animals in Cambodia, two weeks before a five-round main event."),
-        dict(key="hun-chanreach", name="Hun Chanreach", role="Cambodian Top Team", place="Phnom Penh", date=None, secs=617, cc="auto", line="No budget and one mold, so they made every brick of the gym themselves. On fight night he’s more nervous than his fighters. The cat slept through all of it.",
+        dict(key="hun-chanreach", name="Hun Chanreach", role="Cambodian Top Team", place="Phnom Penh", date="2026-06-08", secs=617, cc="auto", line="No budget and one mold, so they made every brick of the gym themselves. On fight night he’s more nervous than his fighters. The cat slept through all of it.",
              alt="Hun Chanreach and Zac Crush on a red sofa in front of the Cambodian Top Team trophy shelves", desc="Hun Chanreach, who came from Brooklyn to start Cambodian Top Team in Phnom Penh, tells Zac Crush how the team built its own gym, brick by brick."),
     ]),
     dict(id="thursday-night", h="Straight out of the ring", p="The first Thursday Night Superfights: grappling matches in a Muay Thai ring at RAM in Saigon. <a class=\"lnk\" href=\"/saigon-superfights/thursday-night/\">Watch the matches</a>", place="Saigon", cols="four", talks=[
