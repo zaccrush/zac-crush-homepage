@@ -1,7 +1,7 @@
 """Builds /malaysia/: the SBG Borneo weekend in Kuching (November 2024) and Zac's tournament matches in Kuala Lumpur.
 
 Photos from Kuching are Swee's. Videos: CLIPS plays our own files in assets/video/ (key "file") or YouTube (key "id"), in a pop-up.
-The crowd is softened in the clips that are up. Zac said on December 23, 2026 that new ones don't need it: these are kid-friendly gyms.
+Never blur or soften anything in a video or a photo (Zac, December 23, 2026: “don’t ever do it again”). If a clip can't go up as it is, leave it out or ask him.
 Children stay unnamed all the same, so leave out SBG Borneo's ASJJF interview on YouTube (AopuucqKEN4).
 Dates and places: smoothcomp.com/en/event/15852 (ADCC Malaysia), the ASJJF backdrop and bjjasia.com (ASJJF Malaysia), YouTube descriptions, and the folders of the weekend.
 Still to come: the seminar video, the Aeon Mall matches (December 1, 2024) and the ASJJF/ADCC matches of November 9 and 10, 2024.
@@ -14,13 +14,13 @@ TITLE = "Zac Crush in Malaysia | SBG Borneo Seminar, ADCC & ASJJF"
 DESC = "Zac Crush taught a wrestling seminar at Straight Blast Gym Borneo in Kuching and won gold at the first ADCC Malaysia. Watch his matches from Kuala Lumpur."
 UP = "2026-12-23"
 CLIPS = [
-    dict(key="adcc-malaysia", file="adcc-malaysia-2024", secs=115, date="2024-06-02", pic="my-v-adcc", b="ADCC Malaysia", line="Moments from three matches at Tropicana Gardens Mall.",
+    dict(key="adcc-malaysia", file="adcc-malaysia-2024-match", secs=115, date="2024-06-02", pic="my-match-adcc", b="ADCC Malaysia", line="Moments from three matches at Tropicana Gardens Mall.",
          name="Zac Crush at ADCC Malaysia 2024", desc="Moments from three of Zac Crush’s no-gi matches at the first ADCC Malaysia, at Tropicana Gardens Mall on June 2, 2024."),
-    dict(key="asjjf-malaysia", file="asjjf-malaysia-2023", secs=98, date="2023-11-19", pic="my-v-asjjf", b="ASJJF Malaysia, the whole match", line="First grip to raised hand. EkoCheras Mall.",
+    dict(key="asjjf-malaysia", file="asjjf-malaysia-2023-match", secs=98, date="2023-11-19", pic="my-match-asjjf", b="ASJJF Malaysia, the whole match", line="First grip to raised hand. EkoCheras Mall.",
          name="Zac Crush wins at ASJJF Malaysia 2023", desc="A full no-gi match from the first ASJJF Malaysia International Open, at EkoCheras Mall in Kuala Lumpur on November 19, 2023. The referee raises Zac Crush’s hand."),
-    dict(key="omar", id="XE9HoJyN6cg", secs=335, date="2025-02-16", up="2025-02-24", pic="my-v-omar", b="Against Omar A Sathar", line="Grappling Industries’ first event in Southeast Asia. I wore the SBG Borneo shirt.", show="Feb 2025",
+    dict(key="omar", id="XE9HoJyN6cg", secs=335, date="2025-02-16", up="2025-02-24", pic="my-match-omar", b="Against Omar A Sathar", line="Grappling Industries’ first event in Southeast Asia. I wore the SBG Borneo shirt.", show="Feb 2025",
          name="Zac Crush vs Omar A Sathar, Grappling Industries Asia 2025", desc="Zac Crush (Saigon Grappling) against Omar A Sathar (Sydney Wrestling) at Grappling Industries in Kuala Lumpur, February 15 and 16, 2025."),
-    dict(key="mirko", file="mirko-mall-wrestling", secs=52, date="2023-11-18", pic="my-v-mirko", b="Mirko, the night before", line="The mats were already down. So we tried them.",
+    dict(key="mirko", file="zac-and-mirko-mall-wrestling", secs=52, date="2023-11-18", pic="my-match-mirko", b="Mirko, the night before", line="The mats were already down. So we tried them.",
          name="Zac Crush and Mirko Horn wrestle in a Kuala Lumpur mall", desc="The night before ASJJF Malaysia, Zac Crush and Mirko Horn try out the competition mats."),
 ]
 CLIPS = [c for c in CLIPS if "id" in c or (ROOT / f"assets/video/{c['file']}.mp4").exists()]

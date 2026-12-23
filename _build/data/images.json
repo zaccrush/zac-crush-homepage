@@ -894,7 +894,7 @@
   "alt": "Zac Crush on top of the podium at the ADCC Malaysia International Open 2024, gold medal around his neck",
   "pos": "50% 22%"
  },
- "my-v-adcc": {
+ "my-match-adcc": {
   "w": 1080,
   "h": 1350,
   "widths": [
@@ -904,7 +904,7 @@
   ],
   "alt": "Zac Crush hand fighting at ADCC Malaysia, the referee watching"
  },
- "my-v-asjjf": {
+ "my-match-asjjf": {
   "w": 1080,
   "h": 1350,
   "widths": [
@@ -914,7 +914,7 @@
   ],
   "alt": "Zac Crush with both arms up as the referee raises his hand at ASJJF Malaysia"
  },
- "my-v-mirko": {
+ "my-match-mirko": {
   "w": 1080,
   "h": 1350,
   "widths": [
@@ -924,12 +924,12 @@
   ],
   "alt": "Zac Crush and Mirko Horn wrestling on competition mats in a mall"
  },
- "my-v-omar": {
-  "w": 528,
-  "h": 660,
+ "my-match-omar": {
+  "w": 576,
+  "h": 720,
   "widths": [
    400,
-   528
+   576
   ],
   "alt": "Zac Crush driving through a tie-up against Omar A Sathar"
  },
