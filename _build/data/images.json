@@ -1157,5 +1157,217 @@
   ],
   "alt": "Zac Crush leaning in with a half-smile, talking to a guest on GMA Beyond The Fight",
   "pos": "56% 34%"
+ },
+ "th-patrick": {
+  "w": 1600,
+  "h": 2000,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Patrick Simon opens his gi to show a Saigon Superfights shirt, arm in arm with Zac Crush at Ninja Team Thailand in Bangkok",
+  "pos": "52% 24%"
+ },
+ "th-illuzion": {
+  "w": 2048,
+  "h": 1536,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   2048
+  ],
+  "alt": "Zac Crush and a friend in an Over Under shirt beside the mat at Illuzion in Phuket, before the ADCC Thailand Superfights",
+  "pos": "42% 40%"
+ },
+ "th-asian-open": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   1920
+  ],
+  "alt": "The big screen at the ADCC Asian Open in Bangkok",
+  "pos": "50% 40%"
+ },
+ "th-corner": {
+  "w": 2400,
+  "h": 1800,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   2400
+  ],
+  "alt": "Zac Crush stands at the edge of the mat at the ADCC Phuket Open with Mirko Horn sitting in his corner",
+  "pos": "44% 40%"
+ },
+ "th-selfie": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush in a purple rash guard with his name on it, before his matches in Phuket",
+  "pos": "55% 30%"
+ },
+ "th-mic": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   2400
+  ],
+  "alt": "Zac Crush and his co-commentator Alex at the grappling tournament at Ninja Team Thailand",
+  "pos": "66% 40%"
+ },
+ "mm-yangon": {
+  "w": 1080,
+  "h": 1580,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush outside Thein Phyu Stadium in Yangon, under a yellow Yangon banner, on the day of the Lethwei world championship",
+  "pos": "44% 40%"
+ },
+ "mm-punch": {
+  "w": 720,
+  "h": 1000,
+  "widths": [
+   480,
+   720
+  ],
+  "alt": "Zac Crush throws a punch at the camera, ringside at the Lethwei world championship in Yangon",
+  "pos": "62% 26%"
+ },
+ "mm-ring": {
+  "w": 720,
+  "h": 1100,
+  "widths": [
+   480,
+   720
+  ],
+  "alt": "A Lethwei fight in Yangon, with a big screen above the ring and a full stadium",
+  "pos": "50% 40%"
+ },
+ "mm-nick": {
+  "w": 2400,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   2400
+  ],
+  "alt": "Zac Crush laughs with Nick Chapman, founder of Lethwei Fighting Championship, on a sofa in Hồ Tràm",
+  "pos": "60% 45%"
+ },
+ "mm-saw": {
+  "w": 1080,
+  "h": 1420,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush and Saw Jedidiah point at each other in a gym, in black and white",
+  "pos": "50% 20%"
+ },
+ "mm-leduc": {
+  "w": 1600,
+  "h": 1926,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Dave Leduc shows Zac Crush around Kong MMA while it’s being built",
+  "pos": "50% 25%"
+ },
+ "id-podium": {
+  "w": 1080,
+  "h": 1800,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush on top of the podium at the ADCC Indonesian Open in Bali, both arms in the air",
+  "pos": "50% 22%"
+ },
+ "id-gate": {
+  "w": 1080,
+  "h": 1700,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush, right, with two friends and their medals in front of the carved gold ADCC gate in Denpasar, Bali",
+  "pos": "50% 60%"
+ },
+ "id-bike": {
+  "w": 1080,
+  "h": 1330,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush on a scooter in Bali, in a helmet and sunglasses",
+  "pos": "42% 40%"
+ },
+ "id-wall": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   1920
+  ],
+  "alt": "Zac Crush holds on to a training partner from behind, against the wall at Bali MMA in Canggu",
+  "pos": "56% 50%"
+ },
+ "id-bronze": {
+  "w": 1080,
+  "h": 1800,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush on the podium for third place in the absolute division at the ADCC Indonesian Open",
+  "pos": "80% 40%"
+ },
+ "id-mat": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600,
+   1920
+  ],
+  "alt": "Two wrestlers in a tie-up at Bali MMA, with the gym’s mask logo on the black walls",
+  "pos": "36% 50%"
  }
 }

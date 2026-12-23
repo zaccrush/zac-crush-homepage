@@ -90,6 +90,20 @@
 /sbg-borneo                /malaysia/                  301
 /zac-crush-malaysia        /malaysia/                  301
 
+# Thailand, Myanmar and Indonesia aliases
+/th                        /thailand/                  301
+/phuket                    /thailand/                  301
+/bangkok                   /thailand/                  301
+/zac-crush-thailand        /thailand/                  301
+/mm                        /myanmar/                   301
+/burma                     /myanmar/                   301
+/yangon                    /myanmar/                   301
+/lethwei                   /myanmar/                   301
+/zac-crush-myanmar         /myanmar/                   301
+/id                        /indonesia/                 301
+/bali                      /indonesia/                 301
+/zac-crush-indonesia       /indonesia/                 301
+
 # Beyond The Fight aliases
 /btf                       /beyond-the-fight/          301
 /beyondthefight            /beyond-the-fight/          301

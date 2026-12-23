@@ -53,5 +53,5 @@ EP = dict(
   ("Bashir Ahmad, ONE Championship","https://onefc.com/athletes/bashir-ahmad"),
   ("Bashir Ahmad: Pakistan’s godfather of MMA, Gulf News","https://gulfnews.com/world/asia/pakistan/bashir-ahmad-pakistans-godfather-of-mma-packs-a-punch-1.2181779"),
  ],
- more=[("/book/","Work with Zac on fighter stories"),("/beyond-the-fight/tommy-hayden/","Next: Ep. 10 with Tommy Hayden")],
+ more=[("/myanmar/","See Zac ringside in Yangon"),("/book/","Work with Zac on fighter stories"),("/beyond-the-fight/tommy-hayden/","Next: Ep. 10 with Tommy Hayden")],
 )

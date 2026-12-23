@@ -28,7 +28,7 @@
   "updated": "2026-12-23"
  },
  "beyond-the-fight/khun-sa/index.html": {
-  "content": "ded0faefec00",
+  "content": "3df23ca17e50",
   "updated": "2026-12-24"
  },
  "beyond-the-fight/liam-resnekov/index.html": {
@@ -96,8 +96,8 @@
   "updated": "2026-12-23"
  },
  "gyms/indonesia/index.html": {
-  "content": "76c181733bbc",
-  "updated": "2026-12-23"
+  "content": "f7f3f4774275",
+  "updated": "2026-12-24"
  },
  "gyms/malaysia/index.html": {
   "content": "8ea6e38ae5ed",
@@ -108,7 +108,11 @@
   "updated": "2026-12-23"
  },
  "index.html": {
-  "content": "30c1474cbbf3",
+  "content": "230c431c7a8d",
+  "updated": "2026-12-24"
+ },
+ "indonesia/index.html": {
+  "content": "bd0545b36404",
   "updated": "2026-12-24"
  },
  "interviews/chris-kennedy/index.html": {
@@ -138,6 +142,10 @@
  "malaysia/index.html": {
   "content": "c0a810738eb3",
   "updated": "2026-12-23"
+ },
+ "myanmar/index.html": {
+  "content": "14d1f0ed8097",
+  "updated": "2026-12-24"
  },
  "saigon-superfights/i/index.html": {
   "content": "1a83f0e55dd3",
@@ -175,6 +183,10 @@
   "content": "134876eab6be",
   "updated": "2026-12-24"
  },
+ "thailand/index.html": {
+  "content": "a76859cd93f2",
+  "updated": "2026-12-24"
+ },
  "the-jungle-grind/bam/index.html": {
   "content": "183bda769cf5",
   "updated": "2026-12-24"
@@ -184,8 +196,8 @@
   "updated": "2026-12-24"
  },
  "travels/index.html": {
-  "content": "901fee90cadc",
-  "updated": "2026-12-23"
+  "content": "97358ab1994f",
+  "updated": "2026-12-24"
  },
  "vietnam-grappling-invitational/index.html": {
   "content": "2276c5141ded",
@@ -240,8 +252,8 @@
   "updated": "2026-12-23"
  },
  "vietnam-grappling-podcast/ridley/index.html": {
-  "content": "d19dc509f649",
-  "updated": "2026-12-23"
+  "content": "20c214cebc56",
+  "updated": "2026-12-24"
  },
  "vietnam-grappling-podcast/theo/index.html": {
   "content": "01f62bb33a94",
@@ -256,11 +268,11 @@
   "updated": "2026-12-23"
  },
  "vietnam/index.html": {
-  "content": "c24d337360df",
+  "content": "eabff96249be",
   "updated": "2026-12-24"
  },
  "work/index.html": {
-  "content": "69e9de6e8097",
+  "content": "63cbf67f7cf9",
   "updated": "2026-12-24"
  }
 }

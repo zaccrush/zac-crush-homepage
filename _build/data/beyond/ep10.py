@@ -50,5 +50,5 @@ EP = dict(
   ("Tommy Hayden, ESPN fighter profile","https://www.espn.com/mma/fighter/_/id/2615258/tommy-hayden"),
   ("Tommy Hayden, Tapology","https://www.tapology.com/fightcenter/fighters/4996-tommy-hayden"),
  ],
- more=[("/combat-matrix/","How Combat Matrix pays fighters"),("/book/","Book Zac for an interview or event"),("/beyond-the-fight/robson-oliveira/","Next: Ep. 11 with Robson Oliveira")],
+ more=[("/combat-matrix/","How Combat Matrix pays fighters"),("/thailand/","Zac in Thailand"),("/book/","Book Zac for an interview or event"),("/beyond-the-fight/robson-oliveira/","Next: Ep. 11 with Robson Oliveira")],
 )
