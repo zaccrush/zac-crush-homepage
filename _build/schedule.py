@@ -1,6 +1,6 @@
 """Builds /schedule/ (where Zac and the jungle team will be) and its calendar file from data/next_dates.py. Also stops(), the band on the homepage.
 
-Sources: Zac, Dec 23, 2026. Jasper Paas, the federation and the 230 entries: khmertimeskh.com. Road to Vortex: thejunglegrind.com/bam-bam. Street Jiu Jitsu: street-jiujitsu.com.
+Sources: Zac, Dec 23, 2026. Jasper Paas, the federation and the 230 entries: khmertimeskh.com. Road to Vortex: Hun Chanreach’s post of Dec 18, 2026 and thejunglegrind.com/bam-bam. Street Jiu Jitsu: street-jiujitsu.com.
 """
 import datetime, re, sys
 from urllib.parse import quote
@@ -49,11 +49,13 @@ def stops():
 QA = [("Where can I meet Zac Crush?", "At Road to Vortex in Phnom Penh on December 28, 2026, at Cambodia’s jiu-jitsu nationals in early February 2027, at Da Lat Superfights on February 20, 2027 and at Street Jiu Jitsu in Saigon on February 27, 2027."),
       ("How do I get my story on this site?", "Come and talk to him at an event, or message him on WhatsApp first. He interviews fighters, coaches, promoters and anyone else with something to tell."),
       ("Who are the jungle team?", "The fighters who train at Zac’s gym, Jungle Grind MMA, in Banlung, Ratanakiri. Local Cambodians train there for free. Bam Bam was the first to fight."),
-      ("What time does Road to Vortex start?", "The gates open at 6:30 pm and it goes live at 7:30 pm, on Monday, December 28, 2026, at MPL Arena in Phnom Penh."),
+      ("What time does Road to Vortex start?", "The gates open at 6:30 pm and it goes live at 7:30 pm, on Monday, December 28, 2026, at MPL Arena in Phnom Penh. Entry is free for everyone."),
+      ("Who organizes Road to Vortex?", "Hun Chanreach, the CEO of Cambodian Top Team, the MMA gym in Phnom Penh."),
       ("What is Street Jiu Jitsu?", "A Korean jiu-jitsu promotion that runs tournaments across South Korea. Alex Jung and Team Shark are hosting it in Saigon on February 27, 2027."),
       ("Who runs Cambodia’s jiu-jitsu nationals?", "Jasper Paas. He founded Kiri Jiu Jitsu in Phnom Penh and is vice-president of the Ju-Jitsu Federation of Cambodia."),
       ("Can I compete at Da Lat Superfights?", "Message Zac on WhatsApp with your name, your weight and where you train. The card isn’t set yet.")]
-SOURCES = [("Record entries for Cambodia’s 4th Ju-Jitsu National Championship (Khmer Times)", "https://www.khmertimeskh.com/501855205/record-entries-give-a-fillip-to-upcoming-ju-jitsu-championship/"),
+SOURCES = [("The Road to Vortex fight card, posted by Hun Chanreach (Facebook)", "https://www.facebook.com/kun.khmer.3/posts/the-official-road-to-vortex-fight-card-rtv-dont-forget-to-come-and-join-our-even/29531036316553947/"),
+           ("Record entries for Cambodia’s 4th Ju-Jitsu National Championship (Khmer Times)", "https://www.khmertimeskh.com/501855205/record-entries-give-a-fillip-to-upcoming-ju-jitsu-championship/"),
            ("Street Jiu Jitsu’s tournament schedule, in Korean", "https://www.street-jiujitsu.com/"),
            ("Bam Bam’s fighter page (The Jungle Grind)", "https://thejunglegrind.com/bam-bam")]
 HELLO = WA + quote("Hi Zac, I'm coming to one of your events and I have a story for you.")
@@ -111,7 +113,7 @@ main = f'''    <section class="page-hero hero-pic t-mist" aria-labelledby="h-sch
 
 LIVE = {"eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"}
 def who(n, **k): return {"@type": "Person", "name": n, **k}
-HOSTS = {"road-to-vortex": {"@type": "SportsOrganization", "name": "Vortex"},
+HOSTS = {"road-to-vortex": [who("Hun Chanreach", jobTitle="CEO", worksFor={"@type": "SportsOrganization", "name": "Cambodian Top Team"}), {"@type": "SportsOrganization", "name": "Vortex"}],
          "cambodia-nationals": {"@type": "SportsOrganization", "name": "Ju-Jitsu Federation of Cambodia", "member": who("Jasper Paas")},
          "street-jiu-jitsu-saigon": [who("Alex Jung"), {"@type": "SportsTeam", "name": "Team Shark"}, {"@type": "SportsOrganization", "name": "Street Jiu Jitsu", "url": "https://www.street-jiujitsu.com/"}]}
 def event(d):
@@ -120,6 +122,7 @@ def event(d):
     n = {"@type": "SportsEvent", "@id": U + "#" + d["key"], "name": d["name"], "url": U + "#" + d["key"], "startDate": d["start"], "sport": d["sport"], "description": d["words"], "image": f"{SITE}/assets/og/zac-crush-schedule.jpg",
          "location": {"@type": "Place", "name": d["venue"] or d["city"] or land, "address": {"@type": "PostalAddress", **({"addressLocality": d["city"]} if d["city"] else {}), "addressCountry": d["country"]}}, "organizer": HOSTS[d["key"]], "attendee": Z, **LIVE}
     if d["fixed"]: n["endDate"] = d["ends"]
+    if d.get("free"): n["isAccessibleForFree"] = True
     if "live" in d: n["startDate"] = f"{d['start']}T{d['live']}:00+07:00"
     if "gates" in d: n["doorTime"] = f"{d['start']}T{d['gates']}:00+07:00"
     return n

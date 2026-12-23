@@ -1043,5 +1043,29 @@
   ],
   "alt": "Johnathan Lytle, a big man in black, and Dirkie, lean and shirtless, facing each other in the ring while the referee crouches to watch",
   "pos": "50% 40%"
+ },
+ "rq-raise": {
+  "w": 1478,
+  "h": 907,
+  "widths": [
+   480,
+   720,
+   1080,
+   1478
+  ],
+  "alt": "The referee holding up Johnathan Lytle’s arm, Dirkie on his other side",
+  "pos": "50% 50%"
+ },
+ "rq-hug": {
+  "w": 1478,
+  "h": 907,
+  "widths": [
+   480,
+   720,
+   1080,
+   1478
+  ],
+  "alt": "Johnathan Lytle and Dirkie hugging in the ring after the fight",
+  "pos": "50% 60%"
  }
 }
