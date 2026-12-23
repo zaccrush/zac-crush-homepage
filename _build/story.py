@@ -9,16 +9,18 @@ about = (ROOT / "about/index.html").read_text()
 g = json.loads(re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', about, re.S).group(1))["@graph"]
 person = next(n for n in g if n.get("@type") == "Person"); website = next(n for n in g if n.get("@type") == "WebSite")
 press = [n for n in g if str(n.get("@id","")).startswith("https://zaccrush.com/work/#press")]
-LINKS = {"the-podcast": [("/vietnam-grappling-podcast/", "All 54 episodes of the podcast"), ("/saigon-superfights/", "Every Saigon Superfights event")],
+LINKS = {"the-mat": [("https://www.fightbookmma.com/zac-crush-saigon-superfights-vietnam/", "My first 50 matches, on FightBook")], "the-jungle-grind": [("/the-jungle-grind/", "Watch The Jungle Grind"), ("https://www.fightbookmma.com/jungle-grind-free-mma-training-cambodia/", "Read about the gym on FightBook")],
+         "the-podcast": [("/vietnam-grappling-podcast/", "All 54 episodes of the podcast"), ("/saigon-superfights/", "Every Saigon Superfights event")],
          "gods-of-martial-arts": [("/beyond-the-fight/", "All 13 episodes of Beyond The Fight"), ("/johnny-tri-nguyen/", "My interviews with Johnny")], "the-episode": [("/beyond-the-fight/sov-men/", "Watch the episode with Sov Men")]}
 # a photo and a colour for each chapter
 LOOK = {"the-mat": ("beach", "t-mist"), "service": (None, "t-deep"), "southeast-asia": ("helmet", "t-blue"), "the-podcast": ("ringside", "t-vn"), "gods-of-martial-arts": ("host", "t-blue"),
         "the-episode": ("on-set", "t-mist"), "kf-arena": ("rooftop", "t-deep"), "the-jungle-grind": ("dusty", "t-red"), "now": ("float", "t-mist")}
+EXT = ' target="_blank" rel="noopener"'
 toc, chs = [], []
 for i, (slug, title, when, paras) in enumerate(CHAPTERS, 1):
     toc.append(f'        <li><a href="#{slug}">{html.escape(title)}</a></li>')
     body = "\n".join(f"        <p>{html.escape(p)}</p>" for p in paras)
-    lk = '\n        <div class="btns">' + "".join(f'<a class="btn" href="{u}">{t}</a>' for u, t in LINKS[slug]) + "</div>" if slug in LINKS else ""
+    lk = '\n        <div class="btns">' + "".join(f'<a class="btn" href="{u}"{EXT if u.startswith("http") else ""}>{t}</a>' for u, t in LINKS[slug]) + "</div>" if slug in LINKS else ""
     photo, theme = LOOK.get(slug, (None, "t-deep"))
     img = "\n      " + pic(photo, "(max-width: 800px) 100vw, 50vw") if photo else ""
     chs.append(f'''    <article class="chapter {theme}{"" if photo else " solo"}" id="{slug}" aria-labelledby="h-{slug}">{img}

@@ -49,6 +49,7 @@ EP = dict(
   ("What’s the idea for a Vietnam and Myanmar event?","Ten submission-only grappling matches of eight minutes each, with shared meals and visits to each other’s gyms.",4320),
  ],
  sources=[
+  ("The Fight Road Between Saigon and Phnom Penh, FightBook MMA","https://www.fightbookmma.com/cambodia-vietnam-mma-fight-road/"),
   ("Bashir Ahmad, ONE Championship","https://onefc.com/athletes/bashir-ahmad"),
   ("Bashir Ahmad: Pakistan’s godfather of MMA, Gulf News","https://gulfnews.com/world/asia/pakistan/bashir-ahmad-pakistans-godfather-of-mma-packs-a-punch-1.2181779"),
  ],

@@ -83,6 +83,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bam
       <div class="wrap">
         <h2 id="h-read">Read about BAM</h2>
         <div class="press">
+          <a href="https://www.fightbookmma.com/bam-media-bam-bam-cambodia-mma-story/" target="_blank" rel="noopener"><span class="src">FightBook MMA</span><span class="hl">One Fighter, Two Languages: The Media Team Making Cambodia Care About a Coconut Farmer</span><span class="by">December 2026</span></a>
 {nl.join(f'          <a href="{CIR}{u}" target="_blank" rel="noopener"><span class="src">Cambodia Investment Review</span><span class="hl">{e_(t)}</span><span class="by">{d}</span></a>' for u, t, d in READ)}
         </div>
       </div>

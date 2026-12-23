@@ -14,7 +14,8 @@ DATES = [
          pic="bam-team", pos="50% 14%", line="Bam Bam’s first professional fight. Live at 7:30\u00a0pm",
          words="Bam Bam, the coconut farmer from Ratanakiri, makes his professional MMA debut. He fights Varantak Chanreach at 53\u00a0kg. "
                "Hun Chanreach, the CEO of Cambodian Top Team, organizes the night. It’s for the next generation of Khmer MMA fighters, with a few legends coming back to the cage.",
-         links=[("Meet Bam Bam", "https://thejunglegrind.com/bam-bam"), ("The fight card", "https://www.facebook.com/kun.khmer.3/posts/the-official-road-to-vortex-fight-card-rtv-dont-forget-to-come-and-join-our-even/29531036316553947/")]),
+         links=[("Meet Bam Bam", "https://thejunglegrind.com/bam-bam"), ("The fight card", "https://www.facebook.com/kun.khmer.3/posts/the-official-road-to-vortex-fight-card-rtv-dont-forget-to-come-and-join-our-even/29531036316553947/"),
+                ("The preview on FightBook", "https://www.fightbookmma.com/road-to-vortex-december-28-2026-fight-card/")]),
     dict(key="cambodia-nationals", start="2027-02", ends="2027-02-15", fixed=False, big="Early", rest="February 2027", weekday="", short="Early Feb", tone="t-mist",
          name="Cambodia Jiu-Jitsu National Championships", venue="", city="", country="KH", place="Cambodia. Venue and exact dates to come", sport="Jiu-jitsu",
          pic="sch-jasper", pos="50% 30%", line="Run by Jasper Paas",
