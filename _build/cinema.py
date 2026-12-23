@@ -1,4 +1,4 @@
-"""The pop-up player for a row of video cards (<ul class="reels">). Nothing loads until someone taps a card. Used by /malaysia/ and /da-lat-superfights/.
+"""The pop-up player for a row of video cards (<ul class="reels">). Nothing loads until someone taps a card. Used by the country pages and /da-lat-superfights/. A page may also have one YouTube video in #player, with or without a row of cards.
 
 A card is a <button> with data-title and either data-id (YouTube) or data-src (our own file, plus data-captions-src).
 data-wide: 16:9. data-tall: 9:16. Neither: 4:5.
@@ -17,7 +17,7 @@ JS = '''    (function () {
       }
       var p = document.getElementById('player');
       if (p) p.querySelector('.facade').addEventListener('click', function (e) { e.currentTarget.replaceWith(yt(p.dataset.id, p.dataset.title)); });
-      var list = document.querySelector('.reels'), box = document.querySelector('.cinema'), hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
+      var list = document.querySelector('.reels'), box = document.querySelector('.cinema'); if (!list) return; var hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
       list.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return; var d = b.dataset, t = d.title; from = b;
         if (!box.showModal) { location.href = d.id ? 'https://www.youtube.com/watch?v=' + d.id : d.src; return; }

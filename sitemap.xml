@@ -76,7 +76,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/travels/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-travels.jpg?v=cecf505c</image:loc></image:image>
   </url>
   <url>
@@ -123,8 +123,92 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-vietnam.jpg?v=4fa4bb0b</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/thailand/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-thailand.jpg?v=b900c9cc</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/patrick-simon-bangkok.jpg</video:thumbnail_loc>
+      <video:title>Patrick Simon of Ninja Team Thailand, with Zac Crush in Bangkok</video:title>
+      <video:description>Patrick Simon tells Zac Crush how Ninja Team Thailand works in Bangkok: the kids’ classes pay for the professional fighters, and why he chose the name Ninja Academy.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/patrick-simon-bangkok.mp4</video:content_loc>
+      <video:duration>287</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ninja-team-commentary.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush and Alex call a match at Ninja Team Thailand</video:title>
+      <video:description>Zac Crush hands a microphone to Alex, a fighter at Ninja Team Thailand in Bangkok, and they call a grappling match that ends in a straight ankle lock.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ninja-team-commentary.mp4</video:content_loc>
+      <video:duration>88</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/malaysia/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-malaysia.jpg?v=22825539</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/adcc-malaysia-2024-match.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush at ADCC Malaysia 2024</video:title>
+      <video:description>Moments from three of Zac Crush’s no-gi matches at the first ADCC Malaysia, at Tropicana Gardens Mall on June 2, 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/adcc-malaysia-2024-match.mp4</video:content_loc>
+      <video:duration>115</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/asjjf-malaysia-2023-match.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush wins at ASJJF Malaysia 2023</video:title>
+      <video:description>A full no-gi match from the first ASJJF Malaysia International Open, at EkoCheras Mall in Kuala Lumpur on November 19, 2023. The referee raises Zac Crush’s hand.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/asjjf-malaysia-2023-match.mp4</video:content_loc>
+      <video:duration>98</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XE9HoJyN6cg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush vs Omar A Sathar, Grappling Industries Asia 2025</video:title>
+      <video:description>Zac Crush (Saigon Grappling) against Omar A Sathar (Sydney Wrestling) at Grappling Industries in Kuala Lumpur, February 15 and 16, 2025.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/XE9HoJyN6cg</video:player_loc>
+      <video:duration>335</video:duration>
+      <video:publication_date>2025-02-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/zac-and-mirko-mall-wrestling.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush and Mirko Horn wrestle in a Kuala Lumpur mall</video:title>
+      <video:description>The night before ASJJF Malaysia, Zac Crush and Mirko Horn try out the competition mats.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/zac-and-mirko-mall-wrestling.mp4</video:content_loc>
+      <video:duration>52</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/indonesia/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-indonesia.jpg?v=bbd170e7</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/myanmar/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-myanmar.jpg?v=c02da140</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/nick-chapman-yangon-invite.jpg</video:thumbnail_loc>
+      <video:title>Nick Chapman invites Zac Crush to the Lethwei world championship</video:title>
+      <video:description>Nick Chapman, founder of Lethwei Fighting Championship, explains Lethwei to Zac Crush on a sofa in Hồ Tràm, Vietnam, and invites him to the world championship in Yangon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/nick-chapman-yangon-invite.mp4</video:content_loc>
+      <video:duration>65</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/yangon-lethwei-ringside.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush ringside at the Lethwei world championship in Yangon</video:title>
+      <video:description>Zac Crush films from the edge of the ring at the 11th Myanmar Lethwei World Championship, at Thein Phyu Stadium in Yangon on August 9, 2026.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/yangon-lethwei-ringside.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/</loc>
@@ -148,7 +232,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/indonesia/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-indonesia.jpg?v=7d42de3d</image:loc></image:image>
   </url>
   <url>
@@ -325,7 +409,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/khun-sa/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-09.jpg?v=074e8f1b</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/4VxOQbrOIyU/sddefault.jpg</video:thumbnail_loc>
@@ -467,43 +551,6 @@
       <video:player_loc>https://www.youtube.com/embed/BRkm3U8KRhk</video:player_loc>
       <video:duration>49</video:duration>
       <video:publication_date>2026-12-16T00:00:00+07:00</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/malaysia/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-malaysia.jpg?v=22825539</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/adcc-malaysia-2024-match.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush at ADCC Malaysia 2024</video:title>
-      <video:description>Moments from three of Zac Crush’s no-gi matches at the first ADCC Malaysia, at Tropicana Gardens Mall on June 2, 2024.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/adcc-malaysia-2024-match.mp4</video:content_loc>
-      <video:duration>115</video:duration>
-      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/asjjf-malaysia-2023-match.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush wins at ASJJF Malaysia 2023</video:title>
-      <video:description>A full no-gi match from the first ASJJF Malaysia International Open, at EkoCheras Mall in Kuala Lumpur on November 19, 2023. The referee raises Zac Crush’s hand.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/asjjf-malaysia-2023-match.mp4</video:content_loc>
-      <video:duration>98</video:duration>
-      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/XE9HoJyN6cg/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush vs Omar A Sathar, Grappling Industries Asia 2025</video:title>
-      <video:description>Zac Crush (Saigon Grappling) against Omar A Sathar (Sydney Wrestling) at Grappling Industries in Kuala Lumpur, February 15 and 16, 2025.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/XE9HoJyN6cg</video:player_loc>
-      <video:duration>335</video:duration>
-      <video:publication_date>2025-02-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/zac-and-mirko-mall-wrestling.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush and Mirko Horn wrestle in a Kuala Lumpur mall</video:title>
-      <video:description>The night before ASJJF Malaysia, Zac Crush and Mirko Horn try out the competition mats.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/zac-and-mirko-mall-wrestling.mp4</video:content_loc>
-      <video:duration>52</video:duration>
-      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -718,7 +765,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/ridley/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-24.jpg?v=e68f59fb</image:loc></image:image>
   </url>
   <url>

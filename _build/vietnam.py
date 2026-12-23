@@ -128,7 +128,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-vn"
         <div class="answers">
 {nl.join(f'          <div><h3>{e_(q)}</h3><p>{e_(a)}</p></div>' for q, a in QA)}
         </div>
-        <p class="note">Want to train here? See <a href="/gyms/vietnam/">the gyms I know in Vietnam</a>. More places: <a href="/cambodia/">Zac Crush in Cambodia</a> and <a href="/malaysia/">Zac Crush in Malaysia</a>.</p>
+        <p class="note">Want to train here? See <a href="/gyms/vietnam/">the gyms I know in Vietnam</a>. More places: <a href="/cambodia/">Cambodia</a>, <a href="/thailand/">Thailand</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/myanmar/">Myanmar</a>.</p>
       </div>
     </section>
 

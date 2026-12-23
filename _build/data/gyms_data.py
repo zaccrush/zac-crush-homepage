@@ -70,7 +70,7 @@ COUNTRIES = [
       ("Where can I train in Kuala Lumpur?", "Leverage BJJ in TTDI teaches jiu-jitsu. Monarchy MMA has several gyms and also teaches Muay Thai, boxing, wrestling and MMA."),
       ("Has Zac Crush taught in Malaysia?", "Yes. He taught a wrestling seminar at SBG Borneo in Kuching on November 30, 2024.")]),
 
- dict(key="indonesia", name="Indonesia", demonym="Indonesian", wiki="https://en.wikipedia.org/wiki/Indonesia", pic="float", cls="t-deep", tone="a-blue", back=None,
+ dict(key="indonesia", name="Indonesia", demonym="Indonesian", wiki="https://en.wikipedia.org/wiki/Indonesia", pic="float", cls="t-deep", tone="a-blue", back=("/indonesia/", "Zac Crush in Indonesia"),
   title="Martial Arts Gyms in Indonesia | Bali MMA, BJJ & Muay Thai", desc="Where to train in Indonesia: Bali MMA, where Zac Crush has trained, Soma Fight Club, Lions MMA and Woven Jiu-Jitsu around Canggu, plus Alliance Sattva in Jakarta.",
   h1="Where to train in Indonesia", lede="Start in Canggu. Bali MMA has been there since 2014, and there are more gyms a short scooter ride away. Then there’s Jakarta, with a jiu-jitsu scene of its own.",
   card="Bali MMA, more of Canggu, and Jakarta.",
