@@ -234,17 +234,6 @@
   "alt": "Zac Crush in a black suit, talking with his hands on the set of GMA Beyond The Fight",
   "pos": "76% 40%"
  },
- "laugh": {
-  "w": 1280,
-  "h": 720,
-  "widths": [
-   480,
-   800,
-   1280
-  ],
-  "alt": "Zac Crush in a white shirt and black tie, laughing on set",
-  "pos": "56% 40%"
- },
  "ringside": {
   "w": 1280,
   "h": 720,
@@ -1132,5 +1121,41 @@
    2400
   ],
   "alt": "Wind turbines over green fields at Ninh Hải, Vietnam, under a deep blue sky"
+ },
+ "on-set": {
+  "w": 1920,
+  "h": 1197,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush in a black suit, both hands up mid-story, hosting GMA Beyond The Fight",
+  "pos": "54% 24%"
+ },
+ "on-set-smile": {
+  "w": 1920,
+  "h": 1192,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush smiling at a guest on the set of GMA Beyond The Fight",
+  "pos": "50% 30%"
+ },
+ "on-set-listen": {
+  "w": 1920,
+  "h": 1197,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush leaning in with a half-smile, talking to a guest on GMA Beyond The Fight",
+  "pos": "56% 34%"
  }
 }

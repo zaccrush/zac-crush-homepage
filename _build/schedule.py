@@ -88,7 +88,7 @@ main = f'''    <section class="page-hero hero-pic t-mist" aria-labelledby="h-sch
         </ul>
         <div class="btns"><a class="btn primary" href="{e_(HELLO)}" target="_blank" rel="noopener">Tell me you’re coming</a><a class="btn" href="/#people">Meet the people so far</a></div>
       </div>
-      <div class="pic wide">{pic("laugh", "(max-width: 800px) 100vw, 53vw")}</div>
+      <div class="pic wide">{pic("on-set-smile", "(max-width: 800px) 100vw, 53vw")}</div>
     </section>
 
     <section id="answers" aria-labelledby="h-qa">

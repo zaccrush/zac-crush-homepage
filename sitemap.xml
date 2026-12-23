@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zaccrush.com/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush.jpg?v=db868553</image:loc></image:image>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush.jpg?v=dcf7d0c0</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy.jpg</video:thumbnail_loc>
       <video:title>Chris Kennedy on teaching jiu-jitsu in Cambodia, with Zac Crush</video:title>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/work/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work.jpg?v=47644cb0</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LUoRhPot8Fc/maxresdefault.jpg</video:thumbnail_loc>
@@ -96,7 +96,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/fightbook-mma/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/fightbook-mma.jpg?v=ea24db88</image:loc></image:image>
   </url>
   <url>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/story/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-story.jpg?v=d5bbedf6</image:loc></image:image>
   </url>
   <url>
@@ -255,8 +255,8 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight.jpg?v=85751114</image:loc></image:image>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight.jpg?v=5062cd07</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/adam-kayoom/</loc>
@@ -618,7 +618,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/schedule/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-schedule.jpg?v=a962004b</image:loc></image:image>
   </url>
   <url>

@@ -44,7 +44,7 @@ SHADE = '<i style="position:absolute;inset:0;background:linear-gradient(90deg,rg
 def jobs(which):
     e = html.escape
     if which in ("pages", "all"):
-        yield "zac-crush", wall("Zac Crush", "Combat sports broadcaster and host in Southeast Asia", 128, [("g-lytle", "50% 0"), ("laugh", "56% 40%"), ("g-khunsa", "50% 0"), ("g-resnekov", "50% 0"), ("g-eaton", "50% 0"), ("g-lepont", "50% 0")])
+        yield "zac-crush", wall("Zac Crush", "Combat sports broadcaster and host in Southeast Asia", 128, [("g-lytle", "50% 0"), ("on-set", "54% 20%"), ("g-khunsa", "50% 0"), ("g-resnekov", "50% 0"), ("g-eaton", "50% 0"), ("g-lepont", "50% 0")])
         yield "zac-crush-travels", scene("bay", "Zac Crush’s<br>travels", "Motorbikes, drones and fights<br>in Southeast Asia", 124, extra=SHADE)
         yield "zac-crush-work", card("mist", "Everything Zac Crush has built", "Shows, events, broadcasts and a free gym", "ropes", 88, "--p:36% 50%")
         yield "zac-crush-about", card("mist", "About<br>Zac Crush", "Broadcaster, promoter, grappler and coach", "dalat", 108)
@@ -73,7 +73,7 @@ def jobs(which):
         yield "johnny-tri-nguyen", card("blue", "Johnny Tri Nguyen", "Two interviews with the man behind Gods of Martial Arts, by Zac Crush", "jtn", 104, "--p:50% 34%")
         yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)
     if which in ("beyond", "all"):
-        yield "beyond-the-fight", card("blue", "GMA Beyond The Fight", "13 episodes, hosted by Zac Crush", "laugh", 108)
+        yield "beyond-the-fight", card("blue", "GMA Beyond The Fight", "13 episodes, hosted by Zac Crush", "on-set", 108, "--p:54% 40%")
         for x in EPS: yield f"beyond-the-fight-{x['n']:02d}", card("blue", e(names(x)), f"{BTF_SUB[x['n']]}<br>GMA Beyond The Fight, Ep. {x['n']}", "g-" + GUEST[x["n"]] if x["n"] in GUEST else {1: "e-01", 2: "host"}[x["n"]], None, "--p:50% 0" if x["n"] in GUEST else "--p:54% 50%" if x["n"] == 1 else "--p:78% 50%")
     if which in ("podcast", "all"):
         yield "vietnam-grappling-podcast", card("red", "Vietnam Grappling Podcast", "54 episodes, hosted by Zac Crush", "mic", 96, "--p:30% 50%")
