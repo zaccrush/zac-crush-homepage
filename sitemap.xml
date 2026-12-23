@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zaccrush.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush.jpg?v=dcf7d0c0</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy.jpg</video:thumbnail_loc>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/book/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-book.jpg?v=15209281</image:loc></image:image>
   </url>
   <url>
@@ -533,6 +533,11 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/fighters/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work.jpg?v=47644cb0</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/fights-by-request/</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/fights-by-request.jpg?v=78605b30</image:loc></image:image>
@@ -667,6 +672,11 @@
     <loc>https://zaccrush.com/schedule/</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-schedule.jpg?v=a962004b</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/shop/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/shop/passport-rashguard.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/alex-jung/</loc>
