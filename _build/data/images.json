@@ -787,5 +787,149 @@
   ],
   "alt": "Zac Crush in a black suit on the mic in the ring at GMA 09, interviewing Rin Saroth beside the Cambodian flag",
   "pos": "66% 50%"
+ },
+ "my-hero": {
+  "w": 1680,
+  "h": 1351,
+  "widths": [
+   480,
+   800,
+   1200,
+   1680
+  ],
+  "alt": "Zac Crush in a red and white SBG shirt, crouched and ready to wrestle at Straight Blast Gym Borneo",
+  "pos": "36% 30%"
+ },
+ "my-coach": {
+  "w": 1764,
+  "h": 1351,
+  "widths": [
+   480,
+   800,
+   1200,
+   1764
+  ],
+  "alt": "Zac Crush tying up with a taller man in white trousers on the mat at SBG Borneo",
+  "pos": "58% 40%"
+ },
+ "my-shake": {
+  "w": 2064,
+  "h": 1216,
+  "widths": [
+   900,
+   1400,
+   2064
+  ],
+  "alt": "Zac Crush shaking hands before a round, on a mat with SBG Borneo’s orangutan painted on it"
+ },
+ "my-shot": {
+  "w": 1992,
+  "h": 1311,
+  "widths": [
+   480,
+   800,
+   1200,
+   1992
+  ],
+  "alt": "A grappler shooting for Zac Crush’s legs at SBG Borneo",
+  "pos": "46% 50%"
+ },
+ "my-red": {
+  "w": 2400,
+  "h": 1351,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "alt": "Zac Crush reaching in against a woman in red tights at SBG Borneo",
+  "pos": "62% 30%"
+ },
+ "my-qa": {
+  "w": 1584,
+  "h": 1351,
+  "widths": [
+   480,
+   720,
+   1080,
+   1584
+  ],
+  "alt": "Zac Crush standing on the mat at SBG Borneo, answering a question",
+  "pos": "24% 30%"
+ },
+ "my-tie": {
+  "w": 2232,
+  "h": 1080,
+  "widths": [
+   560,
+   900,
+   1400,
+   2000
+  ],
+  "alt": "Zac Crush showing a tie-up on a grappler in a black and white shirt, under the gym’s steel roof",
+  "pos": "42% 40%"
+ },
+ "my-lock": {
+  "w": 2016,
+  "h": 1351,
+  "widths": [
+   560,
+   900,
+   1400,
+   2000
+  ],
+  "alt": "Two wrestlers, heads together, on the SBG Borneo mat"
+ },
+ "my-podium": {
+  "w": 3024,
+  "h": 2863,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Zac Crush on top of the podium at the ADCC Malaysia International Open 2024, gold medal around his neck",
+  "pos": "50% 22%"
+ },
+ "my-v-adcc": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush hand fighting at ADCC Malaysia, the referee watching"
+ },
+ "my-v-asjjf": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush with both arms up as the referee raises his hand at ASJJF Malaysia"
+ },
+ "my-v-mirko": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush and Mirko Horn wrestling on competition mats in a mall"
+ },
+ "my-v-omar": {
+  "w": 528,
+  "h": 660,
+  "widths": [
+   400,
+   528
+  ],
+  "alt": "Zac Crush driving through a tie-up against Omar A Sathar"
  }
 }

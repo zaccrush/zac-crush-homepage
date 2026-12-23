@@ -63,6 +63,12 @@
 /my-story            /story/               301
 /journey             /story/               301
 
+# Malaysia aliases
+/my                        /malaysia/                  301
+/borneo                    /malaysia/                  301
+/sbg-borneo                /malaysia/                  301
+/zac-crush-malaysia        /malaysia/                  301
+
 # Beyond The Fight aliases
 /btf                       /beyond-the-fight/          301
 /beyondthefight            /beyond-the-fight/          301

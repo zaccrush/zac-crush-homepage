@@ -52,6 +52,7 @@ def jobs(which):
         yield "zac-crush-book", card("red", "Book<br>Zac Crush", "Commentary, hosting, matchmaking, seminars and partnerships", "host", 112, "--p:78% 50%")
         yield "zac-crush-faq", card("blue", "Questions, answered", "81 answers on Zac Crush, KF Arena, The Jungle Grind and training in Cambodia", "palms", 92)
         yield "zac-crush-cambodia", card("blue", "Zac Crush in Cambodia", "Kun Khmer, KF Arena and a free gym in Ratanakiri", "swim", 100)
+        yield "zac-crush-malaysia", card("blue", "Zac Crush in Malaysia", "A seminar in Borneo and matches in Kuala Lumpur", "my-hero", 100, "--p:32% 30%")
         yield "bam-media", card("blue", "BAM ×<br>The Jungle Grind", "Our media partner in Phnom Penh", "bam-zip", 104)
         yield "johnny-tri-nguyen", card("blue", "Johnny Tri Nguyen", "Two interviews with the man behind Gods of Martial Arts, by Zac Crush", "jtn", 104, "--p:50% 34%")
         yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)

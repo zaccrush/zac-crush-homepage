@@ -9,6 +9,7 @@ MATCHES = [
   ("_kTdlWF3VBk", "Hiep Nguyen", "C88 Jiu-Jitsu Championship, No-gi 77 kg", ["No-gi", "77 kg"], "C88 Jiu-Jitsu Championship", "https://www.youtube.com/@C88Jiu-JitsuChampionship"),
   ("pXC1csavOVg", "Cory Ou", "Saigon Superfights, The Saigon Saga", ["Saigon Superfights"], "Vietnam Grappling Podcast", "https://www.youtube.com/@vietnam-grappling-podcast"),
   ("iDCKg2yT3FY", "Michael Cox", "Saigon Grappling Thursday Night Superfights, RAM Muay Thai", ["Superfight"], "Vietnam Grappling Podcast", "https://www.youtube.com/@vietnam-grappling-podcast"),
+  ("XE9HoJyN6cg", "Omar A Sathar", "Grappling Industries Asia 2025, Kuala Lumpur", ["Grappling Industries"], "Vietnam Grappling Podcast", "https://www.youtube.com/@vietnam-grappling-podcast"),
   ("z4XI1MNfCf8", "Hiệp Nguyễn", "NoGi Beach Battle, ELAB Sport, Vũng Tàu", ["NoGi Beach Battle"], "ELAB Sport Vung Tau", "https://www.youtube.com/@ELABSportVungtau"),
 ]
 def title(m):

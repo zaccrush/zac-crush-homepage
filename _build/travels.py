@@ -18,11 +18,11 @@ PHOTOS = [photo("bay", "Hundreds of floating fish and lobster farms in Vũng Rô
           photo("lagoon", "Fish ponds and mangroves beside Highway 1 on Vietnam's south central coast", "Vietnam", "2020-02-29T16:42:00+07:00"),
           photo("turbines", "Wind turbines over green fields at Ninh Hải, Vietnam", "Ninh Hải, Vietnam", "2020-03-01T11:43:00+07:00")]
 TITLE = "Zac Crush’s Travels | Motorbikes, Drones & Fights in Southeast Asia"
-DESC = "Zac Crush on the road: motorbikes in Hà Giang, a week on Vietnam’s Highway 1 with a drone, a bamboo ring in Hội An, and crater lakes, kayaks and gong nights in Ratanakiri, Cambodia."
+DESC = "Zac Crush on the road: motorbikes in Hà Giang, a week on Vietnam’s Highway 1 with a drone, a wrestling seminar in Borneo, a bamboo ring in Hội An, and crater lakes and kayaks in Ratanakiri, Cambodia."
 graph = [
     {"@type": "WebPage", "@id": U + "#page", "url": U, "name": "Zac Crush’s Travels", "description": DESC, "isPartOf": {"@id": SITE + "/#website"}, "about": Z, "author": Z, "inLanguage": "en",
      "dateModified": "2026-12-22", "breadcrumb": {"@id": U + "#breadcrumb"}, "primaryImageOfPage": PHOTOS[0], "image": PHOTOS,
-     "mentions": [{"@type": "Place", "name": n} for n in ("Hà Giang, Vietnam", "Hội An, Vietnam", "Banlung, Ratanakiri, Cambodia", "Sesan River", "Yeak Laom")]},
+     "mentions": [{"@type": "Place", "name": n} for n in ("Hà Giang, Vietnam", "Kuching, Malaysia", "Hội An, Vietnam", "Banlung, Ratanakiri, Cambodia", "Sesan River", "Yeak Laom")]},
     crumbs([("Zac Crush", SITE + "/"), ("Travels", U)]), person, website, *press]
 render("travels/index.html", U, TITLE, DESC, "website", SITE + "/assets/og/zac-crush-travels.jpg", "Zac Crush’s travels in Southeast Asia, with a drone photo of the Vietnamese coast", graph, (HERE / "templates/travels.html").read_text().rstrip().replace("{{play}}", PLAY), SCRIPT)
 print("travels built")

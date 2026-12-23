@@ -72,12 +72,16 @@
   "updated": "2026-12-22"
  },
  "index.html": {
-  "content": "9b6d91ff33bc",
+  "content": "4d5df3290131",
   "updated": "2026-12-23"
  },
  "johnny-tri-nguyen/index.html": {
   "content": "f40df66c7da8",
   "updated": "2026-12-22"
+ },
+ "malaysia/index.html": {
+  "content": "2c7d2bf95220",
+  "updated": "2026-12-23"
  },
  "saigon-superfights/i/index.html": {
   "content": "daed0ee54449",
@@ -120,8 +124,8 @@
   "updated": "2026-12-22"
  },
  "travels/index.html": {
-  "content": "5762b2d22b46",
-  "updated": "2026-12-22"
+  "content": "e0f26bc9d69e",
+  "updated": "2026-12-23"
  },
  "vietnam-grappling-invitational/index.html": {
   "content": "faa204a899ab",
@@ -132,8 +136,8 @@
   "updated": "2026-12-22"
  },
  "vietnam-grappling-podcast/borneo/index.html": {
-  "content": "aad9c9a09aaf",
-  "updated": "2026-12-22"
+  "content": "d4a6b2397953",
+  "updated": "2026-12-23"
  },
  "vietnam-grappling-podcast/brian-saigon-ruck/index.html": {
   "content": "a3e6673a7c29",
@@ -192,7 +196,7 @@
   "updated": "2026-12-22"
  },
  "work/index.html": {
-  "content": "cd07131cdf1b",
-  "updated": "2026-12-22"
+  "content": "235c496d33a6",
+  "updated": "2026-12-23"
  }
 }
