@@ -26,6 +26,7 @@ White ground, ink-blue words, full-width photos and flat blocks of colour. **Fiv
 - **Showcase episode: Liam Resnekov (Ep. 6), not Sov Men.** Zac’s call. The Sov Men episode stays on its own page, in the Cambodia page and in My story, but isn’t promoted elsewhere.
 - **Always light.** The pages opt out of forced dark mode (`color-scheme: only light` and `darkreader-lock` in every head), because browser extensions were turning the white pages black.
 - **Real footage only.** No AI-generated video of Zac (he asked for the “NEW INTRO” clip to be taken out of the opening film).
+- **Booking band:** every page ends with the homepage’s red tile over the wind turbine photo (`CTA` in `_build/photos.py`, `.cta` in `site.css`). Zac asked for it on 23 Dec 2026 because dark words on the clouds were hard to read. Don’t put words straight onto the sky.
 - Zac should be on nearly every screen, preferably somewhere: on a bike, in the water, on the mat, at the mic.
 
 ## What's here
