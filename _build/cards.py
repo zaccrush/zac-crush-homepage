@@ -57,6 +57,7 @@ def jobs(which):
         yield "da-lat-superfights", card("viet", "Da Lat<br>Superfights", "February 20, 2027<br>Jiu-Jitsu Ocean Club, Lâm Đồng", "dl-coach", 100, "--p:44% 30%")
         yield "fights-by-request", card("blue", "Fights by<br>Request", "You ask. Zac Crush finds the opponent, the ring and the referee.", "rq-hero", 108, "--p:61% 40%")
         yield "bam-media", card("blue", "BAM ×<br>The Jungle Grind", "Our media partner in Phnom Penh", "bam-zip", 104)
+        yield "fightbook-mma", card("blue", "FightBook ×<br>Zac Crush", "Our media partner in the United States", "gma-stage", 104, "--p:74% 40%")
         yield "johnny-tri-nguyen", card("blue", "Johnny Tri Nguyen", "Two interviews with the man behind Gods of Martial Arts, by Zac Crush", "jtn", 104, "--p:50% 34%")
         yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)
     if which in ("beyond", "all"):

@@ -75,12 +75,16 @@
   "content": "153f0567195b",
   "updated": "2026-12-22"
  },
+ "fightbook-mma/index.html": {
+  "content": "2200d50450b8",
+  "updated": "2026-12-23"
+ },
  "fights-by-request/index.html": {
   "content": "64da96a386ce",
   "updated": "2026-12-23"
  },
  "index.html": {
-  "content": "3458249627c0",
+  "content": "af988f2bba42",
   "updated": "2026-12-23"
  },
  "johnny-tri-nguyen/index.html": {
@@ -208,7 +212,7 @@
   "updated": "2026-12-22"
  },
  "work/index.html": {
-  "content": "59c418aef5ec",
+  "content": "37b60d3a9553",
   "updated": "2026-12-23"
  }
 }

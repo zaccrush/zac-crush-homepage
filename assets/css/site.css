@@ -524,3 +524,10 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 @media (max-width: 960px) { .split.asking { grid-template-columns: minmax(0, 1fr); } .asking > div { position: static; } .bubble { display: none; } }
 @media (max-width: 800px) { .half.latest.flip.asked { grid-template-columns: minmax(0, 1fr); } .half.latest.flip.asked > .pic { aspect-ratio: 4 / 5; } }
 @media (max-width: 560px) { .req { grid-template-columns: minmax(0, 1fr); } .req .btn { width: 100%; } }
+
+/* ---------- FightBook stories (/fightbook-mma/) ---------- */
+.fb { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 20px clamp(28px, 5vw, 88px); align-items: start; scroll-margin-top: 20px; } .fb[hidden] { display: none; } .fb + .fb { margin-top: clamp(44px, 5vw, 80px); } .fb.solo { display: block; margin-top: 26px; }
+.fb h3 { font-weight: 900; font-size: clamp(26px, 2.4vw, 36px); line-height: 1; letter-spacing: -.022em; text-wrap: balance; } .fb h3 + p { margin-top: 12px; color: var(--sub); }
+.fb ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg); } .fb a { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 6px 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); } .fb time { padding-top: 2px; color: var(--sub); font-weight: 700; font-size: 16.5px; }
+.fb b { display: block; font-weight: 800; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.2; letter-spacing: -.01em; text-wrap: pretty; } .fb .line { display: block; margin-top: 7px; color: var(--sub); line-height: 1.4; } .fb a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 960px) { .fb { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .fb a { grid-template-columns: minmax(0, 1fr); } }

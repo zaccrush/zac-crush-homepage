@@ -9,11 +9,14 @@ from photos import refresh
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TABS = [("/work/", "Work"), ("/travels/", "Travels"), ("/schedule/", "Schedule"), ("/the-jungle-grind/", '<span class="the">The&nbsp;</span>Jungle Grind'), ("/about/", "About")]
 # pages that light up a tab they sit under
-UNDER = {"/the-jungle-grind/bam/": "/the-jungle-grind/", "/cambodia/": "/travels/", "/malaysia/": "/travels/", "/da-lat-superfights/": "/schedule/", "/fights-by-request/": "/work/", "/story/": "/about/", "/faq/": "/about/"}
+UNDER = {"/the-jungle-grind/bam/": "/the-jungle-grind/", "/cambodia/": "/travels/", "/malaysia/": "/travels/", "/da-lat-superfights/": "/schedule/", "/fights-by-request/": "/work/", "/fightbook-mma/": "/work/", "/story/": "/about/", "/faq/": "/about/"}
 
 # BAM Media, The Jungle Grind's media partner: used in the footer and on /the-jungle-grind/bam/
 BAM_LINKS = [("BAM on TikTok", "https://www.tiktok.com/@bamkhmer01"), ("BAM on Facebook", "https://www.facebook.com/profile.php?id=61575654457813"),
              ("BAM Originals on Facebook", "https://www.facebook.com/profile.php?id=61591349822205"), ("bamcambodia.com", "https://www.bamcambodia.com/")]
+# FightBook MMA, the US media partner: used on /fightbook-mma/
+FIGHTBOOK_LINKS = [("fightbookmma.com", "https://www.fightbookmma.com/"), ("FightBook on Facebook", "https://www.facebook.com/FightBookMMA"),
+                   ("FightBook on X", "https://x.com/FightBookMMA"), ("FightBook on LinkedIn", "https://www.linkedin.com/in/fightbookmma")]
 
 TPL = ROOT / "_build/templates"
 HEADER = (TPL / "header.html").read_text().rstrip()

@@ -109,6 +109,10 @@
 /invitational              /vietnam-grappling-invitational/     301
 /grappling-invitational    /vietnam-grappling-invitational/     301
 
+# FightBook MMA aliases
+/fightbook                 /fightbook-mma/             301
+/fightbookmma              /fightbook-mma/             301
+
 # Share cards were PNGs until December 2026
 /assets/og/zac-crush-og.png                 /assets/og/zac-crush.jpg  301
 /assets/og/zac-crush-work-og.png            /assets/og/zac-crush-work.jpg  301
