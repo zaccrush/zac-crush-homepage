@@ -10,6 +10,8 @@ PEOPLE = [
          line="Put a jiu-jitsu gym on a rooftop. Helps run the sport for a whole country."),
     dict(key="michael-hillebrand", name="Michael Hillebrand", url="/interviews/michael-hillebrand/", pic="iv-hillebrand", date="2025-01-11", place="Saigon", length="8 min",
          line="Wanted to be a firefighter. Walked into a storage unit and got beaten up. Now he coaches champions."),
+    dict(key="pato", name="Pato", url="/interviews/pato/", pic="iv-pato", pos="82% 30%", date="2024-06", place="Saigon", length="On YouTube",
+         line="A black belt from Chile and head coach of Arkain. Give him your leg and you won’t get it back."),
     dict(key="johnny-tri-nguyen", name="Johnny Tri Nguyen", url="/johnny-tri-nguyen/", pic="jtn", date="2024-10-26", place="Saigon", length="2 interviews",
          line="Movie star, martial artist, and the man who gave me the mic at Gods of Martial Arts."),
 ]

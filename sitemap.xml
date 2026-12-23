@@ -122,6 +122,31 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-vietnam.jpg?v=4fa4bb0b</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zaccrush.com/gyms/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/gyms.jpg?v=ee81dcc8</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/gyms-vietnam.jpg?v=9110da39</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/cambodia/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/gyms-cambodia.jpg?v=c14c47bb</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/malaysia/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/gyms-malaysia.jpg?v=e664ed34</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/indonesia/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/gyms-indonesia.jpg?v=7d42de3d</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/faq/</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq.jpg?v=3dc5fadd</image:loc></image:image>
@@ -181,6 +206,11 @@
     <loc>https://zaccrush.com/interviews/chris-kennedy/</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/chris-kennedy.jpg?v=81cc7222</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/interviews/pato/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/pato.jpg?v=af96667b</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/johnny-tri-nguyen/</loc>

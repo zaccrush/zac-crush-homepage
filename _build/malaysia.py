@@ -92,7 +92,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-my"
         <div>
           <h2 id="h-ep">I brought the microphone too.</h2>
           <p class="lede">Swee, Lorna, Fatima and Ken are building grappling in Kuching. When the seminar was over, they told me how.</p>
-          <div class="btns"><a class="btn" href="{EP['page']}">Read about the episode</a></div>
+          <div class="btns"><a class="btn" href="{EP['page']}">Read about the episode</a><a class="btn" href="/gyms/malaysia/">Where to train in Malaysia</a></div>
         </div>
         <div class="screen" id="player" data-id="{EP['id']}" data-start="0" data-title="Vietnam Grappling Podcast Ep. 47: Borneo’s grapplers">
           <button class="facade" type="button" aria-label="Play: four grapplers from Borneo, podcast episode 47">

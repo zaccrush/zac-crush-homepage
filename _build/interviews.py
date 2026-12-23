@@ -1,8 +1,9 @@
-"""Builds Face to Face: /interviews/ and the pages for Michael Hillebrand, Jasper Paas and Chris Kennedy. Johnny Tri Nguyen's page is johnny.py.
+"""Builds Face to Face: /interviews/ and the pages for Michael Hillebrand, Jasper Paas, Chris Kennedy and Pato. Johnny Tri Nguyen's page is johnny.py.
 
-The people are listed in data/people.py. Two kinds of page: our own video files (own_page, with captions and chapters) and YouTube (Jasper).
+The people are listed in data/people.py. Two kinds of page: our own video files (own_page, with captions and chapters) and YouTube (Jasper, Pato).
 Michael: two takes filmed January 11, 2025 after his seminar in Saigon. The full interview is the second; two short bits come from the first. One swear word is silenced.
 Jasper: we have no transcript, so the page only says who he is, from the sources listed on it. Add chapters once we have the file.
+Pato: filmed at Gisdio's Summer Gathering in Saigon (Zac, Dec 23, 2026: he is head coach of Arkain). It went up around June 5, 2024, but the exact day isn't confirmed, so there is no VideoObject. No transcript either. The short about Arkain's kids is left out because its captions are burned in; Zac wants clean footage. Swap in our own file when he finds the original.
 """
 import re, sys
 from shell import CTA, DATA, PLAY, ROOT, SCRIPT as YT_SCRIPT, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
@@ -16,11 +17,11 @@ WALL = "(max-width: 680px) 50vw, 25vw"
 def at(html, pos): return re.sub(r' style="object-position:[^"]*"', "", html).replace("<img ", f'<img style="object-position:{pos}" ', 1) if pos else html   # a tighter crop just for the card
 def tile(p): return f'''        <li><a class="who" href="{p['url']}"><span class="pic">{at(pic(p['pic'], WALL, alt=""), p.get("pos"))}</span><h3 class="nametape">{e_(p['name'])}</h3><p>{e_(p['line'])}</p></a></li>'''
 def others(key):
-    """The strip at the end of each interview: the other three, and the way to the whole section."""
+    """The strip at the end of each interview: three of the others, and the way to the whole section."""
     return f'''    <section class="more-people" id="more" aria-labelledby="h-more">
       <div class="wrap head-row"><h2 id="h-more">Face to Face</h2><p>More people I’ve sat down with, or stood next to. <a class="lnk" href="/interviews/">All the interviews</a></p></div>
       <ul class="wall four">
-{nl.join(tile(p) for p in PEOPLE if p["key"] != key)}
+{nl.join(tile(p) for p in [p for p in PEOPLE if p["key"] != key][:3])}
         <li><a class="who you" href="/book/"><span class="pic"><b>You?</b></span><h3 class="nametape">Your name here</h3><p>Got something to say? I’ll bring the mic.</p></a></li>
       </ul>
     </section>'''
@@ -163,7 +164,7 @@ main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
       <div>
         {nav("Chris Kennedy")}
         <h1 id="h-iv">Chris Kennedy wants you to mess with it.</h1>
-        <p class="lede">He shows you a move, then tells you to go and play with it. I brought my team down from Ratanakiri to train at his new gym in Phnom Penh. Afterwards we sat against the wall and I asked him why it works.</p>
+        <p class="lede">He shows you a move, then tells you to go and play with it. I brought my team down from Ratanakiri to train with him at The Kick Center in Phnom Penh. Afterwards we sat against the wall and I asked him why it works.</p>
         <div class="meta"><span>Phnom Penh</span><time datetime="{LATEST['date']}">{day(LATEST['date'], True)}</time><span>10 min</span></div>
         <div class="btns"><button class="btn primary" type="button" data-plays="interview">Play the interview</button><a class="btn" href="#the-lesson">The lesson</a></div>
       </div>
@@ -185,7 +186,7 @@ main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
 {about("Who he is", ["Chris was born in California and learned to wrestle in New Jersey, which he calls tough. He finished high school in Utah, made it to state twice, and found jiu-jitsu when he was 18.",
   "Now he teaches in Phnom Penh. Every class has somebody brand new in it, so he keeps the technique simple and gives everyone else room to experiment.",
   "And he’s selfless about it. He’ll stop a round to coach whoever is in front of him. That day it was me."],
-  [("Teaches", "Grappling and wrestling, Phnom Penh"), ("On the mat", "25 years"), ("Coaching", "About 15 years"), ("Wrestled in", "New Jersey and Utah")])}
+  [("Teaches at", "The Kick Center, Sorya Center Point, Phnom Penh"), ("On the mat", "25 years"), ("Coaching", "About 15 years"), ("Wrestled in", "New Jersey and Utah")])}
 
 {answers(QA)}
 
@@ -255,9 +256,64 @@ vid = {"@type": "VideoObject", "@id": U + "#video", "name": NAME, "description":
 render("interviews/jasper-paas/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/jasper-paas.jpg", "Zac Crush and Jasper Paas on the rooftop mats at Kiri Jiu Jitsu",
        nodes(U, TITLE, DESC, "Jasper Paas", guest, QA, [vid], "2026-12-23"), main, YT_SCRIPT, "a-blue")
 
+# ---------- Pato ----------
+U = HUB + "pato/"; G = {"@id": U + "#pato"}; YT = "groo2eGH24I"
+NAME = "Pato of Arkain Grappling at Gisdio’s Summer Gathering, with Zac Crush"
+QA = [("Who is Pato?", "Patricio Reyes Vergara, a jiu-jitsu black belt from Chile. He’s head coach of Arkain Grappling in Ho Chi Minh City, which he started with wrestling coach Hiep Nguyen.", None),
+      ("Where was this filmed?", "At Gisdio, a jiu-jitsu gym in Saigon, during its Summer Gathering for kids in 2024.", None),
+      ("What do they talk about?", "The kids’ gathering, and how Saigon’s jiu-jitsu gyms work together.", None),
+      ("Where can I train with him?", "At Arkain Grappling in District 7, Ho Chi Minh City. They teach jiu-jitsu in the gi, no-gi and wrestling.", None),
+      ("Has Pato fought at Saigon Superfights?", "Yes. He was in the main event of Saigon Superfights IV on June 15, 2025. He could only win by omoplata, and Trần Triệu Vĩ held him off for eight minutes.", None),
+      ("How did he get into jiu-jitsu?", "In Chile, where he was a bouncer at a heavy metal bar. He started with Japanese ju-jitsu and lived in Hong Kong before Vietnam.", None)]
+TITLE = "Pato Interview, Arkain Grappling Saigon | Zac Crush"
+DESC = "Zac Crush talks to Pato, head coach of Arkain Grappling, at Gisdio’s Summer Gathering in Saigon: kids’ jiu-jitsu and a city where the gyms work together."
+main = f'''    <section class="page-hero ep-hero t-blue" aria-labelledby="h-iv">
+      <div class="wrap">
+        <div>
+          {nav("Pato")}
+          <h1 id="h-iv">Pato will take your leg home.</h1>
+          <p class="lede">He’s head coach of Arkain Grappling, and people in Saigon are careful with their feet around him. I caught him at Gisdio’s Summer Gathering, surrounded by kids in gis.</p>
+          <div class="meta"><span>Gisdio, Saigon</span><span>2024</span></div>
+          <div class="btns"><a class="btn" href="https://www.youtube.com/watch?v={YT}" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </div>
+        <div class="screen" id="player" data-id="{YT}" data-start="0" data-title="{e_(NAME)}">
+          <button class="facade" type="button" aria-label="Play: {e_(NAME)}">
+            {pic("iv-pato", "(max-width: 960px) 100vw, 52vw", "", "eager")}
+            {PLAY}
+          </button>
+        </div>
+      </div>
+    </section>
+
+{about("Who he is", ["Patricio Reyes Vergara, but nobody calls him that. He’s from Chile, where he worked the door at a heavy metal bar and fell for jiu-jitsu. He came to Vietnam by way of Hong Kong.",
+  "He started Arkain Grappling in District 7 with Hiep Nguyen, who teaches the wrestling. Pato teaches the part where you tap.",
+  "He helped me get the first Saigon Superfights off the ground in 2024. Hiep has been on the show too: it’s <a href=\"/vietnam-grappling-podcast/?ep=9\">episode 9 of my podcast</a>."],
+  [("Gym", "Arkain Grappling, District 7, Saigon"), ("Role", "Head coach and co-founder"), ("Rank", "Jiu-jitsu black belt"), ("From", "Chile"), ("Watch out for", "Leg locks")])}
+
+    <section class="half t-deep" id="omoplata" aria-labelledby="h-om">
+      <div class="pic">{pic("iv-pato-kids", "(max-width: 800px) 100vw, 47vw")}</div>
+      <div>
+        <h2 id="h-om">A year later, I made his life difficult.</h2>
+        <p class="lede">June 15, 2025, the main event of Saigon Superfights IV. A black belt against a blue belt, eight minutes, and Pato could only win by omoplata. He said yes anyway.</p>
+        <div class="btns"><a class="btn primary" href="/saigon-superfights/iv/">See what happened</a><a class="btn" href="/gyms/vietnam/">Where to train in Vietnam</a></div>
+      </div>
+    </section>
+
+{answers(QA)}
+
+{others("pato")}
+
+{sources([("Patricio Reyes Vergara on the Grapple Asia Podcast, Ep. 35", "https://creators.spotify.com/pod/profile/bjjasia/"), ("Arkain Grappling Academy (Smoothcomp)", "https://smoothcomp.com/en/club/56314"), ("Arkain Grappling (Facebook)", "https://www.facebook.com/arkaingrappling/")])}
+
+{CTA}'''
+guest = {"@type": "Person", **G, "name": "Patricio Reyes Vergara", "alternateName": "Pato", "jobTitle": "Head coach and co-founder, Arkain Grappling", "description": "Jiu-jitsu black belt from Chile, head coach of Arkain Grappling in Ho Chi Minh City.",
+         "worksFor": {"@type": "SportsActivityLocation", "name": "Arkain Grappling", "url": "https://www.facebook.com/arkaingrappling/"}}
+render("interviews/pato/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/pato.jpg", "Zac Crush holding the microphone for Pato at Gisdio in Saigon",
+       nodes(U, TITLE, DESC, "Pato", guest, QA, [], "2026-12-23"), main, YT_SCRIPT, "a-blue")
+
 # ---------- the hub ----------
 TITLE = "Face to Face | Interviews by Zac Crush"
-DESC = "Zac Crush interviews Johnny Tri Nguyen, Michael Hillebrand, Jasper Paas and Chris Kennedy: ringside, on a rooftop and on the mat in Vietnam and Cambodia."
+DESC = "Zac Crush interviews Johnny Tri Nguyen, Michael Hillebrand, Jasper Paas, Chris Kennedy and Pato: ringside, on a rooftop and on the mat in Vietnam and Cambodia."
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff">
       <div class="wrap">
         <div>
@@ -271,8 +327,9 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff"
 
     <section class="more-people" id="people" aria-labelledby="h-people">
       <div class="wrap head-row"><h2 id="h-people">Who I’ve talked to</h2><p>Tap a face to watch.</p></div>
-      <ul class="wall four">
+      <ul class="wall three">
 {nl.join(tile(p) for p in PEOPLE)}
+        <li><a class="who you" href="/book/"><span class="pic"><b>You?</b></span><h3 class="nametape">Your name here</h3><p>Got something to say? I’ll bring the mic.</p></a></li>
       </ul>
     </section>
 

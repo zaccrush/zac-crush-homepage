@@ -10,7 +10,7 @@ LATEST = dict(
     src="/assets/video/chris-kennedy.mp4", captions="/assets/video/chris-kennedy.vtt", thumb="/assets/video/chris-kennedy.jpg",
     title="Chris Kennedy on teaching jiu-jitsu in Cambodia, with Zac Crush",
     quote="People love to wrestle, love to grapple.",
-    words=["Chris has 25 years on the mat and 15 as a coach. I brought my team down from Ratanakiri to train at his new gym in Phnom Penh, then sat down with him to ask how he does it.",
+    words=["Chris has 25 years on the mat and 15 as a coach. I brought my team down from Ratanakiri to train with him at The Kick Center in Phnom Penh, then sat down with him to ask how he does it.",
            "He keeps the basics simple, then tells everyone to go and experiment. He says that’s how he learned most of his own game."],
     desc="Zac Crush sits down with grappling and wrestling coach Chris Kennedy on the mat in Phnom Penh, Cambodia: 25 years of grappling, wrestling in New Jersey and Utah, how he teaches beginners, and what Cambodian grappling needs next.")
 LESSON = dict(

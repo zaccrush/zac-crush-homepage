@@ -1100,5 +1100,26 @@
   ],
   "alt": "Michael Hillebrand talking into Zac Crush’s microphone",
   "pos": "40% 30%"
+ },
+ "iv-pato": {
+  "w": 840,
+  "h": 720,
+  "widths": [
+   480,
+   840
+  ],
+  "alt": "Zac Crush grinning at the camera as he holds the microphone for Pato of Arkain Grappling, at Gisdio in Saigon",
+  "pos": "60% 30%"
+ },
+ "iv-pato-kids": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Pato of Arkain Grappling talking into a microphone, a cup in his other hand",
+  "pos": "50% 30%"
  }
 }
