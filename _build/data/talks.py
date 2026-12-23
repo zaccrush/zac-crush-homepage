@@ -1,0 +1,70 @@
+"""Zac's short interviews that don't have a page of their own. They play on /interviews/, grouped by the night they were filmed, newest first. Zac asked for this on December 23, 2026.
+
+New one: put talk-KEY.mp4, talk-KEY.jpg and (if you have them) talk-KEY.vtt in assets/video/, a photo called talk-KEY in images.json, and a line here.
+name and role: only what the guest or Zac says on camera. date: YYYY-MM-DD, YYYY-MM or None when nobody is sure. tall: filmed upright. cc: "auto" when the captions come from speech recognition and haven't been checked by a person.
+No ages, no health, no family. Hun Chanreach's camera had the wrong clock, so his date is left out until Zac confirms it. Swear words are silenced.
+"""
+GROUPS = [
+    dict(id="on-the-road", h="Still warm", p="This year’s, from Saigon, Bangkok and Phnom Penh.", cols="three", talks=[
+        dict(key="alexis", name="Alexis", role="Thao Dien Jiu Jitsu", place="Saigon", date="2026-09-26", secs=111, tall=1, cc="auto", line="I asked who he is. He said his claim to fame is knowing me. Then he talked about his fighter, who’d just come up short in a fight for the belt. “He’ll be back.”",
+             alt="Zac Crush holding a tiny microphone for Alexis, who is laughing in a black suit, at a Gods of Martial Arts fight night in Saigon", desc="Alexis of Thao Dien Jiu Jitsu talks to Zac Crush at a Gods of Martial Arts fight night in Saigon, minutes after his teammate fought for a belt."),
+        dict(key="patrick-simon", name="Patrick Simon", role="Ninja Team Thailand", place="Bangkok", date="2026-09-19", secs=287, tall=1, cc="auto", line="Grown men hear “Ninja Academy” and think it’s a joke. He doesn’t mind. The kids’ classes are what pay for his fighters.",
+             alt="Patrick Simon, in a white gi, talking to Zac Crush under a rack of medals and a championship belt", desc="Patrick Simon of Ninja Team Thailand tells Zac Crush in Bangkok how the kids’ program pays for a team of professional fighters."),
+        dict(key="nick-chapman", name="Nick Chapman", role="Lethwei FC", place=None, date="2026-06-21", secs=294, cc="auto", line="In Lethwei you can headbutt, and you only win by knockout. He’s taking it to the rest of the world, and he’s not going to apologize for it.",
+             alt="Nick Chapman explaining something with both hands while Zac Crush listens on a garden sofa", desc="Nick Chapman tells Zac Crush why he’s building a show around Lethwei, Burmese bare-knuckle boxing, and what Kun Khmer has in common with it."),
+        dict(key="coach-martin", name="Coach Martin", role="The Ring Kun Khmer", place="Phnom Penh", date="2026-06-19", secs=325, cc="auto", line="Four years in Cambodia, more than 150 fights in the corner. He wants the women to get five rounds, same as the men.",
+             alt="Coach Martin, with bleached hair and a blue We Don’t Play Kun Khmer shirt, sitting in front of bamboo", desc="Coach Martin of The Ring Kun Khmer in Phnom Penh talks to Zac Crush about training Amanda Meltzer and why women should fight five rounds."),
+        dict(key="amanda-meltzer", name="Amanda Meltzer", role="Kun Khmer fighter", place="Phnom Penh", date="2026-06-12", secs=958, cc="auto", line="Martin asked what she had to lose. “Maybe my teeth.” She took the fight, and won it in the second round.",
+             alt="Amanda Meltzer looking up and laughing beside Zac Crush, both in We Don’t Play Kun Khmer shirts", desc="Kun Khmer fighter Amanda Meltzer tells Zac Crush about her first fight, nerves, her coach and rescuing animals in Cambodia, two weeks before a five-round main event."),
+        dict(key="hun-chanreach", name="Hun Chanreach", role="Cambodian Top Team", place="Phnom Penh", date=None, secs=617, cc="auto", line="No budget and one mold, so they made every brick of the gym themselves. On fight night he’s more nervous than his fighters. The cat slept through all of it.",
+             alt="Hun Chanreach and Zac Crush on a red sofa in front of the Cambodian Top Team trophy shelves", desc="Hun Chanreach, who came from Brooklyn to start Cambodian Top Team in Phnom Penh, tells Zac Crush how the team built its own gym, brick by brick."),
+    ]),
+    dict(id="thursday-night", h="Straight out of the ring", p="The first Thursday Night Superfights: grappling matches in a Muay Thai ring at RAM in Saigon. <a class=\"lnk\" href=\"/saigon-superfights/thursday-night/\">Watch the matches</a>", place="Saigon", cols="four", talks=[
+        dict(key="bao", name="Hoàng Đình Bảo", vi=1, role="Beat Rich", date="2025-02-20", secs=180, line="His opponent was over 100 kilos. He’s 84. He got caught in a guillotine, got out, and won with an armbar.",
+             alt="Hoàng Đình Bảo smiling at Zac Crush’s question beside the ring at RAM Muay Thai", desc="Hoàng Đình Bảo tells Zac Crush how he won his match at the first Thursday Night Superfights, in the ring at RAM Muay Thai in Saigon."),
+        dict(key="rich", name="Rich", role="Lost to Bảo", date="2025-02-20", secs=126, cc="auto", line="Ran out of gas, got armbarred and left with a list of things to work on. His parting words: “Stay classy.”",
+             alt="Rich, in a Saigon Superfights rash guard, talking into the mic Zac Crush is holding up to him", desc="Rich tells Zac Crush what he learned from losing his first grappling match, at the first Thursday Night Superfights in Saigon."),
+        dict(key="nao", name="Nao", role="First match ever", date="2025-02-20", secs=107, line="Really nervous, really excited, and already thinking about what else you could do with the ropes.",
+             alt="Nao, in a white polo shirt, answering Zac Crush beside the ring", desc="Nao talks to Zac Crush after the first grappling match of his life, at RAM Muay Thai in Saigon."),
+        dict(key="sava", name="Sava", role="The photographer", date="2025-02-20", secs=177, cc="auto", line="He climbed into the ring to get the shot. People kept falling on him. He’d do it again.",
+             alt="Sava, in a red basketball jersey, telling Zac Crush about filming inside the ring", desc="Photographer Sava tells Zac Crush what it was like to shoot grappling matches from inside the ring at the first Thursday Night Superfights in Saigon."),
+    ]),
+    dict(id="fightfam", h="A morning at FightFam", p="Kepong, Kuala Lumpur. Agilan ran a wrestling class. When it was over I went down the line. <a class=\"lnk\" href=\"/malaysia/\">More from Malaysia</a>", place="Kuala Lumpur", cols="three", talks=[
+        dict(key="agilan-thani", name="Agilan Thani", role="Fighter and coach", date="2025-02-17", secs=159, tall=1, cc="auto", line="Singapore has had people in the UFC. So have the Philippines and Indonesia. He’d like Malaysia to be next.",
+             alt="Agilan Thani, shirtless after wrestling class, with Zac Crush in front of the FightFam MMA banner", desc="Malaysian MMA fighter Agilan Thani talks to Zac Crush at FightFam in Kuala Lumpur about his team and getting Malaysians into the UFC."),
+        dict(key="alexander-liu", name="Alexander Liu", role="Co-founder, FightFam", date="2025-02-17", secs=258, tall=1, line="He was a graphic designer who hated rush hour. There was a gym nearby, so he waited out the traffic there. Now he fights for a living.",
+             alt="Alexander Liu speaking into Zac Crush’s mic at FightFam MMA in Kuala Lumpur", desc="FightFam co-founder Alexander Liu tells Zac Crush how Kuala Lumpur’s traffic turned a graphic designer into a professional MMA fighter."),
+        dict(key="bobby", name="Bobby", role="MMA fighter from Melaka", date="2025-02-17", secs=267, tall=1, line="He moved to KL to train every day. He was about to turn pro at Gods of Martial Arts, and yes, the look of the belt helped.",
+             alt="Bobby grinning next to Zac Crush at FightFam MMA in Kuala Lumpur", desc="Bobby, an MMA fighter from Melaka, tells Zac Crush about moving to Kuala Lumpur and getting ready to turn professional at Gods of Martial Arts."),
+    ]),
+    dict(id="gma-finals", h="Lanterns, smoke and a microphone", p="The Gods of Martial Arts finals at The Grand Hồ Tràm. I was working the room between fights.", place="Hồ Tràm", cols="three", talks=[
+        dict(key="lucky", name="Lucky", role="GMA crew", date="2024-12-07", secs=80, tall=1, cc="checked", line="Her team built the whole set in 28 hours without sleeping. Then I came along and asked for an interview, in two languages.",
+             alt="Lucky talking into the mic beside Zac Crush, with the lantern-lit ring of the 2024 GMA finals behind them", desc="Lucky, from the crew of the 2024 Gods of Martial Arts finals, tells Zac Crush in English and Vietnamese how they built the set in 28 hours."),
+        dict(key="tien", name="Tiến", vi=1, role="In the crowd", date="2024-12-07", secs=144, tall=1, line="He loved the show. His wish for Vietnam’s MMA fighters: more grappling. He was teaching a seminar on it the next day.",
+             alt="Tiến, in a black cap and white turtleneck, and Zac Crush in the crowd at the 2024 GMA finals", desc="Tiến talks to Zac Crush at the 2024 Gods of Martial Arts finals about the show and why Vietnam’s MMA fighters need more grappling."),
+        dict(key="christina", name="Christina", role="On holiday from Barcelona", date="2024-12-07", secs=134, tall=1, cc="auto", line="She’d booked the hotel for one night. Then she found out there were fights downstairs, and stayed for two more.",
+             alt="Christina from Barcelona making a face as she answers Zac Crush at the 2024 GMA finals", desc="Christina, a visitor from Barcelona, tells Zac Crush why she extended her holiday to watch the 2024 Gods of Martial Arts finals in Vietnam."),
+    ]),
+    dict(id="ram", h="Sweaty people at RAM Muay Thai", p="After class in Saigon. Everybody’s tired, so everybody’s honest.", place="Saigon", cols="four", talks=[
+        dict(key="first-timer", name="The one who dropped Dave", role="First class ever", date="2024-12", secs=98, tall=1, line="She says Muay Thai is relaxing. I’d looked over, and Dave was lying on the floor.",
+             alt="A first-time student laughing with Zac Crush beside the ring at RAM Muay Thai in Saigon", desc="A student tells Zac Crush about her first Muay Thai class, at RAM Muay Thai in Saigon."),
+        dict(key="pickleball-dave", name="Pickleball Dave", role="Dave", date="2024-12", secs=62, tall=1, cc="auto", line="A self-described shy guy who came to find his fighting spirit. He found it. Then he met her.",
+             alt="Pickleball Dave, in a white headscarf and blue tank top, and Zac Crush laughing beside the ring", desc="Pickleball Dave tells Zac Crush how he feels after his first hour of Muay Thai, at RAM Muay Thai in Saigon."),
+        dict(key="anna-and-sam", name="Anna and Sam", role="Visiting from England", date="2024-11-06", secs=173, cc="auto", line="Three weeks into a holiday, they missed being tired. They found the place on Google.",
+             alt="Anna smiling at Zac Crush’s question while Sam looks on, beside the ring at RAM Muay Thai", desc="Anna and Sam, traveling from England, tell Zac Crush why they went looking for a Muay Thai class in Saigon."),
+        dict(key="christian", name="Christian", role="From Denmark", date="2024-11-06", secs=281, cc="auto", line="Second week of Muay Thai. His advice: don’t try to be tough, and don’t come only once.",
+             alt="Christian from Denmark smiling as Zac Crush holds the mic beside the ring at RAM Muay Thai", desc="Christian, from Denmark, tells Zac Crush what two weeks of Muay Thai at RAM in Saigon have been like, and gives advice to beginners."),
+    ]),
+    dict(id="womens-open-mat", h="The women’s open mat", p="Over/Under, Saigon. One of them has been winning for years. One of them had never tried it.", place="Saigon", cols="five", talks=[
+        dict(key="robyn-lucas", name="Robyn Lucas", role="Over/Under", date="2024-08-10", secs=237, cc="auto", line="She got shy for a few seconds. Then she told every woman who’s scared to walk into a gym to go and do it.",
+             alt="Robyn Lucas, in braids and an Over/Under shirt, laughing next to Zac Crush", desc="Robyn Lucas tells Zac Crush why she started a women’s open mat at Over/Under in Saigon, and what to do if you’re nervous about your first class."),
+        dict(key="alinka", name="Alinka", role="Day one", date="2024-08-10", secs=159, cc="auto", line="First jiu-jitsu class of her life. She used to wrestle her big brother, then her ex-boyfriend. She usually won.",
+             alt="Alinka, in glasses and a purple top, laughing into the mic beside Zac Crush", desc="Alinka tells Zac Crush about her first jiu-jitsu class, at a women’s open mat at Over/Under in Saigon."),
+        dict(key="chelsea", name="Chelsea", role="About to turn pro", date="2024-08-10", secs=243, cc="auto", line="Three weeks to her first professional grappling match, on UFC Fight Pass. She couldn’t keep still.",
+             alt="Chelsea smiling at Zac Crush as he asks her a question at the women’s open mat", desc="Chelsea tells Zac Crush about getting ready for her professional grappling debut on UFC Fight Pass, at a women’s open mat in Saigon."),
+        dict(key="bach-duong", name="Bạch Dương", vi=1, role="Three months in", date="2024-08-10", secs=289, cc="auto", line="Jiu-jitsu taught her to look for her base. She says it works in life too. Then she says it all in Vietnamese.",
+             alt="Bạch Dương, sunglasses on her head, speaking into the mic beside Zac Crush", desc="Bạch Dương tells Zac Crush, in English and Vietnamese, what three months of jiu-jitsu changed for her."),
+        dict(key="trinh", name="Trinh", role="Arkain Grappling", date="2024-08-10", secs=186, cc="auto", line="When you only get to roll with another woman once a month, it’s a war. Make it every two weeks and it’s fun.",
+             alt="Trinh, in an Arkain Grappling shirt, talking with her hands beside Zac Crush", desc="Trinh of Arkain Grappling tells Zac Crush, in English and Vietnamese, why a women’s open mat every two weeks feels different."),
+    ]),
+]

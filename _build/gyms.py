@@ -49,6 +49,18 @@ for c in COUNTRIES:
     </section>
 
 '''
+    if c.get("feature"):
+        x = c["feature"]
+        extra = f'''    <section class="half t-deep" id="{x['id']}" aria-labelledby="h-{x['id']}">
+      <div class="pic wide">{pic(x['pic'], "(max-width: 800px) 100vw, 47vw")}</div>
+      <div>
+        <h2 id="h-{x['id']}">{e_(x['h'])}</h2>
+        <p class="lede">{e_(x['p'])}</p>
+        <div class="btns"><a class="btn primary" href="{x['go'][0]}">{e_(x['go'][1])}</a><a class="btn" href="{x['more'][0]}">{e_(x['more'][1])}</a></div>
+      </div>
+    </section>
+
+''' + extra
     main = f'''    <section class="page-hero hero-pic {c['cls']}" aria-labelledby="h-gym">
       <div class="wrap">
         <div>

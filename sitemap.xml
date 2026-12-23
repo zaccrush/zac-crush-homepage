@@ -133,8 +133,245 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-vietnam.jpg?v=9110da39</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/lien-phong/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/lien-phong.jpg?v=3eb5461d</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-hoai.jpg</video:thumbnail_loc>
+      <video:title>Nguyễn Vũ Phương Hoài, interviewed by Zac Crush at Liên Phong</video:title>
+      <video:description>Unbeaten Liên Phong fighter Nguyễn Vũ Phương Hoài on ground control, the lateral drop he learned from Zac Crush, and Mirko Horn coming to train with him six weeks after their fight.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-hoai.mp4</video:content_loc>
+      <video:duration>409</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-thach.jpg</video:thumbnail_loc>
+      <video:title>Nguyễn Hoàng Thạch, interviewed by Zac Crush at Liên Phong</video:title>
+      <video:description>Liên Phong’s Nguyễn Hoàng Thạch tells Zac Crush what a month of wrestling changed for him, which chokes he trusts, and why grappling is the foundation of the house.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-thach.mp4</video:content_loc>
+      <video:duration>231</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-sinh.jpg</video:thumbnail_loc>
+      <video:title>Bùi Trường Sinh, interviewed by Zac Crush at Liên Phong</video:title>
+      <video:description>Bùi Trường Sinh of Liên Phong talks to Zac Crush about five years of wrestling and jiu-jitsu, in English, a few weeks before he won a GMA belt.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-sinh.mp4</video:content_loc>
+      <video:duration>86</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-canh.jpg</video:thumbnail_loc>
+      <video:title>Phạm Ngọc Cảnh, interviewed by Zac Crush at Liên Phong</video:title>
+      <video:description>Phạm Ngọc Cảnh of Liên Phong tells Zac Crush how the ground game started to make sense, a month before his GMA semifinal.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-canh.mp4</video:content_loc>
+      <video:duration>109</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-coach.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong interview: The coach</video:title>
+      <video:description>A Liên Phong coach on how the fighters changed after a month of wrestling with Zac Crush.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-coach.mp4</video:content_loc>
+      <video:duration>149</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-double-trouble.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong interview: The double trouble</video:title>
+      <video:description>A Liên Phong fighter tells Zac Crush how the gym gets him ready for fights, and about a move called the double trouble.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-double-trouble.mp4</video:content_loc>
+      <video:duration>174</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-neck.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong interview: Get in close, take the neck</video:title>
+      <video:description>A Liên Phong fighter explains to Zac Crush how he would use wrestling in an MMA fight: get in close, snap him down, control the neck.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-neck.mp4</video:content_loc>
+      <video:duration>154</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-feel.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong interview: The day I spoke Vietnamese</video:title>
+      <video:description>A Liên Phong fighter on his favorite moments of a month of wrestling with Zac Crush, and learning to feel what the other man is about to do.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-feel.mp4</video:content_loc>
+      <video:duration>194</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-glasses.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong interview: Where are your glasses?</video:title>
+      <video:description>A Liên Phong student looks for his glasses, then tells Zac Crush how he’d use submissions against a better striker.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-glasses.mp4</video:content_loc>
+      <video:duration>161</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-last-class.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong interview: Her last class</video:title>
+      <video:description>On her last class at Liên Phong, a grappler gets presents from Zac Crush and explains why MMA fighters need the ground.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-last-class.mp4</video:content_loc>
+      <video:duration>194</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-first-month.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong interview: His first month of anything</video:title>
+      <video:description>A complete beginner tells Zac Crush what his first month of martial arts at Liên Phong did for him.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-first-month.mp4</video:content_loc>
+      <video:duration>158</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-two-months.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong interview: Taking people down, gently</video:title>
+      <video:description>Two months into training at Liên Phong, a grappler tells Zac Crush why takedowns make her happy.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lien-phong-two-months.mp4</video:content_loc>
+      <video:duration>110</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-hoai-and-mirko.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: six weeks after the fight</video:title>
+      <video:description>Hoài stopped Mirko Horn in the third round. Then Mirko came to train with him. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-hoai-and-mirko.mp4</video:content_loc>
+      <video:duration>39</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-show-it.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: first I show it</video:title>
+      <video:description>Then they do it to each other. Then to me. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-show-it.mp4</video:content_loc>
+      <video:duration>33</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-takedowns.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: takedowns</video:title>
+      <video:description>Again, and again, and again. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-takedowns.mp4</video:content_loc>
+      <video:duration>114</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-break.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: water break</video:title>
+      <video:description>Wait for the face at the end. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-break.mp4</video:content_loc>
+      <video:duration>43</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-pummel.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: head to head</video:title>
+      <video:description>Whoever gets the inside gets to choose. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-pummel.mp4</video:content_loc>
+      <video:duration>207</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-morning-crew.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: the morning crew</video:title>
+      <video:description>Everybody flex. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-morning-crew.mp4</video:content_loc>
+      <video:duration>53</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-leg-locks.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: down on the mat</video:title>
+      <video:description>Somebody’s ankle, somebody else’s good mood. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-leg-locks.mp4</video:content_loc>
+      <video:duration>104</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-choke.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: a choke, from very close</video:title>
+      <video:description>I put the camera right in there. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-choke.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-warm-up.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: warming up</video:title>
+      <video:description>Stay low, all the way across the hall. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-warm-up.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-foot-locks.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: foot locks</video:title>
+      <video:description>Tap early. You need that foot tomorrow. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-foot-locks.mp4</video:content_loc>
+      <video:duration>55</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-foot-lock-circle.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: the dog walks through</video:title>
+      <video:description>Five minutes of technique in a circle. He supervises. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-foot-lock-circle.mp4</video:content_loc>
+      <video:duration>317</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-last-class.jpg</video:thumbnail_loc>
+      <video:title>Training at Liên Phong: one photo, many tries</video:title>
+      <video:description>It would have been quicker without the dog. Filmed at Liên Phong in Ho Chi Minh City during Zac Crush’s month of wrestling classes, September 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-last-class.mp4</video:content_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-match-1.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong grappling match 1</video:title>
+      <video:description>A grappling match inside Liên Phong, Ho Chi Minh City, on September 27, 2024, with commentary in Vietnamese.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-match-1.mp4</video:content_loc>
+      <video:duration>71</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-match-2.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong grappling match 2</video:title>
+      <video:description>A grappling match inside Liên Phong, Ho Chi Minh City, on September 27, 2024, with commentary in Vietnamese.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-match-2.mp4</video:content_loc>
+      <video:duration>544</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-match-3.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong grappling match 3</video:title>
+      <video:description>A grappling match inside Liên Phong, Ho Chi Minh City, on September 27, 2024, with commentary in Vietnamese.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-match-3.mp4</video:content_loc>
+      <video:duration>255</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-match-4.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong grappling match 4</video:title>
+      <video:description>A grappling match inside Liên Phong, Ho Chi Minh City, on September 27, 2024, with commentary in Vietnamese.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-match-4.mp4</video:content_loc>
+      <video:duration>203</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/lp-match-5.jpg</video:thumbnail_loc>
+      <video:title>Liên Phong grappling match 5</video:title>
+      <video:description>A grappling match inside Liên Phong, Ho Chi Minh City, on September 27, 2024, with commentary in Vietnamese.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/lp-match-5.mp4</video:content_loc>
+      <video:duration>409</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/</loc>
@@ -163,8 +400,128 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/face-to-face.jpg?v=6f7e72a6</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-alexis.jpg</video:thumbnail_loc>
+      <video:title>Alexis, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Alexis of Thao Dien Jiu Jitsu talks to Zac Crush at a Gods of Martial Arts fight night in Saigon, minutes after his teammate fought for a belt.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-alexis.mp4</video:content_loc>
+      <video:duration>111</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-patrick-simon.jpg</video:thumbnail_loc>
+      <video:title>Patrick Simon, interviewed by Zac Crush in Bangkok</video:title>
+      <video:description>Patrick Simon of Ninja Team Thailand tells Zac Crush in Bangkok how the kids’ program pays for a team of professional fighters.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-patrick-simon.mp4</video:content_loc>
+      <video:duration>287</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-nick-chapman.jpg</video:thumbnail_loc>
+      <video:title>Nick Chapman, interviewed by Zac Crush</video:title>
+      <video:description>Nick Chapman tells Zac Crush why he’s building a show around Lethwei, Burmese bare-knuckle boxing, and what Kun Khmer has in common with it.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-nick-chapman.mp4</video:content_loc>
+      <video:duration>294</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-coach-martin.jpg</video:thumbnail_loc>
+      <video:title>Coach Martin, interviewed by Zac Crush in Phnom Penh</video:title>
+      <video:description>Coach Martin of The Ring Kun Khmer in Phnom Penh talks to Zac Crush about training Amanda Meltzer and why women should fight five rounds.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-coach-martin.mp4</video:content_loc>
+      <video:duration>325</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-amanda-meltzer.jpg</video:thumbnail_loc>
+      <video:title>Amanda Meltzer, interviewed by Zac Crush in Phnom Penh</video:title>
+      <video:description>Kun Khmer fighter Amanda Meltzer tells Zac Crush about her first fight, nerves, her coach and rescuing animals in Cambodia, two weeks before a five-round main event.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-amanda-meltzer.mp4</video:content_loc>
+      <video:duration>958</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-hun-chanreach.jpg</video:thumbnail_loc>
+      <video:title>Hun Chanreach, interviewed by Zac Crush in Phnom Penh</video:title>
+      <video:description>Hun Chanreach, who came from Brooklyn to start Cambodian Top Team in Phnom Penh, tells Zac Crush how the team built its own gym, brick by brick.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-hun-chanreach.mp4</video:content_loc>
+      <video:duration>617</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-agilan-thani.jpg</video:thumbnail_loc>
+      <video:title>Agilan Thani, interviewed by Zac Crush in Kuala Lumpur</video:title>
+      <video:description>Malaysian MMA fighter Agilan Thani talks to Zac Crush at FightFam in Kuala Lumpur about his team and getting Malaysians into the UFC.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-agilan-thani.mp4</video:content_loc>
+      <video:duration>159</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-alexander-liu.jpg</video:thumbnail_loc>
+      <video:title>Alexander Liu, interviewed by Zac Crush in Kuala Lumpur</video:title>
+      <video:description>FightFam co-founder Alexander Liu tells Zac Crush how Kuala Lumpur’s traffic turned a graphic designer into a professional MMA fighter.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-alexander-liu.mp4</video:content_loc>
+      <video:duration>258</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-bobby.jpg</video:thumbnail_loc>
+      <video:title>Bobby, interviewed by Zac Crush in Kuala Lumpur</video:title>
+      <video:description>Bobby, an MMA fighter from Melaka, tells Zac Crush about moving to Kuala Lumpur and getting ready to turn professional at Gods of Martial Arts.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-bobby.mp4</video:content_loc>
+      <video:duration>267</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-lucky.jpg</video:thumbnail_loc>
+      <video:title>Lucky, interviewed by Zac Crush in Hồ Tràm</video:title>
+      <video:description>Lucky, from the crew of the 2024 Gods of Martial Arts finals, tells Zac Crush in English and Vietnamese how they built the set in 28 hours.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-lucky.mp4</video:content_loc>
+      <video:duration>80</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-tien.jpg</video:thumbnail_loc>
+      <video:title>Tiến, interviewed by Zac Crush in Hồ Tràm</video:title>
+      <video:description>Tiến talks to Zac Crush at the 2024 Gods of Martial Arts finals about the show and why Vietnam’s MMA fighters need more grappling.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-tien.mp4</video:content_loc>
+      <video:duration>144</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-christina.jpg</video:thumbnail_loc>
+      <video:title>Christina, interviewed by Zac Crush in Hồ Tràm</video:title>
+      <video:description>Christina, a visitor from Barcelona, tells Zac Crush why she extended her holiday to watch the 2024 Gods of Martial Arts finals in Vietnam.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-christina.mp4</video:content_loc>
+      <video:duration>134</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-robyn-lucas.jpg</video:thumbnail_loc>
+      <video:title>Robyn Lucas, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Robyn Lucas tells Zac Crush why she started a women’s open mat at Over/Under in Saigon, and what to do if you’re nervous about your first class.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-robyn-lucas.mp4</video:content_loc>
+      <video:duration>237</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-alinka.jpg</video:thumbnail_loc>
+      <video:title>Alinka, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Alinka tells Zac Crush about her first jiu-jitsu class, at a women’s open mat at Over/Under in Saigon.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-alinka.mp4</video:content_loc>
+      <video:duration>159</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-trinh.jpg</video:thumbnail_loc>
+      <video:title>Trinh, interviewed by Zac Crush in Saigon</video:title>
+      <video:description>Trinh of Arkain Grappling tells Zac Crush, in English and Vietnamese, why a women’s open mat every two weeks feels different.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/talk-trinh.mp4</video:content_loc>
+      <video:duration>186</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/michael-hillebrand/</loc>
@@ -219,7 +576,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/johnny-tri-nguyen/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/johnny-tri-nguyen.jpg?v=d12b5b33</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/johnny-tri-nguyen-gma-02.jpg</video:thumbnail_loc>

@@ -74,7 +74,7 @@ main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-jtn">
           <h2 id="h-who">Who he is</h2>
           <p>Johnny Trí Nguyễn was born in Vietnam, left when he was nine and grew up in the United States. He did stunts on Spider-Man and Jarhead and fought Jet Li on screen in Cradle 2 the Grave.</p>
           <p>Then he went back to Vietnam and starred in The Rebel, with his brother Charlie Nguyễn directing.</p>
-          <p>His grandfather created a martial arts style called Liên Phong, “connecting winds.” Johnny’s MMA gym in Saigon carries the name. In August 2024 he put on the first Gods of Martial Arts. When the first five belts were handed out that December, Liên Phong took three.</p>
+          <p>His grandfather created a martial arts style called Liên Phong, “connecting winds.” Johnny’s MMA gym in Saigon carries the name. In August 2024 he put on the first Gods of Martial Arts. When the first five belts were handed out that December, Liên Phong took three. I taught wrestling there for a month before that, and <a href="/gyms/vietnam/lien-phong/">interviewed all three</a>.</p>
         </div>
         <dl class="facts">
           <div><dt>On screen</dt><dd>The Rebel (2007), Clash (2009), Da 5 Bloods (2020)</dd></div>

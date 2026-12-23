@@ -56,6 +56,7 @@ def jobs(which):
         yield "pato", card("blue", "Pato", "Head coach of Arkain Grappling, Saigon. An interview by Zac Crush", "iv-pato", 150, "--p:62% 30%")
         yield "gyms", card("blue", "Where to train", "Gyms in Vietnam, Cambodia, Malaysia and Indonesia, picked by Zac Crush", "champion", 108, "--p:50% 40%")
         yield "gyms-vietnam", card("blue", "Where to train in Vietnam", "Saigon, Hội An, Đà Nẵng, Hanoi and the highlands", "corner", 92, "--p:100% 50%")
+        yield "lien-phong", card("blue", "A month at Liên Phong", "12 interviews and the training, by Zac Crush in Saigon", "lp-hero", 104, "--p:66% 60%;--w:560px")
         yield "gyms-cambodia", card("deep", "Where to train in Cambodia", "Banlung, Phnom Penh, Siem Reap and Koh Rong", "yard", 88)
         yield "gyms-malaysia", card("blue", "Where to train in Malaysia", "Kuching in Borneo, and Kuala Lumpur", "my-coach", 92, "--p:50% 30%")
         yield "gyms-indonesia", card("deep", "Where to train in Indonesia", "Bali MMA, more of Canggu, and Jakarta", "float", 88)
