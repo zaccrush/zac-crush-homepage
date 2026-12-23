@@ -7,7 +7,7 @@ import importlib, sys
 sys.dont_write_bytecode = True
 import nav
 
-SECTIONS = ["home", "travels", "work", "cambodia", "malaysia", "story", "beyond", "podcast", "superfights", "johnny", "jungle", "bam", "texts"]
+SECTIONS = ["home", "travels", "work", "cambodia", "malaysia", "schedule", "story", "beyond", "podcast", "superfights", "johnny", "jungle", "bam", "texts"]
 
 nav.sync("about/index.html")            # every other page borrows its Person data from About
 for name in SECTIONS:

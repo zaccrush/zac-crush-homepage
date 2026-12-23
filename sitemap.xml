@@ -91,12 +91,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/the-jungle-grind/bam/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/bam-media.jpg?v=87f9fdff</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/story/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-story.jpg?v=d5bbedf6</image:loc></image:image>
   </url>
   <url>
@@ -144,7 +144,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights.jpg?v=3b9abe54</image:loc></image:image>
   </url>
   <url>
@@ -324,6 +324,35 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/da-lat-superfights/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/da-lat-superfights.jpg?v=4e2eda03</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-tour.jpg</video:thumbnail_loc>
+      <video:title>A tour of Jiu-Jitsu Ocean Club with Zac Crush</video:title>
+      <video:description>Zac Crush shows you around Jiu-Jitsu Ocean Club in Tân Hà, Lâm Đồng, the home of Da Lat Superfights.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-tour.mp4</video:content_loc>
+      <video:duration>97</video:duration>
+      <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/MMaup1mS_qs/oar2.jpg</video:thumbnail_loc>
+      <video:title>From The Jungle to Da Lat, Vietnam: 2-Day Youth Grappling Highlights!</video:title>
+      <video:description>Highlights of the two-day wrestling seminar Zac Crush taught at Jiu-Jitsu Ocean Club in November 2026.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/MMaup1mS_qs</video:player_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-01T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/vz1W6jmA-0Q/oar2.jpg</video:thumbnail_loc>
+      <video:title>Hitting the Road From Ratanakiri to Vietnam (2-Day Wrestling Seminar in Da Lat!)</video:title>
+      <video:description>Zac Crush travels from Ratanakiri, Cambodia, to Đà Lạt, Vietnam, to teach a wrestling seminar.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/vz1W6jmA-0Q</video:player_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-11-30T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://zaccrush.com/malaysia/</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-malaysia.jpg?v=22825539</image:loc></image:image>
@@ -469,6 +498,11 @@
       <video:duration>827</video:duration>
       <video:publication_date>2025-12-02T00:00:00+07:00</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/schedule/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-schedule.jpg?v=a962004b</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/alex-jung/</loc>

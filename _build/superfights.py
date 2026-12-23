@@ -259,6 +259,7 @@ hub = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-hub"
         <ol class="nights" reversed>
 {chr(10).join(night(e) for e in reversed(NUMBERED))}
         </ol>
+        <div class="btns"><a class="btn primary" href="/da-lat-superfights/">Next: Da Lat Superfights, February 20, 2027</a></div>
       </div>
     </section>
 

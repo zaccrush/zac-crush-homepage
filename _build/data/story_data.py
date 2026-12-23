@@ -34,6 +34,6 @@ CHAPTERS = [
  ]),
  ("now", "Now", "East ≠ West", [
   "I call fights, I host, and I tell Southeast Asia’s fight stories in English. I want to be the gateway between Eastern and Western martial arts, and give fighters out here real opportunities: training, events, exposure and sponsors.",
-  "Next up is a Kun Khmer and Muay Thai showcase in Đà Nẵng. If you’re building something in this world, come find me. That’s the story so far. Thanks for listening.",
+  "Next up is Da Lat Superfights, on February 20, 2027. If you’re building something in this world, come find me. That’s the story so far. Thanks for listening.",
  ]),
 ]

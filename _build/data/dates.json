@@ -67,12 +67,16 @@
   "content": "8c8a4b5c09b0",
   "updated": "2026-12-22"
  },
+ "da-lat-superfights/index.html": {
+  "content": "84d6092f2218",
+  "updated": "2026-12-23"
+ },
  "faq/index.html": {
   "content": "153f0567195b",
   "updated": "2026-12-22"
  },
  "index.html": {
-  "content": "eeadc00f1523",
+  "content": "2905137355de",
   "updated": "2026-12-23"
  },
  "johnny-tri-nguyen/index.html": {
@@ -96,8 +100,8 @@
   "updated": "2026-12-22"
  },
  "saigon-superfights/index.html": {
-  "content": "d82182cb4216",
-  "updated": "2026-12-22"
+  "content": "82f08ba757e3",
+  "updated": "2026-12-23"
  },
  "saigon-superfights/iv/index.html": {
   "content": "afc03d41a34c",
@@ -111,13 +115,17 @@
   "content": "1c98cb1bb796",
   "updated": "2026-12-22"
  },
+ "schedule/index.html": {
+  "content": "9c7ede4616f5",
+  "updated": "2026-12-23"
+ },
  "story/index.html": {
-  "content": "089e775ac28e",
-  "updated": "2026-12-22"
+  "content": "3a1d030dd69c",
+  "updated": "2026-12-23"
  },
  "the-jungle-grind/bam/index.html": {
-  "content": "ee41872720d6",
-  "updated": "2026-12-22"
+  "content": "66fd11a692b6",
+  "updated": "2026-12-23"
  },
  "the-jungle-grind/index.html": {
   "content": "96ad582b7809",
@@ -196,7 +204,7 @@
   "updated": "2026-12-22"
  },
  "work/index.html": {
-  "content": "235c496d33a6",
+  "content": "c898976dabab",
   "updated": "2026-12-23"
  }
 }

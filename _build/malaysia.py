@@ -1,11 +1,12 @@
 """Builds /malaysia/: the SBG Borneo weekend in Kuching (November 2024) and Zac's tournament matches in Kuala Lumpur.
 
 Photos from Kuching are Swee's. Videos: CLIPS plays our own files in assets/video/ (key "file") or YouTube (key "id"), in a pop-up.
-In our own clips the crowd is softened on purpose: there are children in it. Keep it that way in any new clip, and leave out
-SBG Borneo's ASJJF interview on YouTube (AopuucqKEN4), which names two girls under 14.
+The crowd is softened in the clips that are up. Zac said on December 23, 2026 that new ones don't need it: these are kid-friendly gyms.
+Children stay unnamed all the same, so leave out SBG Borneo's ASJJF interview on YouTube (AopuucqKEN4).
 Dates and places: smoothcomp.com/en/event/15852 (ADCC Malaysia), the ASJJF backdrop and bjjasia.com (ASJJF Malaysia), YouTube descriptions, and the folders of the weekend.
 Still to come: the seminar video, the Aeon Mall matches (December 1, 2024) and the ASJJF/ADCC matches of November 9 and 10, 2024.
 """
+from cinema import BOX, JS
 from shell import CTA, PLAY, ROOT, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, website
 
 U = f"{SITE}/malaysia/"
@@ -142,7 +143,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-my"
     </section>
 
 {CTA}
-    <dialog class="cinema" aria-label="Video"><form method="dialog"><button class="btn" type="submit">Close</button></form><div class="frame"></div><p></p></dialog>'''
+{BOX}'''
 
 MY = {"@type": "Country", "@id": U + "#malaysia", "name": "Malaysia", "sameAs": "https://en.wikipedia.org/wiki/Malaysia"}
 KCH = {"@type": "City", "@id": U + "#kuching", "name": "Kuching", "sameAs": "https://en.wikipedia.org/wiki/Kuching", "containedInPlace": {"@id": MY["@id"]}}
@@ -164,27 +165,5 @@ page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headli
         "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "mentions": [{"@id": x["@id"]} for x in (SBG, seminar, adcc, asjjf, KCH, KL)], "video": [{"@id": f"{U}#{c['key']}-video"} for c in CLIPS],
         "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": f"{SITE}/assets/og/zac-crush-malaysia.jpg", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#h-my", ".hero-pic .lede"]}}
 nodes = [person, website, page, MY, KCH, KL, SBG, seminar, adcc, asjjf, *(video(c) for c in CLIPS), faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Travels", SITE + "/travels/"), ("Malaysia", U)])]
-SCRIPT = '''    (function () {
-      function yt(id, title) {
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0'; f.title = title; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen'; return f;
-      }
-      function own(src, title) {
-        var v = document.createElement('video'); v.controls = v.playsInline = v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', title); v.src = src; return v;
-      }
-      var p = document.getElementById('player');
-      p.querySelector('.facade').addEventListener('click', function (e) { e.currentTarget.replaceWith(yt(p.dataset.id, p.dataset.title)); });
-      // The matches: nothing loads until someone taps one, then it plays in a pop-up
-      var list = document.querySelector('.reels'), box = document.querySelector('.cinema'), hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
-      list.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) return; var d = b.dataset, t = d.title; from = b;
-        if (!box.showModal) { location.href = d.id ? 'https://www.youtube.com/watch?v=' + d.id : d.src; return; }
-        cap.textContent = b.querySelector('b').textContent; box.classList.toggle('wide', 'wide' in d); box.classList.toggle('four-five', !('wide' in d));
-        hole.replaceChildren(d.id ? yt(d.id, t) : own(d.src, t)); box.showModal();
-      });
-      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
-      box.addEventListener('close', function () { hole.replaceChildren(); if (from) from.focus(); });
-    })();'''
-render("malaysia/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/zac-crush-malaysia.jpg", "Zac Crush ready to wrestle at SBG Borneo in Kuching, Malaysia", nodes, main, SCRIPT, "a-blue")
+render("malaysia/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/zac-crush-malaysia.jpg", "Zac Crush ready to wrestle at SBG Borneo in Kuching, Malaysia", nodes, main, JS, "a-blue")
 print("built the Malaysia page,", len(CLIPS), "clips")

@@ -516,7 +516,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=18775539">
+  <link rel="stylesheet" href="/assets/css/site.css?v=b9a693f0">
 </head>
 <body class="a-blue">
 
@@ -527,7 +527,8 @@
     <nav class="tabs" aria-label="Site">
       <a href="/work/">Work</a>
       <a href="/travels/" aria-current="true">Travels</a>
-      <a href="/the-jungle-grind/">The Jungle Grind</a>
+      <a href="/schedule/">Schedule</a>
+      <a href="/the-jungle-grind/"><span class="the">The&nbsp;</span>Jungle Grind</a>
       <a href="/about/">About</a>
     </nav>
     <a class="book" href="/book/">Book Zac</a>
@@ -667,6 +668,7 @@
           <ul>
             <li><a href="/work/">Work</a></li>
             <li><a href="/travels/">Travels</a></li>
+            <li><a href="/schedule/">Competition schedule</a></li>
             <li><a href="/story/">My story</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/cambodia/">Zac Crush in Cambodia</a></li>
@@ -686,6 +688,7 @@
           </ul>
           <h2>Events</h2>
           <ul>
+            <li><a href="/da-lat-superfights/">Da Lat Superfights, Feb 2027</a></li>
             <li><a href="/saigon-superfights/">Saigon Superfights</a></li>
             <li><a href="/vietnam-grappling-invitational/">Vietnam Grappling Invitational</a></li>
             <li><a href="/work/#kf-arena">KF Arena</a></li>
@@ -731,18 +734,19 @@
         f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0'; f.title = title; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen'; return f;
       }
-      function own(src, title) {
-        var v = document.createElement('video'); v.controls = v.playsInline = v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', title); v.src = src; return v;
+      function own(src, title, words) {
+        var v = document.createElement('video'); v.controls = v.playsInline = v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', title); v.src = src;
+        if (words) { var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = words; v.appendChild(t); }
+        return v;
       }
       var p = document.getElementById('player');
-      p.querySelector('.facade').addEventListener('click', function (e) { e.currentTarget.replaceWith(yt(p.dataset.id, p.dataset.title)); });
-      // The matches: nothing loads until someone taps one, then it plays in a pop-up
+      if (p) p.querySelector('.facade').addEventListener('click', function (e) { e.currentTarget.replaceWith(yt(p.dataset.id, p.dataset.title)); });
       var list = document.querySelector('.reels'), box = document.querySelector('.cinema'), hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
       list.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return; var d = b.dataset, t = d.title; from = b;
         if (!box.showModal) { location.href = d.id ? 'https://www.youtube.com/watch?v=' + d.id : d.src; return; }
-        cap.textContent = b.querySelector('b').textContent; box.classList.toggle('wide', 'wide' in d); box.classList.toggle('four-five', !('wide' in d));
-        hole.replaceChildren(d.id ? yt(d.id, t) : own(d.src, t)); box.showModal();
+        cap.textContent = b.querySelector('b').textContent; box.classList.toggle('wide', 'wide' in d); box.classList.toggle('four-five', !('wide' in d) && !('tall' in d));
+        hole.replaceChildren(d.id ? yt(d.id, t) : own(d.src, t, d.captionsSrc)); box.showModal();
       });
       box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
       box.addEventListener('close', function () { hole.replaceChildren(); if (from) from.focus(); });

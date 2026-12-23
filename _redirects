@@ -33,6 +33,13 @@
 /about-zac           /about/               301
 /zac-crush           /about/               301
 /press               /about/#media-kit     301
+/events              /schedule/            301
+/calendar            /schedule/            301
+/dates               /schedule/            301
+/competitions        /schedule/            301
+/dalat               /da-lat-superfights/  301
+/da-lat              /da-lat-superfights/  301
+/dalat-superfights   /da-lat-superfights/  301
 /media-kit           /about/#media-kit     301
 /media               /about/#media-kit     301
 /booking             /book/                301

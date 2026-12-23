@@ -931,5 +931,94 @@
    528
   ],
   "alt": "Zac Crush driving through a tie-up against Omar A Sathar"
+ },
+ "dl-coach": {
+  "w": 2700,
+  "h": 2592,
+  "widths": [
+   480,
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Zac Crush flexing beside the coach of Jiu-Jitsu Ocean Club, under a Vietnamese flag and a case of medals",
+  "pos": "50% 34%"
+ },
+ "dl-group": {
+  "w": 3600,
+  "h": 1500,
+  "widths": [
+   1000,
+   1600,
+   2400
+  ],
+  "alt": "Zac Crush pulling a face in the middle of the Ocean Club team, everyone in club shirts and striking a pose",
+  "pos": "44% 50%"
+ },
+ "dl-tour": {
+  "w": 2160,
+  "h": 2880,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush outside the gym in Tân Hà, under its big sign",
+  "pos": "70% 60%"
+ },
+ "dl-pond": {
+  "w": 1080,
+  "h": 1498,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "A garden pond with a small waterfall on the way to Đà Lạt"
+ },
+ "sch-jasper": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush interviewing Jasper Paas on the mats at Kiri Jiu Jitsu in Phnom Penh",
+  "pos": "50% 30%"
+ },
+ "sch-alex": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush holding the microphone for Alex Jung at Team Shark, Korean and Vietnamese flags on the wall",
+  "pos": "8% 40%"
+ },
+ "bam-back": {
+  "w": 851,
+  "h": 1327,
+  "widths": [
+   480,
+   720,
+   851
+  ],
+  "alt": "A BAM presenter in the studio, with the words Bam Bam across the screen",
+  "pos": "50% 40%"
+ },
+ "sch-host": {
+  "w": 1536,
+  "h": 1440,
+  "widths": [
+   480,
+   720,
+   1080,
+   1536
+  ],
+  "alt": "Zac Crush on the microphone in the ring at Phnom Penh Superfights",
+  "pos": "42% 30%"
  }
 }

@@ -1,14 +1,15 @@
 """Builds /the-jungle-grind/bam/: BAM Media, The Jungle Grind's media partner, and their TikToks about the gym.
 
 New BAM video: add it to VIDEOS (newest first), with a still in data/images.json, then build. The cards open on TikTok, because TikTok
-stopped playing its videos inside other sites (Dec 2026). View counts were read on COUNTED. Bam Bam is the fighter's name here, always.
+stopped playing its videos inside other sites (Dec 2026). View counts were read on COUNTED (the four older ones a day earlier). Bam Bam is the fighter's name here, always.
 """
 from shell import CTA, PLAY, SITE, Z, crumbs, day, e_, person, pic, press, render, website
 from nav import BAM_LINKS
 
 U = f"{SITE}/the-jungle-grind/bam/"
-COUNTED = "2026-12-22"
+COUNTED = "2026-12-23"
 VIDEOS = [
+    ("7722067051187047688", "2026-12-22", 23800, "bam-back", "Bam Bam is back", "BAM tells Cambodia about his fight at Road to Vortex."),
     ("7715680908908465426", "2026-12-05", 177900, "bam-team", "Everyone get behind Bam Bam", "Before his first grappling match, at Kiri Super Fights in Phnom Penh."),
     ("7709097214387211538", "2026-11-18", 97200, "bam-host", "A chance to become a champion", "The studio tells Cambodia about wrestling in Ratanakiri."),
     ("7705297504111185159", "2026-11-07", 1697, "bam-river", "Follow him for the adventures", "Zip lines, a lake and a match on a sandbank."),
@@ -42,10 +43,10 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bam
       <div class="wrap">
         <div class="head-row">
           <h2 id="h-vids">What BAM tells Cambodia about us</h2>
-          <p>Four videos, more than 800,000 views. They open on TikTok.</p>
+          <p>Five videos, more than 800,000 views. They open on TikTok.</p>
         </div>
       </div>
-      <ul class="reels four" tabindex="0" aria-label="BAM videos about The Jungle Grind">
+      <ul class="reels four five" tabindex="0" aria-label="BAM videos about The Jungle Grind">
 {nl.join(card(v) for v in VIDEOS)}
       </ul>
     </section>
@@ -67,7 +68,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bam
             <p>BAM is a media company in Phnom Penh, founded in 2025 by Brett Goulding and Hugues Morel. It makes short videos in Khmer about pop culture, news and sport, for Khmer speakers in Cambodia and abroad.</p>
             <p>One thing to keep straight: BAM is the media company. Bam Bam is our fighter. He wears their name on his shirt, which doesn’t help.</p>
           </div>
-          <p class="note">Follower and view counts from {day(COUNTED)}.</p>
+          <p class="note">Follower and view counts from December 22 and 23, 2026.</p>
         </div>
         <div>
           <h3 class="find">Find BAM</h3>
