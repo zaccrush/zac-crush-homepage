@@ -41,7 +41,7 @@ PACKAGES = [
          gets=["One video call with me", "Sponsors, social media, or finding fights in Southeast Asia", "Notes after the call"]),
 ]
 
-# How people pay. The site shows this under the packages. Zac to confirm which accounts to list before it goes live.
-PAY = "Half up front holds your date, and the rest is due on the day. Fighter and gym packages, and the call, are paid up front. I send a payment link after we agree on what you need."
+# How people pay. The site shows this under the packages. Zac chose these four on Dec 23, 2026.
+PAY = "Half up front holds your date, and the rest is due on the day. Fighter and gym packages, and the call, are paid up front. Pay by Wise, Cash App, Zelle or Venmo: I send the request after we agree on what you need."
 
 def price(p): return ("From " if p.get("start") else "") + f"${p['price']:,}"
