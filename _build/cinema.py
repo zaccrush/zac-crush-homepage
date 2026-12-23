@@ -25,5 +25,5 @@ JS = '''    (function () {
         hole.replaceChildren(d.id ? yt(d.id, t) : own(d.src, t, d.captionsSrc, 'cc' in d, d.ccLabel)); box.showModal();
       }); });
       box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
-      box.addEventListener('close', function () { hole.replaceChildren(); if (from) from.focus(); });
+      box.addEventListener('close', function () { var v = hole.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } hole.replaceChildren(); if (from) from.focus(); });   // letting go of the video frees the connection for the next one
     })();'''
