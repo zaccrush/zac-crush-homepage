@@ -57,6 +57,18 @@ SCRIPT = '''  <script>
         (slow ? [['-lite.webm', 'video/webm; codecs="av01.0.08M.08"'], ['.mp4', 'video/mp4']]
               : [['.webm', 'video/webm; codecs="av01.0.12M.08"'], ['-hevc.mp4', 'video/mp4; codecs="hvc1.1.6.L150.B0"'], ['.mp4', 'video/mp4']]).forEach(function (t) { var s = document.createElement('source'); s.src = base + t[0] + '?v=__FILM__'; s.type = t[1]; v.appendChild(s); });
         film.querySelector('.reel').appendChild(v);
+        if (!slow) keepUp();
+      }
+      // The film runs at 60 frames a second. A machine that keeps dropping them gets the light one, from the same moment.
+      function keepUp() {
+        var last = null, bad = 0, id = setInterval(function () {
+          var q = v.getVideoPlaybackQuality && v.getVideoPlaybackQuality(); if (!q || v.paused || document.hidden) { last = null; return; }
+          var n = last ? q.totalVideoFrames - last[0] : 0, d = last ? q.droppedVideoFrames - last[1] : 0; last = [q.totalVideoFrames, q.droppedVideoFrames];
+          if (n < 30) return; bad = d / n > .2 ? bad + 1 : 0; if (bad < 2) return;
+          clearInterval(id); var t = v.currentTime; v.classList.remove('in'); while (v.firstChild) v.removeChild(v.firstChild);
+          v.addEventListener('loadedmetadata', function () { v.currentTime = t; play(); }, { once: true });
+          v.src = base + (v.canPlayType('video/webm; codecs="av01.0.08M.08"') ? '-lite.webm' : '.mp4') + '?v=__FILM__'; v.load();
+        }, 2000);
       }
       function show(on) { film.classList.toggle('on', on); hold.setAttribute('aria-label', on ? 'Pause the video' : 'Play the video'); }
       function play() { load(); var p = v.play(); if (p) p.catch(function () { show(!v.paused); }); }
