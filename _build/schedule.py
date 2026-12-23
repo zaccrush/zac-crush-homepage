@@ -6,7 +6,7 @@ import datetime, re, sys
 from urllib.parse import quote
 from shell import CTA, DATA, ROOT, SITE, Z, crumbs, e_, faq, person, pic, press, render, website
 sys.path.insert(0, str(DATA))
-from next_dates import DATES, WA
+from next_dates import DATES, WA, hours
 
 U = f"{SITE}/schedule/"
 TITLE = "Competition Schedule | Where to Meet Zac Crush"
@@ -26,7 +26,7 @@ def row(d):
           {when(d)}
           <div>
             <h3>{nb(d['name'])}</h3>
-            <p class="at">{e_(d['place'])}</p>
+            <p class="at">{e_(d['place'])}{"<br>" + hours(d) if hours(d) else ""}</p>
             <p>{e_(d['words'])}</p>
             <div class="btns">{"".join(link(*x) for x in d['links'])}</div>
           </div>
@@ -49,6 +49,7 @@ def stops():
 QA = [("Where can I meet Zac Crush?", "At Road to Vortex in Phnom Penh on December 28, 2026, at Cambodia’s jiu-jitsu nationals in early February 2027, at Da Lat Superfights on February 20, 2027 and at Street Jiu Jitsu in Saigon on February 27, 2027."),
       ("How do I get my story on this site?", "Come and talk to him at an event, or message him on WhatsApp first. He interviews fighters, coaches, promoters and anyone else with something to tell."),
       ("Who are the jungle team?", "The fighters who train at Zac’s gym, Jungle Grind MMA, in Banlung, Ratanakiri. Local Cambodians train there for free. Bam Bam was the first to fight."),
+      ("What time does Road to Vortex start?", "The gates open at 6:30 pm and it goes live at 7:30 pm, on Monday, December 28, 2026, at MPL Arena in Phnom Penh."),
       ("What is Street Jiu Jitsu?", "A Korean jiu-jitsu promotion that runs tournaments across South Korea. Alex Jung and Team Shark are hosting it in Saigon on February 27, 2027."),
       ("Who runs Cambodia’s jiu-jitsu nationals?", "Jasper Paas. He founded Kiri Jiu Jitsu in Phnom Penh and is vice-president of the Ju-Jitsu Federation of Cambodia."),
       ("Can I compete at Da Lat Superfights?", "Message Zac on WhatsApp with your name, your weight and where you train. The card isn’t set yet.")]
@@ -119,6 +120,8 @@ def event(d):
     n = {"@type": "SportsEvent", "@id": U + "#" + d["key"], "name": d["name"], "url": U + "#" + d["key"], "startDate": d["start"], "sport": d["sport"], "description": d["words"], "image": f"{SITE}/assets/og/zac-crush-schedule.jpg",
          "location": {"@type": "Place", "name": d["venue"] or d["city"] or land, "address": {"@type": "PostalAddress", **({"addressLocality": d["city"]} if d["city"] else {}), "addressCountry": d["country"]}}, "organizer": HOSTS[d["key"]], "attendee": Z, **LIVE}
     if d["fixed"]: n["endDate"] = d["ends"]
+    if "live" in d: n["startDate"] = f"{d['start']}T{d['live']}:00+07:00"
+    if "gates" in d: n["doorTime"] = f"{d['start']}T{d['gates']}:00+07:00"
     return n
 events = [event(d) for d in DATES]
 page = {"@type": "CollectionPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Where to meet Zac Crush and the Jungle Grind team", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": Z, "author": Z,
@@ -138,11 +141,16 @@ def fold(l):
         while b[k] & 0xC0 == 0x80: k -= 1
         out.append(b[:k]); b = b" " + b[k:]
     return b"\r\n".join([*out, b])
+def first(d, end):
+    """All day, or from the moment the gates open when we know it. Vietnam and Cambodia are both UTC+7."""
+    t = d.get("gates") or d.get("live")
+    if not t: return [f"DTSTART;VALUE=DATE:{d['start'].replace('-', '')}", f"DTEND;VALUE=DATE:{end:%Y%m%d}"]
+    return [f"DTSTART:{datetime.datetime.fromisoformat(f'{d['start']}T{t}') - datetime.timedelta(hours=7):%Y%m%dT%H%M%SZ}"]
 L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//zaccrush.com//schedule//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Zac Crush"]
 for d in DATES:
     if not d["fixed"]: continue
     end = datetime.date.fromisoformat(d["ends"]) + datetime.timedelta(days=1)
-    L += ["BEGIN:VEVENT", f"UID:{d['key']}@zaccrush.com", "DTSTAMP:20261223T000000Z", f"DTSTART;VALUE=DATE:{d['start'].replace('-', '')}", f"DTEND;VALUE=DATE:{end:%Y%m%d}",
-          "SUMMARY:" + esc(d["name"]), "LOCATION:" + esc(d["place"].replace(". Venue to come", "")), "DESCRIPTION:" + esc(d.get("plain", d["words"])), f"URL:{U}#{d['key']}", "END:VEVENT"]
+    L += ["BEGIN:VEVENT", f"UID:{d['key']}@zaccrush.com", "DTSTAMP:20261223T000000Z", *first(d, end),
+          "SUMMARY:" + esc(d["name"]), "LOCATION:" + esc(d["place"].replace(". Venue to come", "")), "DESCRIPTION:" + esc((hours(d).replace("\u00a0", " ") + " " + d.get("plain", d["words"])).strip()), f"URL:{U}#{d['key']}", "END:VEVENT"]
 (ROOT / "schedule/zac-crush.ics").write_bytes(b"\r\n".join(fold(x) for x in [*L, "END:VCALENDAR"]) + b"\r\n")
 print("built the schedule,", len(DATES), "dates")

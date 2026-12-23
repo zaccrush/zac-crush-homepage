@@ -1,13 +1,17 @@
 """Where Zac and the Jungle Grind team will be next. This one list feeds /schedule/, the "Next stops" band on the homepage, the calendar file and llms.txt.
 
 Add a date: copy an entry, keep them in date order, then build. A row hides itself the day after "ends", but take old ones out now and then.
+"gates" and "live" are optional local times, 24-hour: when the doors open and when the live show starts (Zac, Dec 23, 2026). hours() turns them into words.
 "plain" replaces "words" outside the page (calendar, llms files), where "I" would be confusing. "ends" only needs to be exact when "fixed" is True; otherwise it is the last day the event could be. Facts: Zac (Dec 23, 2026), plus the sources in _build/schedule.py.
 """
 WA = "https://wa.me/15406180904?text="
+def clock(t): h, m = map(int, t.split(":")); return f"{h % 12 or 12}:{m:02d}\u00a0{'pm' if h > 11 else 'am'}"
+def hours(d): return " ".join(f"{a} {clock(d[k])}." for k, a in (("gates", "Gates open at"), ("live", "Live from")) if k in d)
 DATES = [
     dict(key="road-to-vortex", start="2026-12-28", ends="2026-12-28", fixed=True, big="28", rest="December 2026", weekday="Monday", short="Dec 28", tone="t-deep",
          name="Road to Vortex", venue="MPL Arena", city="Phnom Penh", country="KH", place="MPL Arena, Phnom Penh, Cambodia", sport="Mixed martial arts",
-         pic="bam-team", pos="50% 14%", line="Bam Bam’s first professional fight",
+         gates="18:30", live="19:30",
+         pic="bam-team", pos="50% 14%", line="Bam Bam’s first professional fight. Live at 7:30\u00a0pm",
          words="Bam Bam, the coconut farmer from Ratanakiri, makes his professional MMA debut. He fights Varantak Chanreach at 53\u00a0kg.",
          links=[("Meet Bam Bam", "https://thejunglegrind.com/bam-bam")]),
     dict(key="cambodia-nationals", start="2027-02", ends="2027-02-15", fixed=False, big="Early", rest="February 2027", weekday="", short="Early Feb", tone="t-mist",

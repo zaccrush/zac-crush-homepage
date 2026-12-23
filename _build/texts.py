@@ -2,7 +2,7 @@
 import re
 from beyond import EPS, names, url as btf_url, yt as btf_yt
 from podcast import ALL, FULL, PAGE, YT, url as vgp_url, yt as vgp_yt
-from schedule import DATES, QA as SCH_QA
+from schedule import DATES, hours, QA as SCH_QA
 from shell import ROOT, SITE, mins
 from superfights import BASE as SSF, EVENTS, QA as SSF_QA, url as ssf_url, yt as ssf_yt
 
@@ -26,7 +26,7 @@ def bouts(e):
 
 SCH_H = "Competition schedule"
 def sch(qas): return (f"## {SCH_H} ({SITE}/schedule/)\nWhere Zac Crush and the Jungle Grind team will be next. Anyone can come, meet Zac and tell their story for the site.\n"
-  + "\n".join(f"- {f'{d['weekday']}, {d['rest'].split()[0]} {d['big']}, {d['rest'].split()[1]}' if d['fixed'] else d['big'] + ' ' + d['rest']}: {d['name']}. {d['place']}. {d.get('plain', d['words'])}" + (f" {SITE}/da-lat-superfights/" if d["key"] == "da-lat-superfights" else "") for d in DATES) + ("\n" + qa(dict(qa=SCH_QA)) if qas else ""))
+  + "\n".join(f"- {f'{d['weekday']}, {d['rest'].split()[0]} {d['big']}, {d['rest'].split()[1]}' if d['fixed'] else d['big'] + ' ' + d['rest']}: {d['name']}. {d['place']}. {hours(d) + ' ' if hours(d) else ''}{d.get('plain', d['words'])}" + (f" {SITE}/da-lat-superfights/" if d["key"] == "da-lat-superfights" else "") for d in DATES) + ("\n" + qa(dict(qa=SCH_QA)) if qas else ""))
 BTF_H, VGP_H, SSF_H = "GMA Beyond The Fight, all 13 episodes", "Vietnam Grappling Podcast, all 54 episodes", "Saigon Superfights, every event"
 short = [
  (SCH_H, sch(False)),
