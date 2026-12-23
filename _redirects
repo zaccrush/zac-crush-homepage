@@ -124,6 +124,10 @@
 /fightbook                 /fightbook-mma/             301
 /fightbookmma              /fightbook-mma/             301
 
+# Combat Matrix aliases
+/combatmatrix              /combat-matrix/             301
+/matrix                    /combat-matrix/             301
+
 # Share cards were PNGs until December 2026
 /assets/og/zac-crush-og.png                 /assets/og/zac-crush.jpg  301
 /assets/og/zac-crush-work-og.png            /assets/og/zac-crush-work.jpg  301

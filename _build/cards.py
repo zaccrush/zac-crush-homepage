@@ -65,6 +65,7 @@ def jobs(which):
         yield "fights-by-request", card("blue", "Fights by<br>Request", "You ask. Zac Crush finds the opponent, the ring and the referee.", "rq-hero", 108, "--p:61% 40%")
         yield "bam-media", card("blue", "BAM ×<br>The Jungle Grind", "Our media partner in Phnom Penh", "bam-zip", 104)
         yield "fightbook-mma", card("blue", "FightBook ×<br>Zac Crush", "Our media partner in the United States", "gma-stage", 104, "--p:74% 40%")
+        yield "combat-matrix", card("deep", "Money in fighters’ pockets", "Combat Matrix, a partner of Zac Crush", "e-10", 100, "--p:44% 30%")
         yield "face-to-face", card("blue", "Face<br>to Face", "Interviews by Zac Crush in Vietnam and Cambodia", "jtn-final", 124, "--p:50% 34%")
         yield "michael-hillebrand", card("blue", "Michael Hillebrand", "Face to Face with Zac Crush in Saigon", "iv-hillebrand", 96, "--p:50% 20%")
         yield "jasper-paas", card("blue", "Jasper<br>Paas", "Face to Face with Zac Crush on a rooftop in Phnom Penh", "sch-jasper", 124, "--p:66% 30%;--w:620px")
