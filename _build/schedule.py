@@ -20,7 +20,7 @@ def when(d): return f'<time class="day{"" if d["fixed"] else " soon"}" datetime=
 def link(t, u):
     out = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
     return f'<a class="btn" href="{e_(u)}"{out}>{e_(t)}</a>'
-def nb(t): return re.sub(r"(Jiu[- ]Jitsu)", r'<span class="nb">\1</span>', e_(t))      # never break "Jiu-Jitsu" over two lines
+def nb(t): return re.sub(r"(Jiu[- ]Jitsu)", r'<span class="jj">\1</span>', e_(t))      # never break "Jiu-Jitsu" over two lines
 def row(d):
     return f'''        <li class="date {d['tone']}" id="{d['key']}" data-ends="{d['ends']}">
           {when(d)}

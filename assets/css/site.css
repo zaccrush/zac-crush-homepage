@@ -236,7 +236,7 @@ h2 + :is(.press, .crew, .chapters, .answers, .themes, .eps-grid, .srcs, .pn, .ch
 
 /* ---------- Schedule: one wide row per date, and the short version on the homepage ---------- */
 .dates { padding: 0; } .dates ol { list-style: none; margin: 0; padding: 0; }
-.nb { white-space: nowrap; } .date { display: grid; grid-template-columns: minmax(230px, 21vw) minmax(0, 1fr) minmax(0, 40vw); min-height: min(30vw, 480px); scroll-margin-top: 12px; }
+.jj { white-space: nowrap; } .date { display: grid; grid-template-columns: minmax(230px, 21vw) minmax(0, 1fr) minmax(0, 40vw); min-height: min(30vw, 480px); scroll-margin-top: 12px; }
 .date[hidden], .nexts [hidden] { display: none; }
 .day { align-self: center; padding: 28px 0 28px var(--gutter); } .day b { display: block; margin-bottom: 14px; font-weight: 900; font-stretch: 80%; font-size: clamp(110px, 12.4vw, 210px); line-height: .78; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
 .day.soon b { font-size: clamp(64px, 6.6vw, 108px); line-height: .9; } .day span { display: block; font-weight: 800; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.3; } .t-viet .day { color: var(--star); }
