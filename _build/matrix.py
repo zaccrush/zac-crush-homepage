@@ -87,7 +87,7 @@ main = f'''    <section class="half t-deep latest asked" aria-labelledby="h-cm">
 
 {CTA}'''
 tommy = {"@id": SITE + EP + "#guest"}
-org = {"@type": "Organization", "@id": U + "#combat-matrix", "name": "Combat Matrix", "legalName": "Combat Matrix Inc.", "url": CM, "foundingDate": "2021", "founder": tommy, "sameAs": ["https://www.facebook.com/CombatMatrix"],
+org = {"@type": "Organization", "@id": U + "#combat-matrix", "name": "Combat Matrix", "legalName": "Combat Matrix Inc.", "url": CM, "foundingDate": "2021", "founder": tommy,
        "description": "Social platform for combat sports where fighters, coaches and gyms can sell subscriptions, instructional videos, locked media and paid messages. A partner of Zac Crush."}
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Money in fighters’ pockets", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": [{"@id": org["@id"]}, Z], "mainEntity": {"@id": org["@id"]},
         "author": Z, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": CHECKED, "dateModified": CHECKED, "hasPart": {"@id": U + "#answers"}}
