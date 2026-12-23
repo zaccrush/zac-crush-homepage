@@ -1,7 +1,8 @@
 """Builds /fightbook-mma/: FightBook MMA, the US media partner. Their newest stories, and every one that names Zac Crush.
 
 The page updates itself from /api/fightbook (netlify/functions/fightbook.mjs): the newest six stories, and new ones that name Zac or
-The Jungle Grind. What's below is the saved copy that search engines read. To refresh the newest six in data/fightbook.json:
+The Jungle Grind. What's below is the saved copy that search engines read,
+and what everyone sees while FightBook's firewall refuses our server (403 on Dec 23, 2026; Roberto Villa's team would have to allow it). To refresh the newest six in data/fightbook.json:
     node -e 'import("./netlify/functions/fightbook.mjs").then(async m => console.log(JSON.stringify((await (await m.default()).json()).latest, null, 1)))' > _build/data/fightbook.json
 New story about Zac: add it to STORIES with one line in our own words. Headlines are FightBook's; no photos of theirs are copied here.
 """
@@ -66,7 +67,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-fb"
       <div class="wrap">
         <div class="head-row">
           <h2 id="h-latest">New on FightBook</h2>
-          <p>Straight from their newsroom. The list updates itself.</p>
+          <p>Straight from their newsroom. Tap a headline to read it there.</p>
         </div>
         <div class="press" id="fb-latest">
 {nl.join(latest(s) for s in saved)}
@@ -101,7 +102,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-fb"
       <div>
         <h2 id="h-tjg">The Jungle Grind</h2>
         <div id="fb-jungle">
-          <p class="lede">FightBook hasn’t written about the gym yet. When they do, the story shows up right here. Until then, you can watch it happen.</p>
+          <p class="lede">FightBook hasn’t written about the gym yet. Until they do, you can watch it happen.</p>
         </div>
         <div class="btns"><a class="btn primary" href="/the-jungle-grind/">Watch The Jungle Grind</a></div>
       </div>
