@@ -31,9 +31,12 @@ def css_tag():
     v = hashlib.sha1((ROOT / "assets/css/site.css").read_bytes()).hexdigest()[:8]
     return f'<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>\n  <link rel="stylesheet" href="/assets/css/site.css?v={v}">'
 
-def icon(m):
-    """The icon links, stamped the same way. Without it Cloudflare kept showing the old icon."""
-    return f'href="/{m[1]}?v={hashlib.sha1((ROOT / m[1]).read_bytes()).hexdigest()[:8]}"'
+# The icon links. Google wants an address that never changes, so these file names stay as they are and carry no ?v=.
+# If the drawing ever changes, give the files a new name here and in logo.py: Cloudflare and Google both hold on to old ones.
+ICONS = '''  <link rel="icon" href="/zac-crush-helmet-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/zac-crush-helmet.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/zac-crush-helmet-180.png">
+  <link rel="manifest" href="/zac-crush.webmanifest">'''
 
 PRESS = [
     {"@type": "PodcastEpisode", "@id": "https://zaccrush.com/work/#press-cavness",
@@ -88,7 +91,7 @@ def renav(html, path):
     html = refresh(html)
     html = re.sub(r' *<header class="site-header">.*?</header>', lambda m: header_html(path), html, count=1, flags=re.S)
     html = re.sub(r' *<footer class="site-footer.*?</footer>', lambda m: footer_html(path), html, count=1, flags=re.S)
-    html = re.sub(r'href="/(favicon\.ico|favicon\.svg|apple-touch-icon\.png|site\.webmanifest)(?:\?v=\w+)?"', icon, html)
+    html = re.sub(r'(?: *<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n)+', lambda m: ICONS + "\n", html, count=1)
     return re.sub(r'(<link rel="preload" href="/assets/fonts/archivo[^>]*>\s*)?<link rel="stylesheet" href="/assets/css/site\.css[^>]*>', lambda m: css_tag(), html, count=1)
 
 def typeset(html):

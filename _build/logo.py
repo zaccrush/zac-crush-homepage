@@ -49,9 +49,10 @@ if __name__ == "__main__":
     import io, cairosvg
     from PIL import Image
     root = pathlib.Path(__file__).resolve().parent.parent; brand, logo = root / "assets/brand", root / "assets/logo"; brand.mkdir(exist_ok=True); logo.mkdir(exist_ok=True)
-    (root / "favicon.svg").write_text(icon(small=True) + "\n")
+    for n in ("favicon.svg", "zac-crush-helmet.svg"): (root / n).write_text(icon(small=True) + "\n")   # pages link to the zac-crush-* files (nav.py); the old names stay for old links
     png = lambda n, small=False: Image.open(io.BytesIO(cairosvg.svg2png(icon(small=small).encode(), output_width=n, output_height=n))).convert("RGB")
-    png(180).save(root / "apple-touch-icon.png"); png(192).save(root / "icon-192.png"); png(512).save(root / "icon-512.png")
+    for n, names in {180: ("apple-touch-icon", "zac-crush-helmet-180"), 192: ("icon-192", "zac-crush-helmet-192"), 512: ("icon-512", "zac-crush-helmet-512")}.items():
+        for x in names: png(n).save(root / f"{x}.png")
     png(48, True).save(root / "favicon.ico", sizes=[(48, 48), (32, 32), (16, 16)], append_images=[png(32, True), png(16, True)])
     (brand / "helmet.svg").write_text(doc(196, 224, face(False, True), x=22, y=12) + "\n"); (brand / "signature.svg").write_text(re.sub(r"(\d+)\.(\d)(?=[ A-Z\"])", lambda m: str(round(float(m[0]))), signature()) + "\n")
     files = {"zac-crush-logo": lockup(), "zac-crush-logo-white": lockup(W), "zac-crush-helmet": doc(250, 276, face(), y=2), "zac-crush-icon": icon(), "zac-crush-signature": signature(), "zac-crush-signature-white": signature(W), "zac-crush-stamp": stamp(), "zac-crush-stamp-white": stamp(W), "zac-crush-tape": tape()}
