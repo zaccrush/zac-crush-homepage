@@ -34,7 +34,7 @@ STORIES = [
 # who the interview is with, for the name tape; and Zac's own stills, once we have them (address: name in data/images.json)
 WHO = {STORIES[0][2]: "Nick Chapman", STORIES[1][2]: "Dave Leduc", STORIES[2][2]: "Dave Leduc", STORIES[3][2]: "Nick Chapman", STORIES[4][2]: "Martin Avery"}
 PHOTOS = {}
-GROUPS = [("talks", "They started with my interviews", "I asked the questions. FightBook wrote the story.", "sch-host"),
+GROUPS = [("talks", "They started with my interviews", "I asked the questions. FightBook wrote the story.", "jtn"),
           ("me", "Roberto interviews me", "Same job, other chair.", "laugh"),
           ("kf", "KF Arena, fight by fight", "I’m in these as co-founder.", "rooftop")]
 WORDS = {13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
