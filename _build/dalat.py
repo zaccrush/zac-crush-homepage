@@ -4,16 +4,18 @@ Facts: Zac (date and venue, Dec 23, 2026), his gym tour (assets/video/ocean-club
 Still open: the card, the rules, the start time and tickets. When they're set, add them to the facts, the answers and the Event data below. After the event, put the results here.
 Photos: Zac's camera roll, November 27 and 28, 2026. He's happy to have the club's kids in them. No names or ages of anyone under 18.
 
-Sign-up (#join, Zac asked Dec 24, 2026: as easy as it gets, and show who registered). The form posts to /api/dalat/join, the wall reads /api/dalat (netlify/functions/dalat-*.mjs, rules in netlify/lib/dalat.mjs).
-Watching asks for a name and a gym. Competing adds weight and a phone number, which only Zac's private list shows. Under 18: a parent signs up, and the wall says "Young grappler" with no name and no weight.
+The form and the wall (Zac, Dec 24, 2026: dead easy, show who registered, and let people say what they want: "I'm a white belt who will take a match with any purple").
+#join: tap your belt, who you want and a twist, and a live card writes the sentence. Or take somebody's challenge, and choose the submission or the start if they offered that. #wall: matches Zac has confirmed, open challenges with votes, and everyone else on tape.
+Words: netlify/lib/dalat-words.mjs (English and Vietnamese). Sentences: netlify/lib/dalat-say.mjs. Rules and storage: netlify/lib/dalat.mjs. Page scripts: templates/dalat.js and templates/dalat-poster.js.
 """
+import json, re
 from urllib.parse import quote
 from cinema import BOX, JS
-from shell import CTA, PLAY, SITE, W, Z, crumbs, day, e_, faq, iso, person, pic, press, render, website
+from shell import CTA, HERE, PLAY, ROOT, SITE, W, Z, crumbs, day, e_, faq, iso, person, pic, press, render, website
 
 U = f"{SITE}/da-lat-superfights/"
 TITLE = "Da Lat Superfights | February 20, 2027, Lâm Đồng, Vietnam"
-DESC = "Da Lat Superfights is Zac Crush’s next grappling event: Saturday, February 20, 2027, at Jiu-Jitsu Ocean Club in Tân Hà, outside Đà Lạt. How to get there and how to compete."
+DESC = "Da Lat Superfights is Zac Crush’s next grappling event: Saturday, February 20, 2027, at Jiu-Jitsu Ocean Club in Tân Hà, outside Đà Lạt. Put up a challenge, or take one."
 UP = "2026-12-23"; DATE = "2027-02-20"; OG = f"{SITE}/assets/og/da-lat-superfights.jpg"
 MAP = "https://maps.app.goo.gl/aytCKECHLD6Q6KNk8"; LAT, LNG = 11.7449277, 108.2073105; CID = 0xebfd082b86a481f2
 WA = "https://wa.me/15406180904?text="
@@ -31,58 +33,77 @@ CLIPS = [
 def card(c):
     src = f'data-id="{c["id"]}"' if "id" in c else f'data-src="{c["src"]}" data-captions-src="{c["vtt"]}"'
     return f'''        <li><button type="button" {src} {"data-wide" if c.get("wide") else "data-tall"} data-title="{e_(c['name'])}"><span class="pic">{pic(c["pic"], "(max-width: 680px) 58vw, 25vw", alt="")}{PLAY}</span><b>{e_(c['b'])}</b><span class="line">{e_(c['line'])}</span>{f'<span class="when">{c["len"]}</span>' if c["len"] else ""}</button></li>'''
-FACTS = [("When", "Saturday, February 20, 2027"), ("Where", "Jiu-Jitsu Ocean Club, Tân Hà Lâm Hà, Lâm Đồng, Vietnam"), ("What", "Grappling superfights"), ("Created by", "Zac Crush, who also made Saigon Superfights"),
+FACTS = [("When", "Saturday, February 20, 2027"), ("Where", "Jiu-Jitsu Ocean Club, Tân Hà Lâm Hà, Lâm Đồng, Vietnam"), ("What", "Grappling superfights, and you make the matches"), ("Created by", "Zac Crush, who also made Saigon Superfights"),
          ("Gym coach", "Trần Đình Biển"), ("Still to come", "The card, the rules, the start time and tickets. They’ll go up on this page.")]
 QA = [("When is Da Lat Superfights?", "Saturday, February 20, 2027. The start time isn’t set yet."),
       ("Where is it?", "At Jiu-Jitsu Ocean Club in Tân Hà Lâm Hà, Lâm Đồng, in Vietnam’s Central Highlands."),
       ("Is that in the city of Đà Lạt?", "No, it’s in the hills outside it. From the middle of Đà Lạt it’s about 53 km, a little over an hour by car, so plan your ride and your hotel around that."),
-      ("Can I compete?", "Yes. Sign up on this page with your name, your gym, your weight and a phone number. The card isn’t set yet."),
-      ("Who can come?", "Everyone. Adults, children and every gym in Vietnam are invited. For anyone under 18, a parent signs up."),
+      ("How do the matches get made?", "You make them. Put up a challenge on this page: your belt, who you want, and a twist if you’d like one. When somebody takes it, Zac checks it with both of you. Once you’ve both said yes, it’s on."),
+      ("What kind of challenge can I put up?", "Something you’d want to watch. “I’m a white belt. I’ll take any purple belt.” Or “I’m a black belt. Anyone under brown belt can choose how I must submit them.” You can also write your own, and Zac reads those before they go up."),
+      ("Can I compete?", "Yes, if you’re 18 or over: put up a challenge or take one. For anyone under 18, a parent signs up and Zac helps find them a match."),
+      ("Who can come?", "Everyone. Adults, children and every gym in Vietnam are invited."),
       ("Can I just come and watch?", "Yes, come. Say hello to Zac and the jungle team. If you have a story, he’ll have a microphone."),
       ("Who’s behind it?", "Zac Crush. He created Saigon Superfights, which ran five times between 2024 and 2025, and Phnom Penh Superfights in Cambodia.")]
 nl = "\n"
+LIB = ROOT / "netlify/lib"
+WORDS = json.loads(re.search(r"^export default (\{.*\});\s*$", (LIB / "dalat-words.mjs").read_text(), re.S | re.M)[1])
+def ui(k): return e_(WORDS["ui"][k]["en"], quote=True)
+# A tied belt: small on the buttons (tied), and just the knot on the cards, where CSS draws the rest across the card. Colours come from the b-* classes.
+SHAPES = '''    <svg width="0" height="0" class="shapes" aria-hidden="true"><symbol id="tied" viewBox="0 0 120 62"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path class="dye" d="M52 24 30 55 45 60 66 30ZM68 24 90 55 75 60 54 30Z"/><path class="bar" stroke="none" d="M79 40 85.6 49.4 71 53 64.5 44Z"/><path class="dye" d="M3 11H117V28H3Z"/><path class="dye" d="M45 6H75L71 34H49Z"/></g></symbol>
+      <symbol id="knot" viewBox="0 0 100 92"><g stroke="#0a1f3a" stroke-width="3" stroke-linejoin="round"><path class="dye" d="M36 30 8 84 28 90 54 38ZM64 30 92 84 72 90 46 38Z"/><path class="bar" stroke="none" d="M77.4 55.9 85.8 72.1 66.3 78.6 58.5 63Z"/><path class="dye" d="M26 6H74L67 40H33Z"/></g></symbol></svg>'''
 main = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-dl">
       <div class="wrap">
         <div>
           <span class="star" aria-hidden="true"></span>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/schedule/">Schedule</a><span aria-hidden="true">/</span><span aria-current="page">Da Lat Superfights</span></nav>
           <h1 id="h-dl">Da Lat Superfights</h1>
-          <p class="lede">Grappling goes up into the hills. Come and compete, or come and watch.</p>
+          <p class="lede">Grappling goes up into the hills. Say who you want, and let’s see who steps up.</p>
           <div class="meta"><time datetime="{DATE}">Saturday, February 20, 2027</time><span>Jiu-Jitsu Ocean Club, Lâm Đồng</span></div>
-          <div class="btns"><a class="btn primary" href="#join">Sign up</a><a class="btn" href="#map">How to get there</a></div>
+          <div class="btns"><a class="btn primary" href="#join">Call your shot</a><a class="btn" href="#map">How to get there</a></div>
         </div>
         {pic("dl-coach", "(max-width: 960px) 100vw, 50vw", "tall", "eager")}
       </div>
     </section>
 
+{SHAPES}
     <section class="t-deep" id="join" aria-labelledby="h-join" data-closes="2027-02-21T00:00:00+07:00">
-      <div class="wrap split joining">
-        <div>
-          <h2 id="h-join">Are you in?</h2>
-          <p class="lede">Adults, kids and every gym in Vietnam. <span lang="vi">Người lớn, trẻ em và mọi phòng tập đều được mời.</span></p>
-          <form class="req join" novalidate aria-labelledby="h-join" hidden>
-            <fieldset class="wide"><legend class="sr-only">What are you coming to do?</legend>
-              <label><input type="radio" name="kind" value="compete" checked><span>Compete <span lang="vi">Thi đấu</span></span></label>
-              <label><input type="radio" name="kind" value="watch"><span>Watch <span lang="vi">Đến xem</span></span></label>
-            </fieldset>
-            <div><label for="jn-name"><span data-adult>Your name <span lang="vi">Tên</span></span><span data-minor hidden>Parent’s name <span lang="vi">Tên phụ huynh</span></span></label><input id="jn-name" name="name" type="text" autocomplete="name" maxlength="40" enterkeyhint="next" aria-describedby="jn-name-e" required><small class="err" id="jn-name-e"></small></div>
-            <div><label for="jn-gym">Gym <span lang="vi">Phòng tập</span></label><input id="jn-gym" name="gym" type="text" autocomplete="organization" maxlength="50" enterkeyhint="next" placeholder="No gym? Leave it empty" aria-describedby="jn-gym-e"><small class="err" id="jn-gym-e"></small></div>
-            <div data-compete><label for="jn-weight">Weight in kg <span lang="vi">Cân nặng</span></label><input id="jn-weight" name="weight" type="text" inputmode="decimal" autocomplete="off" maxlength="8" enterkeyhint="next" aria-describedby="jn-weight-e"><small class="err" id="jn-weight-e"></small></div>
-            <div data-compete><label for="jn-phone"><span data-adult>Phone or Zalo <span lang="vi">Số điện thoại</span></span><span data-minor hidden>Parent’s phone <span lang="vi">SĐT phụ huynh</span></span></label><input id="jn-phone" name="phone" type="text" inputmode="tel" autocomplete="tel" maxlength="24" enterkeyhint="done" aria-describedby="jn-phone-e jn-note" required><small class="err" id="jn-phone-e"></small></div>
-            <div class="wide over"><label><input type="checkbox" name="minor" value="yes"><span>For someone under 18 <span lang="vi">Dưới 18 tuổi</span></span></label></div>
+      <div class="wrap">
+        <div class="call-top"><h2 id="h-join" data-t="h">{ui("h")}</h2><div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button></div></div>
+        <p class="lede" data-t="lede">{ui("lede")}</p>
+        <p class="waiting" hidden><a class="lnk" href="#wall"></a></p>
+        <form class="call" novalidate aria-labelledby="h-join" hidden>
+          <div class="taps">
+            <fieldset data-on="compete kid watch"><legend class="sr-only" data-t="kindL">{ui("kindL")}</legend><div class="opts trio">
+{nl.join(f'              <label class="opt"><input type="radio" name="kind" value="{k}"{" checked" if k == "compete" else ""}><span><b data-t="{k}">{ui(k)}</b> <small data-t="{k}S">{ui(k + "S")}</small></span></label>' for k in ("compete", "kid", "watch"))}
+            </div></fieldset>
+            <div class="banner" data-on="take" tabindex="-1" hidden><b></b><p></p><button type="button" class="plain-btn" data-t="never">{ui("never")}</button></div>
+            <fieldset data-on="compete take"><legend data-t="beltL">{ui("beltL")}</legend><div class="opts belts" data-opts="belt"></div><small class="err" id="jn-belt-e" role="alert"></small></fieldset>
+            <fieldset class="picking" data-on="take" hidden><legend></legend><div class="opts pair" data-opts="pick"></div><small class="err" id="jn-pick-e" role="alert"></small></fieldset>
+            <fieldset data-on="compete"><legend><span data-t="wantL">{ui("wantL")}</span> <small data-t="wantS">{ui("wantS")}</small></legend><div class="opts belts" data-opts="want"></div><label class="tick"><input type="checkbox" name="women" value="yes"><span data-t="women">{ui("women")}</span></label></fieldset>
+            <fieldset data-on="compete"><legend><span data-t="twistL">{ui("twistL")}</span> <small data-t="twistS">{ui("twistS")}</small></legend><div class="opts pair" data-opts="twist"></div>
+              <div class="own" hidden><label for="jn-own" data-t="ownL">{ui("ownL")}</label><textarea id="jn-own" name="own" rows="2" maxlength="140" data-tp="ownP" placeholder="{ui("ownP")}" aria-describedby="jn-own-e jn-own-s"></textarea><small class="err" id="jn-own-e"></small><small id="jn-own-s" data-t="ownS">{ui("ownS")}</small></div>
+              <button type="button" class="btn dice" data-t="dice">{ui("dice")}</button></fieldset>
+          </div>
+          <div class="mock" data-on="compete take"><h3 class="sr-only" data-t="card">{ui("card")}</h3><div class="slot"></div><p class="sr-only said" role="status"></p></div>
+          <div class="details">
+            <div><label for="jn-name" data-t="name" data-t-kid="nameKid">{ui("name")}</label><input id="jn-name" name="name" type="text" autocomplete="name" maxlength="40" enterkeyhint="next" aria-describedby="jn-name-e" required><small class="err" id="jn-name-e"></small></div>
+            <div><label for="jn-gym" data-t="gym">{ui("gym")}</label><input id="jn-gym" name="gym" type="text" autocomplete="organization" maxlength="50" enterkeyhint="next" data-tp="gymP" placeholder="{ui("gymP")}" aria-describedby="jn-gym-e"><small class="err" id="jn-gym-e"></small></div>
+            <div data-on="compete take kid"><label for="jn-weight" data-t="weight" data-t-kid="weightKid">{ui("weight")}</label><input id="jn-weight" name="weight" type="text" inputmode="decimal" autocomplete="off" maxlength="8" enterkeyhint="next" aria-describedby="jn-weight-e"><small class="err" id="jn-weight-e"></small></div>
+            <div data-on="compete take kid"><label for="jn-phone" data-t="phone" data-t-kid="phoneKid">{ui("phone")}</label><input id="jn-phone" name="phone" type="text" inputmode="tel" autocomplete="tel" maxlength="24" enterkeyhint="done" aria-describedby="jn-phone-e jn-note"><small class="err" id="jn-phone-e"></small></div>
             <div class="trap" aria-hidden="true"><label for="jn-website">Leave this empty</label><input id="jn-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-            <div class="wide"><button class="btn primary" type="submit">I’m in <span lang="vi">Đăng ký</span></button><p class="oops" role="alert" hidden></p>
-              <small id="jn-note"><span data-adult>Your name, gym and weight go on the wall. Your phone number doesn’t. Only the organisers see it, and it’s deleted 30 days after the event. <span lang="vi">Tên, phòng tập và cân nặng sẽ hiện công khai. Số điện thoại thì không.</span></span><span data-minor hidden>The wall only says “Young grappler” and the gym. No names and no phone numbers. Only the organisers see those, and the phone number is deleted 30 days after the event. <span lang="vi">Tên và số điện thoại sẽ không hiện công khai.</span></span></small></div>
-          </form>
-          <div class="joined" tabindex="-1" hidden><h3></h3><p>See you in the hills on Saturday, February 20. I’ll put the start time on this page.</p><div class="btns"><button class="btn primary" type="button" data-share>Tell your gym</button><button class="btn" type="button" data-more>Sign up someone else</button></div></div>
-          <p class="nojs">The form needs JavaScript. You can also <a class="lnk" href="{e_(FIGHT)}" target="_blank" rel="noopener">sign up on WhatsApp</a>.</p>
-        </div>
-        <div class="whos">
-          <h3 id="h-whos">Who’s in</h3>
-          <p class="tally" role="status">Loading the list</p>
-          <ul class="tapes" aria-labelledby="h-whos"></ul>
-          <button class="btn" type="button" data-all hidden></button>
-        </div>
+            <div class="wide"><button class="btn primary" type="submit">{ui("goCompete")}</button><p class="oops" role="alert" hidden></p><small class="note" id="jn-note">{ui("noteCompete")}</small></div>
+          </div>
+        </form>
+        <div class="joined" tabindex="-1" hidden><div><h3></h3><p class="then"></p><p class="wait" data-t="ownWait" hidden>{ui("ownWait")}</p><div class="btns"><button class="btn primary" type="button" data-share>{ui("share")}</button><a class="btn" data-save download="da-lat-superfights.jpg" hidden>{ui("save")}</a><button class="btn" type="button" data-more data-t="more">{ui("more")}</button></div></div><div class="mine" hidden></div></div>
+        <p class="nojs">The form needs JavaScript. You can also <a class="lnk" href="{e_(FIGHT)}" target="_blank" rel="noopener">sign up on WhatsApp</a>.</p>
+      </div>
+    </section>
+
+    <section class="t-deep" id="wall" aria-labelledby="h-wall">
+      <div class="wrap">
+        <div data-part="on" hidden><h2 data-t="on">{ui("on")}</h2><div class="dares on-list"></div></div>
+        <div data-part="open" hidden><div class="head-row"><h2 id="h-wall" data-t="wall">{ui("wall")}</h2><p class="tally" role="status"></p></div><p class="empty lede">{ui("loading")}</p><div class="dares open-list"></div><button class="btn" type="button" data-all hidden></button></div>
+        <div data-part="also" hidden><h3 data-t="also">{ui("also")}</h3><ul class="tapes"></ul></div>
       </div>
     </section>
 
@@ -171,7 +192,7 @@ main = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-dl"
 gym = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#ocean-club", "name": "Jiu-Jitsu Ocean Club", "description": "Jiu-jitsu, boxing, wrestling and MMA gym in Tân Hà Lâm Hà, Lâm Đồng, Vietnam.",
        "address": {"@type": "PostalAddress", "addressLocality": "Tân Hà Lâm Hà", "addressRegion": "Lâm Đồng", "addressCountry": "VN"}, "geo": {"@type": "GeoCoordinates", "latitude": LAT, "longitude": LNG}, "hasMap": MAP}
 event = {"@type": "SportsEvent", "@id": U + "#event", "name": "Da Lat Superfights", "alternateName": "Đà Lạt Superfights", "url": U, "sport": "Grappling", "startDate": DATE, "endDate": DATE, "location": gym, "organizer": Z, "inLanguage": "en",
-         "description": "Grappling superfights in the hills outside Đà Lạt, Vietnam, created by Zac Crush.", "image": [OG, f"{SITE}/assets/img/z/dl-coach-1600.webp"],
+         "description": "Grappling superfights in the hills outside Đà Lạt, Vietnam, created by Zac Crush. Grapplers put up their own challenges, and somebody takes them.", "image": [OG, f"{SITE}/assets/img/z/dl-coach-1600.webp"],
          "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"}
 def video(c):
     n = {"@type": "VideoObject", "@id": f"{U}#{c['key']}-video", "name": c["name"], "description": c["desc"], "url": U + "#videos", "uploadDate": (UP if "src" in c else c["date"]) + "T00:00:00+07:00", "duration": iso(c["secs"]), "actor": Z, "inLanguage": "en"}
@@ -179,70 +200,9 @@ def video(c):
     return {**n, "thumbnailUrl": f"{SITE}/assets/video/ocean-club-tour.jpg", "contentUrl": SITE + c["src"]}
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Da Lat Superfights, February 20, 2027", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": {"@id": event["@id"]}, "mainEntity": {"@id": event["@id"]}, "author": Z,
         "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "video": [{"@id": f"{U}#{c['key']}-video"} for c in CLIPS if "desc" in c], "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG}
-JOIN = '''
-    // Sign-up and the wall of names. What the server sends is only ever written as text.
-    (function () {
-      var s = document.getElementById('join'), f = s.querySelector('form'), done = s.querySelector('.joined'), wall = s.querySelector('.tapes'), tally = s.querySelector('.tally'), all = s.querySelector('[data-all]'), oops = s.querySelector('.oops'), btn = f.querySelector('[type=submit]');
-      var FIRST = 24, people = [], open = false, closed = Date.now() > Date.parse(s.dataset.closes), going = false;
-      function el(t, x, c) { var n = document.createElement(t); if (x) n.textContent = x; if (c) n.className = c; return n; }
-      function count(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-      function draw(mine) {
-        var fight = people.filter(function (p) { return p.kind === 'compete'; }), gyms = {}, list = people.slice().reverse();
-        people.forEach(function (p) { if (p.gym) gyms[p.gym.toLocaleLowerCase()] = 1; });
-        var g = Object.keys(gyms).length, w = people.length - fight.length;
-        tally.textContent = !people.length ? (closed ? 'Sign-up is closed.' : 'Nobody yet. Be the first name up here.') : [fight.length ? count(fight.length, 'person competing', 'people competing') : '', w ? w + ' coming to watch' : '', g ? count(g, 'gym', 'gyms') : ''].filter(Boolean).join(', ');
-        wall.replaceChildren.apply(wall, (open ? list : list.slice(0, FIRST)).map(function (p, i) {
-          var li = el('li', '', mine && i === 0 ? 'new' : ''), name = p.young ? (p.kind === 'compete' ? 'Young grappler' : 'Young fan') : p.name;
-          li.append(el('b', name, 'nametape'), el('span', [p.gym, p.weight ? p.weight + ' kg' : '', p.kind === 'compete' ? '' : 'watching'].filter(Boolean).join(', ') || 'competing'));
-          return li;
-        }));
-        all.hidden = open || list.length <= FIRST; all.textContent = 'Show all ' + list.length;
-      }
-      function load() {
-        fetch('/api/dalat', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (!going) { people = d.people; draw(); } })
-          .catch(function () { if (!people.length) tally.textContent = 'The list isn’t loading right now. You can still sign up.'; });
-      }
-      function mode() {
-        var c = f.elements.kind.value === 'compete', m = f.elements.minor.checked;
-        f.querySelectorAll('[data-compete]').forEach(function (n) { n.hidden = !c; });
-        f.querySelectorAll('[data-adult]').forEach(function (n) { n.hidden = m; }); f.querySelectorAll('[data-minor]').forEach(function (n) { n.hidden = !m; });
-      }
-      function wrong(field, words) {
-        var i = f.elements[field]; if (!i) { oops.textContent = words; oops.hidden = false; return; }
-        i.setAttribute('aria-invalid', 'true'); document.getElementById(i.id + '-e').textContent = words;
-      }
-      function clear(i) { i.removeAttribute('aria-invalid'); var e = document.getElementById(i.id + '-e'); if (e) e.textContent = ''; }
-      s.querySelector('.nojs').hidden = true; f.hidden = closed; f.addEventListener('change', mode); mode();
-      f.addEventListener('input', function (e) { clear(e.target); oops.hidden = true; });
-      f.addEventListener('submit', function (e) {
-        e.preventDefault(); if (going) return;
-        var v = f.elements, c = v.kind.value === 'compete', m = v.minor.checked, d = { kind: v.kind.value, name: v.name.value.trim(), gym: v.gym.value.trim(), minor: m, website: v.website.value };
-        ['name', 'gym', 'weight', 'phone'].forEach(function (k) { clear(v[k]); }); oops.hidden = true;
-        if (c) { d.weight = v.weight.value.trim(); d.phone = v.phone.value.trim(); }
-        if (d.name.length < 2) wrong('name', 'Please type a name.');
-        if (c && d.phone.replace(/\\D/g, '').length < 8) wrong('phone', 'Please type a phone number.');
-        var bad = f.querySelector('[aria-invalid]'); if (bad) { bad.focus(); return; }
-        going = true; btn.setAttribute('aria-disabled', 'true'); btn.firstChild.data = 'One second ';
-        fetch('/api/dalat/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
-          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (a) { if (!r.ok) throw a; return a; }); })
-          .then(function (a) {
-            people = a.people; draw(true); done.querySelector('h3').textContent = m ? 'They’re in.' : 'You’re in, ' + d.name + '.';
-            f.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-          })
-          .catch(function (a) { wrong(a && a.field, a && a.error || 'That didn’t go through. Check your connection and tap again.'); var b = f.querySelector('[aria-invalid]'); if (b) b.focus(); })
-          .then(function () { going = false; btn.removeAttribute('aria-disabled'); btn.firstChild.data = 'I’m in '; });
-      });
-      s.querySelector('[data-more]').addEventListener('click', function () { var gym = f.elements.gym.value; f.reset(); f.elements.gym.value = gym; mode(); done.hidden = true; f.hidden = false; f.elements.name.focus(); });
-      s.querySelector('[data-share]').addEventListener('click', function (e) {
-        var b = e.currentTarget, link = location.origin + '/da-lat-superfights/#join', words = 'I’m in for Da Lat Superfights on February 20. Kids, adults and all gyms are invited. Are you in?';
-        if (navigator.share) navigator.share({ title: 'Da Lat Superfights', text: words, url: link }).catch(function () {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(words + ' ' + link).then(function () { b.textContent = 'Copied. Paste it anywhere'; });
-        else open_(link);
-      });
-      function open_(u) { prompt('Copy this link', u); }
-      all.addEventListener('click', function () { open = true; draw(); wall.tabIndex = -1; wall.focus({ preventScroll: true }); });
-      load();
-    })();'''
+def lib(name): return re.sub(r"^(?:import .*\n|//.*\n)", "", re.sub(r"^export ", "", (LIB / name).read_text(), flags=re.M), flags=re.M)
+CALL = ("\n    (function () {\n    var WORDS = " + json.dumps(WORDS, ensure_ascii=False, separators=(",", ":")) + ";\n" + lib("dalat-say.mjs")
+        + "".join((HERE / "templates" / f).read_text() for f in ("dalat-poster.js", "dalat.js")) + "    })();")
 nodes = [person, website, page, event, *(video(c) for c in CLIPS if "desc" in c), faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Schedule", SITE + "/schedule/"), ("Da Lat Superfights", U)])]
-render("da-lat-superfights/index.html", U, TITLE, DESC, "website", OG, "Da Lat Superfights, February 20, 2027, with Zac Crush and the coach of Jiu-Jitsu Ocean Club", nodes, main, JS + JOIN, "a-viet")
+render("da-lat-superfights/index.html", U, TITLE, DESC, "website", OG, "Da Lat Superfights, February 20, 2027, with Zac Crush and the coach of Jiu-Jitsu Ocean Club", nodes, main, JS + CALL, "a-viet")
 print("built the Da Lat Superfights page")

@@ -50,7 +50,7 @@ works = [
     {"@type": "SportsEvent", "@id": "https://zaccrush.com/da-lat-superfights/#event", "name": "Da Lat Superfights", "url": "https://zaccrush.com/da-lat-superfights/", "sport": "Grappling",
      "startDate": "2027-02-20", "endDate": "2027-02-20", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
      "location": {"@type": "Place", "name": "Jiu-Jitsu Ocean Club", "address": {"@type": "PostalAddress", "addressLocality": "Tân Hà Lâm Hà", "addressRegion": "Lâm Đồng", "addressCountry": "VN"}},
-     "organizer": Z, "image": "https://zaccrush.com/assets/og/da-lat-superfights.jpg", "description": "Grappling superfights in the hills outside Đà Lạt, Vietnam, created by Zac Crush."},
+     "organizer": Z, "image": "https://zaccrush.com/assets/og/da-lat-superfights.jpg", "description": "Grappling superfights in the hills outside Đà Lạt, Vietnam, created by Zac Crush. Grapplers put up their own challenges, and somebody takes them."},
 ]
 list_ids = [w["@id"] for w in works[:5]] + [W + "#gma-beyond-the-fight", W + "#fight-stories-uncut", "https://kf-arena.com/#org", W + "#kf-arena-01-day-one", "https://thejunglegrind.com/#org", "https://zaccrush.com/fights-by-request/#service", "https://zaccrush.com/da-lat-superfights/#event"]
 list_ids = list(dict.fromkeys(list_ids))
