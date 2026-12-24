@@ -80,6 +80,11 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-travels.jpg?v=cecf505c</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zaccrush.com/where-is-zac/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/where-is-zac.jpg?v=eadbdc31</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/about/</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-about.jpg?v=052ee253</image:loc></image:image>

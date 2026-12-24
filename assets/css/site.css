@@ -652,3 +652,27 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
   .opt { min-height: 58px; padding: 8px 12px; font-size: 17px; } .opts.trio .opt { min-height: 86px; padding: 12px 10px 8px; font-size: 17px; } .opts.belts .opt { min-height: 82px; } .opt svg { width: 58px; }
   .call .details { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px 10px; } .call .details > :is(:nth-child(1), :nth-child(2)) { grid-column: 1 / -1; } .mock { margin-bottom: 26px; }
 }
+
+/* ---------- Where is Zac today? The band on the homepage and the top of /where-is-zac/, then the archive ---------- */
+.today { display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 36vw); grid-template-areas: "top pic" "tale pic"; padding: 0; min-height: min(56vw, 820px); } .today.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 56vw); } .today.four-five { grid-template-columns: minmax(0, 1fr) minmax(0, 44vw); }
+.today .top { grid-area: top; padding: clamp(40px, 4vw, 72px) clamp(20px, 4vw, 72px) 0 var(--gutter); } .today .tale { grid-area: tale; padding: clamp(20px, 1.9vw, 34px) clamp(20px, 4vw, 72px) clamp(32px, 3vw, 52px) var(--gutter); }
+.today :is(h1, h2) { font-size: clamp(50px, 6.6vw, 124px); line-height: .88; } .today:is(.wide, .four-five) :is(h1, h2) { font-size: clamp(50px, 5vw, 94px); }
+.today .pic { grid-area: pic; position: relative; overflow: hidden; background: var(--ink); } .today .pic > :is(video, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: var(--ink); } .today .facade picture { position: absolute; inset: 0; } .today .play { inset: auto auto 24px 24px; margin: 0; }
+.today .tale p { max-width: 31em; font-size: clamp(19px, 1.5vw, 23px); line-height: 1.42; } .today .tale .ago { margin-bottom: 8px; font-weight: 800; } .today .btns { margin-top: 24px; }
+/* the arrival stamp: real words, so every post gets its own; ink.webp knocks the worn specks out of it */
+.arrival { --w: clamp(250px, 25vw, 400px); width: var(--w); margin: clamp(20px, 1.9vw, 34px) 0 0 -4px; display: grid; justify-items: center; border: clamp(5px, .42vw, 7px) solid var(--blue); color: var(--blue); text-align: center; text-transform: uppercase; font-weight: 800; font-size: calc(var(--w) * .062); line-height: 1.2; letter-spacing: .13em; rotate: -3deg; -webkit-mask: url("/assets/brand/ink.webp") center / 100% 100%; mask: url("/assets/brand/ink.webp") center / 100% 100%; }
+.arrival > * { width: 100%; padding: .42em 0 .36em .13em; } .arrival b { padding: .1em 0 .08em; border-block: 2px solid; font-weight: 900; font-stretch: 86%; font-size: calc(var(--w) * var(--fs)); line-height: 1.12; letter-spacing: -.01em; white-space: nowrap; }
+.before { margin-top: clamp(24px, 2.1vw, 38px); } .before h3 { font-size: 18px; } .before ol { list-style: none; margin: 10px 0 0; padding: 0; max-width: 500px; border-top: 2px solid var(--fg); }
+.before a { display: grid; grid-template-columns: 92px minmax(0, 1fr); padding: 8px 0; border-bottom: 1px solid var(--rule); } .before b { font-weight: 800; } .before a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.log-top { padding-bottom: 0; } .log-top .head-row { padding-bottom: 0; } .log { padding-top: clamp(44px, 5vw, 84px); } .log:last-of-type { padding-bottom: 0; } .log h2 { margin-bottom: clamp(20px, 2vw, 32px); }
+.days li { scroll-margin-top: 16px; } .days.days time { display: block; margin: 16px 12px 0; color: var(--fg); font-weight: 900; font-stretch: 84%; font-size: clamp(34px, 3.1vw, 54px); line-height: .92; letter-spacing: -.03em; } .days.days b { margin-top: 8px; font-size: clamp(18px, 1.35vw, 22px); font-weight: 800; }
+.days li:target .pic { outline: 5px solid var(--blue); outline-offset: -5px; }
+@media (max-width: 1100px) and (min-width: 681px) { .days.reels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  .today, .today.wide, .today.four-five { grid-template: auto auto auto / minmax(0, 1fr); grid-template-areas: "top" "pic" "tale"; min-height: 0; } .today .top { padding: 44px var(--gutter) 0; } .today.today :is(h1, h2) { font-size: clamp(50px, 15vw, 96px); }
+  .today .pic { margin-top: 28px; aspect-ratio: 4 / 5; } .today.wide .pic { aspect-ratio: 16 / 10; } .today.tall .pic:has(video, iframe) { aspect-ratio: 9 / 16; max-height: 86svh; width: 100%; } .today .tale { padding: 24px var(--gutter) 44px; } .arrival { --w: min(74vw, 340px); }
+}
+@media (max-width: 680px) {
+  .days.reels.reels { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; gap: 0 4px; padding: 0; overflow: visible; } .days .play { width: 42px; height: 42px; }
+  .days.days time { margin: 12px 10px 0; } .days.days b { margin: 6px 10px 0; font-size: 17px; } .days .line, .days .when { margin-inline: 10px; font-size: 16px; } .days .whole.whole { margin-inline: 10px; }
+}

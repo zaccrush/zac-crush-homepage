@@ -345,7 +345,7 @@
   </script>
 
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=be5b108c">
+  <link rel="stylesheet" href="/assets/css/site.css?v=a9819f61">
 </head>
 <body>
 
@@ -379,6 +379,20 @@
         <h1 id="h-hero"><span>You’ve got a story. </span><span>I’ve got a mic.</span></h1>
         <p id="hero-line">I’m Zac Crush, a combat sports broadcaster and host in Southeast&nbsp;Asia.</p>
         <div class="btns"><a class="btn primary" href="#people">Meet the people</a><a class="btn" href="/book/">Book Zac</a></div>
+      </div>
+    </section>
+
+    <section class="today t-mist tall" id="today" aria-labelledby="h-today">
+      <div class="top">
+        <h2 id="h-today">Where is Zac today?</h2>
+        <p class="arrival" style="--fs:0.118"><span>Vietnam</span><b>Tân Hà Lâm Hà</b><time datetime="2026-12-10">Dec 10, 2026</time></p>
+      </div>
+      <div class="pic"><button class="facade" type="button" data-src="/assets/video/ocean-club-tour.mp4" data-captions-src="/assets/video/ocean-club-tour.vtt" data-title="Zac Crush in Tân Hà Lâm Hà, Vietnam, December 10, 2026" aria-label="Play the video from Tân Hà Lâm Hà, December 10, 2026"><picture><source type="image/avif" srcset="/assets/img/z/dl-tour-480.avif 480w, /assets/img/z/dl-tour-720.avif 720w, /assets/img/z/dl-tour-1080.avif 1080w" sizes="(max-width: 800px) 100vw, 36vw"><img src="/assets/img/z/dl-tour-720.webp" srcset="/assets/img/z/dl-tour-480.webp 480w, /assets/img/z/dl-tour-720.webp 720w, /assets/img/z/dl-tour-1080.webp 1080w" sizes="(max-width: 800px) 100vw, 36vw" alt="Zac Crush outside the gym in Tân Hà, under its big sign" width="2160" height="2880" loading="lazy" decoding="async" style="object-position:70% 60%"></picture><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span></button></div>
+      <div class="tale">
+        <p class="ago" data-seen="2026-12-10">Last seen here on December 10, 2026.</p>
+        <p>Looking around Jiu-Jitsu Ocean Club: mats, bags, bunk beds, a kitchen and a garden. The home of Da Lat Superfights. <a class="lnk" href="/da-lat-superfights/">More about it</a></p>
+        <div class="btns"><button class="btn primary" type="button" data-plays="today">Play the video</button><a class="btn" href="/where-is-zac/">Where I’ve been</a></div>
+        <div class="before"><h3>Before that</h3><ol><li><a href="/where-is-zac/#2026-11-14"><time datetime="2026-11-14">Nov 14</time><b>Phnom Penh</b></a></li><li><a href="/where-is-zac/#2026-11-02"><time datetime="2026-11-02">Nov 2</time><b>Ratanakiri</b></a></li><li><a href="/where-is-zac/#2026-10-31"><time datetime="2026-10-31">Oct 31</time><b>Ratanakiri</b></a></li></ol></div>
       </div>
     </section>
 
@@ -630,6 +644,7 @@
         <div>
           <h2>Zac</h2>
           <ul>
+            <li><a href="/where-is-zac/">Where is Zac today?</a></li>
             <li><a href="/story/">My story</a></li>
             <li><a href="/gyms/">Where to train</a></li>
             <li><a href="/faq/">FAQ</a></li>
@@ -704,6 +719,11 @@
     })();
     // A date goes away by itself the day after (Vietnam time).
     document.querySelectorAll('[data-ends]').forEach(function (li) { if (Date.now() > Date.parse(li.dataset.ends + 'T23:59:59+07:00')) li.hidden = true; });
+    // Where is Zac today: how long ago that was, counted in Vietnam time.
+    document.querySelectorAll('[data-seen]').forEach(function (p) {
+      var n = Math.round((Date.parse(new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10)) - Date.parse(p.dataset.seen)) / 864e5);
+      p.textContent = n < 1 ? 'Right here.' : n === 1 ? 'Here, as of yesterday.' : 'Last seen here ' + n + ' days ago. ' + (n < 8 ? 'I’ve probably moved.' : 'I’m probably fine.');
+    });
     // The passport stamps land one after another as the road comes into view. On phones the panels unfold with the scroll (site.css) and each stamp lands on its own.
     (function () {
       var r = document.querySelector('.places'); if (!r || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -723,7 +743,7 @@
         if (d.src) {
           f.controls = f.playsInline = true; f.setAttribute('playsinline', ''); f.setAttribute('aria-label', d.title); f.preload = 'auto';
           if (d.captionsSrc) { var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = d.captionsSrc; f.appendChild(t); }
-          f.src = d.src; f.addEventListener('play', function () { document.querySelectorAll('.latest video').forEach(function (o) { if (o !== f) o.pause(); }); });
+          f.src = d.src; f.addEventListener('play', function () { document.querySelectorAll('.latest video, .today video').forEach(function (o) { if (o !== f) o.pause(); }); });
           b.replaceWith(f); f.focus(); var p = f.play(); if (p) p.catch(function () {}); return;
         }
         f.src = 'https://www.youtube-nocookie.com/embed/' + (d.list ? 'videoseries?list=' + d.list + '&' : d.id + '?') + (d.start ? 'start=' + d.start + '&' : '') + 'autoplay=1&playsinline=1&rel=0';
