@@ -9,7 +9,7 @@ Optional: --date 2026-12-24 (otherwise the day it was filmed, read from the file
 
 Town and country only, never the exact spot. The copy for the site carries no location data. If the file has GPS, it's printed here so the town can be checked, and nowhere else. Nothing is ever blurred.
 """
-import argparse, datetime, io, json, re, subprocess, sys, tempfile
+import argparse, datetime, hashlib, io, json, re, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image, ImageCms, ImageOps, features
 ROOT = Path(__file__).resolve().parents[1]; DATA = ROOT / "_build/data"; VIDEO = ROOT / "assets/video"; IMG = ROOT / "assets/img/z"
@@ -23,8 +23,9 @@ p = argparse.ArgumentParser(); p.add_argument("video", nargs="?")
 for a in ("place", "land", "line", "date", "still", "from", "to", "captions", "alt", "link", "title", "pos", "cover", "undo"): p.add_argument("--" + a, dest=a + "_" if a == "from" else a)
 o = p.parse_args()
 if o.undo:
-    gone = [d for d in days if d["file"] == "day-" + o.undo]
-    if not gone: sys.exit(f"No post called {o.undo}. Posted here: " + (", ".join(d["file"][4:] for d in days if d["file"].startswith("day-")) or "none"))
+    if not re.match(r"\d{4}-\d\d-\d\d", o.undo): sys.exit("--undo needs the whole date, like 2026-12-24")
+    gone = [d for d in days if d["file"].startswith("day-" + o.undo)]
+    if len(gone) != 1: sys.exit(f"{len(gone)} posts match {o.undo}. Posted here: " + (", ".join(d["file"][4:] for d in days if d["file"].startswith("day-")) or "none"))
     days.remove(gone[0]); images.pop(gone[0]["pic"], None); save()
     for f in [*VIDEO.glob(gone[0]["file"] + ".*"), *IMG.glob(gone[0]["pic"] + "-*")]:
         if re.fullmatch(re.escape(gone[0]["file"]) + r"(?:-\d{3,4})?\.\w+", f.name): f.unlink()
@@ -45,8 +46,6 @@ elif local: date, why = local[:10], "from the phone"
 elif utc and utc[:4] > "2010": date, why = (datetime.datetime.fromisoformat(utc.replace("Z", "+00:00")) + datetime.timedelta(hours=7)).date().isoformat(), "from the file (could be the day it was exported)"
 else: date, why = now.date().isoformat(), "today in Vietnam, because the file doesn't say"
 datetime.date.fromisoformat(date)
-k = 1 + sum(d["date"] == date for d in days); key = f"day-{date}" + (f"-{k}" if k > 1 else "")
-while (VIDEO / f"{key}.mp4").exists(): k += 1; key = f"day-{date}-{k}"
 print(f"date: {date} ({why})"); print("filmed near:", tags.get("com.apple.quicktime.location.iso6709") or tags.get("location") or "the file doesn't say")
 
 # HDR from newer iPhones is brought back to normal colour first, or it looks washed out in most browsers
@@ -56,13 +55,15 @@ short = min(1080 if secs <= 75 else 720, min(w, h)) // 2 * 2
 size = f"scale={'-2:' + str(short) if w > h else str(short) + ':-2'}:flags=lanczos"
 peak = min(5000 if secs <= 40 and short > 720 else 3200 if short > 720 else 1700, int(88 * 8000 / max(secs, 1)) - 128)      # GitHub refuses files over 100 MB
 if peak < 500: sys.exit(f"{secs / 60:.0f} minutes is too long for one file. Trim it with --from and --to, or put it on YouTube and add a line with its \"id\" to days.json.")
-out = VIDEO / f"{key}.mp4"
+out = VIDEO / "day-new.mp4"
 fps = "fps=30," if eval(v["avg_frame_rate"].replace("/0", "/1")) > 31 else ""
 run("ffmpeg", "-v", "error", "-y", "-ss", start, "-t", secs, "-i", o.video, "-map", "0:v:0", "-map", "0:a:0?", "-map_metadata", "-1", "-map_chapters", "-1", "-dn", "-sn", "-vf", f"{fps}{tone}{size},format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "24",
     "-maxrate", f"{peak}k", "-bufsize", f"{peak * 2}k", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "112k", "-ac", "2", "-movflags", "+faststart", out)
 left = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags:stream_tags", "-of", "json", str(out)], capture_output=True, text=True).stdout.lower()
 if "location" in left or "iso6709" in left: out.unlink(); sys.exit("The copy still had location data in it, so it was thrown away.")
 
+# A name no address ever had before. Cloudflare remembers what it finds at an address for a day, "not found" included, so a reused name can show an old file or none.
+key = f"day-{date}-{hashlib.sha1(out.read_bytes() + (Path(o.cover).read_bytes() if o.cover else b'')).hexdigest()[:6]}"; out = out.rename(VIDEO / f"{key}.mp4")
 with tempfile.TemporaryDirectory() as tmp:
     png = Path(tmp) / "still.png"
     run("ffmpeg", "-v", "error", "-y", "-ss", min(float(o.still) - start if o.still else secs * .3, max(secs - .2, 0)), "-i", out, "-frames:v", "1", png)
