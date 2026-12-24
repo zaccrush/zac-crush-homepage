@@ -19,7 +19,7 @@ var h=el('button',p.hidden?'Show on site':'Hide from site');h.type='button';h.on
 var x=el('button','Delete');x.type='button';x.onclick=function(){if(x.dataset.sure)call({id:p.id,act:'delete'});else{x.dataset.sure=1;x.textContent='Tap again to delete for good'}};li.append(h,x);return li}))}
 $('again').onclick=function(){call()};
 $('csv').onclick=function(){var q=function(v){v=String(v==null?'':v);if(/^[=+\\-@\\t]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
-var rows=[['Name','Under 18','Gym','Coming to','Weight kg','Phone','Signed up','Hidden']].concat(list.map(function(p){return [p.minor?'Parent: '+p.name:p.name,p.minor?'yes':'no',p.gym,p.kind,p.weight,p.phone,p.at,p.hidden?'yes':'no']}));
+var rows=[['Name','Under 18','Gym','Coming to','Weight kg','Phone','Signed up','Hidden']].concat(list.map(function(p){return [p.minor?'Parent: '+p.name:p.name,p.minor?'yes':'no',p.gym,p.kind,p.weight,(p.phone||'').replace(/^(\\d{4})(\\d{3})(\\d+)$/,'$1 $2 $3'),p.at,p.hidden?'yes':'no']}));
 var a=el('a');a.href=URL.createObjectURL(new Blob(['\\ufeff'+rows.map(function(r){return r.map(q).join(',')}).join('\\r\\n')],{type:'text/csv'}));a.download='da-lat-superfights.csv';a.click()};
 if(key)call();else $('sum').textContent='Open this page with your full private link.';
 </script></body></html>`;
