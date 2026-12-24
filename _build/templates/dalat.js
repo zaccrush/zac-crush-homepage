@@ -133,11 +133,13 @@
 
     f.addEventListener('change', function (e) {
       var i = e.target;
+      // Typing is handled below. Leaving a field must not redraw anything: Safari drops a tap on a button whose words change while the finger is down.
+      if (i.type !== 'radio' && i.type !== 'checkbox') return;
       if (i.name === 'want') { var w = picked('want'); if (i.value === 'any' || !w.length || w.filter(function (x) { return x !== 'any'; }).length === BELTS.length) check('want', ['any']); else check('want', w.filter(function (x) { return x !== 'any'; })); }
       if (i.name === 'twist') { check('twist', i.checked ? [i.value] : []); if (i.value === 'own' && i.checked) { set(); v.own.focus(); } }
       var e2 = document.getElementById('jn-' + i.name + '-e'); if (e2) clear(e2); oops.hidden = true; set();
     });
-    f.addEventListener('input', function (e) { var n = document.getElementById(e.target.id + '-e'); if (n) clear(n); live(); });
+    f.addEventListener('input', function (e) { if (e.target.type === 'radio' || e.target.type === 'checkbox') return; var n = document.getElementById(e.target.id + '-e'); if (n) clear(n); oops.hidden = true; live(); });
     $('.dice', f).addEventListener('click', function () {
       var keys = Object.keys(WORDS.twists).filter(function (k) { return k !== 'own' && k !== picked('twist')[0]; }), any = function (list) { return list[Math.floor(Math.random() * list.length)]; }, a = Math.floor(Math.random() * 5), b = Math.min(4, a + Math.floor(Math.random() * 3));
       check('twist', [any(keys)]); check('want', Math.random() < .25 ? ['any'] : BELTS.slice(a, b + 1)); if (!picked('belt').length) check('belt', [any(BELTS)]);
@@ -178,7 +180,9 @@
       pic.replaceChildren(el('p', t('making')));
       var now = lang; poster({ lang: lang, name: p.name, belt: p.belt, text: text, vs: m === 'take' ? { name: x.shot.name, belt: x.shot.belt } : null, ask: t(m === 'take' ? 'posterCome' : 'posterAsk'), date: t('posterDate') }).then(function (blob) {
         if (now !== lang || last !== x) return;
-        file = new File([blob], 'da-lat-superfights.jpg', { type: 'image/jpeg' }); var i = el('img'), u = URL.createObjectURL(blob); i.src = u; i.alt = text; i.width = 1080; i.height = 1920; pic.replaceChildren(i);
+        file = new File([blob], 'da-lat-superfights.jpg', { type: 'image/jpeg' }); var i = el('img'), u = URL.createObjectURL(blob), r = new FileReader(); i.src = u; i.alt = text; i.width = 1080; i.height = 1920; pic.replaceChildren(i);
+        // Browsers inside Zalo and Facebook often ignore the save button. Holding the picture works there, if its address holds the picture itself.
+        if (matchMedia('(pointer: coarse)').matches) { r.onload = function () { i.src = r.result; }; r.readAsDataURL(blob); pic.append(el('small', t('hold'))); }
         save.href = u; save.hidden = false; save.textContent = t('save'); if (!(navigator.canShare && navigator.canShare({ files: [file] }))) share.textContent = t('send');
       }).catch(function () { pic.hidden = true; });
     }

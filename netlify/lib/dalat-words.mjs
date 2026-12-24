@@ -99,6 +99,7 @@ export default {
     "making": { "en": "Making your poster", "vi": "Đang làm poster" },
     "share": { "en": "Share my poster", "vi": "Chia sẻ poster" },
     "save": { "en": "Save my poster", "vi": "Lưu poster" },
+    "hold": { "en": "Or press and hold the picture to save it.", "vi": "Hoặc nhấn giữ hình để lưu." },
     "tell": { "en": "Tell your gym", "vi": "Rủ phòng tập" },
     "more": { "en": "Sign up someone else", "vi": "Đăng ký cho người khác" },
     "copied": { "en": "Copied. Paste it anywhere", "vi": "Đã sao chép. Dán ở đâu cũng được" },
