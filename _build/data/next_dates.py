@@ -26,7 +26,7 @@ DATES = [
          pic="dl-coach", pos="42% 16%", line="My next grappling event",
          words="This one’s mine. I taught at Ocean Club in November, and I’m going back with matches.",
          plain="Zac Crush’s own grappling event. He taught a two-day wrestling seminar at Ocean Club in November 2026.",
-         links=[("Everything about the event", "/da-lat-superfights/")]),
+         links=[("Sign up", "/da-lat-superfights/#join"), ("Everything about the event", "/da-lat-superfights/")]),
     dict(key="street-jiu-jitsu-saigon", start="2027-02-27", ends="2027-02-27", fixed=True, big="27", rest="February 2027", weekday="Saturday", short="Feb 27", tone="t-blue",
          name="Street Jiu Jitsu Saigon", venue="", city="Ho Chi Minh City", country="VN", place="Saigon, Vietnam. Venue to come", sport="Jiu-jitsu",
          pic="sch-alex", pos="7% 40%", line="Korea, Vietnam and Cambodia on one mat",
