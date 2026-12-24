@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "7c8deb2113c9",
+  "content": "e0d9557a80ed",
   "updated": "2026-12-24"
  },
  "beyond-the-fight/adam-kayoom/index.html": {
@@ -59,9 +59,13 @@
   "content": "66995b8bdaef",
   "updated": "2026-12-23"
  },
+ "bloopers/index.html": {
+  "content": "c74e7df02e86",
+  "updated": "2026-12-24"
+ },
  "book/index.html": {
-  "content": "8822406e9eb0",
-  "updated": "2026-12-22"
+  "content": "4963452059ac",
+  "updated": "2026-12-24"
  },
  "cambodia/index.html": {
   "content": "e3a3fe08d9f6",
@@ -72,11 +76,11 @@
   "updated": "2026-12-23"
  },
  "da-lat-superfights/index.html": {
-  "content": "1d4a2951bc51",
+  "content": "f71d4b4c2c9b",
   "updated": "2026-12-24"
  },
  "faq/index.html": {
-  "content": "5cd332b69cbf",
+  "content": "1a5a52ffb12a",
   "updated": "2026-12-24"
  },
  "fightbook-mma/index.html": {
@@ -88,7 +92,7 @@
   "updated": "2026-12-24"
  },
  "gyms/cambodia/index.html": {
-  "content": "613a7c050b68",
+  "content": "23a63fa932c8",
   "updated": "2026-12-24"
  },
  "gyms/index.html": {
@@ -104,11 +108,15 @@
   "updated": "2026-12-23"
  },
  "gyms/vietnam/index.html": {
-  "content": "6cae84e46dd6",
-  "updated": "2026-12-23"
+  "content": "a9fd3ff21b92",
+  "updated": "2026-12-24"
+ },
+ "gyms/vietnam/lien-phong/index.html": {
+  "content": "9a2420564f21",
+  "updated": "2026-12-24"
  },
  "index.html": {
-  "content": "230c431c7a8d",
+  "content": "4dcddaa59576",
   "updated": "2026-12-24"
  },
  "indonesia/index.html": {
@@ -120,12 +128,12 @@
   "updated": "2026-12-23"
  },
  "interviews/index.html": {
-  "content": "2b71bca174aa",
-  "updated": "2026-12-23"
+  "content": "1f1a993c96b2",
+  "updated": "2026-12-24"
  },
  "interviews/jasper-paas/index.html": {
-  "content": "96ba9adb397f",
-  "updated": "2026-12-23"
+  "content": "559594ca0e84",
+  "updated": "2026-12-24"
  },
  "interviews/michael-hillebrand/index.html": {
   "content": "b9a3524cd5ca",
@@ -136,8 +144,8 @@
   "updated": "2026-12-23"
  },
  "johnny-tri-nguyen/index.html": {
-  "content": "9204e8c40765",
-  "updated": "2026-12-23"
+  "content": "2435489e1d54",
+  "updated": "2026-12-24"
  },
  "malaysia/index.html": {
   "content": "711ee0ecf2e1",
@@ -176,7 +184,7 @@
   "updated": "2026-12-23"
  },
  "schedule/index.html": {
-  "content": "d3ec7c3b4b7a",
+  "content": "a59114cbe15c",
   "updated": "2026-12-24"
  },
  "story/index.html": {
@@ -272,7 +280,7 @@
   "updated": "2026-12-24"
  },
  "work/index.html": {
-  "content": "63cbf67f7cf9",
+  "content": "db20e052fd25",
   "updated": "2026-12-24"
  }
 }

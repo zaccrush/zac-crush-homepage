@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Opens every page in Chrome at three sizes and presses the players. Optional, needs Playwright and Chrome:  python3 _build/test_browser.py"""
+"""Opens every page in Chrome at three sizes and presses the players. Optional, needs Playwright and Chrome:  python3 _build/test_browser.py  (add the start of a page's path to test only those)"""
 import asyncio, functools, http.server, sys, threading
 sys.dont_write_bytecode = True
 from playwright.async_api import async_playwright
@@ -27,7 +27,7 @@ async def main():
             pg.on("pageerror", lambda e: errs.append(str(e)))
             await pg.route("**/*youtube*/**", lambda r: r.fulfill(status=200, content_type="text/html", body="ok"))
             await pg.route("**/i.ytimg.com/**", lambda r: r.abort())
-            for rel in site_pages():
+            for rel in [r for r in site_pages() if not sys.argv[1:] or any(r.startswith(x) for x in sys.argv[1:])]:
                 path = rel.replace("index.html", ""); await pg.goto(HOST + path, wait_until="load")
                 assert not await pg.evaluate("document.documentElement.scrollWidth>innerWidth"), (w, path, "page is wider than the screen")
                 if await pg.locator("#player .facade").count() and await pg.get_attribute("#player", "data-id"):
@@ -48,6 +48,14 @@ async def main():
                     assert got == [True, True, True], (w, path, got); plays += 2
                     await tap(pg, pg.locator("#rounds [data-t]").nth(3)); assert await pg.evaluate("!document.querySelector('.asked video').paused"), (w, path, "rounds")
                     await pg.fill("#rq-name", "Test"); assert "Name: Test" in await pg.input_value(".req [name=text]"), (w, path, "form"); continue
+                if path in ("interviews/", "gyms/vietnam/lien-phong/", "bloopers/"):          # every card opens the pop-up player with a video that works
+                    for a in (await pg.locator(".reels button").all() if w == SIZES[0][0] else (await pg.locator(".reels button").all())[:2]):
+                        await a.scroll_into_view_if_needed(); await a.click()
+                        try: await pg.wait_for_function("(()=>{const v=document.querySelector('.cinema video');return v&&v.readyState>0&&!v.error})()", timeout=20000)
+                        except Exception: raise AssertionError((w, path, await a.get_attribute("data-src")))
+                        want, got = await a.get_attribute("data-captions-src"), await pg.evaluate("(()=>{const t=document.querySelector('.cinema track');return t&&t.getAttribute('src')})()")
+                        assert want == got, (w, path, want, got); await pg.locator(".cinema button").click(); plays += 1
+                    continue
                 n = await pg.locator(".chapters a").count()
                 if n:
                     a = pg.locator(".chapters a").nth(min(3, n - 1)); await tap(pg, a)

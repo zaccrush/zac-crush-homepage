@@ -4,6 +4,8 @@ from beyond import EPS, names, url as btf_url, yt as btf_yt
 from podcast import ALL, FULL, PAGE, YT, url as vgp_url, yt as vgp_yt
 from schedule import DATES, hours, QA as SCH_QA
 from shell import ROOT, SITE, mins
+from interviews import TALKS
+from lien_phong import QA as LP_QA, TALKS as LP
 from superfights import BASE as SSF, EVENTS, QA as SSF_QA, url as ssf_url, yt as ssf_yt
 
 def qa(e): return "\n".join(f"- Q: {q[0]} A: {q[1]}" for q in e["qa"])
@@ -27,9 +29,13 @@ def bouts(e):
 SCH_H = "Competition schedule"
 def sch(qas): return (f"## {SCH_H} ({SITE}/schedule/)\nWhere Zac Crush and the Jungle Grind team will be next. Anyone can come, meet Zac and tell their story for the site.\n"
   + "\n".join(f"- {f'{d['weekday']}, {d['rest'].split()[0]} {d['big']}, {d['rest'].split()[1]}' if d['fixed'] else d['big'] + ' ' + d['rest']}: {d['name']}. {d['place']}. {hours(d) + ' ' if hours(d) else ''}{d.get('plain', d['words'])}" + (f" {SITE}/da-lat-superfights/" if d["key"] == "da-lat-superfights" else "") for d in DATES) + ("\n" + qa(dict(qa=SCH_QA)) if qas else ""))
+TALK_H, LP_H = "Short talks: people Zac Crush met with a microphone", "Liên Phong MMA, a month of wrestling with Zac Crush"
+def talks(): return (f"## {TALK_H} ({SITE}/interviews/)\nThey all play on that page. Newest first.\n" + "\n".join(f"- {t['name']} ({t['role']}){', ' + t['place'] if t['place'] else ''}{', ' + t['date'] if t['date'] else ''}, {mins(t['secs']) or 1} min: {t['desc']} {SITE}/interviews/#{t['key']}" for t in TALKS))
+def lien(full): return (f"## {LP_H} ({SITE}/gyms/vietnam/lien-phong/)\nZac Crush taught wrestling at Johnny Tri Nguyen's gym in Ho Chi Minh City in September 2024. The page has 12 interviews filmed on September 27, 2024, training clips and five matches.\n"
+  + "\n".join(f"- {t.get('who') or t['b'].strip('“”')}{', later ' + t['belt'] if t.get('belt') else ''}: {t['desc']}" for t in LP) + ("\n" + "\n".join(f"- Q: {q} A: {a}" for q, a in LP_QA) if full else ""))
 BTF_H, VGP_H, SSF_H = "GMA Beyond The Fight, all 13 episodes", "Vietnam Grappling Podcast, all 54 episodes", "Saigon Superfights, every event"
 short = [
- (SCH_H, sch(False)),
+ (SCH_H, sch(False)), (TALK_H, talks()), (LP_H, lien(False)),
  (BTF_H, f"## {BTF_H} ({SITE}/beyond-the-fight/)\nThe Gods of Martial Arts podcast, hosted by Zac Crush, March to August 2025. Each page has the video, chapters and answers.\n"
   + "\n".join(f"- [Ep. {e['n']}: {names(e)}]({btf_url(e)}) ({e['date']}, {mins(e['secs'])} min): {e['desc']}" for e in EPS)),
  (VGP_H, f"## {VGP_H} ({SITE}/vietnam-grappling-podcast/)\nZac Crush's first show, launched in 2024 as The Saigon Saga Podcast. 54 episodes, about 32 hours, on jiu-jitsu, grappling and combat sports in Vietnam and Southeast Asia. Co-hosted on many episodes by his friend Adam.\n"
@@ -38,7 +44,7 @@ short = [
   + "\n".join(f"- [{e['name']}]({ssf_url(e)}) ({e['when']}, {e['venue']['name']}): {e['desc']}" for e in EVENTS)),
 ]
 full = [
- (SCH_H, sch(True)),
+ (SCH_H, sch(True)), (TALK_H, talks()), (LP_H, lien(True)),
  (BTF_H, f"## {BTF_H} ({SITE}/beyond-the-fight/)\nThe Gods of Martial Arts podcast, hosted by Zac Crush, March to August 2025. Answers below summarize what each guest said on the show.\n\n"
   + "\n\n".join(f"### Ep. {e['n']}: {names(e)} ({btf_url(e)})\nStreamed {e['date']}, {mins(e['secs'])} minutes. Guest: {'; '.join(g['job'] for g in e['guests'])}. Video: {btf_yt(e)}\n{e['dek']}\n{qa(e)}" for e in EPS)),
  (VGP_H, None),
@@ -47,7 +53,7 @@ full = [
 ]
 t = (ROOT / "llms-full.txt").read_text()
 m = re.search(rf"^## {re.escape(VGP_H)}[^\n]*\n(.*?)\n\n### ", t, re.S | re.M)
-full[2] = (VGP_H, f"## {VGP_H} ({SITE}/vietnam-grappling-podcast/)\n{m[1]}\n\n"
+full[4] = (VGP_H, f"## {VGP_H} ({SITE}/vietnam-grappling-podcast/)\n{m[1]}\n\n"
   + "\n\n".join(f"### Ep. {e['n']}: {ALL[e['n']][0]} ({vgp_url(e)})\n{e['dek']}\n{qa(e)}" for e in FULL)
   + "\n\n### Other episodes\n" + "\n".join(f"- Ep. {n}: {ALL[n][0]}. {ALL[n][1]} {vgp_yt(YT[n]['id'])}" for n in range(1, 55) if n not in PAGE))
 for name, parts in (("llms.txt", short), ("llms-full.txt", full)):

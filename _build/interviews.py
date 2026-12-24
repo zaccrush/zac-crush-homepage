@@ -1,6 +1,6 @@
 """Builds Face to Face: /interviews/ and the pages for Michael Hillebrand, Jasper Paas, Chris Kennedy and Pato. Johnny Tri Nguyen's page is johnny.py.
 
-The people are listed in data/people.py. Two kinds of page: our own video files (own_page, with captions and chapters) and YouTube (Jasper, Pato).
+The people with a page of their own are listed in data/people.py; the short talks that play on /interviews/ itself are in data/talks.py. Two kinds of page: our own video files (own_page, with captions and chapters) and YouTube (Jasper, Pato).
 Michael: two takes filmed January 11, 2025 after his seminar in Saigon. The full interview is the second; two short bits come from the first. One swear word is silenced.
 Jasper: we have no transcript, so the page only says who he is, from the sources listed on it. Add chapters once we have the file.
 Pato: filmed at Gisdio's Summer Gathering in Saigon (Zac, Dec 23, 2026: he is head coach of Arkain). It went up around June 5, 2024, but the exact day isn't confirmed, so there is no VideoObject. No transcript either. The short about Arkain's kids is left out because its captions are burned in; Zac wants clean footage. Swap in our own file when he finds the original.
@@ -10,6 +10,8 @@ from shell import CTA, DATA, PLAY, ROOT, SCRIPT as YT_SCRIPT, SITE, Z, crumbs, d
 sys.path.insert(0, str(DATA))
 from people import PEOPLE
 from latest import LATEST, LESSON
+from talks import GROUPS
+from cinema import BOX, JS as REELS
 
 HUB = f"{SITE}/interviews/"
 nl = "\n"
@@ -233,7 +235,7 @@ main = f'''    <section class="page-hero ep-hero t-blue" aria-labelledby="h-iv">
   [("Gym", "Kiri Jiu Jitsu, Phnom Penh"), ("Opened", "September 2020"), ("Federation", "Vice-president, Ju-Jitsu Federation of Cambodia"), ("National team", "29 medals in Manila, 2025"), ("Training since", "2015")])}
 
     <section class="half t-deep" id="meet-him" aria-labelledby="h-meet">
-      <div class="pic">{pic("sch-host", "(max-width: 800px) 100vw, 47vw")}</div>
+      <div class="pic">{pic("medal", "(max-width: 800px) 100vw, 47vw")}</div>
       <div>
         <h2 id="h-meet">Come and meet him.</h2>
         <p class="lede">He’s running the nationals in Cambodia in early February. On February 27 he’s bringing Kiri to Street Jiu Jitsu in Saigon. I’ll be at both.</p>
@@ -312,25 +314,74 @@ render("interviews/pato/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/
        nodes(U, TITLE, DESC, "Pato", guest, QA, [], "2026-12-23"), main, YT_SCRIPT, "a-blue")
 
 # ---------- the hub ----------
+def when(d):
+    """2025-02-20 -> February 20, 2025. 2024-12 -> December 2024."""
+    return "" if not d else f'<time datetime="{d}">{day(d, True) if len(d) == 10 else day(d + "-01").replace(" 1,", "")}</time>'
+for g in GROUPS:
+    g["talks"] = [t for t in g["talks"] if (ROOT / f"assets/video/talk-{t['key']}.mp4").exists()]   # a talk shows up once its video is there
+    for t in g["talks"]:
+        t["file"] = "talk-" + t["key"]; t["group"] = g["id"]; t.setdefault("place", g.get("place"))
+        for ext in ("jpg",) + (("vtt",) if t.get("cc") else ()):
+            if not (ROOT / f"assets/video/{t['file']}.{ext}").exists(): sys.exit(f"interviews: assets/video/{t['file']}.{ext} is missing")
+GROUPS = [g for g in GROUPS if g["talks"]]
+TALKS = [t for g in GROUPS for t in g["talks"]]
+SIZES = {"three": "(max-width: 680px) 78vw, 33vw", "four": "(max-width: 680px) 78vw, (max-width: 1100px) 33vw, 25vw", "five": "(max-width: 680px) 78vw, (max-width: 1100px) 30vw, 20vw"}
+def said(t, cols):
+    cc = f' data-captions-src="/assets/video/{t["file"]}.vtt"' + (' data-cc-label="English (automatic)"' if t["cc"] == "auto" else " data-cc") if t.get("cc") else ""
+    where = " in " + t["place"] if t["place"] else ""
+    facts = "".join(f"<span>{x}</span>" if not x.startswith("<") else x for x in [when(t["date"]), t["place"] if cols == "mixed" or t["group"] == "on-the-road" else "", tc(t["secs"])] if x)
+    return f'''        <li id="{t['key']}"><button type="button" data-src="/assets/video/{t['file']}.mp4"{cc} data-{"tall" if t.get("tall") else "wide"} data-title="{e_(t['name'])} and Zac Crush{where}"><span class="pic">{pic(t["file"], SIZES[cols], alt="")}{PLAY}</span><b{" lang=vi" if t.get("vi") else ""}>{e_(t['name'])}</b><span class="belt">{e_(t['role'])}</span><span class="line">{e_(t['line'])}</span><span class="when">{facts}</span></button></li>'''
+def group(k, g): return f'''    <section class="fresh{" t-mist" if k % 2 else ""}" id="{g['id']}" aria-labelledby="h-{g['id']}">
+      <div class="wrap">
+        <div class="head-row">
+          <h2 id="h-{g['id']}">{g['h']}</h2>
+          <p>{g['p']}</p>
+        </div>
+      </div>
+      <ul class="reels {g['cols']} sq" tabindex="0" aria-label="Interviews: {e_(g['h'])}">
+{nl.join(said(t, g["cols"]) for t in g["talks"])}
+      </ul>
+    </section>'''
+LIEN = f'''    <section class="half t-deep" id="lien-phong" aria-labelledby="h-lien">
+      <div class="pic">{pic("lp-hero", "(max-width: 800px) 100vw, 47vw")}</div>
+      <div>
+        <h2 id="h-lien">Twelve in one night</h2>
+        <p class="lede">September 27, 2024, the last Friday of my month at Liên Phong in Saigon. I talked to everybody I could catch. Three of them were champions by Christmas.</p>
+        <div class="btns"><a class="btn primary" href="/gyms/vietnam/lien-phong/">Watch the Liên Phong interviews</a></div>
+      </div>
+    </section>'''
 TITLE = "Face to Face | Interviews by Zac Crush"
-DESC = "Zac Crush interviews Johnny Tri Nguyen, Michael Hillebrand, Jasper Paas, Chris Kennedy and Pato: ringside, on a rooftop and on the mat in Vietnam and Cambodia."
+DESC = f"{len(PEOPLE) + len(TALKS)} interviews by Zac Crush: fighters, coaches, promoters and first-timers in Vietnam, Cambodia, Malaysia and Thailand. Every one plays here, with who, where and when."
+order = [group(k, g) for k, g in enumerate(GROUPS)]
+order.insert(next((k for k, g in enumerate(GROUPS) if g["id"] == "womens-open-mat"), len(order)), LIEN)
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff">
       <div class="wrap">
         <div>
           <h1 id="h-ff">Face to Face</h1>
           <p class="lede">No studio. Just me, a mic and somebody worth listening to. Ringside, on a rooftop, or up against a gym wall while we’re both still sweating.</p>
-          <div class="btns"><a class="btn primary" href="#people">Meet them</a></div>
+          <div class="btns"><a class="btn primary" href="#people">Meet them</a><a class="btn" href="#on-the-road">The quick ones</a></div>
         </div>
         {pic("iv-street", "(max-width: 960px) 100vw, 50vw", "", "eager")}
       </div>
     </section>
 
     <section class="more-people" id="people" aria-labelledby="h-people">
-      <div class="wrap head-row"><h2 id="h-people">Who I’ve talked to</h2><p>Tap a face to watch.</p></div>
+      <div class="wrap head-row"><h2 id="h-people">The long hellos</h2><p>Five people with a page of their own. Tap a face.</p></div>
       <ul class="wall three">
 {nl.join(tile(p) for p in PEOPLE)}
         <li><a class="who you" href="/book/"><span class="pic"><b>You?</b></span><h3 class="nametape">Your name here</h3><p>Got something to say? I’ll bring the mic.</p></a></li>
       </ul>
+    </section>
+
+{(nl + nl).join(order)}
+
+    <section class="half flip t-blue" id="bloopers" aria-labelledby="h-oops">
+      <div>
+        <h2 id="h-oops">And then there are these.</h2>
+        <p class="lede">Forgotten words, free drinks, a gym dog and a pair of flip-flops that didn’t make it.</p>
+        <div class="btns"><a class="btn primary" href="/bloopers/">Watch the bloopers</a></div>
+      </div>
+      <div class="pic">{pic("bl-hero", "(max-width: 800px) 100vw, 47vw")}</div>
     </section>
 
     <section class="half t-deep" id="longer" aria-labelledby="h-long">
@@ -342,8 +393,18 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff"
       </div>
     </section>
 
-{CTA}'''
-page = {"@type": "CollectionPage", "@id": HUB + "#page", "url": HUB, "name": TITLE, "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "about": Z, "breadcrumb": {"@id": HUB + "#breadcrumb"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "mainEntity": {"@id": HUB + "#list"}}
-lst = {"@type": "ItemList", "@id": HUB + "#list", "name": "Face to Face, interviews by Zac Crush", "numberOfItems": len(PEOPLE), "itemListElement": [{"@type": "ListItem", "position": k, "name": p["name"], "url": SITE + p["url"]} for k, p in enumerate(PEOPLE, 1)]}
-render("interviews/index.html", HUB, TITLE, DESC, "website", f"{SITE}/assets/og/face-to-face.jpg", "Zac Crush and Johnny Tri Nguyen laughing under blue stage lights", [person, website, page, lst, *press, crumbs([("Zac Crush", SITE + "/"), ("Interviews", HUB)])], main, "", "a-blue")
-print("built Face to Face:", len(PEOPLE), "people")
+{CTA}
+{BOX}'''
+UP = "2026-12-24"
+def talk_video(t):
+    n = {"@type": "VideoObject", "@id": f"{HUB}#{t['key']}-video", "name": f"{t['name']}, interviewed by Zac Crush" + (f" in {t['place']}" if t["place"] else ""), "description": t["desc"], "thumbnailUrl": f"{SITE}/assets/video/{t['file']}.jpg", "contentUrl": f"{SITE}/assets/video/{t['file']}.mp4",
+         "url": f"{HUB}#{t['key']}", "uploadDate": UP + "T00:00:00+07:00", "duration": iso(t["secs"]), "author": Z, "actor": [Z, {"@type": "Person", "name": t["name"]}] if t["key"] not in ("first-timer", "anna-and-sam") else Z}
+    if t["date"]: n["dateCreated"] = t["date"]
+    if t["place"]: n["contentLocation"] = {"@type": "Place", "name": t["place"]}
+    return n
+vids = [talk_video(t) for t in TALKS]
+page = {"@type": "CollectionPage", "@id": HUB + "#page", "url": HUB, "name": TITLE, "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "about": Z, "breadcrumb": {"@id": HUB + "#breadcrumb"}, "datePublished": "2026-12-23", "dateModified": UP, "mainEntity": {"@id": HUB + "#list"}, "video": [{"@id": v["@id"]} for v in vids]}
+rows = [(p["name"], SITE + p["url"]) for p in PEOPLE] + [(t["name"], f"{HUB}#{t['key']}") for t in TALKS]
+lst = {"@type": "ItemList", "@id": HUB + "#list", "name": "Face to Face, interviews by Zac Crush", "numberOfItems": len(rows), "itemListElement": [{"@type": "ListItem", "position": k, "name": n, "url": u} for k, (n, u) in enumerate(rows, 1)]}
+render("interviews/index.html", HUB, TITLE, DESC, "website", f"{SITE}/assets/og/face-to-face.jpg", "Zac Crush and Johnny Tri Nguyen laughing under blue stage lights", [person, website, page, lst, *vids, *press, crumbs([("Zac Crush", SITE + "/"), ("Interviews", HUB)])], main, REELS, "a-blue")
+print("built Face to Face:", len(PEOPLE), "people with a page,", len(TALKS), "short talks")
