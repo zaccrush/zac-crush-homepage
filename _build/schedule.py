@@ -53,7 +53,7 @@ QA = [("Where can I meet Zac Crush?", "At Road to Vortex in Phnom Penh on Decemb
       ("Who organizes Road to Vortex?", "Hun Chanreach, the CEO of Cambodian Top Team, the MMA gym in Phnom Penh."),
       ("What is Street Jiu Jitsu?", "A Korean jiu-jitsu promotion that runs tournaments across South Korea. Alex Jung and Team Shark are hosting it in Saigon on February 27, 2027."),
       ("Who runs Cambodia’s jiu-jitsu nationals?", "Jasper Paas. He founded Kiri Jiu Jitsu in Phnom Penh and is vice-president of the Ju-Jitsu Federation of Cambodia."),
-      ("Can I compete at Da Lat Superfights?", "Message Zac on WhatsApp with your name, your weight and where you train. The card isn’t set yet.")]
+      ("Can I compete at Da Lat Superfights?", "Yes. If you’re 18 or over, put up a challenge at zaccrush.com/da-lat-superfights or take somebody else’s. For anyone under 18, a parent signs up there and Zac helps find them a match.")]
 SOURCES = [("Road to Vortex and its nine fights (FightBook MMA)", "https://www.fightbookmma.com/road-to-vortex-december-28-2026-fight-card/"),
            ("How Road to Vortex leads to the Vortex Pro League (FightBook MMA)", "https://www.fightbookmma.com/how-to-fight-cambodia-road-to-vortex/"),
            ("Hun ChanReach, from Brooklyn to Phnom Penh (FightBook MMA)", "https://www.fightbookmma.com/hun-chanreach-cambodia-vortex-mma/"),
