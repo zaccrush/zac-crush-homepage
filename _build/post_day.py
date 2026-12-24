@@ -5,13 +5,13 @@
     then: python3 _build/build.py, look at it, commit, push
 
 Optional: --date 2026-12-24 (otherwise the day it was filmed, read from the file; if the file doesn't say, today in Vietnam), --still 3.5 (the second to use as the picture),
---from 2 --to 40 (seconds to keep), --captions FILE.vtt, --alt "What the picture shows", --link /schedule/, --title "Name for search engines", --pos "50% 20%" (where the face is), --undo 2026-12-24 (takes a post down again).
+--from 2 --to 40 (seconds to keep), --captions FILE.vtt, --alt "What the picture shows", --link /schedule/, --cover PHOTO (a photo to use as the picture instead of a frame), --title "Name for search engines", --pos "50% 20%" (where the face is), --undo 2026-12-24 (takes a post down again).
 
 Town and country only, never the exact spot. The copy for the site carries no location data. If the file has GPS, it's printed here so the town can be checked, and nowhere else. Nothing is ever blurred.
 """
-import argparse, datetime, json, re, subprocess, sys, tempfile
+import argparse, datetime, io, json, re, subprocess, sys, tempfile
 from pathlib import Path
-from PIL import Image, features
+from PIL import Image, ImageCms, ImageOps, features
 ROOT = Path(__file__).resolve().parents[1]; DATA = ROOT / "_build/data"; VIDEO = ROOT / "assets/video"; IMG = ROOT / "assets/img/z"
 days = json.loads((DATA / "days.json").read_text()); images = json.loads((DATA / "images.json").read_text())
 def save():
@@ -20,7 +20,7 @@ def save():
 def run(*a): subprocess.run([str(x) for x in a], check=True)
 
 p = argparse.ArgumentParser(); p.add_argument("video", nargs="?")
-for a in ("place", "land", "line", "date", "still", "from", "to", "captions", "alt", "link", "title", "pos", "undo"): p.add_argument("--" + a, dest=a + "_" if a == "from" else a)
+for a in ("place", "land", "line", "date", "still", "from", "to", "captions", "alt", "link", "title", "pos", "cover", "undo"): p.add_argument("--" + a, dest=a + "_" if a == "from" else a)
 o = p.parse_args()
 if o.undo:
     gone = [d for d in days if d["file"] == "day-" + o.undo]
@@ -54,7 +54,7 @@ hdr = v.get("color_transfer") in ("arib-std-b67", "smpte2084")
 tone = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv," if hdr else ""
 short = min(1080 if secs <= 75 else 720, min(w, h)) // 2 * 2
 size = f"scale={'-2:' + str(short) if w > h else str(short) + ':-2'}:flags=lanczos"
-peak = min(3200 if short > 720 else 1700, int(88 * 8000 / max(secs, 1)) - 128)      # GitHub refuses files over 100 MB
+peak = min(5500 if secs <= 30 and short > 720 else 3200 if short > 720 else 1700, int(88 * 8000 / max(secs, 1)) - 128)      # GitHub refuses files over 100 MB
 if peak < 500: sys.exit(f"{secs / 60:.0f} minutes is too long for one file. Trim it with --from and --to, or put it on YouTube and add a line with its \"id\" to days.json.")
 out = VIDEO / f"{key}.mp4"
 fps = "fps=30," if eval(v["avg_frame_rate"].replace("/0", "/1")) > 31 else ""
@@ -67,6 +67,11 @@ with tempfile.TemporaryDirectory() as tmp:
     png = Path(tmp) / "still.png"
     run("ffmpeg", "-v", "error", "-y", "-ss", min(float(o.still) - start if o.still else secs * .3, max(secs - .2, 0)), "-i", out, "-frames:v", "1", png)
     im = Image.open(png).convert("RGB")
+vw, vh = im.size
+if o.cover:                                            # a photo he sent: turned the right way up, plain sRGB, nothing else carried over
+    raw = Image.open(o.cover); icc = raw.info.get("icc_profile"); im = ImageOps.exif_transpose(raw).convert("RGB")
+    if icc: im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"), outputMode="RGB")
+    im = Image.frombytes("RGB", im.size, im.tobytes())
 W, H = im.size; widths = sorted({min(x, W) for x in ((480, 720, 1080) if W <= H else (700, 1080, 1600))})
 if not features.check("avif"): sys.exit("This Pillow can't write AVIF: pip install -U pillow")
 for x in widths:
@@ -74,9 +79,9 @@ for x in widths:
 im.save(VIDEO / f"{key}.jpg", quality=84)
 images[key] = {"w": W, "h": H, "widths": widths, "alt": o.alt or f"Zac Crush in {o.place}, {o.land}", **({"pos": o.pos} if o.pos else {})}
 if o.captions: (VIDEO / f"{key}.vtt").write_text(Path(o.captions).read_text())
-new = dict(date=date, place=o.place, land=o.land, line=o.line, file=key, pic=key, secs=round(secs), shape="wide" if W / H > 1.2 else "tall" if W / H < .65 else "", up=now.date().isoformat())
+new = dict(date=date, place=o.place, land=o.land, line=o.line, file=key, pic=key, secs=round(secs), shape="wide" if vw / vh > 1.2 else "tall" if vw / vh < .65 else "", up=now.date().isoformat())
 if o.link: new["link"] = o.link
 if o.title: new["title"] = o.title
 if o.captions: new["words"] = 1
 days.insert(next((i for i, d in enumerate(days) if d["date"] <= date), len(days)), new); save()
-print(f"posted {key}: {W}x{H}, {secs:.0f} s, {out.stat().st_size / 1e6:.1f} MB{', HDR brought back to normal colour' if hdr else ''}. Now build, look at it, and push.")
+print(f"posted {key}: {vw}x{vh}, {secs:.0f} s, {out.stat().st_size / 1e6:.1f} MB{', HDR brought back to normal colour' if hdr else ''}. Now build, look at it, and push.")
