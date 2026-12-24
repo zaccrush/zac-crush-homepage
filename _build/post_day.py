@@ -28,7 +28,7 @@ if o.undo:
     days.remove(gone[0]); images.pop(gone[0]["pic"], None); save()
     for f in [*VIDEO.glob(gone[0]["file"] + ".*"), *IMG.glob(gone[0]["pic"] + "-*")]:
         if re.fullmatch(re.escape(gone[0]["file"]) + r"(?:-\d{3,4})?\.\w+", f.name): f.unlink()
-    sys.exit(f"Taken down: {o.undo}. Now build and push.")
+    print(f"Taken down: {o.undo}. Now build and push."); sys.exit(0)
 if not (o.video and o.place and o.land and o.line): p.error("needs VIDEO, --place, --land and --line")
 
 info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", o.video], capture_output=True, text=True, check=True).stdout)
@@ -54,7 +54,7 @@ hdr = v.get("color_transfer") in ("arib-std-b67", "smpte2084")
 tone = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:desat=0,zscale=t=bt709:m=bt709:r=tv," if hdr else ""
 short = min(1080 if secs <= 75 else 720, min(w, h)) // 2 * 2
 size = f"scale={'-2:' + str(short) if w > h else str(short) + ':-2'}:flags=lanczos"
-peak = min(5500 if secs <= 30 and short > 720 else 3200 if short > 720 else 1700, int(88 * 8000 / max(secs, 1)) - 128)      # GitHub refuses files over 100 MB
+peak = min(5000 if secs <= 40 and short > 720 else 3200 if short > 720 else 1700, int(88 * 8000 / max(secs, 1)) - 128)      # GitHub refuses files over 100 MB
 if peak < 500: sys.exit(f"{secs / 60:.0f} minutes is too long for one file. Trim it with --from and --to, or put it on YouTube and add a line with its \"id\" to days.json.")
 out = VIDEO / f"{key}.mp4"
 fps = "fps=30," if eval(v["avg_frame_rate"].replace("/0", "/1")) > 31 else ""
