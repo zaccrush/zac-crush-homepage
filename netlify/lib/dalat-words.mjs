@@ -117,6 +117,7 @@ export default {
     "also": { "en": "Also in", "vi": "Cũng tham gia" },
     "take": { "en": "I’ll take it", "vi": "Nhận kèo" },
     "vote": { "en": "I’d watch this", "vi": "Muốn xem" },
+    "dare": { "en": "Dare a friend", "vi": "Thách bạn bè" },
     "send": { "en": "Send it to someone", "vi": "Gửi cho bạn bè" },
     "sendW": { "en": "You should take this one.", "vi": "Kèo này bạn nhận đi!" },
     "ups": { "en": "Stepped up:", "vi": "Đã nhận kèo:" },

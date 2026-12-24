@@ -45,10 +45,10 @@
       if (p.on && (line = deal(p, p.on, lang))) a.append(el('p', line, 'deal'));
       if (!live && p.ups && p.ups.length) { line = el('p', '', 'also'); line.append(el('b', t('ups')), ' ' + p.ups.map(function (u) { var k = pickName(p.twist, u.pick, lang); return u.name + (k ? ' (' + k + ')' : ''); }).join(', ')); a.append(line); }
       if (live) return a;
-      var acts = el('div', '', 'acts'), vote = el('button', '', 'btn vote'), send = el('button', t('send'), 'plain-btn'), take;
+      var acts = el('div', '', 'acts'), vote = el('button', '', 'btn vote'), send = el('button', t(p.on ? 'send' : 'dare'), 'plain-btn'), take;
       if (!p.on && !closed) { take = el('button', t('take'), 'btn primary'); take.type = 'button'; take.setAttribute('aria-label', t('take') + ': ' + p.name); take.addEventListener('click', function () { accept(p); }); acts.append(take); }
       vote.type = send.type = 'button'; vote.append(el('span', t('vote'))); if (p.votes) vote.append(' ', el('b', String(p.votes))); vote.setAttribute('aria-pressed', voted(p.id)); vote.disabled = closed;
-      vote.addEventListener('click', function () { cast(p); }); send.addEventListener('click', function () { pass(says(p, lang) + ' ' + t('sendW'), '#c-' + p.id, send); });
+      vote.addEventListener('click', function () { cast(p); }); send.addEventListener('click', function () { pass(p.on ? p.name + ' ' + t('vs') + ' ' + p.on.name + '. ' + t('posterCome') : p.name + ': “' + (p.own || says(p, lang)) + '” ' + t('sendW'), '#c-' + p.id, send); });
       acts.append(vote, send); a.append(acts); return a;
     }
 
