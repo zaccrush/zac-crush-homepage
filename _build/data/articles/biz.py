@@ -44,11 +44,11 @@ dict(slug="how-to-become-an-mma-commentator", g=G, q="How do you become an MMA c
   body=[
   ("h", "How I got the job"),
   "In 2024 I started a podcast about grappling in Vietnam, because nobody was telling those stories in English. It was homemade. It took us a whole day to record a one-minute introduction, and there’s [a film to prove it](/films/).",
-  "Then Johnny Tri Nguyen heard it. He was building Gods of Martial Arts, and I became its first English commentator. I never sent an application. The podcast was the application.",
+  "Then Johnny Tri Nguyen heard it. He was building Gods of Martial Arts, and I became its first English commentator. The podcast is what got me noticed.",
   ("h", "The steps"),
   ("ul", ["**Train.** You don’t need a title. You need to know what a good grip looks like and why he’s breathing like that", "**Practice out loud.** Mute an old fight and call all of it. Record yourself, then suffer through the playback", "**Offer to help a small show.** Local grappling events, amateur boxing, school wrestling. Most have a camera and nobody talking", "**Say the names right.** Ask every fighter how to say his name, and write it the way it sounds", "**Post the clips.** Thirty good seconds beats a two-page résumé", "**Say yes to the boring jobs.** Weigh-ins, interviews, announcing the raffle"]),
   ("h", "Play-by-play or color?"),
-  "**Play-by-play** says what’s happening. **Color** says why. Two people, two jobs. Alone, you do both, which means you talk too much. Get a partner. In Bangkok I gave the microphone to Alex, a fighter who had never commentated, and he was good within a minute because he knew what he was looking at. [Listen to it here](/thailand/#commentary).",
+  "**Play-by-play** says what’s happening. **Color** says why. Two people, two jobs. Alone, you do both, which means you talk too much. Get a partner. In Bangkok I gave the microphone to Alex, a fighter who had never done commentary. Neither of us knew anybody’s name. [Listen to it here](/thailand/#commentary).",
   ("pic", "mcring", "On the mic at Saigon Superfights. Nobody else was going to do it"),
   ("h", "What about ring announcing?"),
   "That’s a different job. You read names, weights and results to a room, live, with no second take. Carey Wass did it for Vietnam Pro Wrestling after studying drama, and the lesson from his episode is to [plan everything around the fan](/beyond-the-fight/carey-wass/). Clear beats loud. Never guess a name.",
