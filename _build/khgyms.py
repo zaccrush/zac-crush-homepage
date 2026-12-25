@@ -37,7 +37,7 @@ def follow(g):
     </section>'''
 
 for g in GYMS:
-    U = f"{SITE}/gyms/cambodia/{g['key']}/"; OG = f"{SITE}/assets/og/{g['key']}.jpg"; MAP = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(g["geo"])
+    U = f"{SITE}/gyms/cambodia/{g['key']}/"; OG = f"{SITE}/assets/og/{g.get('og', g['key'])}.jpg"; MAP = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(g["geo"])
     files = [p for p in g["cards"] if p.get("file")]; clips = g.get("clips", [])
     idx = {id(p): k for k, p in enumerate(files)}
     story = g.get("story")
