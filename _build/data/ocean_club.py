@@ -13,8 +13,7 @@ ADULTS = [
     dict(key="bien", who="Biển", s="vi", file="ocean-club-bien", secs=7, pic="oc-bien", title=("Chủ phòng tập", "He owns the gym"), lines=[
         (1.1, 2.4, "Tôi là Biển,", "I’m Biển,"), (2.5, 3.9, "chủ phòng tập ở tại đây.", "the owner of this gym."),
         (4.1, 5.2, "Tôi rất thích Jiu Jitsu", "I really love jiu-jitsu,"), (5.28, 6.8, "và chia sẻ với các bạn.", "and sharing it with all of you.")]),
-    # Zac hasn't told us his name yet: add who when he does
-    dict(key="friend", s="en", file="ocean-club-friend", secs=12, pic="oc-friend", title=("Anh bạn áo đen", "My friend in the black shirt"), lines=[
+    dict(key="mirko", who="Mirko", s="en", file="ocean-club-friend", secs=12, pic="oc-friend", title=("Bạn thân của tôi", "My best friend"), lines=[
         (.4, 2.75, "Tôi thích Jiu Jitsu vì được gặp nhiều người mới…", "I like jiu-jitsu because I meet new people…"), (2.8, 5.6, "những phòng tập tuyệt vời như Ocean Jiu Jitsu Club.", "such awesome gyms, like the Ocean Jiu Jitsu Club."),
         (5.8, 9.0, "Và tất nhiên, một ngày nào đó tôi sẽ mạnh như thần tượng của tôi, Zac.", "And obviously, one day I will be as strong as my idol, Zac."),
         (9.2, 12.4, "Hơn nữa, nó giúp tôi tránh xa rắc rối, chắc bạn hiểu ý tôi.", "And on top of that, it keeps me out of trouble, if you know what I mean.")]),
