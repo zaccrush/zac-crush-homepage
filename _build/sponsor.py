@@ -62,7 +62,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-sp"
     </section>
 
     <section class="air" aria-label="Sponsors at Saigon Superfights">
-      <figure class="team whole">{pic("ssf2-banners", "100vw")}<figcaption>Sponsors’ banners at Saigon Superfights II</figcaption></figure>
+      <figure class="team whole">{pic("ssf2-banners", "100vw")}<figcaption>Sponsors at Saigon Superfights II</figcaption></figure>
     </section>
 
     <section aria-labelledby="h-proof">
