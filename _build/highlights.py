@@ -1,6 +1,6 @@
 """Builds /highlights/: Zac's competition highlights (he asked for the page on Dec 25, 2026, and for the film to be cinematic).
 
-The film is in two cuts, wide and tall; a phone held upright gets the tall one. Under it: the moves as silent loops, the medals with dates, podium photos,
+The film (second cut, Dec 25, 2026: a story in four parts) is in two cuts, wide and tall; a phone held upright gets the tall one. Under it: the moves as silent loops, the medals with dates, podium photos,
 a line from each broadcast, and the eleven full matches from data/matches.py. Everything on the page is in data/highlights_data.py.
 Captions are there but off until someone wants them, because Zac likes a clean picture.
 """
@@ -14,7 +14,7 @@ U, nl = f"{SITE}/highlights/", "\n"
 WORDS = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
 def count(n): return WORDS.get(n, str(n))
 TITLE = "Zac Crush Highlights | Takedowns, Submissions & Medals"
-DESC = "Zac Crush’s competition highlights: a 90-second film of his takedowns, rides and submissions, the moves on a loop, his medals with dates, and eleven full matches."
+DESC = "Zac Crush’s competition highlights: a two-minute film from a Virginia gym in 2003 to today, the moves on a loop, his medals with dates, and eleven full matches."
 OG = f"{SITE}/assets/og/highlights.jpg"
 V = "/assets/video/"
 PHONE = "(max-width: 700px) and (orientation: portrait)"          # who gets the tall cut and the tall poster
@@ -42,7 +42,7 @@ main = f'''    <section class="t-deep hl-top" aria-labelledby="h-hl">
         <div class="hl-head">
           <h1 id="h-hl">The wrestler</h1>
           <div>
-            <p class="lede">Ninety seconds on the mat. Takedowns, rides, one choke in overtime, and what the commentators said while it happened.</p>
+            <p class="lede">Two minutes, from a high school gym in Virginia in 2003 to the mats of Southeast Asia. The takedowns, one choke in overtime, and two matches with Rafael Raimond that I was honored to take.</p>
             <div class="meta"><span>{tc(REEL["secs"])}</span><span>Sound on</span><span>Every shot is real</span></div>
           </div>
         </div>

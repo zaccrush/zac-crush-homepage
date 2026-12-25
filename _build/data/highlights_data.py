@@ -1,13 +1,15 @@
 """Everything on /highlights/: the reel, the move loops, the medals, the lines from the broadcasts and the quick answers.
 
-The reel is cut from Zac's own match recordings and from the events' broadcasts, which he says he is cleared to use. Real footage only, nothing blurred, no opponent named on the picture.
-Move names are our reading of the footage, so Zac corrects them. A medal goes on the list once the site has its date, place and division; the rest of his 17+ golds are added as he sends them.
+The reel is cut from Zac's own match recordings, his family's camcorder tapes from 2003 and the events' broadcasts, which he says he is cleared to use. Real footage only, nothing blurred.
+Second cut, Dec 25, 2026, after Zac's notes on the first: it is a story now (2003, the run of wins, Rafael Raimond, why), and nothing is credited to him that wasn't his.
+Rafael Raimond is the one opponent named on the picture, because Zac asked the film to say it was an honor to share the mat with him. Nobody else is named.
+Move names are our reading of the footage, so Zac corrects them. In the film a move has a name only where a commentator says it. A medal goes on the list once the site has its date, place and division; the rest of his 17+ golds are added as he sends them.
 To change the film: put the new files under the same names in assets/video/ and build. The page adds ?v= to their addresses, so nobody is shown the old cut.
 """
 REEL = dict(
-    key="highlights-reel", secs=92, date="2026-12-25",
+    key="highlights-reel", secs=114, date="2026-12-25",
     name="The Wrestler: Zac Crush’s competition highlights",
-    desc="Ninety seconds of Zac Crush on the mat: takedowns, rides and a rear naked choke in overtime, from Roll Pro 1, the ADCC Asian Open, the ADCC Thailand Superfights on UFC Fight Pass, ADCC Malaysia, C88, Saigon Fight Factory 008 and more. With the commentators’ own words and an original score.")
+    desc="Two minutes of Zac Crush on the mat, told as a story: his family’s camcorder in a Virginia high school gym in 2003, the takedowns and a rear naked choke in overtime twenty years later, two matches with Rafael Raimond of Dagestan, and why he wrestles. From Roll Pro 1, the ADCC Asian Open, the ADCC Thailand Superfights on UFC Fight Pass, ADCC Malaysia, C88 and Saigon Fight Factory 008, with the commentators’ own words and an original score.")
 
 # The loops under the film: assets/video/KEY.mp4 (silent, a few seconds, 4:5) and KEY.jpg.
 MOVES = [
@@ -16,8 +18,8 @@ MOVES = [
     dict(key="hl-blast-double", name="Blast double", where="ADCC Phuket Open 2024", alt="Zac Crush runs through his opponent with a blast double at the ADCC Phuket Open"),
     dict(key="hl-sprawl", name="Sprawl", where="UFC Fight Pass, Phuket 2024", alt="Zac Crush sprawls on a takedown attempt and spins behind his opponent at the ADCC Thailand Superfights"),
     dict(key="hl-front-headlock", name="Front headlock", where="ADCC Asian Open, Bangkok 2024", alt="Zac Crush holds a front headlock and walks his opponent down to the mat"),
-    dict(key="hl-back-ride", name="Back ride", where="Saigon Fight Factory 008, 2025", alt="Zac Crush rides on his opponent’s back at Saigon Fight Factory 008"),
     dict(key="hl-guard-pass", name="Guard pass", where="C88 Championship, Saigon 2023", alt="Zac Crush steps over his opponent’s legs and passes the guard in the C88 final"),
+    dict(key="hl-submission", name="Submission", where="UFC Fight Pass, Phuket 2024", alt="Zac Crush finishes a submission from the top at the ADCC Thailand Superfights, and the referee steps in to stop it"),
     dict(key="hl-rear-naked-choke", name="Rear naked choke", where="Roll Pro 1, overtime", alt="Zac Crush finishes a rear naked choke in overtime at Roll Pro 1"),
 ]
 
@@ -45,10 +47,11 @@ SAID = [
 ]
 
 QA = [
-    ("What is on Zac Crush’s highlight reel?", "Ninety seconds of his matches: takedowns, sprawls, rides and a rear naked choke in overtime. The footage is from Roll Pro 1 in the Dominican Republic, the ADCC Asian Open in Bangkok, the ADCC Thailand Superfights on UFC Fight Pass, ADCC Malaysia, ASJJF Malaysia, the ADCC Phuket Open, C88 in Saigon, the beach in Vũng Tàu, Saigon Fight Factory 008 and training in Colombia."),
+    ("What is on Zac Crush’s highlight reel?", "Just under two minutes, told as a story. It opens on his family’s camcorder in a Virginia high school gym in 2003, moves to his takedowns, sprawls and a rear naked choke in overtime twenty years later, stops for his two matches with Rafael Raimond of Dagestan, and ends on why he wrestles. The footage is from Roll Pro 1 in the Dominican Republic, the ADCC Asian Open in Bangkok, the ADCC Thailand Superfights on UFC Fight Pass, ADCC Malaysia, ASJJF Malaysia, the ADCC Phuket Open, C88 in Saigon, the beach in Vũng Tàu and Saigon Fight Factory 008."),
+    ("What happened when Zac Crush faced Rafael Raimond?", "They met twice, and Raimond won both. Zac says Raimond took him down seven or eight times in each match while going at maybe thirty percent, and that it was an honor to share the mat with him. The film tells it that way, and both matches play in full under it."),
     ("How many matches has Zac Crush had?", "More than 250, across wrestling, jiu-jitsu, submission wrestling and grappling. He wrestled at NCAA Division I level before he moved to Southeast Asia."),
     ("What has Zac Crush won in grappling?", "17+ gold medals across Southeast Asia since 2023. Four are listed here with dates: the ADCC Indonesian Open in Bali in 2023, and the ADCC Phuket Open, ADCC Malaysia and the ADCC Asian Open in 2024."),
-    ("Whose voices are in Zac Crush’s highlight reel?", "His own, the ring announcer at Roll Pro 1, and the commentators on the ADCC Thailand broadcasts and at Roll Pro 1. Nothing was recorded again for the film."),
-    ("Is the footage in the highlight reel real?", "Yes. Every shot is from a real match or a real training session. Nothing is generated and nothing is blurred. The music was written for the film."),
+    ("Whose voices are in Zac Crush’s highlight reel?", "His own, the ring announcer at Roll Pro 1, the commentators on the ADCC Thailand broadcasts and at Roll Pro 1, and a high school gym in Virginia in 2003, where his father is cheering behind the camera. Nothing was recorded again for the film."),
+    ("Is the footage in the highlight reel real?", "Yes. Every shot is from a real match or from his own recordings, and the 2003 pictures are from his family’s tapes. Nothing is generated and nothing is blurred. The music was written for the film."),
     ("Where can I watch Zac Crush’s full matches?", "On the highlights page, under the film. Eleven matches play there from start to finish, and not all of them are wins."),
 ]
