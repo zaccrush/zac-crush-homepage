@@ -1,6 +1,8 @@
 """Builds /sponsor/: what a business gets for backing Da Lat Superfights, a fighter or a video series (Zac asked for it, Dec 25, 2026).
 
-Packages and prices: data/prices.py. The past sponsors and numbers come from the Saigon Superfights pages, My story and /the-jungle-grind/bam/, so change them there first.
+Packages and prices: data/prices.py. The past sponsors, the crowd and BAM’s views come from the Saigon Superfights pages and /the-jungle-grind/bam/, so change them there first.
+Two numbers are Zac’s own (Dec 25, 2026): 250 million+ VND in sponsorship for Saigon Superfights, and over 1 million views on The Jungle Grind across platforms since late October 2026.
+Other pages still say Saigon Superfights put 150 million VND of support into Vietnamese grapplers in 2024. That may be a different count, so it stays until Zac says to change it.
 Only say what has happened. Da Lat Superfights is new, so there's no crowd figure for it until it's over.
 """
 from datetime import date
@@ -22,10 +24,10 @@ def pack(p):
             </ul>
             <a class="btn{' primary' if k == 'title' else ''}" href="#ask" data-pick="{k}">Ask for this one</a>
           </article>'''
-FACTS = [("150 million VND", "Went to Vietnamese grapplers through Saigon Superfights in 2024, with sponsors like Shade Protocol and RAM Muay Thai and a lot of help from the community."),
+FACTS = [("250 million+ VND", "In sponsorship for Saigon Superfights, from backers like Shade Protocol and RAM Muay Thai."),
          ("200+ people", "In the gym for Saigon Superfights II. The stream passed 3,000 views."),
-         (f"{bam.total // 100000 * 100000:,}+ views", "On the TikToks BAM Media made about me, Bam Bam and the gym. Counted December 23, 2026."),
-         ("35,000 views", "What my one-take videos have pulled. The polished ones got 2,000.")]
+         ("1 million+ views", "On The Jungle Grind’s videos, across every platform, since the channel started in late October 2026. Counted December 25, 2026."),
+         (f"{bam.total // 100000 * 100000:,}+ views", "On the TikToks BAM Media made about me, Bam Bam and the gym. Counted December 23, 2026.")]
 BACKED = [("Shade Protocol", "Main sponsor, Saigon Superfights II. Back again for III"), ("Pure Bowls", "Saigon Superfights III"), ("RAM Muay Thai", "Saigon Superfights II"), ("Eddie’s Diner", "Saigon Superfights II"),
           ("Recover Thao Dien", "Saigon Superfights II"), ("Acai Bliss", "Saigon Superfights II"), ("PowerBitez", "Saigon Superfights II"), ("Develhope", "Saigon Superfights II"), ("Miocen", "Saigon Superfights II")]
 QA = [("How much does it cost to sponsor Da Lat Superfights?", f"{usd(gym[2])} for the gym wall, {usd(match[2])} for a match and {usd(title[2])} for the whole event. Only one sponsor gets the whole event."),
@@ -66,7 +68,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-sp"
       <div class="wrap two">
         <div class="prose">
           <h2 id="h-proof">What’s happened so far</h2>
-          <p>I’ve been putting on grappling events since May 2024. These are the real numbers, and they’re all on this site: see <a class="lnk" href="/saigon-superfights/">Saigon Superfights</a> and <a class="lnk" href="/the-jungle-grind/bam/">BAM’s videos</a>.</p>
+          <p>I’ve put on grappling events since May 2024 and filmed The Jungle Grind since late October 2026. These are the real numbers. See <a class="lnk" href="/saigon-superfights/">Saigon Superfights</a>, <a class="lnk" href="/the-jungle-grind/">The Jungle Grind</a> and <a class="lnk" href="/the-jungle-grind/bam/">BAM’s videos</a>.</p>
         </div>
         <dl class="facts big">
 {nl.join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in FACTS)}
