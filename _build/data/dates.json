@@ -1,7 +1,7 @@
 {
  "about/index.html": {
-  "content": "d184222d4d6b",
-  "updated": "2026-12-25"
+  "content": "2ea87dceaf42",
+  "updated": "2026-12-26"
  },
  "articles/adcc-rules/index.html": {
   "content": "e5fc1abdf3bf",
@@ -152,8 +152,8 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "997cfdbe20da",
-  "updated": "2026-12-25"
+  "content": "39fbed9fa0b1",
+  "updated": "2026-12-26"
  },
  "cambodia/index.html": {
   "content": "6e29f4670986",
@@ -162,6 +162,10 @@
  "combat-matrix/index.html": {
   "content": "1394aad567b0",
   "updated": "2026-12-23"
+ },
+ "crush-combat/index.html": {
+  "content": "dc43b4b86c0b",
+  "updated": "2026-12-26"
  },
  "da-lat-superfights/index.html": {
   "content": "677d0c6bb396",
@@ -172,8 +176,8 @@
   "updated": "2026-12-25"
  },
  "faq/index.html": {
-  "content": "a3852d8b81be",
-  "updated": "2026-12-25"
+  "content": "c5a997d993fb",
+  "updated": "2026-12-26"
  },
  "fightbook-mma/index.html": {
   "content": "2bc779331c08",

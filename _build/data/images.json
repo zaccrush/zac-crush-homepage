@@ -2522,5 +2522,82 @@
   ],
   "alt": "Zac Crush walks onto the mat in a red Alleghany singlet, on a home video stamped January 29, 2003. Above it his signature and the words Senior year, under it: I lost most of my first fifty matches",
   "pos": "50% 40%"
+ },
+ "cc-hand": {
+  "w": 2400,
+  "h": 1745,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "A referee raises the winner’s hand at Saigon Superfights II, in front of banners for Saigon Saga, Shade Protocol, Recover, Eddie’s, Chief and Açaí Bliss",
+  "pos": "50% 35%"
+ },
+ "cc-shade": {
+  "w": 1920,
+  "h": 1280,
+  "widths": [
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Two grapplers on the mat at Saigon Superfights II, under the Shade Protocol banner",
+  "pos": "55% 45%"
+ },
+ "cc-takedown": {
+  "w": 1920,
+  "h": 1278,
+  "widths": [
+   800,
+   1280,
+   1920
+  ],
+  "alt": "A takedown at Saigon Superfights II, with the referee watching and sponsors’ banners behind",
+  "pos": "50% 45%"
+ },
+ "cc-bam": {
+  "w": 1080,
+  "h": 1440,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Bam Bam at a lake in Ratanakiri, eyes closed, in a rash guard with BAM across the chest",
+  "pos": "50% 25%"
+ },
+ "cc-island": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Bam Bam in a white BAM shirt and red gloves on a river island, both hands raised by the two men beside him",
+  "pos": "50% 45%"
+ },
+ "cc-ring": {
+  "w": 1920,
+  "h": 1296,
+  "widths": [
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush on the microphone in the ring at Saigon Superfights III, speaking to a crowd sitting around it",
+  "pos": "25% 40%"
+ },
+ "cc-winner": {
+  "w": 1280,
+  "h": 853,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush, microphone in hand, raises a winner’s arm in the ring at Saigon Superfights III",
+  "pos": "35% 30%"
  }
 }

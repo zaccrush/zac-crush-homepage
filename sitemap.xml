@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/about/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-about.jpg?v=052ee253</image:loc></image:image>
   </url>
   <url>
@@ -668,18 +668,31 @@
   </url>
   <url>
     <loc>https://zaccrush.com/faq/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq.jpg?v=09651ac7</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/book/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-book.jpg?v=15209281</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/sponsor/</loc>
     <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor.jpg?v=644b831d</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/crush-combat/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-crush-combat.jpg?v=c112c75f</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/crush-combat-reel.jpg</video:thumbnail_loc>
+      <video:title>Crush Combat: fights, film and sponsors for fighters</video:title>
+      <video:description>Forty-four seconds on what Crush Combat does: Bam Bam’s first two months, five Saigon Superfights, and the sponsors behind them.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/crush-combat-reel.mp4</video:content_loc>
+      <video:duration>44</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/</loc>
