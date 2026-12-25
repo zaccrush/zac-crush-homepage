@@ -48,6 +48,12 @@ async def main():
                     assert got == [True, True, True], (w, path, got); plays += 2
                     await tap(pg, pg.locator("#rounds [data-t]").nth(3)); assert await pg.evaluate("!document.querySelector('.asked video').paused"), (w, path, "rounds")
                     await pg.fill("#rq-name", "Test"); assert "Name: Test" in await pg.input_value(".req [name=text]"), (w, path, "form"); continue
+                if path == "highlights/":                  # our own film in two cuts (a phone held upright gets the tall one), and the tape of whole matches
+                    await tap(pg, pg.locator("#reel .facade")); await pg.wait_for_timeout(900)
+                    got = await pg.evaluate("(()=>{const v=document.querySelector('#reel video');return [v.src.includes('-tall.mp4'), !v.error, v.textTracks[0].mode]})()")
+                    assert got == [w < 700, True, "disabled"], (w, path, got); plays += 1
+                    a = pg.locator(".tape-item").nth(2); await tap(pg, a)
+                    assert await a.get_attribute("data-play") in await pg.get_attribute("#tape-screen iframe", "src"), (w, path, "tape"); plays += 1; continue
                 if path in ("interviews/", "gyms/vietnam/lien-phong/", "bloopers/", "where-is-zac/"):          # every card opens the pop-up player with a video that works
                     for a in (await pg.locator(".reels button").all() if w == SIZES[0][0] else (await pg.locator(".reels button").all())[:2]):
                         await a.scroll_into_view_if_needed(); await a.click()

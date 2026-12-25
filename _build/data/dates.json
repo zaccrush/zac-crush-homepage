@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "649b33cf2776",
+  "content": "8302416d1dcc",
   "updated": "2026-12-25"
  },
  "beyond-the-fight/adam-kayoom/index.html": {
@@ -64,7 +64,7 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "e19470af3864",
+  "content": "5425ce838263",
   "updated": "2026-12-25"
  },
  "cambodia/index.html": {
@@ -80,7 +80,7 @@
   "updated": "2026-12-25"
  },
  "faq/index.html": {
-  "content": "6e67d6746645",
+  "content": "9a29f9b851ad",
   "updated": "2026-12-25"
  },
  "fightbook-mma/index.html": {
@@ -119,8 +119,12 @@
   "content": "9a2420564f21",
   "updated": "2026-12-24"
  },
+ "highlights/index.html": {
+  "content": "ba0d6cbe2bd1",
+  "updated": "2026-12-25"
+ },
  "index.html": {
-  "content": "9abada5ca1b1",
+  "content": "0ae7a0ff3bc0",
   "updated": "2026-12-25"
  },
  "indonesia/index.html": {
@@ -292,7 +296,7 @@
   "updated": "2026-12-24"
  },
  "work/index.html": {
-  "content": "1f10761fe6c0",
+  "content": "8d0558dcaca0",
   "updated": "2026-12-25"
  }
 }
