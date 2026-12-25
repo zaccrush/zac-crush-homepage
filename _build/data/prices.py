@@ -19,6 +19,7 @@ MIN_MONTHS = 3       # any monthly deal runs at least this long
 YEAR_PAYS = 10       # a year paid ahead costs this many months
 # Zac all year, two levels: (key, US dollars a month, Vietnamese dong a month). Proposed to Zac on Dec 26, 2026, from the benchmarks named on the page.
 YEAR = [("partner", 1000, 25_000_000), ("presenting", 2500, 62_500_000)]
-FROM = {"jungle": (300, 8_000_000), "show": (250, 6_500_000), "year": (1000, 25_000_000)}      # $1,000 is 25 million dong here, as it is for the whole event
+# The Jungle Grind has no price: Zac, Dec 26, 2026, "make a note that it is pending and take off price". None shows the pending note instead. Put a price back only with him.
+FROM = {"jungle": None, "show": (250, 6_500_000), "year": (1000, 25_000_000)}      # $1,000 is 25 million dong here, as it is for the whole event
 # dict(words="…", name="…", role="…, …", when="…")
 QUOTES = []

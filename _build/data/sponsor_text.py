@@ -9,7 +9,7 @@ The investors section invites a call and nothing more: no valuation, no terms, n
 from offers import P, PAID, do, dong, usd, vnd
 
 g, m, t = P.PACKAGES                                       # (key, dollars, dong)
-J, S, Y = (P.FROM[k] for k in ("jungle", "show", "year"))   # (dollars, dong)
+S, Y = (P.FROM[k] for k in ("show", "year"))   # (dollars, dong)
 def en(p): return f"{usd(p[-2])} ({vnd(p[-1])})"            # $150 (4 million VND)
 def vn(p): return f"{dong(p[-1])} ({do(p[-2])})"            # 4 triệu đồng (150 USD)
 DAYS = {7: ("seven", "bảy")}[P.REPORT_DAYS]
@@ -69,6 +69,7 @@ EN = dict(
               lede="One brand of each kind, on everything I make and every event I run. If you sell coffee, you’re the only coffee.",
               gets=[], extra="", more=("See the two levels", "#levels")),
 
+    pending="Pending. I’m still working out how sponsoring The Jungle Grind will work, so there’s no price yet. Ask and I’ll tell you where it stands.", pending_short="Pending, no price yet",
     card_h="What it costs", card_p=f"Every price on one screen, in dollars and dong. Monthly deals run {WORD[P.MIN_MONTHS][0]} months or more, and a year paid ahead costs {WORD[P.YEAR_PAYS][0]} months, not twelve.",
     card_cols=("What you sponsor", "Price", "How many"),
     card=dict(gym=("The gym wall at Da Lat Superfights", "", "", "As many as fit the wall"), match=("Your match at Da Lat Superfights", "", "", "One per match"), title=("The whole of Da Lat Superfights", "", "", "One"),
@@ -121,7 +122,7 @@ EN = dict(
         ("When do I have to decide?", f"For Da Lat Superfights, send your logo by {P.LOGO_BY}. Tết is February 6, so printing it later is a gamble. The Jungle Grind, a show or a year-round deal can start any time."),
         ("How many people will be at Da Lat Superfights?", "It’s new, so Zac won’t guess. For comparison, Saigon Superfights II had more than 200 people in the gym, and its stream passed 3,000 views."),
         ("Can I give prizes or products instead of money?", "Ask. At Saigon Superfights II the prizes included 50 million VND in goods and vouchers, on top of the cash."),
-        ("Can I sponsor a fighter, the gym or a show instead of an event?", f"Yes. The Jungle Grind starts at {en(J)} a month, a show at {en(S)} an episode, and a year-round deal at {en(Y)} a month. Tell Zac what you have in mind and he’ll say what fits."),
+        ("Can I sponsor a fighter, the gym or a show instead of an event?", f"Yes. A show starts at {en(S)} an episode and a year-round deal at {en(Y)} a month. Sponsoring The Jungle Grind is pending and has no price yet. Tell Zac what you have in mind and he’ll say what fits."),
         ("How much does it cost to sponsor Zac Crush for a year?", f"{en(KP)} a month as a category partner, the only brand of your kind, or {en(KM)} a month as the one presenting partner. Paid ahead, the year costs {WORD[P.YEAR_PAYS][0]} months: {en(yr(KP))} or {en(yr(KM))}."),
         ("Is there a minimum term?", f"Monthly deals run {WORD[P.MIN_MONTHS][0]} months or more. Event packages and sponsored episodes are one-off."),
         ("Can I be the only brand of my kind?", "Yes, in two ways. The whole-event package has one sponsor only, and a year-round deal gives you your category: one coffee, one gym, one clinic."),
@@ -187,6 +188,7 @@ VI = dict(
               lede="Mỗi ngành chỉ một thương hiệu, trên mọi thứ Zac làm và mọi sự kiện Zac tổ chức. Nếu bạn bán cà phê, bạn là thương hiệu cà phê duy nhất.",
               gets=[], extra="", more=("Xem hai mức", "#levels")),
 
+    pending="Đang chờ. Zac vẫn đang tính cách tài trợ The Jungle Grind, nên chưa có giá. Hãy hỏi, Zac sẽ cho bạn biết tình hình.", pending_short="Đang chờ, chưa có giá",
     card_h="Bảng giá", card_p=f"Mọi mức giá trên một màn hình, bằng đồng và đô la. Gói theo tháng kéo dài từ {WORD[P.MIN_MONTHS][1]} tháng trở lên, và trả trước cả năm chỉ tính {WORD[P.YEAR_PAYS][1]} tháng thay vì mười hai.",
     card_cols=("Bạn tài trợ gì", "Giá", "Số lượng"),
     card=dict(gym=("Tường phòng tập tại Da Lat Superfights", "", "", "Đủ chỗ trên tường là được"), match=("Trận đấu của bạn tại Da Lat Superfights", "", "", "Mỗi trận một"), title=("Cả sự kiện Da Lat Superfights", "", "", "Một"),
@@ -242,7 +244,7 @@ VI = dict(
         ("Khi nào tôi phải quyết định?", "Với Da Lat Superfights, hãy gửi logo trước ngày 25/1/2027. Tết là ngày 6/2, in muộn hơn thì khó kịp. The Jungle Grind, một chương trình hoặc gói cả năm có thể bắt đầu bất cứ lúc nào."),
         ("Da Lat Superfights sẽ có bao nhiêu người?", "Đây là sự kiện mới nên Zac không đoán. Để so sánh: Saigon Superfights II có hơn 200 người trong phòng tập, và buổi livestream vượt 3.000 lượt xem."),
         ("Tôi tài trợ bằng giải thưởng hoặc sản phẩm thay cho tiền được không?", "Bạn cứ hỏi Zac. Ở Saigon Superfights II, ngoài tiền mặt còn có 50 triệu đồng giải thưởng bằng hàng hóa và voucher."),
-        ("Tôi tài trợ võ sĩ, phòng tập hoặc chương trình thay cho sự kiện được không?", f"Được. The Jungle Grind từ {vn(J)} một tháng, một chương trình từ {vn(S)} một tập, và gói cả năm từ {vn(Y)} một tháng. Hãy cho Zac biết ý tưởng của bạn, Zac sẽ nói gói nào hợp."),
+        ("Tôi tài trợ võ sĩ, phòng tập hoặc chương trình thay cho sự kiện được không?", f"Được. Một chương trình từ {vn(S)} một tập, và gói cả năm từ {vn(Y)} một tháng. Việc tài trợ The Jungle Grind đang chờ và chưa có giá. Hãy cho Zac biết ý tưởng của bạn, Zac sẽ nói gói nào hợp."),
         ("Tài trợ Zac Crush cả năm hết bao nhiêu?", f"{vn(KP)} một tháng nếu là đối tác ngành hàng, thương hiệu duy nhất trong ngành của bạn, hoặc {vn(KM)} một tháng nếu là đối tác đồng hành chính duy nhất. Trả trước cả năm chỉ tính {WORD[P.YEAR_PAYS][1]} tháng: {vn(yr(KP))} hoặc {vn(yr(KM))}."),
         ("Có thời hạn tối thiểu không?", f"Gói theo tháng kéo dài từ {WORD[P.MIN_MONTHS][1]} tháng trở lên. Gói sự kiện và tập chương trình được tài trợ là một lần."),
         ("Thương hiệu của tôi có được là duy nhất trong ngành không?", "Có, theo hai cách. Gói cả sự kiện chỉ có một nhà tài trợ, và gói cả năm dành riêng ngành của bạn cho bạn: một thương hiệu cà phê, một phòng tập, một phòng khám."),

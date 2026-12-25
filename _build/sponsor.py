@@ -101,7 +101,7 @@ def build(lang, T, out, url, og):
 {nl.join(f"          <li>{you(x)}</li>" for x in w["gets"])}
         </ul>""" if w["gets"] else ""}{f"""
         <p class="note" id="fighters">{e_(w["extra"])}</p>""" if w["extra"] else ""}
-        {price(P.FROM[k], T["frm"], w["per"])}
+        {price(P.FROM[k], T["frm"], w["per"]) if P.FROM[k] else f'<p class="sp-pending"><b>{e_(T["pending"])}</b></p>'}
         <div class="btns"><a class="btn primary" href="#ask" data-pick="{k}">{T["ask"]}</a><a class="btn" href="{w["more"][1]}">{e_(w["more"][0])}</a></div>
       </div>'''
         return f'''    <section class="half {tone} sp-way" id="{k}" aria-labelledby="h-{k}">
@@ -110,7 +110,9 @@ def build(lang, T, out, url, og):
     </section>'''
     def rate(k, p, link):
         """One line of the price table: what, the price in both currencies, how many there are."""
-        name, before, after, many = T["card"][k]; b, word = big(p); unit = " ".join(x for x in (word, after) if x)
+        name, before, after, many = T["card"][k]
+        if not p: return f'            <tr><th scope="row"><a class="lnk" href="#{link}">{e_(name)}</a></th><td><span>{e_(T["pending_short"])}</span></td><td data-label="{e_(T["card_cols"][2])}">{e_(many)}</td></tr>'
+        b, word = big(p); unit = " ".join(x for x in (word, after) if x)
         return (f'            <tr><th scope="row"><a class="lnk" href="#{link}">{e_(name)}</a></th><td><b>{e_((before + " ") if before else "")}{e_(b)}{e_(" " + unit) if unit else ""}</b> <span>{T["orr"]} {e_(other(p))}</span></td><td data-label="{e_(T["card_cols"][2])}">{e_(many)}</td></tr>')
     def level(p):
         k = p[0]; name, who, gets = T["tiers"][k]; y = (p[1] * P.YEAR_PAYS, p[2] * P.YEAR_PAYS); whole = f"{dong(y[1])} ({do(y[0])})" if vi else f"{usd(y[0])} ({vnd(y[1])})"
@@ -283,7 +285,7 @@ def build(lang, T, out, url, og):
     def both(p, **more): return [{"@type": "UnitPriceSpecification", "priceCurrency": c, **({"minPrice": v} if more else {"price": v}), **more} for c, v in (("USD", p[-2]), ("VND", p[-1]))]
     offers = [{"@type": "Offer", "@id": f"{U}#{p[0]}-offer", "name": f"{T['packs'][p[0]][0]}, Da Lat Superfights", "description": ". ".join(you(x, True) for x in T["packs"][p[0]][2]) + ".", "url": f"{url}#{p[0]}",
                "price": p[1], "priceCurrency": "USD", "priceSpecification": both(p), "availability": "https://schema.org/InStock", "availabilityEnds": "2027-02-20", "offeredBy": Z} for p in P.PACKAGES]
-    offers += [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": T[k]["h"], "description": T[k]["lede"], "url": f"{url}#{k}", "priceSpecification": both(P.FROM[k], unitText={"show": "episode"}.get(k, "month")), "offeredBy": Z} for k, *_ in WAYS if k != "year"]
+    offers += [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": T[k]["h"], "description": T[k]["lede"], "url": f"{url}#{k}", "priceSpecification": both(P.FROM[k], unitText={"show": "episode"}.get(k, "month")), "offeredBy": Z} for k, *_ in WAYS if k != "year" and P.FROM[k]]
     offers += [{"@type": "Offer", "@id": f"{U}#{p[0]}-offer", "name": f"{T['year']['h']}: {T['tiers'][p[0]][0]}", "description": ". ".join(you(x, True) for x in T["tiers"][p[0]][2]) + ".", "url": f"{url}#{p[0]}",
                 "priceSpecification": [{"@type": "UnitPriceSpecification", "priceCurrency": c, "price": v, "unitText": "month"} for c, v in (("USD", p[1]), ("VND", p[2]))], "offeredBy": Z} for p in P.YEAR]
     service = {"@type": "Service", "@id": U + "#service", "name": "Sponsorship with Zac Crush", "serviceType": "Event, athlete and media sponsorship", "provider": Z, "url": url, "inLanguage": lang,
@@ -307,14 +309,14 @@ def texts():
     full = f"""## {head} ({U})
 {T["about"]} In Vietnamese: {UV}
 - Da Lat Superfights, February 20, 2027: {", ".join(f"{T['packs'][p[0]][0]} {both(p)}" for p in P.PACKAGES)}. Logos by {P.LOGO_BY}.
-- {T["jungle"]["h"]}: from {both(P.FROM["jungle"])} a month. {T["show"]["h"]}: from {both(P.FROM["show"])} an episode. {say(T["year"]["h"])}: {", ".join(f"{T['tiers'][p[0]][0].lower()} {both(p)} a month" for p in P.YEAR)}; monthly deals run {P.MIN_MONTHS} months or more, and a year paid ahead costs {P.YEAR_PAYS} months.
+- {T["jungle"]["h"]}: pending, no price yet. {T["show"]["h"]}: from {both(P.FROM["show"])} an episode. {say(T["year"]["h"])}: {", ".join(f"{T['tiers'][p[0]][0].lower()} {both(p)} a month" for p in P.YEAR)}; monthly deals run {P.MIN_MONTHS} months or more, and a year paid ahead costs {P.YEAR_PAYS} months.
 {nl.join(f"- {say(a)} {say(b)}" for a, b in T["kpis"])}
 - The Jungle Grind on YouTube, from YouTube Studio, read {facts["read"]}: {facts["views"]} views from {day(YT["first"])} to {facts["to"]}. Views by age in the 28 days to {facts["to"]}: {", ".join(f"{a} {pct(v)}" for a, v in zip(T["ages"], YT["ages"]))}. Top five countries: {", ".join(f"{a} {pct(v)}" for a, v in zip(T["places"], YT["places"]))}. {" ".join(say(x) for x in T["also"])}
 - Past sponsors: {", ".join(x for x, _ in T["backed"])}. BAM Media has put money behind Zac’s work, and Phòng Khám Evolve sponsors him.
 - Investors ({U}#investors): {T["inv_ways"][0][0]}, or {T["inv_ways"][1][0][0].lower() + T["inv_ways"][1][0][1:]}. {T["inv_small"]}
 {nl.join(f"- Q: {q} A: {say(a)}" for q, a in T["qa"])}
 """
-    line = (f"- [Sponsor]({U}): sponsor a grappling event, a fighter or a show in Vietnam and Cambodia. Da Lat Superfights packages from {both(P.PACKAGES[0])}, The Jungle Grind from {both(P.FROM['jungle'])} a month, "
+    line = (f"- [Sponsor]({U}): sponsor a grappling event, a fighter or a show in Vietnam and Cambodia. Da Lat Superfights packages from {both(P.PACKAGES[0])}, "
             f"shows and year-round deals, audience numbers, past sponsors and a section for investors. In Vietnamese: {UV}")
     f = ROOT / "llms-full.txt"; t = old = f.read_text(); m = re.search(rf"^## {re.escape(head)}.*?(?=^## )", t, re.S | re.M); i = t.index("## Bookings")
     t = t[:m.start()] + full + "\n" + t[m.end():] if m else t[:i] + full + "\n" + t[i:]

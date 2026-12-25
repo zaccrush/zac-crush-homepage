@@ -877,6 +877,7 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 .sp-card > footer { display: grid; margin-top: auto; }
 .sp-card .price { margin-top: 16px; } .sp-card .price b { font-size: clamp(44px, 4.2vw, 68px); } .sp-for { margin-top: 12px; font-weight: 800; } #packages .note + .btns { margin-top: 22px; } #fighters { scroll-margin-top: 40vh; }
 @supports (grid-template-rows: subgrid) { @media (min-width: 961px) { .sp-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; } .sp-card > .plain { align-self: start; } .sp-card > footer { align-self: end; } .sp-card:not(:has(> picture)) { grid-row: span 3; } } }
+.sp-pending { margin-top: 22px; max-width: 46ch; padding: 14px 16px; border-left: 4px solid var(--blue, #1249c6); background: #fff; }
 /* Every price on one screen: a plain table that turns into a list on a phone. */
 .sp-rates { width: 100%; border-collapse: collapse; border-top: 2px solid var(--fg); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.3; } .sp-rates :is(th, td) { padding: 16px 20px 16px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
 .sp-rates thead th { font-weight: 800; font-size: 16.5px; color: var(--sub); } .sp-rates tbody th { font-weight: 800; } .sp-rates td b { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; } .sp-rates td span { color: var(--sub); white-space: nowrap; } .sp-rates td:last-child { color: var(--sub); padding-right: 0; }
