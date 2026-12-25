@@ -879,6 +879,146 @@ You can ride it yourself only with a license Vietnam accepts, and a US license o
 - Q: When is the best time to ride the Hà Giang Loop? A: September to November is a favorite, with clear skies and golden rice terraces. March and April are good too. December to February is cold and foggy.
 - Q: Can beginners do the Hà Giang Loop? A: As a passenger, yes. As a rider, no. Learn somewhere flat first.
 
+### How much does a website cost in 2026? (https://zaccrush.com/articles/how-much-does-a-website-cost/)
+Building it yourself on Wix, Squarespace or WordPress costs about $200 to $450 for the first year. A freelancer charges $500 to $5,000 for a small site. An agency starts around $3,000. On top of that come the address, about $10 to $20 a year, and upkeep.
+- Q: How much does a small business website cost? A: Hiring it out, most small business sites cost $1,000 to $5,000 from a freelancer and $3,000 and up from an agency. Building it yourself on a website builder is about $200 to $450 for the first year, plus your time.
+- Q: How much does a website cost per month? A: On a builder, $17 to $36 a month covers most personal and small business plans at Wix, billed yearly. A site somebody built for you has no monthly builder fee, only hosting and whatever care you pay for.
+- Q: Why are websites so expensive? A: Because the price is mostly somebody’s time: planning, writing, design, building and testing on phones. An agency puts a team on it, which is why agency sites start in the thousands.
+- Q: Is $500 a fair price for a website? A: It’s the bottom of what freelancers charge. Fiverr’s own guide puts freelance web design at $500 to $5,000 and up per project, so at $500 expect a few pages built on a template.
+
+### Wix or Squarespace: which one costs less? (https://zaccrush.com/articles/wix-vs-squarespace-cost/)
+They cost about the same. Wix starts at $17 a month and Squarespace at $19 a month, both billed for the whole year up front. That’s $204 against $228 for the first year. Squarespace also lets you pay month by month, for more. Neither price includes your time.
+- Q: Is Wix free? A: Wix has a free plan, but it shows Wix ads and uses a Wix address instead of your own. To use your own address you need a paid plan, which starts at $17 a month billed yearly.
+- Q: Does Squarespace have a free plan? A: No. Squarespace has a 14-day free trial and four paid plans, from $19 to $99 a month billed yearly.
+- Q: How much is Wix per year? A: For the first year: $204 on Light, $348 on Core, $432 on Business and $1,908 on Business Elite. Wix charges the whole year up front.
+- Q: Is Squarespace cheaper if you pay yearly? A: Yes. Basic is $19 a month billed yearly and $25 if you pay month by month. One review puts the yearly saving at up to 36 percent.
+
+### Do I need a website if I already have Instagram? (https://zaccrush.com/articles/do-i-need-a-website-if-i-have-instagram/)
+If people only need to see your latest post, Instagram is enough. You need a website when somebody has to find one thing fast: your prices, your record, your next event, how to book you. A platform decides who sees your posts. Your own address shows what you choose.
+- Q: Is a Facebook page enough for a small business? A: It’s enough to be found by people who already use Facebook. It doesn’t give you your own address, it can’t be laid out your way, and Facebook decides who sees each post.
+- Q: Can I use a Linktree instead of a website? A: For a handful of links, yes. It’s a list, though. It can’t hold your story, your prices or a page Google will show for your name.
+- Q: Do sponsors look at a fighter’s website? A: They look for something they can read in two minutes: who you are, your record, your numbers and how to reach you. A website puts that on one page. I wrote more in how fighters get sponsored.
+- Q: What should I put on a website that isn’t on my Instagram? A: The things people ask you for: prices, dates, your full record or history, a way to book, and the long version of your story.
+
+### How long does it take to build a website? (https://zaccrush.com/articles/how-long-does-it-take-to-build-a-website/)
+A simple site you build yourself takes one to three days. A professional takes one to two weeks for a simple site and four to eight weeks for a small business site. An agency takes around six weeks. Most of that time is spent waiting for words and photos.
+- Q: Can you build a website in a day? A: A one-page site on a builder, yes. Hostinger says a single page can be made within a day. A site with several pages, your own words and your own photos takes longer because of the writing.
+- Q: How long does it take to build a website on Wix? A: For a simple site of one to five pages, plan on one to three days of your own time. A small business site of five to fifteen pages takes one to two weeks.
+- Q: Why do agencies take so long to build a website? A: An agency runs stages with a team: planning, design, revisions, building and testing. One published process is three weeks of discovery, six of design and three of building.
+- Q: How long does a website redesign take? A: About as long as a new one. The pages exist, but the words, photos and structure usually all change, so plan on the same weeks.
+
+### How much does a domain name cost? (https://zaccrush.com/articles/how-much-does-a-domain-name-cost/)
+A normal .com costs $10 to $20 a year. The first year is often almost free and the renewal is the real price: one registrar sells a .com for a cent, then charges $22.99 a year. Newer endings like .ai and .io cost $30 to $100 a year.
+- Q: Is a domain name a one-time payment? A: No. You rent it by the year, for $10 to $20 for a normal .com, and it’s yours for as long as you keep renewing.
+- Q: Why is my domain renewal more expensive than the first year? A: Registrars sell the first year cheap to win you, then charge the normal price. GoDaddy’s own table shows a .com at one cent for the first year and $22.99 on renewal.
+- Q: Can I get a domain name for free? A: Some builders and hosts include one free for the first year with a yearly plan. After that you pay the renewal like everybody else.
+- Q: Should I buy .com or another ending? A: Take the .com if it’s free. Newer endings like .ai and .io run $30 to $100 a year, and people still type .com from habit.
+
+### What is web hosting, and what does it cost? (https://zaccrush.com/articles/what-is-web-hosting-and-what-does-it-cost/)
+Hosting is the computer that keeps your website switched on for visitors. Wix and Squarespace include it in the plan. For WordPress you buy it: shared hosting is $3 to $10 a month, and managed hosting for a business site is about $240 a year.
+- Q: Do I need hosting if I use Wix or Squarespace? A: No. Hosting is part of every paid plan on both. You only buy hosting separately when you run something like WordPress yourself.
+- Q: What is the difference between a domain and hosting? A: The domain is your address, rented by the year. Hosting is the computer the site lives on. You point one at the other.
+- Q: Is free web hosting any good? A: For a small personal site it can be: B12 puts hosting for one at $0 to $30 a month. Free plans from builders usually show their ads and use their address instead of yours.
+- Q: How much does it cost to host a WordPress site? A: Shared hosting runs $3 to $10 a month. DreamHost estimates about $240 a year for managed WordPress hosting on a typical business site.
+
+### How much does website maintenance cost per month? (https://zaccrush.com/articles/website-maintenance-cost/)
+A personal site costs $5 to $75 a month to keep up. A small or medium business site costs $50 to $500 a month, and an online store $300 to $1,000. Those are GoDaddy’s 2026 figures. The spread comes from what’s included, mostly how many changes you get.
+- Q: Do I have to pay monthly for a website? A: Only if it’s on a builder or you want somebody to look after it. A site made of plain files that you host yourself has no monthly builder fee. You still renew the address every year.
+- Q: What is a website care plan? A: A monthly fee for somebody to keep your site updated, backed up and working, usually with a set amount of small changes. Most small business plans in the UK run £30 to £100 a month.
+- Q: Why does a WordPress site need maintenance? A: Because WordPress, the theme and every plugin get updates, and skipping them leaves holes. Somebody has to run the updates and check nothing broke.
+- Q: How much does it cost to update a website? A: Through a care plan, small updates are part of the monthly fee. Paying by the hour, a web designer charges about $75 an hour according to FreshBooks.
+
+### Should I build my own website or hire someone? (https://zaccrush.com/articles/build-your-own-website-or-hire-someone/)
+Build it yourself if you have free evenings, enjoy this kind of work and the site is simple. Hire somebody if it has a job to do, like bringing in bookings, and you’ve been meaning to do it for months. The money you save building it yourself is paid in time.
+- Q: Is it hard to build your own website? A: The tools are easy to learn. The work is in writing the words, choosing photos and making it read well on a phone. Plan on days for a simple site and a week or two for a business site.
+- Q: Is it worth paying someone to build a website? A: It is when the site has a job to do and your time is worth more than the bill. A freelancer charges $500 to $5,000 for a small site.
+- Q: Can I build a website with no experience? A: Yes. Wix and Squarespace are made for that, and both start under $20 a month billed yearly. You’ll still need to write it.
+- Q: What do I need to give a web designer? A: Your photos and videos, your logo if you have one, links to your pages and the words, or at least the facts. Ask whether writing is included. Often it isn’t.
+
+### How much does a web designer charge? (https://zaccrush.com/articles/how-much-does-a-web-designer-charge/)
+A freelance web designer charges about $75 an hour. By the project, a small site runs $500 to $5,000, and most small business sites land between $1,000 and $5,000. Agencies charge $3,000 to $30,000 and up. Writing and photos are often extra.
+- Q: How much should I pay for a five-page website? A: From a freelancer, somewhere between $500 and $3,000 for a simple brochure site. The low end is usually a template with your words dropped in.
+- Q: Do web designers charge by the hour or by the project? A: Both. About $75 an hour is typical for a freelancer, but most small sites are quoted as one project price, often by the number of pages.
+- Q: Why do agencies charge more than freelancers? A: You’re paying for a team: a strategist, a designer, a developer and often a writer. That’s why agency sites start in the thousands.
+- Q: Do web designers write the content too? A: Some do, many don’t. Ask before you sign. If you’re writing it, that’s usually what holds the project up.
+
+### Is WordPress really free? (https://zaccrush.com/articles/is-wordpress-free/)
+The WordPress software is free to download and use. A working website on it isn’t. You pay for hosting, an address, and usually a theme and plugins. DreamHost estimates about $415 for the first year of a typical business site.
+- Q: What is the difference between WordPress.com and WordPress.org? A: WordPress.org is free software you install on hosting you pay for yourself. WordPress.com is a hosted service with a free plan and paid plans from $4 a month billed yearly.
+- Q: How much does a WordPress website cost per year? A: About $415 for the first year of a typical business site, by DreamHost’s estimate. A simple blog on shared hosting can run $50 to $300 a year.
+- Q: Are WordPress plugins free? A: Many are. Premium plugins usually cost $15 to $200 each, and some bill every year.
+- Q: Is WordPress better than Wix? A: They’re different deals. WordPress gives you more control and a site you can move, but you look after it. Wix looks after hosting and updates for you, but the site has to stay on Wix.
+
+### Can you move a Wix website to another host? (https://zaccrush.com/articles/can-you-move-a-wix-website/)
+No. Wix says its sites run on Wix’s own technology and can’t be hosted anywhere else. You can move your address to another registrar, export blog posts and copy your text and photos. The design and the pages have to be rebuilt.
+- Q: Can I export my Wix site to WordPress? A: Not the site. Blog posts can be exported and brought into WordPress. The pages and the design have to be rebuilt there.
+- Q: Can I transfer my Wix domain to another company? A: Yes, if the domain is eligible. The address is separate from the site, so it can move to another registrar even though the site can’t.
+- Q: Do I own my website on Wix? A: You own your words and photos. The site itself only runs on Wix, so if you stop paying or leave, the pages don’t come with you.
+- Q: Can I use my own domain with Wix? A: Yes, on a paid plan. Wix says you can buy and manage the address with another provider and connect it to your Wix site.
+
+### What pages does a personal website need? (https://zaccrush.com/articles/what-pages-does-a-personal-website-need/)
+Five pages cover most people. A front page that says who you are in one line. Your story. Your work, with proof. A page for booking or contact. And answers to the questions you always get. Add more only when somebody asks for it.
+- Q: What should be on the front page of a personal website? A: Your name, what you do in one sentence, a photo of you and one clear button. Everything else can sit a tap away.
+- Q: How many pages should a small website have? A: Start with five or so. Elementor counts a simple site as one to five pages and a small business site as five to fifteen.
+- Q: Do I need a blog on my website? A: Only if you’ll keep writing it. An empty blog looks worse than none. A page of answers to real questions does the same job and doesn’t go stale as fast.
+- Q: Should I put prices on my website? A: If people ask you the price before anything else, yes. Mine are on my booking page.
+
+### How do I get my website to show up on Google? (https://zaccrush.com/articles/how-to-get-a-website-on-google/)
+Tell Google the site exists: add it to Search Console and send a sitemap. Google says crawling takes a few days to a few weeks. Its own figures put finding a new page at about 20 hours on a normal day. Nobody can promise where you’ll rank.
+- Q: How long does it take for a new website to show up on Google? A: Google says crawling takes a few days to a few weeks. Its own data puts finding a new address at about 20 hours on a normal day, and at weeks or never when it goes slowly.
+- Q: Do I have to pay Google to appear in search results? A: No. The normal results are free. You only pay for ads, which are marked as ads.
+- Q: What is a sitemap? A: A file that lists every page on your site so search engines can find them. You send it to Google once in Search Console.
+- Q: Why is my website not showing up on Google? A: Usually because Google hasn’t found it or hasn’t chosen to keep it yet. Check Search Console: it shows which pages are in and why the others aren’t.
+
+### How many fields should a contact form have? (https://zaccrush.com/articles/how-many-fields-should-a-contact-form-have/)
+As few as you need to reply. In one 2024 study of 404 landing pages, forms with one field converted at 18.2 percent and forms with four at 9.9 percent. The kind of field matters too: big text boxes and drop-down menus cost you more than short ones.
+- Q: Do shorter forms get more sign-ups? A: Usually. In NP Digital’s 2024 study, one-field forms converted at 18.2 percent and four-field forms at 9.9 percent. One test reported by CXL found the opposite, so test your own.
+- Q: Should I ask for a phone number on my contact form? A: Only if you’ll call or message it. Let people choose how you reach them: an email, a WhatsApp number or a handle.
+- Q: Is a WhatsApp button better than a contact form? A: Where people already use WhatsApp, it’s often easier for them. A form that writes the message for them gives you both.
+- Q: What should a contact form ask for? A: A name, one way to reach the person and what they need. Anything more can wait for the reply.
+
+### How much does Shopify cost? (https://zaccrush.com/articles/how-much-does-shopify-cost/)
+Shopify Basic is $39 a month, or $29 a month if you pay for the year. Grow is $105 a month and Advanced is $399, or $79 and $299 paid yearly. Plus starts at $2,300 a month. Card fees on each sale come on top of every plan.
+- Q: Is Shopify free to start? A: There’s a three-day free trial, then $1 a month for the first three months on most plans. After that Basic is $39 a month, or $29 billed yearly.
+- Q: What is the cheapest Shopify plan? A: Basic, at $39 a month or $29 a month paid yearly. Older guides list a $5 Starter plan for selling through social media, but Shero Commerce reports that Shopify no longer lists it.
+- Q: Do I need Shopify to sell a few products? A: No. For a handful of products, a page with prices and a payment button or link is enough. Shopify earns its fee when you have many products, stock and shipping.
+- Q: Can I add a Shopify button to my own website? A: Yes. Shopify’s Buy Button lets you put a product and its checkout on a site or blog that isn’t built on Shopify.
+
+### Does a fighter need a website? (https://zaccrush.com/articles/does-a-fighter-need-a-website/)
+If you want sponsors or want to be booked, yes. A promoter or a sponsor gives you about two minutes. A website puts your record, your best video, your story and your contact on one page they can send to their boss. A social profile makes them scroll for it.
+- Q: What should a fighter put on a website? A: Your record with dates and opponents, your best video, why you fight, your follower and view numbers with a date, and who to contact.
+- Q: Do MMA promoters look at fighters’ social media? A: Yes. It’s usually the first place they look. What they need from it is your record, a fight video and a contact, which is why having those on one page helps.
+- Q: Does a martial arts gym need a website? A: A gym gets the same questions every day: where, when, how much, who teaches. A website answers them before anybody has to message you.
+- Q: How do I make a sponsorship page? A: Say what a sponsor gets, what it costs and who has backed you before. Use real numbers with the date you counted them. Mine has three packages with prices.
+
+### What is the cheapest way to make a website? (https://zaccrush.com/articles/cheapest-way-to-make-a-website/)
+Free, if you accept the builder’s ads and its address in place of your own. Wix, Webflow and WordPress.com all have free plans. With your own address, the cheapest route is about $200 a year on a builder, or $50 to $300 a year for a simple WordPress blog.
+- Q: Can I make a website for free? A: Yes. Wix, Webflow and WordPress.com have free plans. You get their address instead of your own, and on Wix their ads.
+- Q: What is the cheapest website builder? A: Among the big ones in December 2026, Webflow’s Basic plan is $15 a month billed yearly, Wix Light is $17 and Squarespace Basic is $19.
+- Q: How much does Webflow cost? A: The Starter plan is free on a webflow.io address. Basic is $15 a month and Premium is $25 a month, both billed yearly and priced per site.
+- Q: Is a free website good enough for a business? A: For testing an idea, yes. For winning customers or sponsors, a builder’s ads and address on your site work against you.
+
+### Does my website need an SSL certificate? (https://zaccrush.com/articles/does-a-website-need-ssl/)
+Yes. Without one, Chrome has marked every page as “Not secure” since July 2018. The certificate scrambles what travels between your visitor and your site. It’s free with most hosting and every major builder, so don’t pay extra unless you know why.
+- Q: Is an SSL certificate free? A: It can be. Let’s Encrypt gives them out free and automatically, and many hosts include one. Paid standard certificates run $10 to $70 a year.
+- Q: What does “Not secure” mean on a website? A: The page was loaded over plain http, without a certificate. Chrome has shown that label on every such page since July 2018.
+- Q: Does https help my Google ranking? A: A little. Google said in 2014 that it uses https as a positive signal. It won’t lift a weak page, but there’s no reason to go without it.
+- Q: How do I get the padlock on my website? A: Turn on the certificate where the site is hosted. On builders it’s automatic. On your own hosting it’s usually one setting.
+
+### Website builder or custom website: what’s the difference? (https://zaccrush.com/articles/website-builder-vs-custom-website/)
+A builder like Wix or Squarespace rents you a template and the tools to fill it in yourself, for a monthly fee. A custom website is made for you, around what you have to say, and you own the result. Builders cost less money. Custom costs less of your time.
+- Q: Is a custom website better than Wix? A: It depends on the job. Custom fits you exactly and you own it. Wix costs less up front and lets you change things yourself, but the site has to stay on Wix.
+- Q: What is a template website? A: A site made by filling a ready-made layout with your words and photos. Builders work this way, and so do many cheap freelance jobs.
+- Q: Can I switch from a website builder to a custom site later? A: Yes, but it’s a rebuild. Your words and photos carry over. The layout doesn’t.
+- Q: Do custom websites cost more to maintain? A: Not always. A custom WordPress site needs updates. A custom site made of plain files has almost nothing to maintain beyond hosting.
+
+### Can AI build a website for me? (https://zaccrush.com/articles/can-ai-build-a-website/)
+Yes. This site has more than a hundred pages, and its code was written with Claude, an AI made by Anthropic. I gave the directions. AI can write the code and lay out pages fast. It can’t know your story, pick your photos or tell you what’s true.
+- Q: Is an AI-built website any good? A: It can be very good at layout and code. The weak point is content: an AI only knows what you tell it, so a site built from three questions reads like a guess.
+- Q: Can ChatGPT or Claude build a whole website? A: They can write all the code for one. Somebody still has to direct it, supply real photos and facts, check every page and put it online.
+- Q: What can’t AI do when it builds a website? A: It can’t know what happened in your life, choose the photo you look right in, or tell you which facts are true. Somebody has to supply those and check the result.
+- Q: Do I still need a web designer if I use AI? A: You need somebody with judgment: what to say, what to leave out, what looks right. That can be you, if you have the time and the eye.
+
 ## Match film (https://zaccrush.com/work/#match-film)
 Grappling matches featuring Zac Crush on YouTube:
 - Zac Crush vs Larry Marsella — UFC Fight Pass · Saigon Grappling vs Bangkok Fight Lab: https://www.youtube.com/watch?v=LUoRhPot8Fc (video: Vietnam Grappling Podcast)
@@ -931,7 +1071,8 @@ Sponsorship with Zac Crush: grappling events in Vietnam, The Jungle Grind in Cam
 - **Show & podcast hosting:** On-camera hosting, interviews and podcasts. Host of GMA Beyond The Fight and Fight Stories, Uncut!, and founder of the Vietnam Grappling Podcast. From $400 a day, plus travel.
 - **Fight matchmaking:** Matchmaking, card building and international relations. Built the GMA International Tournament Series, Saigon and Phnom Penh Superfights, and co-founded KF Arena.
 - **Wrestling & grappling seminars:** Takedowns, takedown defense, clinch and top control for grapplers, MMA fighters and youth teams, including a two-day youth seminar in Da Lat, Vietnam. From $300, plus travel.
-- **Brand partnerships & sponsorship:** Sponsor a fighter, an event or a video series through The Jungle Grind, featured across YouTube, Instagram, TikTok and Facebook. Da Lat Superfights, February 20, 2027, has three sponsor packages: $150, $400 and $1,000, or 4, 10 and 25 million VND (https://zaccrush.com/sponsor/).
+- **Brand partnerships & sponsorship:** Sponsor an event, a show or a fighter. Sponsors' names go on Zac's own channels, shows and events. The Jungle Grind's channel carries no sponsor names or logos. Da Lat Superfights, February 20, 2027, has three sponsor packages: $150, $400 and $1,000, or 4, 10 and 25 million VND (https://zaccrush.com/sponsor/).
+- **Websites that tell your story:** Zac interviews you, writes your story and builds a website around it on your own address, with zaccrush.com as the example. The page (you send the material) is $490, The story (with a recorded interview) is $990, The film (with a day of filming in Southeast Asia) is $1,900 plus travel. Live in 7 days, half to start and half when it goes live, optional care at $29 a month, five new websites a month. The code is written with Claude, an AI made by Anthropic. https://zaccrush.com/websites/
 - **Train with Zac in Cambodia:** Day, week and month training at Jungle Grind MMA in Banlung, private lessons, and the Document Your Journey showcase package. $15 a day, $90 a week, $280 a month. Document Your Journey is $1,000, by application, with training and a room separate.
 
 Contact: WhatsApp/Telegram +1 540 618 0904 · Instagram @zaccrush_ · LinkedIn https://www.linkedin.com/in/zac-crush/
@@ -992,7 +1133,7 @@ Fight commentary and hosting start at $400 a day, and a wrestling or grappling s
 
 **Q: How can brands sponsor Cambodian fighters or The Jungle Grind?**
 
-Brands can sponsor the gym, a fighter, an event or a video series through The Jungle Grind in Ratanakiri. Every sponsored athlete's story is shared across YouTube, Instagram, TikTok and Facebook, alongside the story of martial arts growing in northeast Cambodia. Zac Crush has built media and sponsorship for GMA and KF Arena. Reach him on LinkedIn or Instagram, or see the sponsor packages (https://zaccrush.com/sponsor/).
+Brands can sponsor an event, a show, a fighter or the gym in Ratanakiri. Sponsors' names and logos go on Zac's own channels, his shows and his events. The Jungle Grind's channel carries none. Zac Crush has built media and sponsorship for GMA and KF Arena. Reach him on LinkedIn or Instagram, or see the sponsor packages (https://zaccrush.com/sponsor/).
 
 **Q: How can I donate gear or sponsor a local fighter?**
 

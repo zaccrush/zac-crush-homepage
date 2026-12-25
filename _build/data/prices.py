@@ -23,3 +23,21 @@ YEAR = [("partner", 1000, 25_000_000), ("presenting", 2500, 62_500_000)]
 FROM = {"jungle": None, "show": (250, 6_500_000), "year": (1000, 25_000_000)}      # $1,000 is 25 million dong here, as it is for the whole event
 # dict(words="…", name="…", role="…, …", when="…")
 QUOTES = []
+
+# Websites that tell a story (/websites/, Dec 26, 2026). Zac asked for prices "set from research": these are Claude's, checked against what builders, freelancers and agencies published that week. Zac's to change.
+# (key, name, price, who it's for, what they get). "film" is plus travel. The same numbers are written by hand in llms.txt and llms-full.txt.
+SITES = [
+    ("page", "The page", 490, "You send it, I build it", ["Up to five pages on your own address", "Your photos, your videos, your words", "A first draft in three days", "Two rounds of changes", "Every file is yours to keep"]),
+    ("story", "The story", 990, "I interview you first", ["Everything in The page", "An hour on a video call with me, recorded", "Your story written from what you said", "Up to ten pages", "The interview on your site, yours to post"]),
+    ("film", "The film", 1900, "I come and film you", ["Everything in The story", "A day of filming with me in Southeast Asia", "A short film of your story", "Clips cut for your social pages", "Travel is on top"]),
+]
+CARE = 29            # a month: hosting, the domain set-up, security and one round of small changes
+# (key, name, price, line)
+EXTRAS = [
+    ("lang", "A second language", 190, "Every page in two languages, side by side or with a switch"),
+    ("form", "A sign-up form", 150, "People sign up or book, and you read the list on a private page"),
+    ("answers", "Ten answer pages", 290, "The ten questions people search about you, each with a page of its own"),
+    ("day", "Another day of filming", DAY, "For The film, when one day isn’t enough"),
+]
+SITE_DAYS = 7        # from the day I have your photos and answers, or the day after our call
+SITE_SLOTS = 5       # new websites a month

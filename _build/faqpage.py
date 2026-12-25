@@ -20,8 +20,9 @@ MORE = json.loads((DATA / "faq_more.json").read_text())
 SSF, VGP, BTF = "saigon-superfights", "vietnam-grappling-podcast", "beyond-the-fight"
 # (id, heading, line, what the link at the end of a group says, pages in order; * is every page under that one, by episode number)
 PAGES = [
-    ("big-questions", "The big questions", "What people type into Google about fighting and training out here. Every group has a full article behind it.", "Read the article", [f"articles/{a['slug']}" for a in ARTICLES]),
-    ("events", "Events and dates", "The fight nights Zac has put on, and where to find him next.", "See the page", ["schedule", "da-lat-superfights", "sponsor", "fights-by-request", SSF, f"{SSF}/i", f"{SSF}/ii", f"{SSF}/iii", f"{SSF}/iv", f"{SSF}/v", f"{SSF}/thursday-night", "vietnam-grappling-invitational"]),
+    ("big-questions", "The big questions", "What people type into Google about fighting and training out here. Every group has a full article behind it.", "Read the article", [f"articles/{a['slug']}" for a in ARTICLES if a["g"] != "web"]),
+    ("websites", "Building a website", "What a website costs, how long it takes, and how Zac builds one that tells your story.", "Read more", ["websites", *(f"articles/{a['slug']}" for a in ARTICLES if a["g"] == "web")]),
+    ("events", "Events and dates", "The fight nights Zac has put on, and where to find him next.", "See the page", ["schedule", "da-lat-superfights", "sponsor", "crush-combat", "fights-by-request", SSF, f"{SSF}/i", f"{SSF}/ii", f"{SSF}/iii", f"{SSF}/iv", f"{SSF}/v", f"{SSF}/thursday-night", "vietnam-grappling-invitational"]),
     ("countries", "Zac Crush in six countries", "What he did there, what he won and who he met.", "See the page", ["vietnam", "cambodia", "thailand", "malaysia", "indonesia", "myanmar"]),
     ("on-the-mat", "Zac Crush on the mat", "His matches, his medals, the highlight film and the high school tapes.", "See the page", ["highlights", "high-school"]),
     ("gyms", "Where to train in Southeast Asia", "Gyms in Vietnam, Cambodia, Malaysia and Indonesia.", "See the gyms", ["gyms/vietnam", "gyms/vietnam/lien-phong", "gyms/vietnam/ocean-club", "gyms/cambodia", "gyms/cambodia/kick-center", "gyms/malaysia", "gyms/indonesia"]),
