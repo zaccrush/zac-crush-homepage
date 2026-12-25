@@ -4,6 +4,7 @@ Packages and prices: data/prices.py. The past sponsors, the crowd and BAM’s vi
 Two numbers are Zac’s own (Dec 25, 2026): 250 million+ VND in sponsorship for Saigon Superfights, and over 1 million views on The Jungle Grind across platforms since late October 2026.
 Other pages still say Saigon Superfights put 150 million VND of support into Vietnamese grapplers in 2024. That may be a different count, so it stays until Zac says to change it.
 Only say what has happened. Da Lat Superfights is new, so there's no crowd figure for it until it's over.
+Euclid Protocol: main sponsor of Saigon Superfights V, from Zac’s own recap of that event; he asked for it here on Dec 25, 2026. The Saigon Superfights V page doesn’t name a sponsor yet.
 The banner photo (ssf2-banners) is from the photographer’s set of Saigon Superfights II, September 21, 2024. Zac asked for a clear shot of the sponsors’ banners (Dec 25, 2026).
 """
 from datetime import date
@@ -29,7 +30,7 @@ FACTS = [("250 million+ VND", "In sponsorship for Saigon Superfights, from backe
          ("200+ people", "In the gym for Saigon Superfights II. The stream passed 3,000 views."),
          ("1 million+ views", "On The Jungle Grind’s videos, across every platform, since the channel started in late October 2026. Counted December 25, 2026."),
          (f"{bam.total // 100000 * 100000:,}+ views", "On the TikToks BAM Media made about me, Bam Bam and the gym. Counted December 23, 2026.")]
-BACKED = [("Shade Protocol", "Main sponsor, Saigon Superfights II. Back again for III"), ("Pure Bowls", "Saigon Superfights III"), ("RAM Muay Thai", "Saigon Superfights II"), ("Eddie’s Diner", "Saigon Superfights II"),
+BACKED = [("Shade Protocol", "Main sponsor, Saigon Superfights II. Back again for III"), ("Euclid Protocol", "Main sponsor, Saigon Superfights V"), ("Pure Bowls", "Saigon Superfights III"), ("RAM Muay Thai", "Saigon Superfights II"), ("Eddie’s Diner", "Saigon Superfights II"),
           ("Recover Thao Dien", "Saigon Superfights II"), ("Acai Bliss", "Saigon Superfights II"), ("PowerBitez", "Saigon Superfights II"), ("Develhope", "Saigon Superfights II"), ("Miocen", "Saigon Superfights II")]
 QA = [("How much does it cost to sponsor Da Lat Superfights?", f"{usd(gym[2])} for the gym wall, {usd(match[2])} for a match and {usd(title[2])} for the whole event. Only one sponsor gets the whole event."),
       ("When do I have to decide?", f"Send your logo by {P.LOGO_BY}. Tết is February 6, so printing it later is a gamble."),
