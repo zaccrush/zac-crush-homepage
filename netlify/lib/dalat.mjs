@@ -53,7 +53,7 @@ export async function act(context, id, what, taker) {
   else if (what === "show") await s.delete("hide/" + id);
   else if (what === "ok" && p.own) await s.setJSON("ok/" + id, 1);
   else if (what === "no" && p.own) await s.delete("ok/" + id);
-  else if (what === "match" && list.some((x) => x.id === taker && x.takes === id)) { if (p.match) await s.delete(`match/${id}/${p.match}`); await s.setJSON(`match/${id}/${taker}`, 1); }
+  else if (what === "match" && canPair(list, p, list.find((x) => x.id === taker))) { if (p.match) await s.delete(`match/${id}/${p.match}`); await s.setJSON(`match/${id}/${taker}`, 1); }
   else if (what === "unmatch" && p.match) await s.delete(`match/${id}/${p.match}`);
   else if (what === "delete") {
     const shot = list.find((x) => x.match === id), { blobs } = await votes(context).list({ prefix: id + "/" });
@@ -63,6 +63,9 @@ export async function act(context, id, what, taker) {
   }
   return read(context);
 }
+
+// Any two adults who signed up and have no match yet, whether or not one took the other's challenge. Under-18s are never paired here: Zac talks to their parents.
+const canPair = (list, p, t) => !!t && t.id !== p.id && isShot(p) && t.kind === "compete" && !t.minor && !t.match && !list.some((x) => x.match === p.id || (x.match === t.id && x.id !== p.id));
 
 // One key per phone and challenge ("<challenge>/<phone's random number>"), so two taps from one phone count once.
 export async function tally(context) {
@@ -79,21 +82,25 @@ const low = (s) => s.toLocaleLowerCase("vi"), digits = (s) => String(s || "").re
 export const same = (a, b) => low(a.name) === low(b.name) && low(a.gym) === low(b.gym);
 export const samePhone = (a, b) => digits(a.phone) === digits(b.phone);
 export const isShot = (p) => p.kind === "compete" && !p.minor && !p.takes;
+// Signed up and nothing more: no belts named, no twist. Most people. Nothing is ever quoted as theirs, because they didn’t call anything.
+export const isPlain = (p) => !p.want?.length && !p.twist && !p.women && !p.own;
 
 // What everyone may see. Never a phone number, never somebody's own words before Zac has read them, and for anyone under 18 no name, belt or weight.
 export function shown(list, n = new Map()) {
-  const seen = list.filter((p) => !p.hidden), card = (p) => ({ name: p.name, gym: p.gym, belt: p.belt, weight: p.weight, ...(p.pick ? { pick: p.pick } : {}) });
-  const shots = seen.filter(isShot).map((p) => {
-    const ups = seen.filter((t) => t.takes === p.id), on = ups.find((t) => t.id === p.match);
+  const seen = list.filter((p) => !p.hidden), inside = new Set(seen.map((p) => p.match).filter(Boolean)), key = (p) => low(p.name) + "|" + low(p.gym), card = (p) => ({ name: p.name, gym: p.gym, belt: p.belt, weight: p.weight, ...(p.pick ? { pick: p.pick } : {}) });
+  // Somebody in a match shows once, on that match's card.
+  const busy = new Set(seen.filter((p) => p.match || inside.has(p.id)).map(key));
+  const shots = seen.filter((p) => isShot(p) && !inside.has(p.id) && (p.match || !isPlain(p) || !busy.has(key(p)))).map((p) => {
+    const ups = seen.filter((t) => t.takes === p.id && !inside.has(t.id)), on = p.match && seen.find((t) => t.id === p.match);
     return { id: p.id, ...card(p), want: p.want, ...(p.twist ? { twist: p.twist } : {}), ...(p.women ? { women: true } : {}), ...(p.own ? p.ok ? { own: p.own } : { ownSoon: true } : {}), votes: n.get(p.id) || 0, ...(on ? { on: card(on) } : { ups: ups.map(card) }) };
   });
-  const open = new Set(shots.filter((s) => !s.on).map((s) => s.id)), matched = new Set(seen.map((p) => p.match).filter(Boolean));
+  const open = new Set(shots.filter((s) => !s.on).map((s) => s.id));
   // Then a strip of tape for everyone who isn't named on a card already.
-  const names = new Set(), once = (p) => { const k = low(p.name) + "|" + low(p.gym); return names.has(k) ? false : !!names.add(k); };
+  const names = new Set(), once = (p) => names.has(key(p)) ? false : !!names.add(key(p));
   shots.forEach((s) => { once(s); if (s.on) once(s.on); });
-  const tapes = seen.filter((p) => !isShot(p) && !(p.takes && open.has(p.takes)) && !matched.has(p.id) && (p.minor || once(p)))
+  const tapes = seen.filter((p) => !isShot(p) && !(p.takes && open.has(p.takes)) && !inside.has(p.id) && (p.minor || once(p)))
     .map((p) => p.minor ? { young: true, gym: p.gym } : { name: p.name, gym: p.gym, ...(p.kind === "watch" ? { watch: true } : { belt: p.belt }) });
-  const fighting = seen.filter((p) => p.kind === "compete"), who = new Set(fighting.filter((p) => !p.minor).map((p) => low(p.name) + "|" + low(p.gym)));
+  const fighting = seen.filter((p) => p.kind === "compete"), who = new Set(fighting.filter((p) => !p.minor).map(key));
   return { shots, tapes, compete: who.size + fighting.filter((p) => p.minor).length, watch: seen.filter((p) => p.kind === "watch").length, gyms: new Set(seen.map((p) => low(p.gym)).filter(Boolean)).size };
 }
 
@@ -122,7 +129,7 @@ export function check(b, list) {
     if (!BELTS.includes(b.belt) && b.belt !== "none") return no("belt", "belt");
     person.belt = b.belt;
     if (b.takes) {
-      const shot = list.find((p) => p.id === b.takes && isShot(p) && !p.hidden && !p.match);
+      const shot = list.find((p) => p.id === b.takes && isShot(p) && !p.hidden && !p.match && !list.some((x) => x.match === p.id));
       if (!shot) return no("", "gone");
       if (same(shot, person)) return no("", "self");
       if (!canTake(shot.want, person.belt)) return no("belt", "notYours");

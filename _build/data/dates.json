@@ -76,11 +76,15 @@
   "updated": "2026-12-23"
  },
  "da-lat-superfights/index.html": {
-  "content": "c99533f57c3f",
+  "content": "9036dd619185",
+  "updated": "2026-12-25"
+ },
+ "da-lat-superfights/vi/index.html": {
+  "content": "8021b72fc22b",
   "updated": "2026-12-25"
  },
  "faq/index.html": {
-  "content": "9a29f9b851ad",
+  "content": "c930c60260c8",
   "updated": "2026-12-25"
  },
  "fightbook-mma/index.html": {
@@ -124,7 +128,7 @@
   "updated": "2026-12-25"
  },
  "index.html": {
-  "content": "552f12a233a0",
+  "content": "a8041eeb75cc",
   "updated": "2026-12-25"
  },
  "indonesia/index.html": {
@@ -192,8 +196,8 @@
   "updated": "2026-12-23"
  },
  "schedule/index.html": {
-  "content": "bf25becc70ea",
-  "updated": "2026-12-24"
+  "content": "778b01d69853",
+  "updated": "2026-12-25"
  },
  "sponsor/index.html": {
   "content": "a0987d2ea53c",

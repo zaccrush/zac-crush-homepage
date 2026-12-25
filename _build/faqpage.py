@@ -80,7 +80,7 @@ def read(p):
             if n.get("@type") == "FAQPage": qa += [(curl(html.unescape(q["name"])), html.unescape(q["acceptedAnswer"]["text"])) for q in n["mainEntity"]]
             if n.get("@type") == "BreadcrumbList": name = n["itemListElement"][-1].get("name", "")
     return qa, html.unescape(name)
-found = {p[:-11]: read(p[:-11]) for p in site_pages() if p not in ("index.html", "faq/index.html")}
+found = {p[:-11]: read(p[:-11]) for p in site_pages() if p not in ("index.html", "faq/index.html") and not p.endswith("/vi/index.html")}   # this page is in English
 found = {p: v for p, v in found.items() if v[0]}
 def group(p, link_text, bare=False):
     qa, name = found.pop(p); words, answers, rows = REWORD.get(p, {}), ANSWER.get(p, {}), []

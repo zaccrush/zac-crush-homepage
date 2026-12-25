@@ -34,12 +34,17 @@
         belt(o.vs ? 432 : 468, o, o.vs ? 124 : 150);
         if (o.vs) { belt(716, o.vs, 124); brush(150); turn(200, 580, -8, function () { ink('vs', 0, 0, RED, 6); }); }
         // what they said, as big as it fits. Every sentence starts on a new line without its full stop, which looks like a comma in this brush.
-        var top = o.vs ? 868 : 668, room = 1352 - top, size = 136, lines, told = o.text.replace(/([.!?])\s+/g, '$1\n').split('\n').map(function (l) { return l.replace(/([^.])\.$/, '$1'); });
-        do { brush(size -= 4); lines = []; told.forEach(function (one) { var line = ''; one.split(' ').forEach(function (word) { var next = line ? line + ' ' + word : word; if (line && x.measureText(next).width > 950) { lines.push(line); line = word; } else line = next; }); lines.push(line); }); } while (size > 44 && (lines.length * size * 1.03 > room || lines.some(function (l) { return x.measureText(l).width > 960; })));
-        x.textAlign = 'left'; lines.forEach(function (l, n) { ink(l, 66, top + (room - lines.length * size * 1.03) / 2 + (n + .5) * size * 1.03, INK, size > 80 ? 4 : 2.5); });
+        // Vietnamese needs more room between lines for its marks, and no line should end up with one word on it.
+        var top = o.vs ? 868 : 668, room = 1352 - top, size = 136, air = o.lang === 'vi' ? 1.17 : 1.05, lines, told = o.text.replace(/([.!?])\s+/g, '$1\n').split('\n').map(function (l) { return l.replace(/([^.])\.$/, '$1'); });
+        function wrap(one, wide) { var out = [], line = ''; one.split(' ').forEach(function (word) { var next = line ? line + ' ' + word : word; if (line && x.measureText(next).width > wide) { out.push(line); line = word; } else line = next; }); out.push(line); return out; }
+        function even(one) { var best = wrap(one, 950), n = best.length, wide = 950, next; while (n > 1 && wide > 260 && (next = wrap(one, wide -= 20)).length === n) best = next; return best; }
+        do { brush(size -= 4); lines = [].concat.apply([], told.map(function (one) { return wrap(one, 950); })); } while (size > 44 && (lines.length * size * air > room || lines.some(function (l) { return x.measureText(l).width > 960; })));
+        lines = [].concat.apply([], told.map(even));
+        x.textAlign = 'left'; lines.forEach(function (l, n) { ink(l, 66, top + (room - lines.length * size * air) / 2 + (n + .5) * size * air, INK, size > 80 ? 4 : 2.5); });
         x.textAlign = 'center'; turn(540, 1444, -2, function () { x.drawImage(got[1], -520, -82, 1040, 160); fit(o.ask, 112, 860); ink(o.ask, 0, 0, '#fff', 4); });
         x.drawImage(got[0], -60, 1532, 1200, 190); x.fillStyle = INK; x.fillRect(0, 1632, 1080, 288);
-        fit(o.date, 150, 900); ink(o.date, 540, 1668, SUN, 5); x.fillStyle = '#fff'; x.font = '700 40px Archivo, sans-serif'; x.fillText(PLACE, 540, 1766); x.fillStyle = SUN; x.font = '900 48px Archivo, sans-serif'; x.fillText(LINK, 540, 1826);
+        fit(o.date, 150, 900); ink(o.date, 540, 1668, SUN, 5); a = Math.max(0, x.measureText(o.date).actualBoundingBoxDescent - 58 || 0); // the tail of the y in “Bảy” needs room
+        x.fillStyle = '#fff'; x.font = '700 40px Archivo, sans-serif'; x.fillText(PLACE, 540, 1766 + a); x.fillStyle = SUN; x.font = '900 48px Archivo, sans-serif'; x.fillText(LINK, 540, 1826 + a * .8);
         return new Promise(function (ok, no) { c.toBlob(function (blob) { if (blob) ok(blob); else no(new Error('no picture')); }, 'image/jpeg', .92); });
       });
     }
