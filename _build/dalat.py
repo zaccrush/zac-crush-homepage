@@ -162,7 +162,7 @@ def build(lang, T, out, url, og):
     <section class="t-mist" id="sponsor" aria-labelledby="h-back">
       <div class="wrap">
         <div class="head-row"><h2 id="h-back">{T["sponsor"][0]}</h2><p>{e_(T["sponsor"][1])}</p></div>
-        <div class="btns"><a class="btn primary" href="/sponsor/">{T["sponsor"][2]}</a></div>
+        <div class="btns"><a class="btn primary" href="/sponsor/{'vi/' if lang == 'vi' else ''}">{T["sponsor"][2]}</a></div>
       </div>
     </section>
 

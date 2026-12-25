@@ -1,5 +1,7 @@
-"""What Zac charges, in US dollars, and what a sponsor gets. The one place to change either: the booking page, the sponsor page, the homepage, Da Lat Superfights and The Jungle Grind all read it.
+"""What Zac charges and what a sponsor pays. The one place to change a number: the booking page, the sponsor page (both languages), the homepage, Da Lat Superfights and The Jungle Grind all read it.
 
+Sponsor prices are set in two currencies, US dollars and Vietnamese dong (Zac, Dec 26, 2026). Each is a round number of its own, not a conversion, so change both.
+What each package includes is written once per language in data/sponsor_text.py.
 The training prices and the $1,000 package must match thejunglegrind.com/mma#prices.
 QUOTES: real words from people who booked Zac, with their OK to publish. Never write, edit or guess one. The section stays off the page while the list is empty.
 """
@@ -9,11 +11,10 @@ JOURNEY = 1000       # Document Your Journey: training and a room are separate
 TRAINING = [("A day", 15), ("A week", 90), ("A month", 280), ("A private", 35)]
 REPLY = "I answer within two days."
 LOGO_BY = "January 25, 2027"
-# (key, name, price, how many, line, what they get)
-PACKAGES = [
-    ("gym", "The gym wall", 150, "For gyms and local businesses", ["Your banner on the wall on fight day", "Your name and link on the event page", "A thank you from me on the mic"]),
-    ("match", "Your match", 400, "One sponsor for each match", ["Everything in the $150 package", "I say your name when I introduce the match", "Your name beside that match on the event page", "A short video of it, yours to post"]),
-    ("title", "The whole event", 1000, "One sponsor only", ["Everything in the $150 package", "“Da Lat Superfights, presented by” you", "Your logo on the event poster", "An interview with me about what you do, on my channels"]),
-]
+REPORT_DAYS = 7      # every sponsor gets a report within this many days (Zac, Dec 26, 2026)
+# Da Lat Superfights, February 20, 2027: (key, US dollars, Vietnamese dong)
+PACKAGES = [("gym", 150, 4_000_000), ("match", 400, 10_000_000), ("title", 1000, 25_000_000)]
+# The other three things a sponsor can buy, each with a starting price: key -> (US dollars, Vietnamese dong)
+FROM = {"jungle": (300, 8_000_000), "show": (250, 6_500_000), "year": (1000, 25_000_000)}      # $1,000 is 25 million dong here, as it is for the whole event
 # dict(words="…", name="…", role="…, …", when="…")
 QUOTES = []

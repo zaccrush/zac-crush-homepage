@@ -2,6 +2,7 @@
 """Draws the 1200x630 share cards. Only needed when a page is added, renamed or gets a new photo. Needs Playwright and Chrome:
 
     python3 _build/cards.py pages      (or beyond, podcast, superfights, articles, all)
+    python3 _build/cards.py pages sponsor      only the cards with "sponsor" in their name, so the others keep their files and their ?v=
 """
 import asyncio, html, mimetypes, sys
 sys.dont_write_bytecode = True
@@ -17,7 +18,7 @@ CSS = """@font-face{font-family:A;src:url(/assets/fonts/archivo.woff2);font-weig
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;font-family:A,sans-serif;position:relative;background:var(--b);color:var(--f)}
 img{position:absolute;object-fit:cover}.side{right:0;top:0;width:var(--w,500px);height:630px;object-position:var(--p,50% 30%)}.full{inset:0;width:1200px;height:630px;object-position:var(--p,50% 50%)}.cut{bottom:0;right:var(--r,20px);height:600px}
 .t{position:absolute;left:56px;top:52px;bottom:48px;width:calc(1200px - var(--w,500px) - 100px);display:flex;flex-direction:column;justify-content:space-between}
-h1{font-weight:900;font-stretch:92%;letter-spacing:-.03em;word-spacing:.04em;line-height:.9;text-wrap:balance}p{margin-top:22px;font-size:29px;line-height:1.25;font-weight:600;text-wrap:balance}.u{display:flex;align-items:center;gap:14px;font-weight:800;font-size:26px}.u img{position:static;width:54px;height:54px}.wall{position:absolute;right:0;top:0;width:690px;height:630px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:#fff;border-left:6px solid #fff}.wall img{position:static;width:100%;height:100%;object-position:50% 18%}
+h1{font-weight:900;font-stretch:92%;letter-spacing:-.03em;word-spacing:.04em;line-height:var(--lh,.9);text-wrap:balance}p{margin-top:22px;font-size:29px;line-height:1.25;font-weight:600;text-wrap:balance}.u{display:flex;align-items:center;gap:14px;font-weight:800;font-size:26px}.u img{position:static;width:54px;height:54px}.wall{position:absolute;right:0;top:0;width:690px;height:630px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:#fff;border-left:6px solid #fff}.wall img{position:static;width:100%;height:100%;object-position:50% 18%}
 .no{position:absolute;left:0;bottom:0}"""
 I = "#0a1f3a"
 COL = {"viet": ("#d2142c", "#fff000"), "red": ("#d2142c", "#fff"), "blue": ("#1249c6", "#fff"), "deep": (I, "#fff"), "mist": ("#f1f4f8", I)}
@@ -51,7 +52,8 @@ def jobs(which):
         yield "zac-crush-about", card("mist", "About<br>Zac Crush", "Broadcaster, promoter, grappler and coach", "dalat", 108)
         yield "zac-crush-story", card("blue", "From the mat to the mic", "Zac Crush tells his own story", "helmet", 104)
         yield "zac-crush-book", card("red", "Book<br>Zac Crush", "Commentary, hosting, matchmaking, seminars and partnerships", "host", 112, "--p:78% 50%")
-        yield "zac-crush-sponsor", card("blue", "Put your name on the fights", "Sponsor Da Lat Superfights, a fighter or a show", "mcring", 96, "--p:52% 40%")
+        yield "zac-crush-sponsor", card("blue", "Put your name on the fights", "Sponsor events, fighters and shows in Vietnam and Cambodia", "mcring", 96, "--p:52% 40%")
+        yield "zac-crush-sponsor-vi", card("blue", "Đưa tên bạn lên sàn đấu", "Tài trợ sự kiện, võ sĩ và chương trình ở Việt Nam và Campuchia", "mcring", 92, "--p:52% 40%;--lh:1.08")   # Vietnamese marks need more room between the lines
         yield "zac-crush-faq", card("blue", "Questions, answered", f"{(ROOT / 'faq/index.html').read_text().count('class=\"qa\"') // 50 * 50}+ answers on Zac Crush, KF Arena, The Jungle Grind and training in Southeast Asia", "on-set-smile", 92, "--p:50% 30%")
         yield "zac-crush-cambodia", card("blue", "Zac Crush in Cambodia", "Kun Khmer, KF Arena and a free gym in Ratanakiri", "swim", 100)
         yield "zac-crush-vietnam", card("blue", "Zac Crush in Vietnam", "Superfights, a podcast and a lot of motorbikes", "helmet", 100)
@@ -103,7 +105,7 @@ def jobs(which):
             head = "Vietnam Grappling Invitational" if own else "Thursday Night Superfights" if x.get("side") else f"Saigon<br>Superfights<br>{x['num']}"
             yield og(x).split("/")[-1][:-4], card("mist" if own else "viet", head, f"{SSF_SUB[x['key']]}<br>{e(x['when']) if own or not x.get('side') else 'Early 2025'}", pic, 88 if own else 98, f"--p:{pos}")
 
-async def main(which):
+async def main(which, only=""):
     page = ""
     async def serve(route):
         path = route.request.url.split("card.test", 1)[1]
@@ -113,9 +115,10 @@ async def main(which):
         b = await p.chromium.launch(channel="chrome", args=["--no-sandbox"]); pg = await b.new_page(viewport={"width": 1200, "height": 630}); n = 0
         await pg.route("http://card.test/**", serve)
         for name, page in jobs(which):
+            if only not in name: continue
             await pg.goto("http://card.test/"); await pg.evaluate("document.fonts.ready")
             over = await pg.evaluate("(() => { const t = document.querySelector('.t'), h = t.querySelector('h1'); return h.scrollWidth > t.clientWidth + 2 || t.scrollHeight > t.clientHeight + 2 })()")
             if over: print("too much text:", name)
             await pg.screenshot(path=str(ROOT / f"assets/og/{name}.jpg"), type="jpeg", quality=84); n += 1
         await b.close(); print("drew", n, "cards")
-asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else "all"))
+asyncio.run(main(sys.argv[1] if len(sys.argv) > 1 else "all", sys.argv[2] if len(sys.argv) > 2 else ""))

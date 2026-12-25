@@ -2555,5 +2555,38 @@
   ],
   "alt": "Chris Kennedy talking into Zac Crush’s microphone at The Kick Center, mid-explanation",
   "pos": "52% 28%"
+ },
+ "ssf2-wall": {
+  "w": 1600,
+  "h": 1065,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "A referee watches two grapplers at Saigon Superfights II, with the sponsors’ banners on stands along the wall",
+  "pos": "50% 40%"
+ },
+ "ssf2-hand": {
+  "w": 1600,
+  "h": 1163,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "A referee raises the winner’s hand at Saigon Superfights II, in front of the sponsors’ banners",
+  "pos": "40% 20%"
+ },
+ "ssf2-shade": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Two grapplers at Saigon Superfights II, right in front of the banner of the main sponsor, Shade Protocol",
+  "pos": "40% 40%"
  }
 }

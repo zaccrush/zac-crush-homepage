@@ -3,7 +3,7 @@
 Zac asked for both languages on Dec 25, 2026, and for less of everything: keep it short, and keep the two languages saying the same thing.
 In Vietnamese the page talks about Zac by name, so nobody has to guess who “mình” is. The other pages he links to are in English, and the Vietnamese page says so.
 """
-from offers import low, usd
+from offers import do, dong, low, low_vnd, usd, vnd
 
 EN = dict(
     title="Da Lat Superfights | February 20, 2027, Lâm Đồng, Vietnam",
@@ -46,9 +46,9 @@ EN = dict(
         ("What kind of challenge can I put up?", "Something you’d want to watch. “I’m a white belt. I’ll take any purple belt.” Or “I’m a black belt. Anyone under brown belt can choose how I must submit them.” You can also write your own, and Zac reads those before they go up."),
         ("Who can come?", "Everyone. Adults, children and every gym in Vietnam are invited."),
         ("Can I just come and watch?", "Yes, come. Say hello to Zac and the jungle team. If you have a story, he’ll have a microphone."),
-        ("Can my gym or business sponsor it?", f"Yes. There are three packages, from {usd(low)}. They’re all at zaccrush.com/sponsor."),
+        ("Can my gym or business sponsor it?", f"Yes. There are three packages, from {usd(low)} ({vnd(low_vnd)}). They’re all at zaccrush.com/sponsor."),
         ("Who’s behind it?", "Zac Crush. He created Saigon Superfights, which ran five times between 2024 and 2025, and Phnom Penh Superfights in Cambodia.")],
-    sponsor=("Put your name on it", f"Your banner on the wall, your name on a match, or the whole event. From {usd(low)}.", "See the packages"),
+    sponsor=("Put your name on it", f"Your banner on the wall, your name on a match, or the whole event. From {usd(low)}, or {vnd(low_vnd)}.", "See the packages"),
 )
 
 VI = dict(
@@ -92,9 +92,9 @@ VI = dict(
         ("Tôi có thể lên kèo kiểu gì?", "Kèo nào mà chính bạn cũng muốn xem. “Tôi đai trắng. Tôi sẵn sàng đấu với bất kỳ ai đai tím.” Hoặc “Tôi đai đen. Bất kỳ ai dưới đai nâu được chọn đòn mà tôi phải dùng để thắng.” Bạn cũng có thể tự viết, Zac sẽ đọc trước khi đăng."),
         ("Ai được đến?", "Tất cả mọi người. Người lớn, trẻ em và mọi phòng tập ở Việt Nam đều được mời."),
         ("Tôi chỉ đến xem được không?", "Được, cứ đến. Nhớ chào Zac và đội Jungle Grind. Nếu bạn có chuyện để kể, Zac có sẵn micro."),
-        ("Phòng tập hoặc công ty tôi tài trợ được không?", f"Được. Có ba gói, từ {low} USD. Xem tại zaccrush.com/sponsor (tiếng Anh)."),
+        ("Phòng tập hoặc công ty tôi tài trợ được không?", f"Được. Có ba gói, từ {dong(low_vnd)} ({do(low)}). Xem tại zaccrush.com/tai-tro."),
         ("Ai tổ chức?", "Zac Crush. Anh là người tạo ra Saigon Superfights, đã diễn ra năm lần trong hai năm 2024 và 2025, và Phnom Penh Superfights ở Campuchia.")],
-    sponsor=("Tài trợ sự kiện", f"Treo banner trên tường, gắn tên bạn với một trận đấu, hoặc tài trợ cả sự kiện. Từ {low} USD.", "Xem các gói (tiếng Anh)"),
+    sponsor=("Tài trợ sự kiện", f"Treo banner trên tường, gắn tên bạn với một trận đấu, hoặc tài trợ cả sự kiện. Từ {dong(low_vnd)}, hoặc {do(low)}.", "Xem các gói tài trợ"),
 )
 # The booking band at the end of every page, for the Vietnamese page: English on the left, as it's written in photos.py.
 BAND = [("So, what’s <br>your story?", "Câu chuyện <br>của bạn?"), ("Interviews, commentary, fight nights. I’ll bring the mic.", "Phỏng vấn, bình luận, dẫn chương trình. Zac mang micro tới."), (">Book Zac<", ">Mời Zac<")]

@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "ff4a8929e54b",
+  "content": "2ea87dceaf42",
   "updated": "2026-12-26"
  },
  "articles/adcc-rules/index.html": {
@@ -152,7 +152,7 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "807d65e5bc73",
+  "content": "dfdebf5f0d3f",
   "updated": "2026-12-26"
  },
  "cambodia/index.html": {
@@ -164,15 +164,15 @@
   "updated": "2026-12-23"
  },
  "da-lat-superfights/index.html": {
-  "content": "677d0c6bb396",
-  "updated": "2026-12-25"
+  "content": "e06333ceef08",
+  "updated": "2026-12-26"
  },
  "da-lat-superfights/vi/index.html": {
-  "content": "94f46b05a85d",
-  "updated": "2026-12-25"
+  "content": "ccfc0efd39c4",
+  "updated": "2026-12-26"
  },
  "faq/index.html": {
-  "content": "1b3c48f4a2ce",
+  "content": "0515fb875d76",
   "updated": "2026-12-26"
  },
  "fightbook-mma/index.html": {
@@ -300,8 +300,12 @@
   "updated": "2026-12-25"
  },
  "sponsor/index.html": {
-  "content": "a0987d2ea53c",
-  "updated": "2026-12-25"
+  "content": "96c2bf4d0031",
+  "updated": "2026-12-26"
+ },
+ "sponsor/vi/index.html": {
+  "content": "abc425acc0f0",
+  "updated": "2026-12-26"
  },
  "story/index.html": {
   "content": "ca4f089a6477",
@@ -316,8 +320,8 @@
   "updated": "2026-12-24"
  },
  "the-jungle-grind/index.html": {
-  "content": "c5b8ab0e3d8e",
-  "updated": "2026-12-25"
+  "content": "4224e41b5800",
+  "updated": "2026-12-26"
  },
  "travels/index.html": {
   "content": "ff2149d358a0",

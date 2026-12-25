@@ -851,3 +851,38 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 @media (max-width: 1100px) { .kc-gifts ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 800px) { .kc-half.flip > .pic { order: 0; } .kh .facing p:lang(en) + p:lang(km) { margin-top: 10px; } .kc-hero h1 { font-size: clamp(54px, 17vw, 120px); } }
 @media (max-width: 560px) { .kc-gifts ol { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Sponsor (_build/sponsor.py): try your name on, who watches, three packages with a photo each, three more things to sponsor, investors ---------- */
+/* [data-you] is where the visitor's business name goes once they type it. In the headline and the line under the box it sits on a rule, like a blank on a form. */
+[data-you] { overflow-wrap: anywhere; } :is(h1, .sp-mic) [data-you] { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .1em; text-decoration-skip-ink: none; }
+.sp-hero h1 { font-size: clamp(44px, 6.3vw, 96px); line-height: 1; } .sp-hero h1.long { font-size: clamp(36px, 4.5vw, 68px); line-height: 1.04; } [lang="vi"] .sp-hero h1 { font-size: clamp(42px, 5.8vw, 88px); line-height: 1.12; } [lang="vi"] .sp-hero h1.long { font-size: clamp(34px, 4.3vw, 64px); } [lang="vi"] :is(h1, .sp-mic) [data-you] { text-underline-offset: .17em; } [lang="vi"] .sp-kpis b { font-size: clamp(34px, 3.1vw, 46px); } .sp-hero .lede { text-wrap: pretty; }
+.sp-try { margin-top: clamp(26px, 2.6vw, 40px); } .sp-try label { display: block; margin-bottom: 8px; font-weight: 800; }
+.sp-try input { display: block; width: 100%; max-width: 440px; min-height: 58px; padding: 14px 18px; border: 0; border-radius: 0; background: #fff; color: var(--ink); font: inherit; line-height: 1.4; } .sp-try input::placeholder { color: #4d5d73; opacity: 1; }
+.sp-mic { margin-top: 16px; min-height: 2.7em; max-width: 26em; font-weight: 800; font-size: clamp(20px, 1.75vw, 27px); line-height: 1.35; text-wrap: balance; } /* room for two lines, so a long name doesn't push the buttons down */
+.page-hero .sp-try + .btns { margin-top: 20px; } .page-hero .btns + .note { margin-top: 18px; color: var(--fg); font-weight: 700; font-size: 17px; }
+/* The counts: one row of four. */
+.sp-kpis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 48px); }
+.sp-kpis li { padding: 20px 0 30px; border-top: 2px solid var(--fg); } .sp-kpis b { display: block; font-weight: 900; font-stretch: 92%; font-size: clamp(38px, 3.6vw, 54px); line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-kpis span { display: block; margin-top: 12px; color: var(--sub); font-size: 16.5px; line-height: 1.45; }
+/* Who watches on YouTube: two short lists, a bar and a figure on each line. One scale for both lists, and every figure is printed, so nothing depends on colour. */
+.sp-yt { margin-top: clamp(36px, 4vw, 64px); padding: clamp(24px, 3.4vw, 56px); } .sp-yt h3 { font-weight: 900; font-size: clamp(27px, 2.7vw, 42px); line-height: .96; letter-spacing: -.024em; } .sp-yt h3 + p { margin-top: 14px; max-width: 34em; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; }
+.sp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(32px, 6vw, 104px); margin-top: clamp(28px, 3vw, 44px); } .sp-cols h4 { margin: 0 0 14px; font-weight: 800; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.18; letter-spacing: -.01em; }
+.sp-bars { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg); } .sp-bars li { display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 3.5em; align-items: center; gap: 0 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); line-height: 1.25; }
+.sp-bars span { font-weight: 700; } .sp-bars i { display: block; width: calc(var(--v) * 1%); min-width: 2px; height: 14px; background: var(--blue); } .sp-bars b { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.sp-both { margin-top: 26px; font-weight: 700; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; } .sp-yt .note { margin-top: 12px; }
+/* A price in two currencies: the page's own one big, the other on its own line under it. */
+.sp-price .sp-alt { flex-basis: 100%; color: var(--sub); }
+/* The three packages: a photo of the real thing on top. Where the browser can, the photo, the price, the list and the button line up across all three. */
+.sp-card > picture { max-width: none; margin: calc(-1 * clamp(22px, 2.4vw, 36px)) calc(-1 * clamp(22px, 2.4vw, 36px)) 0; background: var(--ink); } .sp-card > picture img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.sp-card > footer { display: grid; margin-top: auto; }
+.sp-card .price { margin-top: 16px; } .sp-card .price b { font-size: clamp(44px, 4.2vw, 68px); } .sp-for { margin-top: 12px; font-weight: 800; } #packages .note + .btns { margin-top: 22px; } #fighters { scroll-margin-top: 40vh; }
+@supports (grid-template-rows: subgrid) { @media (min-width: 961px) { .sp-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; } .sp-card > .plain { align-self: start; } .sp-card > footer { align-self: end; } } }
+/* The Jungle Grind, a show, all year: half photo, half words, ending in a "from" price. */
+:is(.sp-way, .sp-invest) h2 { font-size: clamp(36px, 4.3vw, 66px); } .sp-way .note { margin-top: 18px; color: var(--fg); font-weight: 600; font-size: 17.5px; } .sp-way .price { margin-top: clamp(26px, 2.6vw, 38px); } .sp-way .btns { margin-top: 24px; }
+/* Investors: two ways in, side by side, then the record. */
+.sp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px clamp(20px, 3vw, 44px); margin-top: 32px; } .sp-two > div { padding-top: 16px; border-top: 2px solid var(--fg); } .sp-two p { margin-top: 8px; color: var(--sub); line-height: 1.5; }
+.sp-invest .facts { margin-top: 34px; } .sp-invest .btns { margin-top: 30px; } .sp-invest .note { margin-top: 20px; }
+@media (max-width: 1100px) { .sp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .sp-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .sp-kpis, .sp-two { grid-template-columns: minmax(0, 1fr); } .sp-try input { max-width: none; }
+  .sp-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 10px; } .sp-bars i { grid-column: 1 / -1; grid-row: 2; height: 10px; } } /* on a phone the bar gets a line of its own, so it has the whole width */

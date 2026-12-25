@@ -12,8 +12,12 @@ import prices as P
 nl = "\n"
 WA = "https://wa.me/15406180904"
 usd = lambda n: f"${n:,}"
+def mil(n): return f"{n / 1_000_000:g}"                      # 6,500,000 is "6.5"
+def vnd(n): return f"{mil(n)} million VND"                   # English
+def dong(n): return f"{mil(n).replace('.', ',')} triệu đồng"  # Vietnamese
+def do(n): return f"{n:,}".replace(",", ".") + " USD"        # dollars, the way Vietnamese writes them
 APPLY = WA + "?text=" + quote("Hi Zac, I'd like to apply for the Document Your Journey package.\nExperience: \nFitness: \nGoals: \nDates: ")
-low = min(p[2] for p in P.PACKAGES)
+low = min(p[1] for p in P.PACKAGES); low_vnd = min(p[2] for p in P.PACKAGES)
 
 # Phòng Khám Evolve sponsors Zac and pays him a commission. Every link to them says so in plain sight and carries rel="sponsored".
 # utm_content names the page, so Evolve can see where a visitor came from. /evolve is the short one, for captions and bios (_redirects).
@@ -76,14 +80,19 @@ MINE = [("Your ", "My "), ("What you need", "What I need"), ("What you want", "W
 def mine(t):
     """The label as the sender would write it: “Your name” on the form is “My name” in the message."""
     return next((b + t[len(a):] for a, b in MINE if t.startswith(a)), t)
-def field(i, label, *, wide=False, hint="", area=False, need=False, auto=""):
-    x = f' aria-describedby="{i}-h"' if hint else ""; r = " required" if need else ""; w = ' class="wide"' if wide else ""
-    box = f'<textarea id="{i}" name="{i}" rows="3" maxlength="600" data-says="{e_(mine(label))}"{x}{r}></textarea>' if area else f'<input id="{i}" name="{i}" type="text" maxlength="100" enterkeyhint="next" data-says="{e_(mine(label))}"{f" autocomplete={chr(34)}{auto}{chr(34)}" if auto else ""}{x}{r}>'
+def field(i, label, *, wide=False, hint="", area=False, need=False, auto="", says=None, more=""):
+    """says: the label as the sender writes it, for a language where mine() can't work it out. more: extra attributes, such as the ones that stop a phone correcting a web address."""
+    x = f' aria-describedby="{i}-h"' if hint else ""; r = " required" if need else ""; w = ' class="wide"' if wide else ""; me = e_(mine(label) if says is None else says)
+    box = f'<textarea id="{i}" name="{i}" rows="3" maxlength="600" data-says="{me}"{x}{r}></textarea>' if area else f'<input id="{i}" name="{i}" type="text" maxlength="100" enterkeyhint="next" data-says="{me}"{f" autocomplete={chr(34)}{auto}{chr(34)}" if auto else ""}{more}{x}{r}>'
     return f'          <div{w}><label for="{i}">{e_(label)}</label>{box}{f"<small id={chr(34)}{i}-h{chr(34)}>{e_(hint)}</small>" if hint else ""}</div>'
-def choices(name, legend, items): return f'''          <fieldset class="wide"><legend>{e_(legend)}</legend>
-{nl.join(f'            <label><input type="radio" name="{name}" value="{e_(v)}" data-says="{e_(mine(legend))}" data-key="{k}"><span>{e_(v)}</span></label>' for k, v in items)}
+def choices(name, legend, items, says=None): return f'''          <fieldset class="wide"><legend>{e_(legend)}</legend>
+{nl.join(f'            <label><input type="radio" name="{name}" value="{e_(v)}" data-says="{e_(mine(legend) if says is None else says)}" data-key="{k}"><span>{e_(v)}</span></label>' for k, v in items)}
           </fieldset>'''
-def writes(first, head, lede, rows, by): return f'''        <div>
+# The words on the form's buttons and under them. Another language passes its own (data/sponsor_text.py).
+SAYS = dict(send="Send it on WhatsApp", copy="Copy it instead",
+            small='WhatsApp opens with your message written. No WhatsApp? Copy it and send it on <a class="lnk" href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="noopener">LinkedIn</a> or <a class="lnk" href="https://ig.me/m/zaccrush_" target="_blank" rel="noopener">Instagram</a>. Nothing you type is saved on this site.',
+            copied="Copied. Paste it into a message to me.", nocopy="Your browser won’t let me copy. Send it on WhatsApp, or write to me on LinkedIn.")
+def writes(first, head, lede, rows, by, w=SAYS): return f'''        <div>
           <h2 id="{by}">{head}</h2>
           <p class="lede">{lede}</p>
           <p class="bubble" aria-hidden="true">{e_(first)}</p>
@@ -91,9 +100,9 @@ def writes(first, head, lede, rows, by): return f'''        <div>
         <form class="req writes" action="{WA}" method="get" target="_blank" rel="noopener" aria-labelledby="{by}">
           <input type="hidden" name="text" value="{e_(first)}">
 {nl.join(rows)}
-          <div class="wide"><div class="btns"><button class="btn primary" type="submit">Send it on WhatsApp</button><button class="btn" type="button" data-copy>Copy it instead</button></div><p class="told" role="status"></p><small>WhatsApp opens with your message written. No WhatsApp? Copy it and send it on <a class="lnk" href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="noopener">LinkedIn</a> or <a class="lnk" href="https://ig.me/m/zaccrush_" target="_blank" rel="noopener">Instagram</a>. Nothing you type is saved on this site.</small></div>
+          <div class="wide"><div class="btns"><button class="btn primary" type="submit">{w["send"]}</button><button class="btn" type="button" data-copy>{w["copy"]}</button></div><p class="told" role="status"></p><small>{w["small"]}</small></div>
         </form>'''
-WRITES_JS = '''    // The form writes one message. Only that message goes in the WhatsApp link.
+def writes_js(w=SAYS): return '''    // The form writes one message. Only that message goes in the WhatsApp link.
     (function () {
       var f = document.querySelector('.writes'); if (!f) return;
       var text = f.elements.text, bubble = document.querySelector('.bubble'), told = f.querySelector('.told'), start = text.value;
@@ -107,13 +116,14 @@ WRITES_JS = '''    // The form writes one message. Only that message goes in the
       f.addEventListener('formdata', function (e) { Array.from(e.formData.keys()).forEach(function (k) { if (k !== 'text') e.formData.delete(k); }); });
       f.querySelector('[data-copy]').addEventListener('click', function () {
         write(); if (!f.reportValidity()) return;
-        function no() { told.textContent = 'Your browser won’t let me copy. Send it on WhatsApp, or write to me on LinkedIn.'; }
+        function no() { told.textContent = '__NOCOPY__'; }
         if (!navigator.clipboard) return no();
-        navigator.clipboard.writeText(text.value).then(function () { told.textContent = 'Copied. Paste it into a message to me.'; }, no);
+        navigator.clipboard.writeText(text.value).then(function () { told.textContent = '__COPIED__'; }, no);
       });
       document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { pick(a.dataset.pick); }); });
       write();
-    })();'''
+    })();'''.replace('__NOCOPY__', w['nocopy']).replace('__COPIED__', w['copied'])
+WRITES_JS = writes_js()
 
 def quotes():
     if not P.QUOTES: return ""
@@ -132,7 +142,7 @@ FILL = {
       </div>
     </section>''',
     "quotes": quotes(),
-    "from-day": f"From {usd(P.DAY)} a day, plus travel", "from-seminar": f"From {usd(P.SEMINAR)}, plus travel", "from-sponsor": f'From {usd(low)}. <a class="lnk" href="/sponsor/">See the packages</a>',
+    "from-day": f"From {usd(P.DAY)} a day, plus travel", "from-seminar": f"From {usd(P.SEMINAR)}, plus travel", "from-sponsor": f'From {usd(low)}, or {vnd(low_vnd)}. <a class="lnk" href="/sponsor/">See the packages</a>',
     "from-training": f'{usd(P.TRAINING[0][1])} a day, {usd(P.TRAINING[1][1])} a week, {usd(P.TRAINING[2][1])} a month. <a class="lnk" href="/the-jungle-grind/#your-story">We film your story: {usd(P.JOURNEY)}</a>',
 }
 for rel, js in (("book/index.html", WRITES_JS), ("the-jungle-grind/index.html", "")):
