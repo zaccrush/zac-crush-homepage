@@ -9,16 +9,20 @@ Rules: check every fact and list the source. First person only for things Zac ha
 import html, json, re, sys, unicodedata
 from shell import CTA, DATA, IMAGES, ROOT, SITE, Z, crumbs, day, e_, faq, person, pic, plain, press, render, website
 sys.path.insert(0, str(DATA / "articles"))
-import arts, mat, biz, trips
+import arts, mat, biz, trips, web
 nl = "\n"
 HUB = SITE + "/articles/"
 UP = "2026-12-25"
 GROUPS = [("arts", "Southeast Asia’s fighting arts", "Kun Khmer, Lethwei, Bokator and Vovinam, and how to tell them apart."),
           ("mat", "On the mat", "Wrestling, jiu-jitsu and everything in between."),
           ("biz", "The fight business", "Getting in the cage, getting on the mic and getting paid."),
-          ("trips", "Going on a trip?", "Camps, gyms and one very bendy road.")]
-ALL = arts.ARTICLES + mat.ARTICLES + biz.ARTICLES + trips.ARTICLES
+          ("trips", "Going on a trip?", "Camps, gyms and one very bendy road."),
+          ("web", "Building a website", "What it costs, how long it takes and who should build it.")]
+ALL = arts.ARTICLES + mat.ARTICLES + biz.ARTICLES + trips.ARTICLES + web.ARTICLES
 BY = {a["slug"]: a for a in ALL}
+# Who's answering, under every article. The website ones rest on this site, not on his wrestling.
+WHO = {"": "I’m Zac Crush. I wrestled at NCAA Division I level, I’ve had 250+ matches, and I call fights, host shows and coach in Southeast Asia.",
+       "web": "I’m Zac Crush. I host shows and interview people for a living. This site is my example: more than a hundred pages, built by telling an AI what I wanted and checking every one."}
 def url(a): return f"{HUB}{a['slug']}/"
 def og(a): return f"{SITE}/assets/og/article-{a['slug']}.jpg"
 norm = lambda q: re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFD", q.lower())).strip()
@@ -58,7 +62,7 @@ s = (ROOT / "faq/index.html").read_text(); d = json.loads(re.search(r'<script ty
 TAKEN = {norm(q["name"].replace("'", "’")) for n in d["@graph"] if n.get("@type") == "FAQPage" for q in n["mainEntity"]}
 
 for a in ALL:
-    U = url(a); n = words(a); mins = max(2, round(n / 220)); m = IMAGES[a["pic"]]
+    U = url(a); n = words(a); mins = max(2, round(n / 220)); m = IMAGES[a["pic"]]; d = a.get("up", UP)
     heads = [b[1] for b in a["body"] if not isinstance(b, str) and b[0] == "h"]
     toc = nl.join(f'            <li><a href="#{slug(h)}">{e_(h)}</a></li>' for h in heads)
     srcs = nl.join(f'          <li><a href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith("http") else "") + f">{e_(t)}</a></li>" for t, u in a["src"])
@@ -69,7 +73,7 @@ for a in ALL:
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/articles/">Articles</a></nav>
           <h1 id="h-art" class="ask">{ask(a['q'])}</h1>
           <p class="lede" id="short-answer">{e_(a['short'])}</p>
-          <p class="byline"><a href="/about/" rel="author">By Zac Crush</a><time datetime="{UP}">{day(a.get('up', UP))}</time><span>{mins} min read</span></p>
+          <p class="byline"><a href="/about/" rel="author">By Zac Crush</a><time datetime="{d}">{day(d)}</time><span>{mins} min read</span></p>
         </div>
         <figure>{pic(a['pic'], "(max-width: 960px) 100vw, 50vw", "", "eager")}<figcaption>{e_(a['cap'])}</figcaption></figure>
       </div>
@@ -104,7 +108,7 @@ for a in ALL:
         {pic("on-set-smile", "(max-width: 800px) 40vw, 240px")}
         <div>
           <h2 id="h-who">Who says?</h2>
-          <p>I’m Zac Crush. I wrestled at NCAA Division I level, I’ve had 250+ matches, and I call fights, host shows and coach in Southeast Asia. <a href="/about/">More about me</a></p>
+          <p>{WHO.get(a['g'], WHO[''])} <a href="/about/">More about me</a></p>
           <p>Where the facts come from:</p>
           <ul class="srcs">
 {srcs}
@@ -129,15 +133,15 @@ for a in ALL:
     qas = [(q, x) for q, x in qas if norm(q) not in TAKEN]
     group = next(g for g in GROUPS if g[0] == a["g"])
     art = {"@type": "Article", "@id": U + "#article", "headline": a["title"], "alternativeHeadline": a["q"], "description": a["desc"], "abstract": a["short"], "url": U, "mainEntityOfPage": {"@id": U + "#page"}, "inLanguage": "en",
-           "image": [og(a), f"{SITE}/assets/img/z/{a['pic']}-{m['widths'][-1]}.webp"], "author": Z, "publisher": Z, "datePublished": UP, "dateModified": UP, "wordCount": n, "articleSection": group[1], "isPartOf": {"@id": HUB + "#page"},
+           "image": [og(a), f"{SITE}/assets/img/z/{a['pic']}-{m['widths'][-1]}.webp"], "author": Z, "publisher": Z, "datePublished": d, "dateModified": d, "wordCount": n, "articleSection": group[1], "isPartOf": {"@id": HUB + "#page"},
            "citation": [{"@type": "CreativeWork", "name": t, "url": u if u.startswith("http") else SITE + u} for t, u in a["src"]]}
     page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": a["title"], "description": a["desc"], "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "primaryImageOfPage": {"@type": "ImageObject", "url": art["image"][1], "width": m["w"], "height": m["h"]},
-            "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "mainEntity": {"@id": U + "#article"}, "hasPart": {"@id": U + "#answers"}}
+            "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": d, "dateModified": d, "mainEntity": {"@id": U + "#article"}, "hasPart": {"@id": U + "#answers"}}
     render(f"articles/{a['slug']}/index.html", U, a["title"], a["desc"], "article", og(a), f"{a['q']} Answered by Zac Crush",
            [person, website, page, art, faq(U, qas), *press, crumbs([("Zac Crush", SITE + "/"), ("Articles", HUB), (a["q"], U)])], main, "", {"t-red": "a-red"}.get(a["tone"], "a-blue"))
 
 TITLE = "Articles: Fight Questions Answered by Zac Crush"
-DESC = f"{len(ALL)} straight answers about Kun Khmer, Lethwei, wrestling, jiu-jitsu, fighter pay and training in Southeast Asia, written by a wrestler who works there."
+DESC = f"{len(ALL)} straight answers about Kun Khmer, Lethwei, wrestling, jiu-jitsu, fighter pay, training in Southeast Asia and building a website, from a wrestler who works there."
 def shelf(g, k):
     return f'''    <section id="{g[0]}" aria-labelledby="h-{g[0]}">
       <div class="wrap">
@@ -151,7 +155,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-hub
       <div class="wrap">
         <div>
           <h1 id="h-hub">You asked Google. I’ll answer.</h1>
-          <p class="lede">{len(ALL)} questions people keep typing about fighting, training and traveling out here. The short answer is always at the top. The rest is what I’ve learned on the mat, at ringside and from the people I’ve interviewed.</p>
+          <p class="lede">{len(ALL)} questions people keep typing about fighting, training and traveling out here, and about building a website like this one. The short answer is always at the top. The rest is what I’ve learned on the mat, at ringside and from the people I’ve interviewed.</p>
           <nav class="toc" aria-label="Topics">{"".join(f'<a href="#{g[0]}">{e_(g[1])}</a>' for g in GROUPS)}</nav>
         </div>
         {pic("palms", "(max-width: 960px) 100vw, 50vw", "", "eager")}
