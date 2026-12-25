@@ -91,6 +91,9 @@ EN = dict(
     steps=["Tell me what you’d like. The form below writes the message for you.", "I answer within two days with what fits and what it costs.", "We agree it in writing, and you send your logo.",
            "Your name goes up: on the wall, on the mic, on the livestream.", f"Within {DAYS[0]} days you get a report, with photos and the view counts."],
 
+    site="Website",
+    press_h="Media coverage", press_p="What’s been written and recorded about the work.", press_en="",
+    press_fb="All {n} stories that name me on FightBook MMA", press_all="Every press link", press_all_p="On the Work page",
     backed_h="Who’s backed me",
     bam="Sponsor, and The Jungle Grind’s media partner", matrix="Sponsor. Tommy Hayden’s platform for fighters", evolve="Sponsor, physio in Ho Chi Minh City",
     backed=[("Shade Protocol", "Main sponsor, Saigon Superfights II. Back again for III"), ("Euclid Protocol", "Saigon Superfights III, IV and V. Main sponsor of V"), ("RAM Muay Thai", "Saigon Superfights II"), ("Pure Bowls", "Saigon Superfights III"),
@@ -210,6 +213,9 @@ VI = dict(
     steps=["Cho Zac biết bạn muốn gì. Mẫu bên dưới viết sẵn tin nhắn cho bạn.", "Zac trả lời trong vòng hai ngày: gói nào hợp và giá bao nhiêu.", "Hai bên thống nhất bằng văn bản, rồi bạn gửi logo.",
            "Tên bạn xuất hiện: trên tường, trên micro, trên livestream.", f"Trong vòng {DAYS[1]} ngày, bạn nhận báo cáo, kèm ảnh và số lượt xem."],
 
+    site="Trang web",
+    press_h="Báo chí nói gì", press_p="Những bài viết và chương trình đã nói về công việc của Zac.", press_en=" (tiếng Anh)",
+    press_fb="Cả {n} bài nhắc đến Zac trên FightBook MMA", press_all="Tất cả đường link báo chí", press_all_p="Ở trang Work (tiếng Anh)",
     backed_h="Ai đã đồng hành cùng Zac",
     bam="Nhà tài trợ, và là đối tác truyền thông của The Jungle Grind", matrix="Nhà tài trợ. Nền tảng dành cho võ sĩ của Tommy Hayden", evolve="Nhà tài trợ, phòng khám vật lý trị liệu ở TP. Hồ Chí Minh",
     backed=[("Shade Protocol", "Nhà tài trợ chính của Saigon Superfights II, tiếp tục ở kỳ III"), ("Euclid Protocol", "Saigon Superfights III, IV và V. Nhà tài trợ chính của kỳ V"), ("RAM Muay Thai", "Saigon Superfights II"), ("Pure Bowls", "Saigon Superfights III"),

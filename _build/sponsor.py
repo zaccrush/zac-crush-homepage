@@ -20,6 +20,8 @@ import re, sys
 from offers import P, SAYS, choices, do, dong, evolve, field, nl, usd, vnd, writes, writes_js
 from shell import CTA, DATA, SITE, W, Z, crumbs, day, e_, faq, person, pic, press, render, website, ROOT
 import bam
+from nav import PRESS
+from fightbook import STORIES
 sys.path.insert(0, str(DATA))
 from sponsor_text import EN, VI
 from dalat_text import BAND
@@ -30,6 +32,17 @@ BORN = dict(en="2026-12-25", vi="2026-12-26")      # the day each page first wen
 YT = dict(views=143000, views28=54700, first="2026-10-29", to="2026-12-24", read="2026-12-26", ages=[8.6, 8.2, 45.0, 26.6, 11.6], places=[19.0, 17.9, 12.0, 4.0, 3.9], men=56, women=44, phone=85)
 assert abs(sum(YT["ages"]) - 100) < .05 and YT["men"] + YT["women"] == 100
 PHOTOS = dict(gym="ssf2-wall", match="ssf2-hand", title="ssf2-shade")
+# Each backer's own website and accounts (Zac, Dec 26, 2026: "Add links to websites and socials to all sponsors"). Only addresses read from the backer's own site on that day, or printed by the backer:
+# never guess a handle. A backer with no confirmed address has no entry and shows as words. "site" is written out per language; the rest are names.
+LINKS = {
+    "BAM Media": [("site", "https://www.bamcambodia.com/"), ("TikTok", "https://www.tiktok.com/@bamkhmer01"), ("Facebook", "https://www.facebook.com/profile.php?id=61575654457813")],
+    "Combat Matrix": [("site", "https://combatmatrix.com/")],
+    "Evolve": [("Facebook", "https://www.facebook.com/Phongkhamevolve/"), ("TikTok", "https://www.tiktok.com/@phongkhamevolve")],
+    "Shade Protocol": [("site", "https://shadeprotocol.io/"), ("X", "https://twitter.com/Shade_Protocol"), ("YouTube", "https://www.youtube.com/@ShadeProtocol"), ("Telegram", "https://t.me/ShadeProtocol")],
+    "Euclid Protocol": [("site", "https://www.euclidprotocol.io/"), ("X", "https://x.com/EuclidProtocol"), ("YouTube", "https://www.youtube.com/@euclidprotocol"), ("Medium", "https://euclidprotocol.medium.com/")],
+    "RAM Muay Thai": [("site", "https://rammuaythai.com/"), ("Instagram", "https://www.instagram.com/ram.muaythai/"), ("Facebook", "https://www.facebook.com/RamSaiGon")],
+    "Eddie’s Diner": [("Facebook", "https://www.facebook.com/EddiesSaigon")],
+}
 WAYS = [("jungle", "kayak", "t-mist"), ("show", "iv-hillebrand", "t-blue flip"), ("year", "medal", "t-mist")]
 # In the head of the English page, so nobody sees it flash by. #en is the switch's own link: it always stays in English.
 SWITCH = "<script>(function(){var l='';try{l=localStorage.getItem('dl-lang')}catch(e){}if(location.hash!=='#en'&&l!=='en'&&(l==='vi'||/^vi\\b/i.test(navigator.language||'')))location.replace('" + PATH + "vi/'+location.hash)})()</script>"
@@ -123,6 +136,13 @@ def build(lang, T, out, url, og):
             </ul>
             <footer><a class="btn{' primary' if k == 'presenting' else ''}" href="#ask" data-pick="year">{T["ask"]}</a></footer>
           </article>'''
+    def links(name, paid=False):
+        """The backer's own website and accounts, as a short row under its line. Evolve pays Zac, so its links are marked sponsored."""
+        rel = "sponsored noopener" if paid else "noopener"
+        return "".join(f'<a class="lnk" href="{u}" target="_blank" rel="{rel}" aria-label="{e_(name)}: {e_(T["site"] if k == "site" else k)}">{e_(T["site"] if k == "site" else k)}</a>' for k, u in LINKS.get(name, []))
+    def backer(name, html, text, paid=False):
+        row = links(name, paid)
+        return f'          <li><b>{html}</b><span>{e_(text)}</span>{f"""<span class="sp-links">{row}</span>""" if row else ""}</li>'
     def bars(labels, values):
         top = max(YT["ages"] + YT["places"])      # one scale for both lists, so any two bars can be compared
         return nl.join(f'              <li><span>{e_(a)}</span><i style="--v:{v / top * 100:.1f}" aria-hidden="true"></i><b>{pct(v)}</b></li>' for a, v in zip(labels, values))
@@ -185,12 +205,23 @@ def build(lang, T, out, url, og):
       <div class="wrap">
         <h2 id="h-backed">{T["backed_h"]}</h2>
         <ul class="crew">
-          <li><b><a class="lnk" href="/the-jungle-grind/bam/">BAM Media</a></b><span>{e_(T["bam"])}</span></li>
-          <li><b><a class="lnk" href="/combat-matrix/">Combat Matrix</a></b><span>{e_(T["matrix"])}</span></li>
-          <li><b>{evolve("sponsor")}</b><span>{e_(T["evolve"])}</span></li>
-{nl.join(f"          <li><b>{e_(x)}</b><span>{e_(y)}</span></li>" for x, y in T["backed"])}
+{backer("BAM Media", '<a class="lnk" href="/the-jungle-grind/bam/">BAM Media</a>', T["bam"])}
+{backer("Combat Matrix", '<a class="lnk" href="/combat-matrix/">Combat Matrix</a>', T["matrix"])}
+{backer("Evolve", evolve("sponsor"), T["evolve"], True)}
+{nl.join(backer(x, e_(x), y) for x, y in T["backed"])}
         </ul>
         <p class="note">{e_(T["paid"])}</p>
+      </div>
+    </section>
+
+    <section class="t-mist" id="press" aria-labelledby="h-press">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-press">{T["press_h"]}</h2><p>{e_(T["press_p"])}</p></div>
+        <ul class="crew sp-press">
+{nl.join(f"""          <li><b><a class="lnk" href="{p["url"]}" target="_blank" rel="noopener">{e_(p.get("headline") or p["name"])}</a></b><span>{e_((p.get("publisher") or p.get("partOfSeries"))["name"])}{T["press_en"]}</span></li>""" for p in reversed(PRESS))}
+          <li><b><a class="lnk" href="/fightbook-mma/">{e_(T["press_fb"].format(n=len(STORIES)))}</a></b><span>FightBook MMA{T["press_en"]}</span></li>
+          <li><b><a class="lnk" href="/work/#press">{e_(T["press_all"])}</a></b><span>{e_(T["press_all_p"])}</span></li>
+        </ul>
       </div>
     </section>
 
