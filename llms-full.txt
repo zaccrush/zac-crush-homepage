@@ -887,7 +887,7 @@ Building it yourself on Wix, Squarespace or WordPress costs about $200 to $450 f
 - Q: Is $500 a fair price for a website? A: It’s the bottom of what freelancers charge. Fiverr’s own guide puts freelance web design at $500 to $5,000 and up per project, so at $500 expect a few pages built on a template.
 
 ### Wix or Squarespace: which one costs less? (https://zaccrush.com/articles/wix-vs-squarespace-cost/)
-They cost about the same. Wix starts at $17 a month and Squarespace at $19 a month, both billed for the whole year up front. That’s $204 against $228 for the first year. Paying month by month costs more on both, and neither price includes your time.
+They cost about the same. Wix starts at $17 a month and Squarespace at $19 a month, both billed for the whole year up front. That’s $204 against $228 for the first year. Squarespace also lets you pay month by month, for more. Neither price includes your time.
 - Q: Is Wix free? A: Wix has a free plan, but it shows Wix ads and uses a Wix address instead of your own. To use your own address you need a paid plan, which starts at $17 a month billed yearly.
 - Q: Does Squarespace have a free plan? A: No. Squarespace has a 14-day free trial and four paid plans, from $19 to $99 a month billed yearly.
 - Q: How much is Wix per year? A: For the first year: $204 on Light, $348 on Core, $432 on Business and $1,908 on Business Elite. Wix charges the whole year up front.
@@ -978,9 +978,9 @@ As few as you need to reply. In one 2024 study of 404 landing pages, forms with 
 - Q: What should a contact form ask for? A: A name, one way to reach the person and what they need. Anything more can wait for the reply.
 
 ### How much does Shopify cost? (https://zaccrush.com/articles/how-much-does-shopify-cost/)
-Shopify Basic is $39 a month, or $29 a month if you pay for the year. Grow is $105 and Advanced is $399. There’s also a $5 Starter plan for selling through social media and messages. Card fees on each sale come on top of every plan.
+Shopify Basic is $39 a month, or $29 a month if you pay for the year. Grow is $105 a month and Advanced is $399, or $79 and $299 paid yearly. Plus starts at $2,300 a month. Card fees on each sale come on top of every plan.
 - Q: Is Shopify free to start? A: There’s a three-day free trial, then $1 a month for the first three months on most plans. After that Basic is $39 a month, or $29 billed yearly.
-- Q: What is the cheapest Shopify plan? A: Starter, at $5 a month. It lets you sell through social media and messaging apps, but it isn’t a full online store. The cheapest full store is Basic.
+- Q: What is the cheapest Shopify plan? A: Basic, at $39 a month or $29 a month paid yearly. Older guides list a $5 Starter plan for selling through social media, but Shero Commerce reports that Shopify no longer lists it.
 - Q: Do I need Shopify to sell a few products? A: No. For a handful of products, a page with prices and a payment button or link is enough. Shopify earns its fee when you have many products, stock and shipping.
 - Q: Can I add a Shopify button to my own website? A: Yes. Shopify’s Buy Button lets you put a product and its checkout on a site or blog that isn’t built on Shopify.
 

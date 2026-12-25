@@ -4,7 +4,7 @@ import { EXTRAS, TIERS, act, alerts, findChat, isZac, read, setToken, shownAlert
 
 const PAGE = String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><title>Website requests</title><link rel="icon" href="/zac-crush-helmet.svg">
 <style nonce="@@N@@">@font-face{font-family:Archivo;src:url(/assets/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
-*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 80px;max-width:680px;font:400 17px/1.45 Archivo,system-ui,sans-serif;color:#0a1f3a;background:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0 auto;padding:24px 16px 80px;max-width:680px;font:400 17px/1.45 Archivo,system-ui,sans-serif;color:#0a1f3a;background:#fff}
 h1,h2{font-weight:900;line-height:.98;letter-spacing:-.03em}h1{font-size:40px;margin:0 0 10px}h2{font-size:29px;margin:44px 0 14px}p{margin:0 0 14px}ul,ol{margin:0 0 14px;padding:0}ul{list-style:none}ol{padding-left:22px}
 li.c{padding:18px 18px 12px;margin:0 0 10px;background:#f1f4f8}.q{font-weight:800;font-size:22px;line-height:1.2;margin:0 0 6px;overflow-wrap:anywhere}.s{white-space:pre-line;overflow-wrap:anywhere}.w{color:#4d5d73}
 input{display:block;width:100%;min-height:52px;margin:4px 0 10px;padding:12px 14px;border:2px solid #0a1f3a;border-radius:0;font:inherit;color:inherit}
