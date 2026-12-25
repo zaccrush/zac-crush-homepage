@@ -1363,6 +1363,11 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/da-lat-superfights/vi/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/da-lat-superfights-vi.jpg?v=e5060065</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/fights-by-request/</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/fights-by-request.jpg?v=78605b30</image:loc></image:image>
@@ -1508,7 +1513,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/schedule/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-schedule.jpg?v=94921b4f</image:loc></image:image>
   </url>
   <url>

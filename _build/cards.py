@@ -72,6 +72,7 @@ def jobs(which):
         yield "zac-crush-malaysia", card("blue", "Zac Crush in Malaysia", "A seminar in Borneo and matches in Kuala Lumpur", "my-hero", 100, "--p:32% 30%")
         yield "zac-crush-schedule", card("blue", "Come and find me", "Zac Crush’s competition schedule in Cambodia and Vietnam", "medal", 112, "--p:46% 20%")
         yield "da-lat-superfights", card("viet", "Da Lat<br>Superfights", "February 20, 2027<br>Jiu-Jitsu Ocean Club, Lâm Đồng", "dl-coach", 100, "--p:44% 30%")
+        yield "da-lat-superfights-vi", card("viet", "Da Lat<br>Superfights", "Thứ Bảy, 20/2/2027<br>Đăng ký: zaccrush.com/dang-ky", "dl-coach", 100, "--p:44% 30%")
         yield "fights-by-request", card("blue", "Fights by<br>Request", "You ask. Zac Crush finds the opponent, the ring and the referee.", "rq-hero", 108, "--p:61% 40%")
         yield "bam-media", card("blue", "BAM ×<br>The Jungle Grind", "Our media partner in Phnom Penh", "bam-zip", 104)
         yield "fightbook-mma", card("blue", "FightBook ×<br>Zac Crush", "Our media partner in the United States", "gma-stage", 104, "--p:74% 40%")
