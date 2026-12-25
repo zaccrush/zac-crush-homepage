@@ -47,7 +47,7 @@ main = f'''    <section class="t-deep hl-top" aria-labelledby="h-hl">
           </div>
         </div>
         <div class="screen hl-screen" id="reel"><button class="facade" type="button" data-wide="{ver(REEL["key"] + ".mp4")}" data-tall="{ver(REEL["key"] + "-tall.mp4")}" data-captions-src="{ver(REEL["key"] + ".vtt")}" data-title="{e_(REEL["name"])}" aria-label="Play the film">{poster()}{PLAY}</button></div>
-        <p class="hl-get">Take it with you: <a href="{V}{REEL["key"]}-tall.mp4" download="zac-crush-highlights-vertical.mp4">the tall cut for phones</a> or <a href="{V}{REEL["key"]}.mp4" download="zac-crush-highlights.mp4">the wide cut</a>.</p>
+        <p class="hl-get">Take it with you: <a href="{ver(REEL["key"] + "-tall.mp4")}" download="zac-crush-highlights-vertical.mp4">the tall cut for phones</a> or <a href="{ver(REEL["key"] + ".mp4")}" download="zac-crush-highlights.mp4">the wide cut</a>.</p>
       </div>
     </section>
 
