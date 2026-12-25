@@ -93,7 +93,7 @@ EN = dict(
 
     backed_h="Who’s backed me",
     bam="Sponsor, and The Jungle Grind’s media partner", matrix="Sponsor. Tommy Hayden’s platform for fighters", evolve="Sponsor, physio in Ho Chi Minh City",
-    backed=[("Shade Protocol", "Main sponsor, Saigon Superfights II. Back again for III"), ("Euclid Protocol", "Saigon Superfights III, IV and V. Main sponsor of V"), ("Pure Bowls", "Saigon Superfights III"), ("RAM Muay Thai", "Saigon Superfights II"),
+    backed=[("Shade Protocol", "Main sponsor, Saigon Superfights II. Back again for III"), ("Euclid Protocol", "Saigon Superfights III, IV and V. Main sponsor of V"), ("RAM Muay Thai", "Saigon Superfights II"), ("Pure Bowls", "Saigon Superfights III"),
             ("Eddie’s Diner", "Saigon Superfights II"), ("Recover Thao Dien", "Saigon Superfights II"), ("Acai Bliss", "Saigon Superfights II"), ("PowerBitez", "Saigon Superfights II"), ("Develhope", "Saigon Superfights II"), ("Miocen", "Saigon Superfights II")],
     paid=PAID,
 
@@ -212,7 +212,7 @@ VI = dict(
 
     backed_h="Ai đã đồng hành cùng Zac",
     bam="Nhà tài trợ, và là đối tác truyền thông của The Jungle Grind", matrix="Nhà tài trợ. Nền tảng dành cho võ sĩ của Tommy Hayden", evolve="Nhà tài trợ, phòng khám vật lý trị liệu ở TP. Hồ Chí Minh",
-    backed=[("Shade Protocol", "Nhà tài trợ chính của Saigon Superfights II, tiếp tục ở kỳ III"), ("Euclid Protocol", "Saigon Superfights III, IV và V. Nhà tài trợ chính của kỳ V"), ("Pure Bowls", "Saigon Superfights III"), ("RAM Muay Thai", "Saigon Superfights II"),
+    backed=[("Shade Protocol", "Nhà tài trợ chính của Saigon Superfights II, tiếp tục ở kỳ III"), ("Euclid Protocol", "Saigon Superfights III, IV và V. Nhà tài trợ chính của kỳ V"), ("RAM Muay Thai", "Saigon Superfights II"), ("Pure Bowls", "Saigon Superfights III"),
             ("Eddie’s Diner", "Saigon Superfights II"), ("Recover Thao Dien", "Saigon Superfights II"), ("Acai Bliss", "Saigon Superfights II"), ("PowerBitez", "Saigon Superfights II"), ("Develhope", "Saigon Superfights II"), ("Miocen", "Saigon Superfights II")],
     paid="Hợp tác có trả phí: Evolve tài trợ Zac, và Zac nhận hoa hồng khi bạn đặt lịch qua đường link này.",
 
