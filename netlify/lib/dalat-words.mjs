@@ -166,6 +166,7 @@ export default {
     "hi": { "en": "Hi {name}, it’s Zac from Da Lat Superfights.", "vi": "Chào {name}, mình là Zac của Da Lat Superfights." },
     "toShot": { "en": "{who} wants your match. Are you in?", "vi": "{who} muốn nhận kèo của bạn. Bạn đồng ý không?" },
     "toUp": { "en": "You stepped up for a match with {who}. Still in?", "vi": "Bạn đã nhận kèo với {who}. Bạn vẫn tham gia chứ?" },
-    "toPair": { "en": "I’ve got a match for you: {who}. Are you in?", "vi": "Mình tìm được đối thủ cho bạn: {who}. Bạn đồng ý không?" }
+    "toPair": { "en": "I’ve got a match for you: {who}. Are you in?", "vi": "Mình tìm được đối thủ cho bạn: {who}. Bạn đồng ý không?" },
+    "toPairSay": { "en": "They said: “{say}”", "vi": "Kèo của bạn ấy: “{say}”" }
   }
 };

@@ -24,16 +24,20 @@ function facts(p){return [p.beltName,p.weight?p.weight+' kg':'',p.gym||'no gym',
 function off(p){var x=btn('Delete',function(b){if(b.dataset.sure)call({id:p.id,act:'delete'});else{b.dataset.sure=1;b.textContent='Tap again to delete for good'}});return [btn(p.hidden?'Show on site':'Hide from site',function(){call({id:p.id,act:p.hidden?'show':'hide'})}),x]}
 function box(p,name){var li=el('li',null,p.hidden?'off':'');li.append(el('b',name||p.name),el('p',facts(p)));return li}
 function busy(p){return !!p.match||list.some(function(x){return x.match===p.id})}
+// One person can be on the list twice: their own sign-up, and a challenge they took.
+function one(p){return (p.name+'|'+p.gym).toLowerCase()}
+function booked(p){return list.some(function(x){return one(x)===one(p)&&busy(x)})}
 // Closest first: a belt apart counts like five kilos apart.
-function near(p){var gap=function(t){return Math.abs(t.weight-p.weight)+5*Math.abs(BELTS.indexOf(t.belt)-BELTS.indexOf(p.belt))};return list.filter(function(t){return t.kind==='compete'&&!t.minor&&t.id!==p.id&&t.takes!==p.id&&!busy(t)&&t.name.toLowerCase()!==p.name.toLowerCase()}).sort(function(a,b){return gap(a)-gap(b)})}
-function ask(p,t){return link('Ask '+p.name,'https://wa.me/'+intl(p)+'?text='+encodeURIComponent(p.hi+' '+PAIR[p.lang||'en'].replace('{who}',t.who[p.lang||'en'])))}
+function near(p){var got={},gap=function(t){return Math.abs(t.weight-p.weight)+5*Math.abs(BELTS.indexOf(t.belt)-BELTS.indexOf(p.belt))};list.forEach(function(t){if(t.takes===p.id)got[one(t)]=1});
+return list.filter(function(t){return t.kind==='compete'&&!t.minor&&one(t)!==one(p)&&!booked(t)}).sort(function(a,b){return !!a.takes-!!b.takes}).filter(function(t){return !got[one(t)]&&(got[one(t)]=1)}).sort(function(a,b){return gap(a)-gap(b)})}
+function ask(p,t){return link('Ask '+p.name,'https://wa.me/'+intl(p)+'?text='+encodeURIComponent(p.hi+' '+PAIR[p.lang||'en'].replace('{who}',function(){return t.who[p.lang||'en']+(t.line?'. '+t.line[p.lang||'en']:'')})))}
 function pair(p,li){var c=near(p);if(!c.length)return;var s=el('select'),ul=el('ul');s.setAttribute('aria-label','Match '+p.name+' with');s.append(new Option('Match '+p.name+' with…',''));c.forEach(function(t){s.append(new Option(t.who.en,t.id))});
 s.onchange=function(){ul.replaceChildren();var t=c.find(function(x){return x.id===s.value});if(!t)return;var u=box(t,p.name+' and '+t.name+'?');if(p.phone)u.append(ask(p,t));if(t.phone)u.append(ask(t,p));u.append(btn('Make this match',function(){call({id:p.id,act:'match',taker:t.id})},'main'));ul.append(u)};li.append(s,ul)}
 function shot(p){var li=box(p),ups=list.filter(function(t){return t.takes===p.id&&(t.id===p.match||!busy(t))||t.id===p.match});if(p.says||p.votes)li.append(el('p',p.says+(p.votes?' ('+p.votes+' would watch this)':''),'q'));
 if(p.own){li.append(el('p','“'+p.own+'”','q'));li.append(btn(p.ok?'Take their words off the wall':'Put their words on the wall',function(){call({id:p.id,act:p.ok?'no':'ok'})},p.ok?'':'main'))}
 li.append.apply(li,reach(p,p.msg).concat(off(p)));if(ups.length){var ul=el('ul');ups.forEach(function(t){var u=box(t,(p.match===t.id?'It’s on with ':'Stepped up: ')+t.name);if(t.deal)u.append(el('p',t.deal,'q'));
 if(p.match===t.id)u.append(btn('Undo this match',function(){call({id:p.id,act:'unmatch'})}));else{u.append.apply(u,[btn('Make this match',function(){call({id:p.id,act:'match',taker:t.id})},'main')]);if(p.phone)u.append(link('Ask '+p.name,'https://wa.me/'+intl(p)+'?text='+encodeURIComponent(t.ask)))}
-u.append.apply(u,reach(t,t.msg).concat(off(t)));ul.append(u)});li.append(ul)}if(!busy(p))pair(p,li);return li}
+u.append.apply(u,reach(t,t.msg).concat(off(t)));ul.append(u)});li.append(ul)}if(!booked(p))pair(p,li);return li}
 function part(title,items){if(!items.length)return;var ul=el('ul');ul.append.apply(ul,items);$('all').append(el('h2',title+' ('+items.length+')'),ul)}
 function draw(){var shots=list.filter(function(p){return p.shot&&!list.some(function(x){return x.match===p.id})}).reverse(),took=function(p){return list.some(function(t){return t.takes===p.id})},f=list.filter(function(p){return p.kind==='compete'}).length;
 $('sum').textContent=list.length+' on the list: '+f+' to compete, '+(list.length-f)+' to watch.';$('top').hidden=false;$('all').replaceChildren();
@@ -50,10 +54,12 @@ if(key)call();else $('sum').textContent='Open this page with your full private l
 
 const who = (p, lang) => p.name + " (" + [p.belt ? beltName(p.belt, lang) : "", p.weight ? p.weight + " kg" : "", p.gym].filter(Boolean).join(", ") + ")";
 const tell = (key, p, other) => fill(WORDS.zac.hi[p.lang || "en"], { name: p.name }) + (key ? " " + fill(WORDS.zac[key][p.lang || "en"], { who: who(other, p.lang || "en") }) : "");
+// What they called, for whoever Zac pairs them with: the other one should know about a twist before saying yes.
+const line = (p, lang) => fill(WORDS.zac.toPairSay[lang], { say: [says(p, lang), p.own].filter(Boolean).join(" ").replace(/\.$/, "") });
 // Adds the sentences Zac reads and the messages he sends, in the language each person signed up in.
 const full = (list, n) => list.map(({ key, ...p }) => {
   const shot = isShot(p), on = p.takes && list.find((x) => x.id === p.takes);
-  return { ...p, shot, who: { en: who(p, "en"), vi: who(p, "vi") }, hi: tell("", p), votes: n.get(p.id) || 0, beltName: p.belt ? beltName(p.belt, "en") : "", says: shot && !isPlain(p) ? says(p, "en") : "", deal: on ? deal(on, p, "en") : "", msg: on ? tell("toUp", p, on) : tell("", p), ask: on ? tell("toShot", on, p) : "" };
+  return { ...p, shot, who: { en: who(p, "en"), vi: who(p, "vi") }, line: shot && !isPlain(p) ? { en: line(p, "en"), vi: line(p, "vi") } : null, hi: tell("", p), votes: n.get(p.id) || 0, beltName: p.belt ? beltName(p.belt, "en") : "", says: shot && !isPlain(p) ? says(p, "en") : "", deal: on ? deal(on, p, "en") : "", msg: on ? tell("toUp", p, on) : tell("", p), ask: on ? tell("toShot", on, p) : "" };
 });
 
 export default async (req, context) => {

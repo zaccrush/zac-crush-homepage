@@ -92,6 +92,7 @@
       fillIn('.on-list', d.shots.filter(function (p) { return p.on; }).sort(best), function (p) { return card(p); });
       fillIn('.open-list', open.filter(function (p) { return !plain(p); }).sort(best), function (p) { return card(p); }, small ? 3 : 6);
       fillIn('.tapes', names, person, small ? 12 : 30);
+      $('.head-row', wall).hidden = !names.length && !!d.shots.length;   // everybody's on a card already, so there's no list to head
       $('.tip', wall).hidden = closed || !open.some(plain); $('.empty', wall).hidden = !!(d.shots.length || d.tapes.length); $('.empty', wall).textContent = t(closed ? 'over' : 'empty');
       $('.tally', wall).textContent = [d.compete ? t('nCompete', { n: d.compete }) : '', d.gyms ? t(d.gyms === 1 ? 'nGym1' : 'nGym', { n: d.gyms }) : ''].filter(Boolean).join(', ');
     }
