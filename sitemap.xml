@@ -917,14 +917,14 @@
   </url>
   <url>
     <loc>https://zaccrush.com/films/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/films.jpg?v=567ba5ed</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/5000-years.jpg</video:thumbnail_loc>
       <video:title>5,000 Years, a short film by Zac Crush</video:title>
-      <video:description>A short film by Zac Crush about the first Saigon Superfights, May 4, 2024 at Dragon MMA in Saigon: twenty days of planning, a black belt matched with a blue belt, and a main event in which the promoter sat down on purpose in front of a black belt. Every line comes from the real recordings.</video:description>
+      <video:description>A short film by Zac Crush about the first Saigon Superfights, May 4, 2024 at Dragon MMA in Saigon: two people had signed up, then a full gym walked in, and the promoter fought a black belt in the main event. It ends with the four events that followed. Every line comes from the real recordings.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/5000-years.mp4</video:content_loc>
-      <video:duration>361</video:duration>
+      <video:duration>314</video:duration>
       <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
@@ -1755,7 +1755,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/i/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-i.jpg?v=152e9b2e</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/uKvlMoGJFkY/maxresdefault.jpg</video:thumbnail_loc>
