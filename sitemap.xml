@@ -669,7 +669,7 @@
   <url>
     <loc>https://zaccrush.com/faq/</loc>
     <lastmod>2026-12-26</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq.jpg?v=4fe80cb3</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq.jpg?v=9f426820</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/book/</loc>
@@ -1612,6 +1612,19 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/gyms/cambodia/cambodian-top-team/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/cambodian-top-team.jpg?v=c15341b1</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/cambodian-top-team-round.jpg</video:thumbnail_loc>
+      <video:title>Three minutes in the cage | Cambodian Top Team, Phnom Penh</video:title>
+      <video:description>Zac Crush wrestles one of Hun Chanreach’s fighters for three minutes on the cage floor at Cambodian Top Team in Phnom Penh, while Chanreach watches from the sofa.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/cambodian-top-team-round.mp4</video:content_loc>
+      <video:duration>190</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://zaccrush.com/gyms/cambodia/kick-center/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/kick-center.jpg?v=8eb443fb</image:loc></image:image>
@@ -1629,6 +1642,48 @@
       <video:description>Two visitors box a round at The Kick Center, then coach Chris Kennedy tells Zac Crush what he would have them practise: slower boxing, and jabs only.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/kick-center-boxing.mp4</video:content_loc>
       <video:duration>102</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/cambodia/kiri-jiu-jitsu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/kiri-jiu-jitsu-gym.jpg?v=6de58bf3</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/kiri-walk-in.jpg</video:thumbnail_loc>
+      <video:title>Walking into Kiri | Kiri Jiu Jitsu, Phnom Penh</video:title>
+      <video:description>Zac Crush walks into Kiri Jiu Jitsu in Phnom Penh: the mats, the painted Khmer face and a full class.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/kiri-walk-in.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/kiri-lets-wrestle.jpg</video:thumbnail_loc>
+      <video:title>Ok, let’s wrestle | Kiri Jiu Jitsu, Phnom Penh</video:title>
+      <video:description>Zac Crush wrestles a training partner at Kiri Jiu Jitsu in Phnom Penh.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/kiri-lets-wrestle.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/kiri-the-room.jpg</video:thumbnail_loc>
+      <video:title>The people of Kiri | Kiri Jiu Jitsu, Phnom Penh</video:title>
+      <video:description>Faces and rolls from a night at Kiri Jiu Jitsu in Phnom Penh, filmed by Zac Crush.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/kiri-the-room.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/cambodia/mekong-grappling-club/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/mekong-grappling-club.jpg?v=fddd19f7</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/mekong-wave.jpg</video:thumbnail_loc>
+      <video:title>Under the Mekong wave | Mekong Grappling Club, Phnom Penh</video:title>
+      <video:description>Zac Crush and two of the Jungle Grind team with the coach of Mekong Grappling Club in Phnom Penh, under the club’s wave logo, on November 13, 2026.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/mekong-wave.mp4</video:content_loc>
+      <video:duration>9</video:duration>
       <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
