@@ -2522,5 +2522,45 @@
   ],
   "alt": "Zac Crush walks onto the mat in a red Alleghany singlet, on a home video stamped January 29, 2003. Above it his signature and the words Senior year, under it: I lost most of my first fifty matches",
   "pos": "50% 40%"
+ },
+ "site-home": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ],
+  "alt": "The front page of zaccrush.com: a wall of Zac Crush’s interview clips above a red block that says “You’ve got a story. I’ve got a mic.”",
+  "pos": "50% 0"
+ },
+ "site-story": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ],
+  "alt": "The My story page on zaccrush.com: “From the mat to the mic” in white on blue, beside photos of Zac Crush wrestling and recording a podcast",
+  "pos": "50% 0"
+ },
+ "site-dalat": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ],
+  "alt": "The sign-up form for Da Lat Superfights on zaccrush.com: belt buttons, four boxes and one red button",
+  "pos": "50% 0"
+ },
+ "site-travels": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ],
+  "alt": "The Travels page on zaccrush.com: “Fights take me places” over a drone photo of a bay full of fish farms",
+  "pos": "50% 0"
  }
 }

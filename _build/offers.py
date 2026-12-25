@@ -133,6 +133,7 @@ FILL = {
     </section>''',
     "quotes": quotes(),
     "from-day": f"From {usd(P.DAY)} a day, plus travel", "from-seminar": f"From {usd(P.SEMINAR)}, plus travel", "from-sponsor": f'From {usd(low)}. <a class="lnk" href="/sponsor/">See the packages</a>',
+    "from-site": f'From {usd(P.SITES[0][2])}, live in {P.SITE_DAYS} days. <a class="lnk" href="/websites/">See how it works</a>',
     "from-training": f'{usd(P.TRAINING[0][1])} a day, {usd(P.TRAINING[1][1])} a week, {usd(P.TRAINING[2][1])} a month. <a class="lnk" href="/the-jungle-grind/#your-story">We film your story: {usd(P.JOURNEY)}</a>',
 }
 for rel, js in (("book/index.html", WRITES_JS), ("the-jungle-grind/index.html", "")):
