@@ -233,7 +233,7 @@ QA = [
  ("Where does it take place?", "The first two were at Dragon MMA in Phú Nhuận. The next three were in the ring at RAM Muay Thai in Thảo Điền."),
  ("What are the rules?", "They’ve changed over time. The second event used ADCC rules. The third moved to submission only in a boxing ring, with judges if nobody tapped. The fifth added boxing and kickboxing."),
  ("Who are the tournament champions?", "Trần Triệu Vĩ won at 66 kg at the first event. At the second, Quách Vĩ Minh won at 66 kg, Lê Hoàng Thông at 77 kg and Nguyễn Nguyên Long at 88 kg."),
- ("How much did it give back?", "In 2024 it put 150 million VND of support into Vietnamese grapplers, with sponsors including Shade Protocol and RAM Muay Thai."),
+ ("How much did it give back?", "Since 2024 it has put more than 250 million VND of support into Vietnamese grapplers, with sponsors including Shade Protocol and RAM Muay Thai."),
  ("Has Zac Crush competed in it?", "Yes. He faced Cory Ou in the gi at the first event, and Michael Cox and Baochimp at Thursday Night Superfights. All three are on video here."),
 ]
 def night(e):

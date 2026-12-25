@@ -2,7 +2,7 @@
 
 Packages and prices: data/prices.py. The past sponsors, the crowd and BAM’s views come from the Saigon Superfights pages and /the-jungle-grind/bam/, so change them there first.
 Two numbers are Zac’s own (Dec 25, 2026): 250 million+ VND in sponsorship for Saigon Superfights, and over 1 million views on The Jungle Grind across platforms since late October 2026.
-Other pages still say Saigon Superfights put 150 million VND of support into Vietnamese grapplers in 2024. That may be a different count, so it stays until Zac says to change it.
+The older line, “150 million VND in 2024”, is gone from every page at Zac’s request (Dec 25, 2026): the other pages now say more than 250 million since 2024. Don’t bring 150 back.
 Only say what has happened. Da Lat Superfights is new, so there's no crowd figure for it until it's over.
 Euclid Protocol sponsored Saigon Superfights III, IV and V (Zac, Dec 25, 2026) and was the main sponsor of V (his own recap of that event). The pages for III, IV and V don’t name it yet.
 The banner photo (ssf2-banners) is from the photographer’s set of Saigon Superfights II, September 21, 2024. Zac asked for a clear shot of the sponsors’ banners (Dec 25, 2026).

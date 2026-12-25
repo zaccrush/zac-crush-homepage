@@ -14,7 +14,7 @@ CHAPTERS = [
  ]),
  ("the-podcast", "The podcast", "Saigon", [
   "The grappling scene in Vietnam was full of great stories and nobody was telling them in English. So I started the Vietnam Grappling Podcast.",
-  "Then I started putting on cards: Saigon Superfights, and later Phnom Penh Superfights. In 2024, with sponsors like Shade Protocol and RAM Muay Thai and a lot of community support, Saigon Superfights put 150 million dong into Vietnamese grapplers. That podcast is also what got me noticed by Johnny Tri Nguyen.",
+  "Then I started putting on cards: Saigon Superfights, and later Phnom Penh Superfights. Since 2024, with sponsors like Shade Protocol and RAM Muay Thai and a lot of community support, Saigon Superfights has put more than 250 million dong into Vietnamese grapplers. That podcast is also what got me noticed by Johnny Tri Nguyen.",
  ]),
  ("gods-of-martial-arts", "Gods of Martial Arts", "2024 to 2025", [
   "Johnny Tri Nguyen brought me into Gods of Martial Arts, and I became GMA's first English commentator. Hosting that show, and our podcast GMA Beyond The Fight, is still my favorite work I've ever done.",

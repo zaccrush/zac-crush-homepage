@@ -27,7 +27,7 @@ works = [
      "description": "Vietnam's grappling podcast, founded and hosted by Zac Crush.", "creator": Z, "actor": Z, "inLanguage": "en",
      "about": ["Submission grappling", "Brazilian jiu-jitsu", "Grappling in Vietnam"]},
     {"@type": "EventSeries", "@id": W + "#saigon-superfights", "name": "Saigon Superfights", "url": "https://zaccrush.com/saigon-superfights/", "startDate": "2024-05-04", "endDate": "2025-11-09",
-     "description": "Grassroots submission grappling superfights in Ho Chi Minh City, created by Zac Crush. In 2024 it put 150M VND of support into Vietnamese grapplers with sponsors including Shade Protocol and RAM Muay Thai.",
+     "description": "Grassroots submission grappling superfights in Ho Chi Minh City, created by Zac Crush. Since 2024 it has put more than 250M VND of support into Vietnamese grapplers with sponsors including Shade Protocol and RAM Muay Thai.",
      "organizer": Z, "location": {"@type": "Place", "name": "Ho Chi Minh City, Vietnam"}},
     {"@type": "EventSeries", "@id": W + "#phnom-penh-superfights", "name": "Phnom Penh Superfights",
      "description": "Grassroots submission grappling superfights in Phnom Penh, created by Zac Crush.",

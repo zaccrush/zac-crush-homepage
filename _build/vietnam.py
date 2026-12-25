@@ -55,7 +55,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-vn"
     <section class="half flip t-viet" id="superfights" aria-labelledby="h-ssf">
       <div>
         <h2 id="h-ssf">Then I put on a fight night.</h2>
-        <p class="lede">Saigon Superfights started on May 4, 2024 at Dragon MMA. Five of them so far, plus Thursday nights in a Muay Thai ring. In 2024 we put 150 million dong into Vietnam’s grapplers.</p>
+        <p class="lede">Saigon Superfights started on May 4, 2024 at Dragon MMA. Five of them so far, plus Thursday nights in a Muay Thai ring. Since then we’ve put more than 250 million dong into Vietnam’s grapplers.</p>
         <div class="btns"><a class="btn primary" href="/saigon-superfights/">See every event</a><a class="btn" href="https://www.fightbookmma.com/zac-crush-saigon-superfights-vietnam/" target="_blank" rel="noopener">The story on FightBook</a></div>
       </div>
       <div class="pic wide">{pic("mcring", "(max-width: 800px) 100vw, 53vw")}</div>
