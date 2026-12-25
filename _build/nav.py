@@ -69,7 +69,7 @@ KF_PRESS = [
 def update_person(node):
     node["subjectOf"] = [{"@id": p["@id"]} for p in PRESS]
     node["mainEntityOfPage"] = "https://zaccrush.com/about/"
-    node["homeLocation"]["sameAs"] = "https://en.wikipedia.org/wiki/Banlung"
+    node["homeLocation"] = {"@type": "Place", "name": "Southeast Asia", "sameAs": "https://en.wikipedia.org/wiki/Southeast_Asia"}  # Zac, Dec 26, 2026: "Make it SE Asia not Cambodia"
     for w in node.get("workLocation", []):
         if w.get("name") == "Cambodia": w["sameAs"] = "https://en.wikipedia.org/wiki/Cambodia"
         if w.get("name") == "Vietnam": w["sameAs"] = "https://en.wikipedia.org/wiki/Vietnam"
