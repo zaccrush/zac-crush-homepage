@@ -78,7 +78,7 @@
     function person(p) {
       var li = el('li', '', p.belt ? 'b-' + p.belt : ''), box = li, line = el('span', p.belt ? facts(p) : [p.gym, p.watch ? t('watching') : ''].filter(Boolean).join(', '));
       if (p.id) li.id = 'c-' + p.id; if (p.id && p.id === fresh) li.className += ' new';
-      if (p.id && !closed) { box = el('button', '', 'ask'); box.type = 'button'; box.setAttribute('aria-label', t('askFor', { name: p.name }) + '. ' + facts(p)); box.addEventListener('click', function () { accept(p); }); li.append(box); }
+      if (p.id && !closed) { box = el('button', '', 'ask'); box.type = 'button'; box.append(el('span', t('askFor'), 'sr-only')); box.addEventListener('click', function () { accept(p); }); li.append(box); }
       if (p.belt) line.prepend(svg('tied')); box.append(tape(p.young ? t('young') : p.name, small), line); return li;
     }
     function fillIn(q, list, make, first) {
@@ -194,7 +194,7 @@
     // ---------- afterwards: you're in, call your shot, your poster ----------
     function finish(x) {
       var m = x.mode, key = { compete: 'doneCompete', back: 'doneCompete', call: 'doneCall', take: 'doneTake', kid: 'doneKid' }[m], called = m === 'call' || m === 'back' && !bare(x.p), callIt = $('[data-call]', done), share = $('[data-share]', done), save = $('[data-save]', done), pic = $('.mine', done);
-      done.hidden = false; s.classList.add('in'); $('h3', done).textContent = t(key, { name: x.p.name }); $('.then', done).textContent = t(key + 'S'); $('.wait', done).hidden = !(m === 'call' && x.p.twist === 'own');
+      done.hidden = false; s.classList.add('in'); $('h2', done).textContent = t(key, { name: x.p.name }); $('.then', done).textContent = t(key + 'S'); $('.wait', done).hidden = !(m === 'call' && x.p.twist === 'own');
       $('.ownmatch', done).hidden = m === 'kid' || m === 'take' || called; callIt.hidden = m === 'kid' || m === 'take'; callIt.textContent = t(called ? 'recall' : 'call'); callIt.classList.toggle('primary', !called);
       pic.hidden = true; pic.replaceChildren(); save.hidden = true; share.hidden = false; share.classList.toggle('primary', called || m === 'take' || m === 'kid');
       if (m === 'kid') { share.textContent = t('tell'); share.onclick = function () { pass(t('tellW'), '#join', share); }; return; }

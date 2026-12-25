@@ -86,7 +86,7 @@ def build(lang, T, out, url, og):
               <div class="own" hidden><label for="jn-own">{ui("ownL")}</label><textarea id="jn-own" name="own" rows="2" maxlength="140" placeholder="{ui("ownP")}" aria-describedby="jn-own-e jn-own-s"></textarea><small class="err" id="jn-own-e"></small><small id="jn-own-s">{ui("ownS")}</small></div>
               <button type="button" class="btn dice">{ui("dice")}</button></fieldset>
           </div>
-          <div class="mock" data-on="compete take call"><h3 class="sr-only">{ui("card")}</h3><div class="slot"></div><p class="sr-only said" role="status"></p></div>
+          <div class="mock" data-on="compete take call"><p class="sr-only">{ui("card")}</p><div class="slot"></div><p class="sr-only said" role="status"></p></div>
           <div class="details">
             <div data-on="compete take kid"><label for="jn-name" data-t="name" data-t-kid="nameKid">{ui("name")}</label>{text("name", type="text", autocomplete="name", maxlength=40, enterkeyhint="next", required="")}</div>
             <div data-on="compete take kid"><label for="jn-gym">{ui("gym")}</label>{text("gym", type="text", autocomplete="organization", maxlength=50, enterkeyhint="next", placeholder=ui("gymP"))}</div>
@@ -96,7 +96,7 @@ def build(lang, T, out, url, og):
             <div class="wide"><button class="btn primary" type="submit">{ui("goCompete")}</button><p class="oops" role="alert" hidden></p><small class="note">{ui("noteCompete")}</small><small class="note spect" data-on="compete">{ui("spect")}</small></div>
           </div>
         </form>
-        <div class="joined" tabindex="-1" hidden><div><h3></h3><p class="then"></p><p class="wait" hidden>{ui("ownWait")}</p><p class="ownmatch">{ui("callAsk")}</p><div class="btns"><button class="btn primary" type="button" data-call>{ui("call")}</button><button class="btn" type="button" data-share>{ui("share")}</button><a class="btn" data-save download="da-lat-superfights.jpg" hidden>{ui("save")}</a></div><p class="after"><button class="plain-btn" type="button" data-more>{ui("more")}</button><span>{ui("fix")} <a class="lnk" href="{wa("wa_fix")}" target="_blank" rel="noopener">{ui("fixA")}</a></span></p></div><div class="mine" hidden></div></div>
+        <div class="joined" tabindex="-1" hidden><div><h2></h2><p class="then"></p><p class="wait" hidden>{ui("ownWait")}</p><p class="ownmatch">{ui("callAsk")}</p><div class="btns"><button class="btn primary" type="button" data-call>{ui("call")}</button><button class="btn" type="button" data-share>{ui("share")}</button><a class="btn" data-save download="da-lat-superfights.jpg" hidden>{ui("save")}</a></div><p class="after"><button class="plain-btn" type="button" data-more>{ui("more")}</button><span>{ui("fix")} <a class="lnk" href="{wa("wa_fix")}" target="_blank" rel="noopener">{ui("fixA")}</a></span></p></div><div class="mine" hidden></div></div>
         <p class="nojs">{e_(T["nojs"]).replace("{a}", f'<a class="lnk" href="{wa("wa")}" target="_blank" rel="noopener">').replace("{z}", "</a>")}</p>
       </div>
     </section>

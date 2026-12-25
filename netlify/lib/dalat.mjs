@@ -79,7 +79,7 @@ export async function vote(context, id, voter, yes) {
 }
 
 const low = (s) => s.toLocaleLowerCase("vi"), digits = (s) => String(s || "").replace(/\D/g, "").slice(-9);
-export const same = (a, b) => low(a.name) === low(b.name) && low(a.gym) === low(b.gym);
+export const sameName = (a, b) => low(a.name) === low(b.name), same = (a, b) => sameName(a, b) && low(a.gym) === low(b.gym);
 export const samePhone = (a, b) => digits(a.phone) === digits(b.phone);
 export const isShot = (p) => p.kind === "compete" && !p.minor && !p.takes;
 // Signed up and nothing more: no belts named, no twist. Most people. Nothing is ever quoted as theirs, because they didn’t call anything.
@@ -90,7 +90,10 @@ export function shown(list, n = new Map()) {
   const seen = list.filter((p) => !p.hidden), inside = new Set(seen.map((p) => p.match).filter(Boolean)), key = (p) => low(p.name) + "|" + low(p.gym), card = (p) => ({ name: p.name, gym: p.gym, belt: p.belt, weight: p.weight, ...(p.pick ? { pick: p.pick } : {}) });
   // Somebody in a match shows once, on that match's card.
   const busy = new Set(seen.filter((p) => p.match || inside.has(p.id)).map(key));
-  const shots = seen.filter((p) => isShot(p) && !inside.has(p.id) && (p.match || !isPlain(p) || !busy.has(key(p)))).map((p) => {
+  // Nor does signing up again to fix a phone number put the same name up twice: same name, gym, belt and weight shows once.
+  const asked = new Set(seen.map((p) => p.takes)), exact = (p) => [key(p), p.belt, p.weight].join("|"), keep = new Map();
+  for (const p of seen) if (isShot(p) && !inside.has(p.id) && !keep.get(exact(p))?.more) keep.set(exact(p), { id: p.id, more: !!p.match || !isPlain(p) || asked.has(p.id) });
+  const shots = seen.filter((p) => isShot(p) && !inside.has(p.id) && (p.match || !isPlain(p) || !busy.has(key(p)) && (asked.has(p.id) || keep.get(exact(p)).id === p.id))).map((p) => {
     const ups = seen.filter((t) => t.takes === p.id && !inside.has(t.id)), on = p.match && seen.find((t) => t.id === p.match);
     return { id: p.id, ...card(p), want: p.want, ...(p.twist ? { twist: p.twist } : {}), ...(p.women ? { women: true } : {}), ...(p.own ? p.ok ? { own: p.own } : { ownSoon: true } : {}), votes: n.get(p.id) || 0, ...(on ? { on: card(on) } : { ups: ups.map(card) }) };
   });

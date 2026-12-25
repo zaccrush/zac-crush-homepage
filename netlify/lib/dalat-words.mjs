@@ -111,7 +111,7 @@ export default {
     "wall": { "en": "Who’s got this?", "vi": "Ai nhận kèo?" },
     "in": { "en": "Who’s in", "vi": "Ai đã đăng ký" },
     "tap": { "en": "Tap a name to ask for that match.", "vi": "Bấm vào tên để rủ đấu." },
-    "askFor": { "en": "Ask for a match with {name}", "vi": "Rủ {name} đấu" },
+    "askFor": { "en": "Ask for a match with ", "vi": "Muốn đấu với " },
     "loading": { "en": "Loading the list", "vi": "Đang tải danh sách" },
     "nCompete": { "en": "{n} competing", "vi": "{n} người thi đấu" },
     "nWatch": { "en": "{n} watching", "vi": "{n} người xem" },
