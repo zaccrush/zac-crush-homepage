@@ -653,7 +653,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-cambodia.jpg?v=c14c47bb</image:loc></image:image>
   </url>
   <url>
@@ -669,7 +669,7 @@
   <url>
     <loc>https://zaccrush.com/faq/</loc>
     <lastmod>2026-12-26</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq.jpg?v=09651ac7</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq.jpg?v=4fe80cb3</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/book/</loc>
@@ -1596,6 +1596,27 @@
       <video:player_loc>https://www.youtube.com/embed/BRkm3U8KRhk</video:player_loc>
       <video:duration>49</video:duration>
       <video:publication_date>2026-12-16T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/cambodia/kick-center/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/kick-center.jpg?v=8eb443fb</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/kick-center-leg-drag.jpg</video:thumbnail_loc>
+      <video:title>Don’t use strength. Move yourself | Chris Kennedy at The Kick Center, Phnom Penh</video:title>
+      <video:description>Chris Kennedy teaches the leg drag guard pass at The Kick Center in Phnom Penh, then lies down and has a student do it to him.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/kick-center-leg-drag.mp4</video:content_loc>
+      <video:duration>133</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/kick-center-boxing.jpg</video:thumbnail_loc>
+      <video:title>One round of boxing, then a lesson | Chris Kennedy at The Kick Center, Phnom Penh</video:title>
+      <video:description>Two visitors box a round at The Kick Center, then coach Chris Kennedy tells Zac Crush what he would have them practise: slower boxing, and jabs only.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/kick-center-boxing.mp4</video:content_loc>
+      <video:duration>102</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>

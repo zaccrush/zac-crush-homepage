@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "631103cc5b2b",
+  "content": "01a4ab89525e",
   "updated": "2026-12-26"
  },
  "articles/adcc-rules/index.html": {
@@ -232,7 +232,7 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "79de31a30e0c",
+  "content": "5c801c56c5d9",
   "updated": "2026-12-26"
  },
  "cambodia/index.html": {
@@ -252,7 +252,7 @@
   "updated": "2026-12-25"
  },
  "faq/index.html": {
-  "content": "009787bd44dc",
+  "content": "becbf97eef4a",
   "updated": "2026-12-26"
  },
  "fightbook-mma/index.html": {
@@ -268,8 +268,12 @@
   "updated": "2026-12-25"
  },
  "gyms/cambodia/index.html": {
-  "content": "23a63fa932c8",
-  "updated": "2026-12-24"
+  "content": "0de2cd150204",
+  "updated": "2026-12-26"
+ },
+ "gyms/cambodia/kick-center/index.html": {
+  "content": "5de831249911",
+  "updated": "2026-12-26"
  },
  "gyms/index.html": {
   "content": "325c85cc09af",
