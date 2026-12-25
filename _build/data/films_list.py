@@ -3,10 +3,10 @@
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Strong language" next to the length.
 """
 FILMS = [
- dict(key="5000-years", name="5,000 Years", date="2026-12-25", secs=368, pic="film-5000-years", swears=True, place="Saigon",
+ dict(key="5000-years", name="5,000 Years", date="2026-12-25", secs=361, pic="film-5000-years", swears=True, place="Saigon",
       line="In April 2024 I set out to run the first Saigon Superfights. Almost nobody had signed up. I was also in the main event, in a gi, with a belt I had just bought.",
-      desc="A short film by Zac Crush about the first Saigon Superfights, May 4, 2024 at Dragon MMA in Saigon: twenty days of planning, a black belt matched with a blue belt, and a main event that two cameras mostly missed. Every line comes from the real recordings.",
-      head=["Two cameras.", "One empty mat."],
+      desc="A short film by Zac Crush about the first Saigon Superfights, May 4, 2024 at Dragon MMA in Saigon: twenty days of planning, a black belt matched with a blue belt, and a main event in which the promoter sat down on purpose in front of a black belt. Every line comes from the real recordings.",
+      head=["Twenty days to plan it.", "Ten points to nothing."],
       story=["We called it the first Saigon Superfights in Vietnam’s 5,000-year history. That part was true. Nine days before, the word on the street was that no one was doing it.",
              "Then more than a hundred people walked in. A blue belt went the distance with a black belt. Rob Degle refereed, and got compared to a Nintendo character. And I sat down on purpose in front of Cory Ou, who is also a black belt.",
              "We finished on time. I forgot to give out the medals."],

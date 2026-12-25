@@ -2,8 +2,8 @@
 
 Each film: the player, then what happened. Captions are there but off until someone wants them, because Zac likes a clean picture. The swearing stays in, so a film that has any says so next to its length and is marked isFamilyFriendly: false.
 """
-import sys
-from shell import CTA, DATA, PLAY, SITE, Z, crumbs, day, e_, iso, person, pic, press, render, tc, website
+import hashlib, sys
+from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, day, e_, iso, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
 from films_list import FILMS
 
@@ -13,11 +13,13 @@ DESC = "Short films by Zac Crush, cut from real tapes: how the first Saigon Supe
 OG = f"{SITE}/assets/og/films.jpg"
 def links(f):
     L = f.get("links"); return "" if not L else nl + '          <p class="btns">' + "".join(f'<a class="btn" href="{h}">{e_(t)}</a>' for h, t in L) + "</p>"
+def fresh(path):   # a new cut gets a new address, so nobody is shown yesterday's copy (files under /assets/ are kept for a day)
+    f = ROOT / path.lstrip("/"); return path + ("?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "")
 def film(f, k):
     v = f"/assets/video/{f['key']}"; meta = [tc(f["secs"]), day(f["date"])] + (["Strong language"] if f.get("swears") else [])
     return f'''    <section class="t-deep film-room" id="{f['key']}" aria-labelledby="h-{f['key']}">
       <div class="wrap">
-        <div class="screen talk"><button class="facade" type="button" data-src="{v}.mp4" data-captions-src="{v}.vtt" data-title="{e_(f['name'])}, a short film by Zac Crush" aria-label="Play {e_(f['name'])}">{pic(f["pic"], "(min-width: 1500px) 1400px, 100vw", "", "eager" if not k else "")}{PLAY}</button></div>
+        <div class="screen talk"><button class="facade" type="button" data-src="{fresh(v + '.mp4')}" data-captions-src="{fresh(v + '.vtt')}" data-title="{e_(f['name'])}, a short film by Zac Crush" aria-label="Play {e_(f['name'])}">{pic(f["pic"], "(min-width: 1500px) 1400px, 100vw", "", "eager" if not k else "")}{PLAY}</button></div>
         <div class="billing">
           <h2 id="h-{f['key']}">{e_(f['name'])}</h2>
           <div><p class="lede">{e_(f['line'])}</p><div class="meta">{"".join(f"<span>{e_(m)}</span>" for m in meta)}</div></div>
