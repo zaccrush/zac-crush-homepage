@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zaccrush.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush.jpg?v=dcf7d0c0</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy.jpg</video:thumbnail_loc>
@@ -746,6 +746,19 @@
       <video:content_loc>https://zaccrush.com/assets/video/talk-trinh.mp4</video:content_loc>
       <video:duration>186</video:duration>
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/films/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/films.jpg?v=ec2afdd7</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/one-take.jpg</video:thumbnail_loc>
+      <video:title>One Take, a short film by Zac Crush</video:title>
+      <video:description>A short film by Zac Crush. On April 4, 2024, he and his co-host Adam sit down in Saigon to record a one-minute video about their podcast. It goes badly. Every line comes from the real tapes.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/one-take.mp4</video:content_loc>
+      <video:duration>177</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>

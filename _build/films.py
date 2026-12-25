@@ -1,0 +1,76 @@
+"""Builds /films/: Zac's short films, cut from real recordings (he asked for the page on Dec 25, 2026). The films are listed in data/films_list.py, newest first.
+
+Each film: the player, then what happened. Captions are there but off until someone wants them, because Zac likes a clean picture. The swearing stays in, so a film that has any says so next to its length and is marked isFamilyFriendly: false.
+"""
+import sys
+from shell import CTA, DATA, PLAY, SITE, Z, crumbs, day, e_, iso, person, pic, press, render, tc, website
+sys.path.insert(0, str(DATA))
+from films_list import FILMS
+
+U, nl = f"{SITE}/films/", "\n"
+TITLE = "Films | Short True Stories by Zac Crush"
+DESC = "Short films by Zac Crush, cut from real tapes: One Take is about a one-minute video that took twenty days. Funny, true, and the swearing stays in."
+OG = f"{SITE}/assets/og/films.jpg"
+def film(f, k):
+    v = f"/assets/video/{f['key']}"; meta = [tc(f["secs"]), day(f["date"])] + (["Strong language"] if f.get("swears") else [])
+    return f'''    <section class="t-deep film-room" id="{f['key']}" aria-labelledby="h-{f['key']}">
+      <div class="wrap">
+        <div class="screen talk"><button class="facade" type="button" data-src="{v}.mp4" data-captions-src="{v}.vtt" data-title="{e_(f['name'])}, a short film by Zac Crush" aria-label="Play {e_(f['name'])}">{pic(f["pic"], "(min-width: 1500px) 1400px, 100vw", "", "eager" if not k else "")}{PLAY}</button></div>
+        <div class="billing">
+          <h2 id="h-{f['key']}">{e_(f['name'])}</h2>
+          <div><p class="lede">{e_(f['line'])}</p><div class="meta">{"".join(f"<span>{e_(m)}</span>" for m in meta)}</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-{f['key']}-how">
+      <div class="wrap two">
+        <div class="prose">
+          <h2 id="h-{f['key']}-how">{'<br>'.join(e_(x) for x in f['head'])}</h2>
+{nl.join(f"          <p>{e_(p)}</p>" for p in f["story"])}
+        </div>
+        <dl class="facts">
+{nl.join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in f["facts"])}
+        </dl>
+      </div>
+    </section>'''
+main = f'''    <section class="t-deep film-top" aria-labelledby="h-films">
+      <div class="wrap">
+        <div class="head-row">
+          <h1 id="h-films">Films</h1>
+          <p>True stories, cut from tapes I never planned to show anyone. Everything in them really happened.</p>
+        </div>
+      </div>
+    </section>
+
+{(nl + nl).join(film(f, k) for k, f in enumerate(FILMS))}
+
+    <section class="half flip t-blue" id="more" aria-labelledby="h-more">
+      <div>
+        <h2 id="h-more">Shorter, and nobody swears.</h2>
+        <p class="lede">Forgotten words, free drinks and three flip-flops that had a hard week.</p>
+        <div class="btns"><a class="btn primary" href="/bloopers/">Watch the bloopers</a><a class="btn" href="/interviews/">The proper interviews</a></div>
+      </div>
+      <div class="pic">{pic("bl-hero", "(max-width: 800px) 100vw, 47vw")}</div>
+    </section>
+
+{CTA}'''
+def node(f):
+    n = {"@type": "VideoObject", "@id": f"{U}#{f['key']}-video", "name": f"{f['name']}, a short film by Zac Crush", "description": f["desc"], "thumbnailUrl": f"{SITE}/assets/video/{f['key']}.jpg", "contentUrl": f"{SITE}/assets/video/{f['key']}.mp4", "url": f"{U}#{f['key']}",
+         "uploadDate": f["date"] + "T00:00:00+07:00", "datePublished": f["date"], "duration": iso(f["secs"]), "inLanguage": "en", "genre": ["Documentary", "Comedy"], "director": Z, "author": Z, "actor": Z, "isFamilyFriendly": not f.get("swears")}
+    return n
+vids = [node(f) for f in FILMS]
+page = {"@type": "CollectionPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Films", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "about": Z, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": min(f["date"] for f in FILMS), "dateModified": FILMS[0]["date"], "video": [{"@id": v["@id"]} for v in vids]}
+SCRIPT = '''    // A film loads when someone presses play. Captions are off until they're switched on in the player.
+    (function () {
+      function play(box) {
+        var b = box.querySelector('.facade'), d = b.dataset, v = document.createElement('video'), k = document.createElement('track');
+        v.controls = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.title); v.src = d.src;
+        k.kind = 'captions'; k.srclang = 'en'; k.label = 'English'; k.src = d.captionsSrc; v.appendChild(k);
+        v.addEventListener('play', function () { document.querySelectorAll('.film-room video').forEach(function (o) { if (o !== v) o.pause(); }); });
+        b.replaceWith(v); v.focus({ preventScroll: true }); var p = v.play(); if (p) p.catch(function () {});
+      }
+      document.querySelectorAll('.film-room .screen').forEach(function (box) { box.querySelector('.facade').addEventListener('click', function () { play(box); }); });
+    })();'''
+render("films/index.html", U, TITLE, DESC, "video.other", OG, "One Take, a short film by Zac Crush: Zac laughing behind a studio microphone", [person, website, page, *vids, *press, crumbs([("Zac Crush", SITE + "/"), ("Films", U)])], main, SCRIPT, "a-blue")
+print("built Films:", len(FILMS))
