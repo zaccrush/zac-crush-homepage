@@ -81,8 +81,16 @@
   </url>
   <url>
     <loc>https://zaccrush.com/where-is-zac/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/where-is-zac.jpg?v=eadbdc31</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-25-3d4db6.jpg</video:thumbnail_loc>
+      <video:title>Christmas Day in the hills of Vietnam with Zac Crush</video:title>
+      <video:description>Christmas Day: a spa in the morning, a ride out of Đà Lạt, then teaching takedowns to a room full of people in red. None of them were Santa.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-25-3d4db6.mp4</video:content_loc>
+      <video:duration>39</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-24-1d44b1.jpg</video:thumbnail_loc>
       <video:title>Christmas Eve in Đà Lạt with Zac Crush</video:title>

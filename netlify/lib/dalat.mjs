@@ -14,7 +14,7 @@ const open = (context, name) => getStore({ name: name + (context?.deploy?.contex
 const people = (context) => open(context, "dalat-2027"), votes = (context) => open(context, "dalat-2027-votes");
 export const json = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 
-const newId = () => Array.from(randomBytes(8), (b) => "0123456789abcdefghjkmnpqrstvwxyz"[b & 31]).join("");
+export const newId = () => Array.from(randomBytes(8), (b) => "0123456789abcdefghjkmnpqrstvwxyz"[b & 31]).join("");
 export const isId = (id) => /^[0-9a-hjkmnp-tv-z]{8}$/.test(id);
 
 // Each person is a record of their own ("p/<time>-<id>"), so people signing up at the same moment can't overwrite each other.
@@ -110,8 +110,8 @@ export async function body(req) {
 
 const LINKS = /https?:|www\.|\.(?:com|net|org|vn|io|ru|xyz|top|shop|me)\b|[<>{}\\@]/i;
 // Whole words only: Pornchai, Pornthip, Fagundes, Fagner and Slutsky are real names, and Shito-ryu is a style.
-const RUDE = /(?<![\p{L}])(fuck\p{L}*|motherfuck\p{L}*|(?:bull)?shits?|shitty|cunts?|bitch(?:es|y)?|nigg(?:er|a)s?|fag(?:got)?s?|retard(?:s|ed)?|whores?|sluts?|rap(?:e[ds]?|ists?|ing)|porno?|casinos?|viagra|địt|đụ|lồn|cặc|đéo|đĩ|đcm|đkm|vcl|clgt)(?![\p{L}])/iu;
-const tidy = (v, max) => String(v ?? "").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, "").replace(/\s+/g, " ").trim().slice(0, max + 1);
+export const RUDE = /(?<![\p{L}])(fuck\p{L}*|motherfuck\p{L}*|(?:bull)?shits?|shitty|cunts?|bitch(?:es|y)?|nigg(?:er|a)s?|fag(?:got)?s?|retard(?:s|ed)?|whores?|sluts?|rap(?:e[ds]?|ists?|ing)|porno?|casinos?|viagra|địt|đụ|lồn|cặc|đéo|đĩ|đcm|đkm|vcl|clgt)(?![\p{L}])/iu;
+export const tidy = (v, max) => String(v ?? "").normalize("NFC").replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, "").replace(/\s+/g, " ").trim().slice(0, max + 1);
 
 // Returns { person }, or { code, field } naming what's wrong. The words for each code are in dalat-words.mjs under "err".
 export function check(b, list) {

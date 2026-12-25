@@ -4,6 +4,7 @@ from shell import DATA, HERE, PLAY, ROOT, day, e_, expand, iso, pic
 sys.path.insert(0, str(DATA))
 from latest import LATEST as N, LESSON as L
 from schedule import HIDE, stops
+import say
 from today import AGO, band
 from offers import NEWS, NEWS_JS, PAID, evolve, journey
 
@@ -87,6 +88,7 @@ SCRIPT = '''  <script>
     })();
 __HIDE__
 __AGO__
+__SAY__
 __NEWS_JS__
     // The passport stamps land one after another as the road comes into view. On phones the panels unfold with the scroll (site.css) and each stamp lands on its own.
     (function () {
@@ -125,7 +127,7 @@ __NEWS_JS__
   </script>'''
 p = ROOT / "index.html"; s = p.read_text()
 s = re.sub(r"<main>.*?</main>", lambda m: "<main>\n" + main + "\n  </main>", s, count=1, flags=re.S)
-s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM).replace("__HIDE__", HIDE).replace("__AGO__", AGO).replace("__NEWS_JS__", NEWS_JS), s, count=1, flags=re.S)
+s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM).replace("__HIDE__", HIDE).replace("__AGO__", AGO).replace("__SAY__", say.JS).replace("__NEWS_JS__", NEWS_JS), s, count=1, flags=re.S)
 # the latest interview and the lesson, for search engines
 SITE = "https://zaccrush.com"
 def node(v, me):

@@ -6,6 +6,7 @@
 
 Optional: --date 2026-12-24 (otherwise the day it was filmed, read from the file; if the file doesn't say, today in Vietnam), --still 3.5 (the second to use as the picture),
 --from 2 --to 40 (seconds to keep), --captions FILE.vtt, --alt "What the picture shows", --link /schedule/, --cover PHOTO (a photo to use as the picture instead of a frame), --title "Name for search engines", --pos "50% 20%" (where the face is), --undo 2026-12-24 (takes a post down again).
+--loop 13.7 (where the six silent seconds for the archive start; a good moment with Zac in it). To change it later: python3 _build/post_day.py --reloop 2026-12-24 --loop 23.9
 
 Town and country only, never the exact spot. The copy for the site carries no location data. If the file has GPS, it's printed here so the town can be checked, and nowhere else. Nothing is ever blurred.
 """
@@ -18,18 +19,26 @@ def save():
     (DATA / "days.json").write_text("[\n" + ",\n".join(json.dumps(d, ensure_ascii=False) for d in days) + "\n]\n")
     (DATA / "images.json").write_text(json.dumps(images, indent=1, ensure_ascii=False) + "\n")
 def run(*a): subprocess.run([str(x) for x in a], check=True)
+def loop(key, at, secs):
+    """Six silent seconds, small, that play by themselves in the archive."""
+    at = min(float(at), max(secs - 6, 0)); f = VIDEO / f"{key}-loop.mp4"
+    run("ffmpeg", "-v", "error", "-y", "-ss", at, "-t", min(6, secs), "-i", VIDEO / f"{key}.mp4", "-an", "-map_metadata", "-1", "-vf", "scale='if(gt(iw,ih),960,540)':-2:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-maxrate", "1500k", "-bufsize", "3000k", "-g", "60", "-movflags", "+faststart", f)
+    print(f"preview: {f.stat().st_size / 1e6:.1f} MB, from {at:.1f} s")
 
 p = argparse.ArgumentParser(); p.add_argument("video", nargs="?")
-for a in ("place", "land", "line", "date", "still", "from", "to", "captions", "alt", "link", "title", "pos", "cover", "undo"): p.add_argument("--" + a, dest=a + "_" if a == "from" else a)
+for a in ("place", "land", "line", "date", "still", "from", "to", "captions", "alt", "link", "title", "pos", "cover", "undo", "loop", "reloop"): p.add_argument("--" + a, dest=a + "_" if a == "from" else a)
 o = p.parse_args()
 if o.undo:
     if not re.match(r"\d{4}-\d\d-\d\d", o.undo): sys.exit("--undo needs the whole date, like 2026-12-24")
     gone = [d for d in days if d["file"].startswith("day-" + o.undo)]
     if len(gone) != 1: sys.exit(f"{len(gone)} posts match {o.undo}. Posted here: " + (", ".join(d["file"][4:] for d in days if d["file"].startswith("day-")) or "none"))
     days.remove(gone[0]); images.pop(gone[0]["pic"], None); save()
-    for f in [*VIDEO.glob(gone[0]["file"] + ".*"), *IMG.glob(gone[0]["pic"] + "-*")]:
-        if re.fullmatch(re.escape(gone[0]["file"]) + r"(?:-\d{3,4})?\.\w+", f.name): f.unlink()
+    for f in [*VIDEO.glob(gone[0]["file"] + "*"), *IMG.glob(gone[0]["pic"] + "-*")]:
+        if re.fullmatch(re.escape(gone[0]["file"]) + r"(?:-\d{3,4}|-loop)?\.\w+", f.name): f.unlink()
     print(f"Taken down: {o.undo}. Now build and push."); sys.exit(0)
+if o.reloop:
+    d = next((d for d in days if d["file"].startswith("day-" + o.reloop)), None) or sys.exit(f"No post from {o.reloop}.")
+    loop(d["file"], o.loop or d["secs"] * .4, d["secs"]); d["loop"] = 1; save(); sys.exit(0)
 if not (o.video and o.place and o.land and o.line): p.error("needs VIDEO, --place, --land and --line")
 
 info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", o.video], capture_output=True, text=True, check=True).stdout)
@@ -84,5 +93,6 @@ new = dict(date=date, place=o.place, land=o.land, line=o.line, file=key, pic=key
 if o.link: new["link"] = o.link
 if o.title: new["title"] = o.title
 if o.captions: new["words"] = 1
+loop(key, float(o.loop) - start if o.loop else secs * .4, secs); new["loop"] = 1
 days.insert(next((i for i, d in enumerate(days) if d["date"] <= date), len(days)), new); save()
 print(f"posted {key}: {vw}x{vh}, {secs:.0f} s, {out.stat().st_size / 1e6:.1f} MB{', HDR brought back to normal colour' if hdr else ''}. Now build, look at it, and push.")

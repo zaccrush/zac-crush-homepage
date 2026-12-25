@@ -60,7 +60,7 @@ async def main():
                         try: await pg.wait_for_function("(()=>{const v=document.querySelector('.cinema video');return v&&v.readyState>0&&!v.error})()", timeout=20000)
                         except Exception: raise AssertionError((w, path, await a.get_attribute("data-src")))
                         want, got = await a.get_attribute("data-captions-src"), await pg.evaluate("(()=>{const t=document.querySelector('.cinema track');return t&&t.getAttribute('src')})()")
-                        assert want == got, (w, path, want, got); await pg.locator(".cinema button").click(); plays += 1
+                        assert want == got, (w, path, want, got); await pg.locator(".cinema form button").click(); plays += 1
                     continue
                 n = await pg.locator(".chapters a").count()
                 if n:
