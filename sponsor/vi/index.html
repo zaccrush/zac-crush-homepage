@@ -232,7 +232,10 @@
           "@id": "https://zaccrush.com/sponsor/#show-offer"
         },
         {
-          "@id": "https://zaccrush.com/sponsor/#year-offer"
+          "@id": "https://zaccrush.com/sponsor/#partner-offer"
+        },
+        {
+          "@id": "https://zaccrush.com/sponsor/#presenting-offer"
         }
       ]
     },
@@ -364,21 +367,45 @@
     },
     {
       "@type": "Offer",
-      "@id": "https://zaccrush.com/sponsor/#year-offer",
-      "name": "Tài trợ Zac cả năm",
-      "description": "Mỗi ngành chỉ một thương hiệu, trên mọi thứ Zac làm và mọi sự kiện Zac tổ chức. Nếu bạn bán cà phê, bạn là thương hiệu cà phê duy nhất.",
-      "url": "https://zaccrush.com/sponsor/vi/#year",
+      "@id": "https://zaccrush.com/sponsor/#partner-offer",
+      "name": "Tài trợ Zac cả năm: Đối tác ngành hàng",
+      "description": "Tên bạn trong mọi video Zac đăng, được nhắc hoặc hiện trên hình. Banner hoặc logo của bạn tại mọi sự kiện Zac tổ chức. Mỗi tháng một video làm cùng bạn. Đường link của bạn trên trang này và dưới các video. Không có thương hiệu nào khác cùng ngành với bạn, suốt cả năm. Báo cáo mỗi tháng.",
+      "url": "https://zaccrush.com/sponsor/vi/#partner",
       "priceSpecification": [
         {
           "@type": "UnitPriceSpecification",
           "priceCurrency": "USD",
-          "minPrice": 1000,
+          "price": 1000,
           "unitText": "month"
         },
         {
           "@type": "UnitPriceSpecification",
           "priceCurrency": "VND",
-          "minPrice": 25000000,
+          "price": 25000000,
+          "unitText": "month"
+        }
+      ],
+      "offeredBy": {
+        "@id": "https://zaccrush.com/#zac"
+      }
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://zaccrush.com/sponsor/#presenting-offer",
+      "name": "Tài trợ Zac cả năm: Đối tác đồng hành chính",
+      "description": "Mọi quyền lợi của đối tác ngành hàng. “Zac Crush, đồng hành cùng bạn” trên các kênh của Zac và trang này. Logo của bạn trên thảm đấu hoặc phông nền và trên livestream tại mọi sự kiện Zac tổ chức. Mỗi tháng một tập chương trình do bạn tài trợ. Mỗi năm một ngày Zac dẫn chương trình hoặc bình luận cho bạn, chưa gồm chi phí đi lại. Mỗi quý một cuộc gọi để xem điều gì đang hiệu quả.",
+      "url": "https://zaccrush.com/sponsor/vi/#presenting",
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "USD",
+          "price": 2500,
+          "unitText": "month"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "VND",
+          "price": 62500000,
           "unitText": "month"
         }
       ],
@@ -448,6 +475,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Được. The Jungle Grind từ 8 triệu đồng (300 USD) một tháng, một chương trình từ 6,5 triệu đồng (250 USD) một tập, và gói cả năm từ 25 triệu đồng (1.000 USD) một tháng. Hãy cho Zac biết ý tưởng của bạn, Zac sẽ nói gói nào hợp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tài trợ Zac Crush cả năm hết bao nhiêu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "25 triệu đồng (1.000 USD) một tháng nếu là đối tác ngành hàng, thương hiệu duy nhất trong ngành của bạn, hoặc 62,5 triệu đồng (2.500 USD) một tháng nếu là đối tác đồng hành chính duy nhất. Trả trước cả năm chỉ tính mười tháng: 250 triệu đồng (10.000 USD) hoặc 625 triệu đồng (25.000 USD)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có thời hạn tối thiểu không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gói theo tháng kéo dài từ ba tháng trở lên. Gói sự kiện và tập chương trình được tài trợ là một lần."
           }
         },
         {
@@ -556,7 +599,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=5f8de2aa">
+  <link rel="stylesheet" href="/assets/css/site.css?v=325998a6">
 </head>
 <body class="a-blue">
 
@@ -653,6 +696,24 @@
       </div>
     </section>
 
+    <section id="prices" aria-labelledby="h-card">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-card">Bảng giá</h2><p>Mọi mức giá trên một màn hình, bằng đồng và đô la. Gói theo tháng kéo dài từ ba tháng trở lên, và trả trước cả năm chỉ tính mười tháng thay vì mười hai.</p></div>
+        <table class="sp-rates" aria-labelledby="h-card">
+          <thead><tr><th scope="col">Bạn tài trợ gì</th><th scope="col">Giá</th><th scope="col">Số lượng</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="lnk" href="#gym">Tường phòng tập tại Da Lat Superfights</a></th><td><b>4 triệu đồng</b> <span>hoặc 150 USD</span></td><td data-label="Số lượng">Đủ chỗ trên tường là được</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#match">Trận đấu của bạn tại Da Lat Superfights</a></th><td><b>10 triệu đồng</b> <span>hoặc 400 USD</span></td><td data-label="Số lượng">Mỗi trận một</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#title">Cả sự kiện Da Lat Superfights</a></th><td><b>25 triệu đồng</b> <span>hoặc 1.000 USD</span></td><td data-label="Số lượng">Một</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#jungle">The Jungle Grind</a></th><td><b>Từ 8 triệu đồng một tháng</b> <span>hoặc 300 USD</span></td><td data-label="Số lượng">Không giới hạn</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#show">Một chương trình</a></th><td><b>Từ 6,5 triệu đồng một tập</b> <span>hoặc 250 USD</span></td><td data-label="Số lượng">Mỗi tập một</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#partner">Zac cả năm, đối tác ngành hàng</a></th><td><b>25 triệu đồng một tháng</b> <span>hoặc 1.000 USD</span></td><td data-label="Số lượng">Mỗi ngành một</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#presenting">Zac cả năm, đối tác đồng hành chính</a></th><td><b>62,5 triệu đồng một tháng</b> <span>hoặc 2.500 USD</span></td><td data-label="Số lượng">Một</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="packages" aria-labelledby="h-packs">
       <div class="wrap">
         <div class="head-row"><h2 id="h-packs">Tài trợ một sự kiện</h2><p>Da Lat Superfights diễn ra Thứ Bảy, 20/2/2027, tại Jiu-Jitsu Ocean Club, Tân Hà Lâm Hà, Lâm Đồng, trên vùng đồi cách trung tâm Đà Lạt khoảng 53 km. Mọi phòng tập ở Việt Nam đều được mời. Hãy gửi logo trước ngày 25/1/2027, trước khi các xưởng in nghỉ Tết.</p></div>
@@ -737,14 +798,49 @@
       <div>
         <h2 id="h-year">Tài trợ Zac cả năm</h2>
         <p class="lede">Mỗi ngành chỉ một thương hiệu, trên mọi thứ Zac làm và mọi sự kiện Zac tổ chức. Nếu bạn bán cà phê, bạn là thương hiệu cà phê duy nhất.</p>
-        <ul class="plain">
-          <li>Tên bạn trên video, sự kiện và trang web của Zac, suốt cả năm</li>
-          <li>Được chọn trước ở mọi sự kiện Zac tổ chức</li>
-          <li>Mỗi tháng một video làm cùng bạn</li>
-          <li>Báo cáo mỗi tháng, và gọi cho Zac bất cứ khi nào bạn cần</li>
-        </ul>
+
         <p class="price sp-price"><span>Từ</span> <b>25 triệu</b> <span>đồng một tháng</span> <span class="sp-alt">hoặc 1.000 USD</span></p>
-        <div class="btns"><a class="btn primary" href="#ask" data-pick="year">Hỏi về gói này</a><a class="btn" href="/work/">Xem các dự án (tiếng Anh)</a></div>
+        <div class="btns"><a class="btn primary" href="#ask" data-pick="year">Hỏi về gói này</a><a class="btn" href="#levels">Xem hai mức</a></div>
+      </div>
+    </section>
+
+    <section id="levels" aria-labelledby="h-levels">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-levels">Hai cách đồng hành cả năm</h2><p>Cả hai đều đưa tên bạn lên mọi thứ Zac làm. Khác nhau ở chỗ bao nhiêu phần là của riêng bạn.</p></div>
+        <div class="svcs sp-pair">
+          <article class="svc pack sp-card t-mist" id="partner">
+            <header><h3>Đối tác ngành hàng</h3><p class="price sp-price"><b>25 triệu</b> <span>đồng một tháng</span> <span class="sp-alt">hoặc 1.000 USD</span></p><p class="sp-year">hoặc 250 triệu đồng (10.000 USD) cho cả năm, trả trước</p><p class="sp-for">Mỗi ngành chỉ một thương hiệu</p></header>
+            <ul class="plain">
+              <li>Tên bạn trong mọi video Zac đăng, được nhắc hoặc hiện trên hình</li>
+              <li>Banner hoặc logo của bạn tại mọi sự kiện Zac tổ chức</li>
+              <li>Mỗi tháng một video làm cùng bạn</li>
+              <li>Đường link của bạn trên trang này và dưới các video</li>
+              <li>Không có thương hiệu nào khác cùng ngành với bạn, suốt cả năm</li>
+              <li>Báo cáo mỗi tháng</li>
+            </ul>
+            <footer><a class="btn" href="#ask" data-pick="year">Hỏi về gói này</a></footer>
+          </article>
+          <article class="svc pack sp-card t-deep" id="presenting">
+            <header><h3>Đối tác đồng hành chính</h3><p class="price sp-price"><b>62,5 triệu</b> <span>đồng một tháng</span> <span class="sp-alt">hoặc 2.500 USD</span></p><p class="sp-year">hoặc 625 triệu đồng (25.000 USD) cho cả năm, trả trước</p><p class="sp-for">Chỉ một thương hiệu</p></header>
+            <ul class="plain">
+              <li>Mọi quyền lợi của đối tác ngành hàng</li>
+              <li>“Zac Crush, đồng hành cùng <span data-you="bạn">bạn</span>” trên các kênh của Zac và trang này</li>
+              <li>Logo của bạn trên thảm đấu hoặc phông nền và trên livestream tại mọi sự kiện Zac tổ chức</li>
+              <li>Mỗi tháng một tập chương trình do bạn tài trợ</li>
+              <li>Mỗi năm một ngày Zac dẫn chương trình hoặc bình luận cho bạn, chưa gồm chi phí đi lại</li>
+              <li>Mỗi quý một cuộc gọi để xem điều gì đang hiệu quả</li>
+            </ul>
+            <footer><a class="btn primary" href="#ask" data-pick="year">Hỏi về gói này</a></footer>
+          </article>
+        </div>
+        <h3 class="sp-sub" id="h-math">Giá cả năm được tính thế nào</h3>
+        <dl class="facts" aria-labelledby="h-math">
+          <div><dt>Lượt xem</dt><dd>Nhà tài trợ trả mức trung vị 24 USD cho mỗi nghìn lượt xem, tính trên 7.239 hợp đồng YouTube qua <a class="lnk" href="https://www.thoughtleaders.io/research/stats/youtube-sponsorship-cpm-by-niche">ThoughtLeaders</a> (tiếng Anh). Video ngắn thường chỉ bằng <a class="lnk" href="https://www.collabpals.com/tools/youtube-sponsorship-rate-calculator">một phần ba đến một nửa mức đó</a> (tiếng Anh), và The Jungle Grind chủ yếu là video ngắn. Với mức này, 54.700 lượt xem YouTube của kênh trong 28 ngày tương đương khoảng 400 USD đến 650 USD một tháng, chưa tính TikTok và Facebook.</dd></div>
+          <div><dt>Một video làm cùng bạn</dt><dd>Thương hiệu trả trung bình 255 USD cho một lần hợp tác trên YouTube, theo <a class="lnk" href="https://collabstr.com/2026-influencer-marketing-report">báo cáo 2026 của Collabstr</a> (tiếng Anh).</dd></div>
+          <div><dt>Sự kiện và chương trình</dt><dd>Trên trang này, cả sự kiện có giá 25 triệu đồng và một tập được tài trợ từ 6,5 triệu đồng.</dd></div>
+          <div><dt>Là thương hiệu duy nhất</dt><dd>Giữ đối thủ của bạn ngoài các kênh và sự kiện của Zac suốt cả năm đã nằm trong giá.</dd></div>
+        </dl>
+        <p class="note">Các số tham chiếu được xem ngày 26/12/2026. Đó là mức trung bình của người khác, không phải lời hứa về kết quả của bạn.</p>
       </div>
     </section>
 
@@ -753,6 +849,14 @@
         <div class="prose">
           <h2 id="h-how">Cách làm việc</h2>
           <p>Không qua trung gian. Bạn làm việc trực tiếp với Zac.</p>
+          <h3 class="sp-sub" id="h-rules">Nguyên tắc làm việc của Zac</h3>
+          <ul class="plain" aria-labelledby="h-rules">
+            <li>Nội dung nào được trả tiền đều ghi rõ là được trả tiền.</li>
+            <li>Số liệu lấy từ trang thống kê của chính các nền tảng, kèm ngày xem.</li>
+            <li>Gói theo tháng kéo dài từ ba tháng trở lên.</li>
+            <li>Trả trước cả năm chỉ tính mười tháng.</li>
+            <li>Lần nào bạn cũng nhận báo cáo.</li>
+          </ul>
         </div>
         <ol class="steps">
           <li>Cho Zac biết bạn muốn gì. Mẫu bên dưới viết sẵn tin nhắn cho bạn.</li>
@@ -824,6 +928,8 @@
           <div><h3>Da Lat Superfights sẽ có bao nhiêu người?</h3><p>Đây là sự kiện mới nên Zac không đoán. Để so sánh: Saigon Superfights II có hơn 200 người trong phòng tập, và buổi livestream vượt 3.000 lượt xem.</p></div>
           <div><h3>Tôi tài trợ bằng giải thưởng hoặc sản phẩm thay cho tiền được không?</h3><p>Bạn cứ hỏi Zac. Ở Saigon Superfights II, ngoài tiền mặt còn có 50 triệu đồng giải thưởng bằng hàng hóa và voucher.</p></div>
           <div><h3>Tôi tài trợ võ sĩ, phòng tập hoặc chương trình thay cho sự kiện được không?</h3><p>Được. The Jungle Grind từ 8 triệu đồng (300 USD) một tháng, một chương trình từ 6,5 triệu đồng (250 USD) một tập, và gói cả năm từ 25 triệu đồng (1.000 USD) một tháng. Hãy cho Zac biết ý tưởng của bạn, Zac sẽ nói gói nào hợp.</p></div>
+          <div><h3>Tài trợ Zac Crush cả năm hết bao nhiêu?</h3><p>25 triệu đồng (1.000 USD) một tháng nếu là đối tác ngành hàng, thương hiệu duy nhất trong ngành của bạn, hoặc 62,5 triệu đồng (2.500 USD) một tháng nếu là đối tác đồng hành chính duy nhất. Trả trước cả năm chỉ tính mười tháng: 250 triệu đồng (10.000 USD) hoặc 625 triệu đồng (25.000 USD).</p></div>
+          <div><h3>Có thời hạn tối thiểu không?</h3><p>Gói theo tháng kéo dài từ ba tháng trở lên. Gói sự kiện và tập chương trình được tài trợ là một lần.</p></div>
           <div><h3>Thương hiệu của tôi có được là duy nhất trong ngành không?</h3><p>Có, theo hai cách. Gói cả sự kiện chỉ có một nhà tài trợ, và gói cả năm dành riêng ngành của bạn cho bạn: một thương hiệu cà phê, một phòng tập, một phòng khám.</p></div>
           <div><h3>Thanh toán thế nào?</h3><p>Giá được tính bằng đồng Việt Nam và đô la Mỹ. Sau khi hai bên thống nhất gói, Zac gửi thông tin thanh toán cho bạn.</p></div>
           <div><h3>Zac Crush có nhận nhà đầu tư không?</h3><p>Có. Bạn có thể góp vốn cho một sự kiện hoặc chương trình, hoặc trao đổi về việc trở thành đối tác của Crush Combat Agency, công ty của Zac. Mọi thứ bắt đầu bằng một cuộc gọi, và điều khoản chỉ được thống nhất riêng, bằng văn bản.</p></div>

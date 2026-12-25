@@ -27,7 +27,7 @@ from dalat_text import BAND
 PATH = "/sponsor/"; U = SITE + PATH; UV = U + "vi/"; DL = f"{SITE}/da-lat-superfights/"
 BORN = dict(en="2026-12-25", vi="2026-12-26")      # the day each page first went up; the build keeps "dateModified" itself (finish.py)
 # YouTube Studio, The Jungle Grind With Zac. Views: the channel's whole life, first day to last. Ages, places, men, women and phone: YouTube's last 28 days of that.
-YT = dict(views=143000, first="2026-10-29", to="2026-12-24", read="2026-12-26", ages=[8.6, 8.2, 45.0, 26.6, 11.6], places=[19.0, 17.9, 12.0, 4.0, 3.9], men=56, women=44, phone=85)
+YT = dict(views=143000, views28=54700, first="2026-10-29", to="2026-12-24", read="2026-12-26", ages=[8.6, 8.2, 45.0, 26.6, 11.6], places=[19.0, 17.9, 12.0, 4.0, 3.9], men=56, women=44, phone=85)
 assert abs(sum(YT["ages"]) - 100) < .05 and YT["men"] + YT["women"] == 100
 PHOTOS = dict(gym="ssf2-wall", match="ssf2-hand", title="ssf2-shade")
 WAYS = [("jungle", "kayak", "t-mist"), ("show", "iv-hillebrand", "t-blue flip"), ("year", "medal", "t-mist")]
@@ -64,7 +64,8 @@ def words(lang):
     num = (lambda n: f"{n:,}".replace(",", ".")) if vi else (lambda n: f"{n:,}")
     pct = (lambda x: f"{x:.1f}".replace(".", ",") + "%") if vi else (lambda x: f"{x:.1f}%")
     when = (lambda d: f"{int(d[8:])}/{int(d[5:7])}/{d[:4]}") if vi else day
-    return num, pct, when, dict(views=num(YT["views"]), to=when(YT["to"]), read=when(YT["read"]), men=YT["men"], women=YT["women"], phone=YT["phone"], bam=num(bam.total // 100000 * 100000), bam_day=when(bam.COUNTED))
+    cash = do if vi else usd; lo, hi = (round(YT["views28"] / 1000 * 24 * x / 50) * 50 for x in (.3, .5))      # the page's own sum: $24 a thousand, and a third to a half of it for short videos
+    return num, pct, when, dict(v28=num(YT["views28"]), lo=cash(lo), hi=cash(hi), views=num(YT["views"]), to=when(YT["to"]), read=when(YT["read"]), men=YT["men"], women=YT["women"], phone=YT["phone"], bam=num(bam.total // 100000 * 100000), bam_day=when(bam.COUNTED))
 
 def build(lang, T, out, url, og):
     vi = lang == "vi"; num, pct, when, facts = words(lang)
@@ -96,9 +97,9 @@ def build(lang, T, out, url, og):
         text = f'''      <div>
         <h2 id="h-{k}">{e_(w["h"])}</h2>
         <p class="lede">{e_(w["lede"])}</p>
-        <ul class="plain">
+{f"""        <ul class="plain">
 {nl.join(f"          <li>{you(x)}</li>" for x in w["gets"])}
-        </ul>{f"""
+        </ul>""" if w["gets"] else ""}{f"""
         <p class="note" id="fighters">{e_(w["extra"])}</p>""" if w["extra"] else ""}
         {price(P.FROM[k], T["frm"], w["per"])}
         <div class="btns"><a class="btn primary" href="#ask" data-pick="{k}">{T["ask"]}</a><a class="btn" href="{w["more"][1]}">{e_(w["more"][0])}</a></div>
@@ -107,6 +108,19 @@ def build(lang, T, out, url, og):
 {text if flip else "      " + side}
 {"      " + side if flip else text}
     </section>'''
+    def rate(k, p, link):
+        """One line of the price table: what, the price in both currencies, how many there are."""
+        name, before, after, many = T["card"][k]; b, word = big(p); unit = " ".join(x for x in (word, after) if x)
+        return (f'            <tr><th scope="row"><a class="lnk" href="#{link}">{e_(name)}</a></th><td><b>{e_((before + " ") if before else "")}{e_(b)}{e_(" " + unit) if unit else ""}</b> <span>{T["orr"]} {e_(other(p))}</span></td><td data-label="{e_(T["card_cols"][2])}">{e_(many)}</td></tr>')
+    def level(p):
+        k = p[0]; name, who, gets = T["tiers"][k]; y = (p[1] * P.YEAR_PAYS, p[2] * P.YEAR_PAYS); whole = f"{dong(y[1])} ({do(y[0])})" if vi else f"{usd(y[0])} ({vnd(y[1])})"
+        return f'''          <article class="svc pack sp-card {'t-deep' if k == 'presenting' else 't-mist'}" id="{k}">
+            <header><h3>{e_(name)}</h3>{price(p, "", T["year"]["per"])}<p class="sp-year">{e_(T["tier_year"].format(y=whole))}</p><p class="sp-for">{e_(who)}</p></header>
+            <ul class="plain">
+{nl.join(f"              <li>{you(x)}</li>" for x in gets)}
+            </ul>
+            <footer><a class="btn{' primary' if k == 'presenting' else ''}" href="#ask" data-pick="year">{T["ask"]}</a></footer>
+          </article>'''
     def bars(labels, values):
         top = max(YT["ages"] + YT["places"])      # one scale for both lists, so any two bars can be compared
         return nl.join(f'              <li><span>{e_(a)}</span><i style="--v:{v / top * 100:.1f}" aria-hidden="true"></i><b>{pct(v)}</b></li>' for a, v in zip(labels, values))
@@ -177,6 +191,18 @@ def build(lang, T, out, url, og):
       </div>
     </section>
 
+    <section id="prices" aria-labelledby="h-card">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-card">{T["card_h"]}</h2><p>{e_(T["card_p"])}</p></div>
+        <table class="sp-rates" aria-labelledby="h-card">
+          <thead><tr>{"".join(f'<th scope="col">{e_(x)}</th>' for x in T["card_cols"])}</tr></thead>
+          <tbody>
+{nl.join([*(rate(p[0], p, p[0]) for p in P.PACKAGES), rate("jungle", P.FROM["jungle"], "jungle"), rate("show", P.FROM["show"], "show"), *(rate(p[0], p, p[0]) for p in P.YEAR)])}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="packages" aria-labelledby="h-packs">
       <div class="wrap">
         <div class="head-row"><h2 id="h-packs">{T["ev_h"]}</h2><p>{e_(T["ev_p"])}</p></div>
@@ -190,11 +216,29 @@ def build(lang, T, out, url, og):
 
 {nl.join(way(*w) for w in WAYS)}
 
+    <section id="levels" aria-labelledby="h-levels">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-levels">{T["tiers_h"]}</h2><p>{e_(T["tiers_p"])}</p></div>
+        <div class="svcs sp-pair">
+{nl.join(level(p) for p in P.YEAR)}
+        </div>
+        <h3 class="sp-sub" id="h-math">{T["math_h"]}</h3>
+        <dl class="facts" aria-labelledby="h-math">
+{nl.join(f"          <div><dt>{e_(x)}</dt><dd>{rich(say(y))}</dd></div>" for x, y in T["math"])}
+        </dl>
+        <p class="note">{e_(T["math_note"])}</p>
+      </div>
+    </section>
+
     <section id="how" aria-labelledby="h-how">
       <div class="wrap two">
         <div class="prose">
           <h2 id="h-how">{T["how_h"]}</h2>
           <p>{e_(T["how_p"])}</p>
+          <h3 class="sp-sub" id="h-rules">{T["rules_h"]}</h3>
+          <ul class="plain" aria-labelledby="h-rules">
+{nl.join(f"            <li>{e_(x)}</li>" for x in T["rules"])}
+          </ul>
         </div>
         <ol class="steps">
 {nl.join(f"          <li>{e_(x)}</li>" for x in T["steps"])}
@@ -239,7 +283,9 @@ def build(lang, T, out, url, og):
     def both(p, **more): return [{"@type": "UnitPriceSpecification", "priceCurrency": c, **({"minPrice": v} if more else {"price": v}), **more} for c, v in (("USD", p[-2]), ("VND", p[-1]))]
     offers = [{"@type": "Offer", "@id": f"{U}#{p[0]}-offer", "name": f"{T['packs'][p[0]][0]}, Da Lat Superfights", "description": ". ".join(you(x, True) for x in T["packs"][p[0]][2]) + ".", "url": f"{url}#{p[0]}",
                "price": p[1], "priceCurrency": "USD", "priceSpecification": both(p), "availability": "https://schema.org/InStock", "availabilityEnds": "2027-02-20", "offeredBy": Z} for p in P.PACKAGES]
-    offers += [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": T[k]["h"], "description": T[k]["lede"], "url": f"{url}#{k}", "priceSpecification": both(P.FROM[k], unitText={"show": "episode"}.get(k, "month")), "offeredBy": Z} for k, *_ in WAYS]
+    offers += [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": T[k]["h"], "description": T[k]["lede"], "url": f"{url}#{k}", "priceSpecification": both(P.FROM[k], unitText={"show": "episode"}.get(k, "month")), "offeredBy": Z} for k, *_ in WAYS if k != "year"]
+    offers += [{"@type": "Offer", "@id": f"{U}#{p[0]}-offer", "name": f"{T['year']['h']}: {T['tiers'][p[0]][0]}", "description": ". ".join(you(x, True) for x in T["tiers"][p[0]][2]) + ".", "url": f"{url}#{p[0]}",
+                "priceSpecification": [{"@type": "UnitPriceSpecification", "priceCurrency": c, "price": v, "unitText": "month"} for c, v in (("USD", p[1]), ("VND", p[2]))], "offeredBy": Z} for p in P.YEAR]
     service = {"@type": "Service", "@id": U + "#service", "name": "Sponsorship with Zac Crush", "serviceType": "Event, athlete and media sponsorship", "provider": Z, "url": url, "inLanguage": lang,
                "areaServed": [{"@type": "Country", "name": "Vietnam"}, {"@type": "Country", "name": "Cambodia"}], "audience": {"@type": "BusinessAudience", "name": "Businesses and brands that want to reach combat sports fans in Southeast Asia"},
                "description": T["about"], "offers": [{"@id": o["@id"]} for o in offers]}
@@ -261,7 +307,7 @@ def texts():
     full = f"""## {head} ({U})
 {T["about"]} In Vietnamese: {UV}
 - Da Lat Superfights, February 20, 2027: {", ".join(f"{T['packs'][p[0]][0]} {both(p)}" for p in P.PACKAGES)}. Logos by {P.LOGO_BY}.
-- {T["jungle"]["h"]}: from {both(P.FROM["jungle"])} a month. {T["show"]["h"]}: from {both(P.FROM["show"])} an episode. {say(T["year"]["h"])}: from {both(P.FROM["year"])} a month.
+- {T["jungle"]["h"]}: from {both(P.FROM["jungle"])} a month. {T["show"]["h"]}: from {both(P.FROM["show"])} an episode. {say(T["year"]["h"])}: {", ".join(f"{T['tiers'][p[0]][0].lower()} {both(p)} a month" for p in P.YEAR)}; monthly deals run {P.MIN_MONTHS} months or more, and a year paid ahead costs {P.YEAR_PAYS} months.
 {nl.join(f"- {say(a)} {say(b)}" for a, b in T["kpis"])}
 - The Jungle Grind on YouTube, from YouTube Studio, read {facts["read"]}: {facts["views"]} views from {day(YT["first"])} to {facts["to"]}. Views by age in the 28 days to {facts["to"]}: {", ".join(f"{a} {pct(v)}" for a, v in zip(T["ages"], YT["ages"]))}. Top five countries: {", ".join(f"{a} {pct(v)}" for a, v in zip(T["places"], YT["places"]))}. {" ".join(say(x) for x in T["also"])}
 - Past sponsors: {", ".join(x for x, _ in T["backed"])}. BAM Media has put money behind Zac’s work, and Phòng Khám Evolve sponsors him.

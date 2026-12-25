@@ -233,7 +233,10 @@
           "@id": "https://zaccrush.com/sponsor/#show-offer"
         },
         {
-          "@id": "https://zaccrush.com/sponsor/#year-offer"
+          "@id": "https://zaccrush.com/sponsor/#partner-offer"
+        },
+        {
+          "@id": "https://zaccrush.com/sponsor/#presenting-offer"
         }
       ]
     },
@@ -365,21 +368,45 @@
     },
     {
       "@type": "Offer",
-      "@id": "https://zaccrush.com/sponsor/#year-offer",
-      "name": "Sponsor me all year",
-      "description": "One brand of each kind, on everything I make and every event I run. If you sell coffee, you’re the only coffee.",
-      "url": "https://zaccrush.com/sponsor/#year",
+      "@id": "https://zaccrush.com/sponsor/#partner-offer",
+      "name": "Sponsor me all year: Category partner",
+      "description": "Your name on every video I publish, said or shown. Your banner or logo at every event I run. A video every month, made with you. Your link on this site and under the videos. Nobody else from your line of business, all year. A report every month.",
+      "url": "https://zaccrush.com/sponsor/#partner",
       "priceSpecification": [
         {
           "@type": "UnitPriceSpecification",
           "priceCurrency": "USD",
-          "minPrice": 1000,
+          "price": 1000,
           "unitText": "month"
         },
         {
           "@type": "UnitPriceSpecification",
           "priceCurrency": "VND",
-          "minPrice": 25000000,
+          "price": 25000000,
+          "unitText": "month"
+        }
+      ],
+      "offeredBy": {
+        "@id": "https://zaccrush.com/#zac"
+      }
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://zaccrush.com/sponsor/#presenting-offer",
+      "name": "Sponsor me all year: Presenting partner",
+      "description": "Everything a category partner gets. “Zac Crush, presented by you” on my channels and this site. Your logo on the mat or backdrop and on the livestream at every event I run. A sponsored episode of a show every month. One day a year of me hosting or commentating for you, travel on top. A call every quarter on what’s working.",
+      "url": "https://zaccrush.com/sponsor/#presenting",
+      "priceSpecification": [
+        {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "USD",
+          "price": 2500,
+          "unitText": "month"
+        },
+        {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "VND",
+          "price": 62500000,
           "unitText": "month"
         }
       ],
@@ -449,6 +476,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. The Jungle Grind starts at $300 (8 million VND) a month, a show at $250 (6.5 million VND) an episode, and a year-round deal at $1,000 (25 million VND) a month. Tell Zac what you have in mind and he’ll say what fits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to sponsor Zac Crush for a year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$1,000 (25 million VND) a month as a category partner, the only brand of your kind, or $2,500 (62.5 million VND) a month as the one presenting partner. Paid ahead, the year costs ten months: $10,000 (250 million VND) or $25,000 (625 million VND)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a minimum term?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Monthly deals run three months or more. Event packages and sponsored episodes are one-off."
           }
         },
         {
@@ -551,7 +594,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=5f8de2aa">
+  <link rel="stylesheet" href="/assets/css/site.css?v=325998a6">
 </head>
 <body class="a-blue">
 
@@ -648,6 +691,24 @@
       </div>
     </section>
 
+    <section id="prices" aria-labelledby="h-card">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-card">What it costs</h2><p>Every price on one screen, in dollars and dong. Monthly deals run three months or more, and a year paid ahead costs ten months, not twelve.</p></div>
+        <table class="sp-rates" aria-labelledby="h-card">
+          <thead><tr><th scope="col">What you sponsor</th><th scope="col">Price</th><th scope="col">How many</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="lnk" href="#gym">The gym wall at Da Lat Superfights</a></th><td><b>$150</b> <span>or 4 million VND</span></td><td data-label="How many">As many as fit the wall</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#match">Your match at Da Lat Superfights</a></th><td><b>$400</b> <span>or 10 million VND</span></td><td data-label="How many">One per match</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#title">The whole of Da Lat Superfights</a></th><td><b>$1,000</b> <span>or 25 million VND</span></td><td data-label="How many">One</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#jungle">The Jungle Grind</a></th><td><b>From $300 a month</b> <span>or 8 million VND</span></td><td data-label="How many">Open</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#show">A show</a></th><td><b>From $250 an episode</b> <span>or 6.5 million VND</span></td><td data-label="How many">One per episode</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#partner">Me, all year, as category partner</a></th><td><b>$1,000 a month</b> <span>or 25 million VND</span></td><td data-label="How many">One per category</td></tr>
+            <tr><th scope="row"><a class="lnk" href="#presenting">Me, all year, as presenting partner</a></th><td><b>$2,500 a month</b> <span>or 62.5 million VND</span></td><td data-label="How many">One</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="packages" aria-labelledby="h-packs">
       <div class="wrap">
         <div class="head-row"><h2 id="h-packs">Sponsor a fight night</h2><p>Da Lat Superfights is on Saturday, February 20, 2027, at Jiu-Jitsu Ocean Club in Tân Hà Lâm Hà, Lâm Đồng, in the hills about 53 km from the middle of Đà Lạt. Every gym in Vietnam is invited. Send your logo by January 25, 2027, before Tết shuts the printers.</p></div>
@@ -732,14 +793,49 @@
       <div>
         <h2 id="h-year">Sponsor me all year</h2>
         <p class="lede">One brand of each kind, on everything I make and every event I run. If you sell coffee, you’re the only coffee.</p>
-        <ul class="plain">
-          <li>Your name on my videos, my events and this site, all year</li>
-          <li>First choice on every event I put on</li>
-          <li>A video every month, made with you</li>
-          <li>A report every month, and a call whenever you want one</li>
-        </ul>
+
         <p class="price sp-price"><span>From</span> <b>$1,000</b> <span>a month</span> <span class="sp-alt">or 25 million VND</span></p>
-        <div class="btns"><a class="btn primary" href="#ask" data-pick="year">Ask about this</a><a class="btn" href="/work/">See the work</a></div>
+        <div class="btns"><a class="btn primary" href="#ask" data-pick="year">Ask about this</a><a class="btn" href="#levels">See the two levels</a></div>
+      </div>
+    </section>
+
+    <section id="levels" aria-labelledby="h-levels">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-levels">Two ways to take the year</h2><p>Both put your name on everything I make. The difference is how much of it is yours alone.</p></div>
+        <div class="svcs sp-pair">
+          <article class="svc pack sp-card t-mist" id="partner">
+            <header><h3>Category partner</h3><p class="price sp-price"><b>$1,000</b> <span>a month</span> <span class="sp-alt">or 25 million VND</span></p><p class="sp-year">or $10,000 (250 million VND) for the year, paid ahead</p><p class="sp-for">One brand of each kind</p></header>
+            <ul class="plain">
+              <li>Your name on every video I publish, said or shown</li>
+              <li>Your banner or logo at every event I run</li>
+              <li>A video every month, made with you</li>
+              <li>Your link on this site and under the videos</li>
+              <li>Nobody else from your line of business, all year</li>
+              <li>A report every month</li>
+            </ul>
+            <footer><a class="btn" href="#ask" data-pick="year">Ask about this</a></footer>
+          </article>
+          <article class="svc pack sp-card t-deep" id="presenting">
+            <header><h3>Presenting partner</h3><p class="price sp-price"><b>$2,500</b> <span>a month</span> <span class="sp-alt">or 62.5 million VND</span></p><p class="sp-year">or $25,000 (625 million VND) for the year, paid ahead</p><p class="sp-for">One brand only</p></header>
+            <ul class="plain">
+              <li>Everything a category partner gets</li>
+              <li>“Zac Crush, presented by <span data-you="you">you</span>” on my channels and this site</li>
+              <li>Your logo on the mat or backdrop and on the livestream at every event I run</li>
+              <li>A sponsored episode of a show every month</li>
+              <li>One day a year of me hosting or commentating for you, travel on top</li>
+              <li>A call every quarter on what’s working</li>
+            </ul>
+            <footer><a class="btn primary" href="#ask" data-pick="year">Ask about this</a></footer>
+          </article>
+        </div>
+        <h3 class="sp-sub" id="h-math">How the year is priced</h3>
+        <dl class="facts" aria-labelledby="h-math">
+          <div><dt>The views</dt><dd>Sponsors paid a median of $24 per thousand views across 7,239 YouTube deals booked through <a class="lnk" href="https://www.thoughtleaders.io/research/stats/youtube-sponsorship-cpm-by-niche">ThoughtLeaders</a>. Short videos usually sell for <a class="lnk" href="https://www.collabpals.com/tools/youtube-sponsorship-rate-calculator">a third to half of that</a>, and The Jungle Grind is mostly short videos. At those rates the channel’s 54,700 YouTube views in 28 days come to about $400 to $650 a month, before TikTok and Facebook are counted.</dd></div>
+          <div><dt>A video made with you</dt><dd>Brands paid $255 on average for one YouTube collaboration, according to <a class="lnk" href="https://collabstr.com/2026-influencer-marketing-report">Collabstr’s 2026 report</a>.</dd></div>
+          <div><dt>Events and shows</dt><dd>On this page a whole event is $1,000 and a sponsored episode starts at $250.</dd></div>
+          <div><dt>Being the only one</dt><dd>Keeping your competitors off my channels and events all year is part of the price.</dd></div>
+        </dl>
+        <p class="note">Benchmarks read on December 26, 2026. They are other people’s averages, not a promise of what your deal will do.</p>
       </div>
     </section>
 
@@ -748,6 +844,14 @@
         <div class="prose">
           <h2 id="h-how">How it works</h2>
           <p>No agency in the middle. You deal with me.</p>
+          <h3 class="sp-sub" id="h-rules">The rules I work by</h3>
+          <ul class="plain" aria-labelledby="h-rules">
+            <li>Anything paid is labelled as paid.</li>
+            <li>Numbers come from the platforms’ own dashboards, with the date.</li>
+            <li>Monthly deals run three months or more.</li>
+            <li>A year paid ahead costs ten months.</li>
+            <li>You get a report, every time.</li>
+          </ul>
         </div>
         <ol class="steps">
           <li>Tell me what you’d like. The form below writes the message for you.</li>
@@ -819,6 +923,8 @@
           <div><h3>How many people will be at Da Lat Superfights?</h3><p>It’s new, so Zac won’t guess. For comparison, Saigon Superfights II had more than 200 people in the gym, and its stream passed 3,000 views.</p></div>
           <div><h3>Can I give prizes or products instead of money?</h3><p>Ask. At Saigon Superfights II the prizes included 50 million VND in goods and vouchers, on top of the cash.</p></div>
           <div><h3>Can I sponsor a fighter, the gym or a show instead of an event?</h3><p>Yes. The Jungle Grind starts at $300 (8 million VND) a month, a show at $250 (6.5 million VND) an episode, and a year-round deal at $1,000 (25 million VND) a month. Tell Zac what you have in mind and he’ll say what fits.</p></div>
+          <div><h3>How much does it cost to sponsor Zac Crush for a year?</h3><p>$1,000 (25 million VND) a month as a category partner, the only brand of your kind, or $2,500 (62.5 million VND) a month as the one presenting partner. Paid ahead, the year costs ten months: $10,000 (250 million VND) or $25,000 (625 million VND).</p></div>
+          <div><h3>Is there a minimum term?</h3><p>Monthly deals run three months or more. Event packages and sponsored episodes are one-off.</p></div>
           <div><h3>Can I be the only brand of my kind?</h3><p>Yes, in two ways. The whole-event package has one sponsor only, and a year-round deal gives you your category: one coffee, one gym, one clinic.</p></div>
           <div><h3>How do I pay?</h3><p>Prices are set in US dollars and Vietnamese dong. Zac sends you the payment details once you’ve both agreed on the package.</p></div>
           <div><h3>Does Zac Crush take investors?</h3><p>Yes. You can fund an event or a show, or talk about becoming a partner in Crush Combat Agency, his company. It starts with a call, and terms are only ever agreed in private and in writing.</p></div>

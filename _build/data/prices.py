@@ -15,6 +15,10 @@ REPORT_DAYS = 7      # every sponsor gets a report within this many days (Zac, D
 # Da Lat Superfights, February 20, 2027: (key, US dollars, Vietnamese dong)
 PACKAGES = [("gym", 150, 4_000_000), ("match", 400, 10_000_000), ("title", 1000, 25_000_000)]
 # The other three things a sponsor can buy, each with a starting price: key -> (US dollars, Vietnamese dong)
+MIN_MONTHS = 3       # any monthly deal runs at least this long
+YEAR_PAYS = 10       # a year paid ahead costs this many months
+# Zac all year, two levels: (key, US dollars a month, Vietnamese dong a month). Proposed to Zac on Dec 26, 2026, from the benchmarks named on the page.
+YEAR = [("partner", 1000, 25_000_000), ("presenting", 2500, 62_500_000)]
 FROM = {"jungle": (300, 8_000_000), "show": (250, 6_500_000), "year": (1000, 25_000_000)}      # $1,000 is 25 million dong here, as it is for the whole event
 # dict(words="…", name="…", role="…, …", when="…")
 QUOTES = []

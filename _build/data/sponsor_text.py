@@ -13,6 +13,9 @@ J, S, Y = (P.FROM[k] for k in ("jungle", "show", "year"))   # (dollars, dong)
 def en(p): return f"{usd(p[-2])} ({vnd(p[-1])})"            # $150 (4 million VND)
 def vn(p): return f"{dong(p[-1])} ({do(p[-2])})"            # 4 triệu đồng (150 USD)
 DAYS = {7: ("seven", "bảy")}[P.REPORT_DAYS]
+WORD = {3: ("three", "ba"), 10: ("ten", "mười")}
+KP, KM = P.YEAR                                            # category partner, presenting partner: (key, dollars a month, dong a month)
+def yr(p): return (p[1] * P.YEAR_PAYS, p[2] * P.YEAR_PAYS)   # the same deal for a year, paid ahead
 
 EN = dict(
     title="Sponsor Combat Sports in Vietnam and Cambodia | Zac Crush",
@@ -64,8 +67,25 @@ EN = dict(
               extra="", more=("Watch the interviews", "/interviews/")),
     year=dict(h="Sponsor me all year", per="a month",
               lede="One brand of each kind, on everything I make and every event I run. If you sell coffee, you’re the only coffee.",
-              gets=["Your name on my videos, my events and this site, all year", "First choice on every event I put on", "A video every month, made with you", "A report every month, and a call whenever you want one"],
-              extra="", more=("See the work", "/work/")),
+              gets=[], extra="", more=("See the two levels", "#levels")),
+
+    card_h="What it costs", card_p=f"Every price on one screen, in dollars and dong. Monthly deals run {WORD[P.MIN_MONTHS][0]} months or more, and a year paid ahead costs {WORD[P.YEAR_PAYS][0]} months, not twelve.",
+    card_cols=("What you sponsor", "Price", "How many"),
+    card=dict(gym=("The gym wall at Da Lat Superfights", "", "", "As many as fit the wall"), match=("Your match at Da Lat Superfights", "", "", "One per match"), title=("The whole of Da Lat Superfights", "", "", "One"),
+              jungle=("The Jungle Grind", "From", "a month", "Open"), show=("A show", "From", "an episode", "One per episode"),
+              partner=("Me, all year, as category partner", "", "a month", "One per category"), presenting=("Me, all year, as presenting partner", "", "a month", "One")),
+    tiers_h="Two ways to take the year", tiers_p="Both put your name on everything I make. The difference is how much of it is yours alone.",
+    tiers=dict(partner=("Category partner", "One brand of each kind", ["Your name on every video I publish, said or shown", "Your banner or logo at every event I run", "A video every month, made with you", "Your link on this site and under the videos", "Nobody else from your line of business, all year", "A report every month"]),
+               presenting=("Presenting partner", "One brand only", ["Everything a category partner gets", "“Zac Crush, presented by {you}” on my channels and this site", "Your logo on the mat or backdrop and on the livestream at every event I run", "A sponsored episode of a show every month", "One day a year of me hosting or commentating for you, travel on top", "A call every quarter on what’s working"])),
+    tier_year="or {y} for the year, paid ahead",
+    math_h="How the year is priced",
+    math=[("The views", "Sponsors paid a median of $24 per thousand views across 7,239 YouTube deals booked through [ThoughtLeaders](https://www.thoughtleaders.io/research/stats/youtube-sponsorship-cpm-by-niche). Short videos usually sell for [a third to half of that](https://www.collabpals.com/tools/youtube-sponsorship-rate-calculator), and The Jungle Grind is mostly short videos. At those rates the channel’s {v28} YouTube views in 28 days come to about {lo} to {hi} a month, before TikTok and Facebook are counted."),
+          ("A video made with you", "Brands paid $255 on average for one YouTube collaboration, according to [Collabstr’s 2026 report](https://collabstr.com/2026-influencer-marketing-report)."),
+          ("Events and shows", f"On this page a whole event is {usd(t[1])} and a sponsored episode starts at {usd(S[0])}."),
+          ("Being the only one", "Keeping your competitors off my channels and events all year is part of the price.")],
+    math_note="Benchmarks read on December 26, 2026. They are other people’s averages, not a promise of what your deal will do.",
+    rules_h="The rules I work by",
+    rules=["Anything paid is labelled as paid.", "Numbers come from the platforms’ own dashboards, with the date.", f"Monthly deals run {WORD[P.MIN_MONTHS][0]} months or more.", f"A year paid ahead costs {WORD[P.YEAR_PAYS][0]} months.", "You get a report, every time."],
 
     how_h="How it works", how_p="No agency in the middle. You deal with me.",
     steps=["Tell me what you’d like. The form below writes the message for you.", "I answer within two days with what fits and what it costs.", "We agree it in writing, and you send your logo.",
@@ -103,6 +123,8 @@ EN = dict(
         ("How many people will be at Da Lat Superfights?", "It’s new, so Zac won’t guess. For comparison, Saigon Superfights II had more than 200 people in the gym, and its stream passed 3,000 views."),
         ("Can I give prizes or products instead of money?", "Ask. At Saigon Superfights II the prizes included 50 million VND in goods and vouchers, on top of the cash."),
         ("Can I sponsor a fighter, the gym or a show instead of an event?", f"Yes. The Jungle Grind starts at {en(J)} a month, a show at {en(S)} an episode, and a year-round deal at {en(Y)} a month. Tell Zac what you have in mind and he’ll say what fits."),
+        ("How much does it cost to sponsor Zac Crush for a year?", f"{en(KP)} a month as a category partner, the only brand of your kind, or {en(KM)} a month as the one presenting partner. Paid ahead, the year costs {WORD[P.YEAR_PAYS][0]} months: {en(yr(KP))} or {en(yr(KM))}."),
+        ("Is there a minimum term?", f"Monthly deals run {WORD[P.MIN_MONTHS][0]} months or more. Event packages and sponsored episodes are one-off."),
         ("Can I be the only brand of my kind?", "Yes, in two ways. The whole-event package has one sponsor only, and a year-round deal gives you your category: one coffee, one gym, one clinic."),
         ("How do I pay?", "Prices are set in US dollars and Vietnamese dong. Zac sends you the payment details once you’ve both agreed on the package."),
         ("Does Zac Crush take investors?", "Yes. You can fund an event or a show, or talk about becoming a partner in Crush Combat Agency, his company. It starts with a call, and terms are only ever agreed in private and in writing.")],
@@ -164,8 +186,25 @@ VI = dict(
               extra="", more=("Xem các buổi phỏng vấn (tiếng Anh)", "/interviews/")),
     year=dict(h="Tài trợ Zac cả năm", per="một tháng",
               lede="Mỗi ngành chỉ một thương hiệu, trên mọi thứ Zac làm và mọi sự kiện Zac tổ chức. Nếu bạn bán cà phê, bạn là thương hiệu cà phê duy nhất.",
-              gets=["Tên bạn trên video, sự kiện và trang web của Zac, suốt cả năm", "Được chọn trước ở mọi sự kiện Zac tổ chức", "Mỗi tháng một video làm cùng bạn", "Báo cáo mỗi tháng, và gọi cho Zac bất cứ khi nào bạn cần"],
-              extra="", more=("Xem các dự án (tiếng Anh)", "/work/")),
+              gets=[], extra="", more=("Xem hai mức", "#levels")),
+
+    card_h="Bảng giá", card_p=f"Mọi mức giá trên một màn hình, bằng đồng và đô la. Gói theo tháng kéo dài từ {WORD[P.MIN_MONTHS][1]} tháng trở lên, và trả trước cả năm chỉ tính {WORD[P.YEAR_PAYS][1]} tháng thay vì mười hai.",
+    card_cols=("Bạn tài trợ gì", "Giá", "Số lượng"),
+    card=dict(gym=("Tường phòng tập tại Da Lat Superfights", "", "", "Đủ chỗ trên tường là được"), match=("Trận đấu của bạn tại Da Lat Superfights", "", "", "Mỗi trận một"), title=("Cả sự kiện Da Lat Superfights", "", "", "Một"),
+              jungle=("The Jungle Grind", "Từ", "một tháng", "Không giới hạn"), show=("Một chương trình", "Từ", "một tập", "Mỗi tập một"),
+              partner=("Zac cả năm, đối tác ngành hàng", "", "một tháng", "Mỗi ngành một"), presenting=("Zac cả năm, đối tác đồng hành chính", "", "một tháng", "Một")),
+    tiers_h="Hai cách đồng hành cả năm", tiers_p="Cả hai đều đưa tên bạn lên mọi thứ Zac làm. Khác nhau ở chỗ bao nhiêu phần là của riêng bạn.",
+    tiers=dict(partner=("Đối tác ngành hàng", "Mỗi ngành chỉ một thương hiệu", ["Tên bạn trong mọi video Zac đăng, được nhắc hoặc hiện trên hình", "Banner hoặc logo của bạn tại mọi sự kiện Zac tổ chức", "Mỗi tháng một video làm cùng bạn", "Đường link của bạn trên trang này và dưới các video", "Không có thương hiệu nào khác cùng ngành với bạn, suốt cả năm", "Báo cáo mỗi tháng"]),
+               presenting=("Đối tác đồng hành chính", "Chỉ một thương hiệu", ["Mọi quyền lợi của đối tác ngành hàng", "“Zac Crush, đồng hành cùng {you}” trên các kênh của Zac và trang này", "Logo của bạn trên thảm đấu hoặc phông nền và trên livestream tại mọi sự kiện Zac tổ chức", "Mỗi tháng một tập chương trình do bạn tài trợ", "Mỗi năm một ngày Zac dẫn chương trình hoặc bình luận cho bạn, chưa gồm chi phí đi lại", "Mỗi quý một cuộc gọi để xem điều gì đang hiệu quả"])),
+    tier_year="hoặc {y} cho cả năm, trả trước",
+    math_h="Giá cả năm được tính thế nào",
+    math=[("Lượt xem", "Nhà tài trợ trả mức trung vị 24 USD cho mỗi nghìn lượt xem, tính trên 7.239 hợp đồng YouTube qua [ThoughtLeaders](https://www.thoughtleaders.io/research/stats/youtube-sponsorship-cpm-by-niche) (tiếng Anh). Video ngắn thường chỉ bằng [một phần ba đến một nửa mức đó](https://www.collabpals.com/tools/youtube-sponsorship-rate-calculator) (tiếng Anh), và The Jungle Grind chủ yếu là video ngắn. Với mức này, {v28} lượt xem YouTube của kênh trong 28 ngày tương đương khoảng {lo} đến {hi} một tháng, chưa tính TikTok và Facebook."),
+          ("Một video làm cùng bạn", "Thương hiệu trả trung bình 255 USD cho một lần hợp tác trên YouTube, theo [báo cáo 2026 của Collabstr](https://collabstr.com/2026-influencer-marketing-report) (tiếng Anh)."),
+          ("Sự kiện và chương trình", f"Trên trang này, cả sự kiện có giá {dong(t[2])} và một tập được tài trợ từ {dong(S[1])}."),
+          ("Là thương hiệu duy nhất", "Giữ đối thủ của bạn ngoài các kênh và sự kiện của Zac suốt cả năm đã nằm trong giá.")],
+    math_note="Các số tham chiếu được xem ngày 26/12/2026. Đó là mức trung bình của người khác, không phải lời hứa về kết quả của bạn.",
+    rules_h="Nguyên tắc làm việc của Zac",
+    rules=["Nội dung nào được trả tiền đều ghi rõ là được trả tiền.", "Số liệu lấy từ trang thống kê của chính các nền tảng, kèm ngày xem.", f"Gói theo tháng kéo dài từ {WORD[P.MIN_MONTHS][1]} tháng trở lên.", f"Trả trước cả năm chỉ tính {WORD[P.YEAR_PAYS][1]} tháng.", "Lần nào bạn cũng nhận báo cáo."],
 
     how_h="Cách làm việc", how_p="Không qua trung gian. Bạn làm việc trực tiếp với Zac.",
     steps=["Cho Zac biết bạn muốn gì. Mẫu bên dưới viết sẵn tin nhắn cho bạn.", "Zac trả lời trong vòng hai ngày: gói nào hợp và giá bao nhiêu.", "Hai bên thống nhất bằng văn bản, rồi bạn gửi logo.",
@@ -206,6 +245,8 @@ VI = dict(
         ("Da Lat Superfights sẽ có bao nhiêu người?", "Đây là sự kiện mới nên Zac không đoán. Để so sánh: Saigon Superfights II có hơn 200 người trong phòng tập, và buổi livestream vượt 3.000 lượt xem."),
         ("Tôi tài trợ bằng giải thưởng hoặc sản phẩm thay cho tiền được không?", "Bạn cứ hỏi Zac. Ở Saigon Superfights II, ngoài tiền mặt còn có 50 triệu đồng giải thưởng bằng hàng hóa và voucher."),
         ("Tôi tài trợ võ sĩ, phòng tập hoặc chương trình thay cho sự kiện được không?", f"Được. The Jungle Grind từ {vn(J)} một tháng, một chương trình từ {vn(S)} một tập, và gói cả năm từ {vn(Y)} một tháng. Hãy cho Zac biết ý tưởng của bạn, Zac sẽ nói gói nào hợp."),
+        ("Tài trợ Zac Crush cả năm hết bao nhiêu?", f"{vn(KP)} một tháng nếu là đối tác ngành hàng, thương hiệu duy nhất trong ngành của bạn, hoặc {vn(KM)} một tháng nếu là đối tác đồng hành chính duy nhất. Trả trước cả năm chỉ tính {WORD[P.YEAR_PAYS][1]} tháng: {vn(yr(KP))} hoặc {vn(yr(KM))}."),
+        ("Có thời hạn tối thiểu không?", f"Gói theo tháng kéo dài từ {WORD[P.MIN_MONTHS][1]} tháng trở lên. Gói sự kiện và tập chương trình được tài trợ là một lần."),
         ("Thương hiệu của tôi có được là duy nhất trong ngành không?", "Có, theo hai cách. Gói cả sự kiện chỉ có một nhà tài trợ, và gói cả năm dành riêng ngành của bạn cho bạn: một thương hiệu cà phê, một phòng tập, một phòng khám."),
         ("Thanh toán thế nào?", "Giá được tính bằng đồng Việt Nam và đô la Mỹ. Sau khi hai bên thống nhất gói, Zac gửi thông tin thanh toán cho bạn."),
         ("Zac Crush có nhận nhà đầu tư không?", "Có. Bạn có thể góp vốn cho một sự kiện hoặc chương trình, hoặc trao đổi về việc trở thành đối tác của Crush Combat Agency, công ty của Zac. Mọi thứ bắt đầu bằng một cuộc gọi, và điều khoản chỉ được thống nhất riêng, bằng văn bản.")],
