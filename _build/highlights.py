@@ -55,7 +55,7 @@ main = f'''    <section class="t-deep hl-top" aria-labelledby="h-hl">
       <div class="wrap">
         <div class="head-row">
           <h2 id="h-moves">Moves I go to.</h2>
-          <p>{count(len(MOVES))} of them, on a loop, no sound. I’m a wrestler first, so most of them start on the feet.</p>
+          <p>{count(len(MOVES))} of them, on a loop, no sound. I’m a wrestler first, so most of them start on the feet. <a class="lnk" href="/articles/wrestling-takedowns-for-bjj/">Five takedowns to learn first</a></p>
         </div>
         <ul class="hl-loops">
 {nl.join(move(m) for m in MOVES)}

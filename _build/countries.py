@@ -145,7 +145,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-th"
       </ul>
     </section>
 
-{answers(QA, 'More places: <a href="/vietnam/">Vietnam</a>, <a href="/cambodia/">Cambodia</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/myanmar/">Myanmar</a>.')}
+{answers(QA, 'Planning a trip? <a href="/articles/muay-thai-camp-thailand-cost/">What a month at a Muay Thai camp costs</a>. More places: <a href="/vietnam/">Vietnam</a>, <a href="/cambodia/">Cambodia</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/myanmar/">Myanmar</a>.')}
 
 {sources(SRC)}
 
@@ -248,7 +248,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-mm"
       </ul>
     </section>
 
-{answers(QA, 'More places: <a href="/thailand/">Thailand</a>, <a href="/cambodia/">Cambodia</a>, <a href="/vietnam/">Vietnam</a>, <a href="/malaysia/">Malaysia</a> and <a href="/indonesia/">Indonesia</a>.')}
+{answers(QA, 'Read more: <a href="/articles/what-is-lethwei/">What is Lethwei?</a> and <a href="/articles/lethwei-vs-muay-thai/">Lethwei vs Muay Thai</a>. More places: <a href="/thailand/">Thailand</a>, <a href="/cambodia/">Cambodia</a>, <a href="/vietnam/">Vietnam</a>, <a href="/malaysia/">Malaysia</a> and <a href="/indonesia/">Indonesia</a>.')}
 
 {sources(SRC)}
 

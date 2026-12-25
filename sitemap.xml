@@ -76,7 +76,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/travels/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-travels.jpg?v=cecf505c</image:loc></image:image>
   </url>
   <url>
@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/cambodia/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-cambodia.jpg?v=cc906c38</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/5tVYYxE5B3c/maxresdefault.jpg</video:thumbnail_loc>
@@ -149,7 +149,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/thailand/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-thailand.jpg?v=b900c9cc</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/patrick-simon-bangkok.jpg</video:thumbnail_loc>
@@ -244,7 +244,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/myanmar/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-myanmar.jpg?v=c02da140</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/nick-chapman-yangon-invite.jpg</video:thumbnail_loc>
@@ -1171,6 +1171,116 @@
     <loc>https://zaccrush.com/beyond-the-fight/</loc>
     <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight.jpg?v=5062cd07</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/adcc-rules/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-adcc-rules.jpg?v=6223defb</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/first-bjj-competition/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-first-bjj-competition.jpg?v=067d8d40</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/gi-vs-no-gi/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-gi-vs-no-gi.jpg?v=7a7eb672</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/ha-giang-loop-motorbike/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-ha-giang-loop-motorbike.jpg?v=18f7a7b0</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/how-long-bjj-blue-belt/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-long-bjj-blue-belt.jpg?v=0f2b8053</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/how-much-do-mma-fighters-make/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-do-mma-fighters-make.jpg?v=1a92d33b</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/how-to-become-an-mma-commentator/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-become-an-mma-commentator.jpg?v=32c4d6fd</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/how-to-become-an-mma-fighter/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-become-an-mma-fighter.jpg?v=711a598e</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/how-to-get-sponsored-as-a-fighter/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-get-sponsored-as-a-fighter.jpg?v=e3ca3075</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/articles.jpg?v=dd166c6a</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/kun-khmer-vs-muay-thai/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-kun-khmer-vs-muay-thai.jpg?v=86c11146</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/lethwei-vs-muay-thai/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-lethwei-vs-muay-thai.jpg?v=edac6735</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/mma-in-vietnam/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-mma-in-vietnam.jpg?v=601ee8f9</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/muay-thai-camp-thailand-cost/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-muay-thai-camp-thailand-cost.jpg?v=8021d94a</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/starting-bjj-at-30-or-40/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-starting-bjj-at-30-or-40.jpg?v=4bb09df6</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/submission-wrestling-vs-bjj/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-submission-wrestling-vs-bjj.jpg?v=9d098488</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/what-is-bokator/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-bokator.jpg?v=1a118e98</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/what-is-kun-khmer/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-kun-khmer.jpg?v=15b79f9a</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/what-is-lethwei/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-lethwei.jpg?v=5b5393b6</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/what-is-vovinam/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-vovinam.jpg?v=cfa1b7f0</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/wrestling-takedowns-for-bjj/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-wrestling-takedowns-for-bjj.jpg?v=e497dc31</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/articles/wrestling-vs-bjj/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/article-wrestling-vs-bjj.jpg?v=1a992c94</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/adam-kayoom/</loc>

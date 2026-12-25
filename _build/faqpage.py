@@ -13,12 +13,14 @@ from shell import DATA, ROOT, SITE, e_, plain
 from nav import site_pages
 sys.path.insert(0, str(DATA))
 from faq_words import ANSWER, REWORD
+from articles import ALL as ARTICLES
 nl = "\n"
 F = ROOT / "faq/index.html"; HERE = SITE + "/faq/"
 MORE = json.loads((DATA / "faq_more.json").read_text())
 SSF, VGP, BTF = "saigon-superfights", "vietnam-grappling-podcast", "beyond-the-fight"
 # (id, heading, line, what the link at the end of a group says, pages in order; * is every page under that one, by episode number)
 PAGES = [
+    ("big-questions", "The big questions", "What people type into Google about fighting and training out here. Every group has a full article behind it.", "Read the article", [f"articles/{a['slug']}" for a in ARTICLES]),
     ("events", "Events and dates", "The fight nights Zac has put on, and where to find him next.", "See the page", ["schedule", "da-lat-superfights", "sponsor", "fights-by-request", SSF, f"{SSF}/i", f"{SSF}/ii", f"{SSF}/iii", f"{SSF}/iv", f"{SSF}/v", f"{SSF}/thursday-night", "vietnam-grappling-invitational"]),
     ("countries", "Zac Crush in six countries", "What he did there, what he won and who he met.", "See the page", ["vietnam", "cambodia", "thailand", "malaysia", "indonesia", "myanmar"]),
     ("on-the-mat", "Zac Crush on the mat", "His matches, his medals and the highlight film.", "See the page", ["highlights"]),
@@ -126,6 +128,7 @@ new = [section(i, head, line, batch(text, pages)) for i, head, line, text, pages
 if found:
     print("FAQ: put these pages in PAGES in faqpage.py:", ", ".join(found))
     new.append(section("around-the-site", "More from around the site", "The newest pages.", batch("See the page", sorted(found))))
+k = after("zac-crush"); s = s[:k] + new.pop(0) + "\n\n" + s[k:]      # the big questions come second, right after who Zac is
 k = s.index("    <!--cta-->"); s = s[:k] + "\n\n".join(new) + "\n\n" + s[k:]
 lost = [x["q"] for x in MORE if x not in more_ld]
 if lost: sys.exit(f"BUILD STOPPED\n - faq_more.json: no place on the page for {lost}")

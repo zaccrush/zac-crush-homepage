@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the 1200x630 share cards. Only needed when a page is added, renamed or gets a new photo. Needs Playwright and Chrome:
 
-    python3 _build/cards.py pages      (or beyond, podcast, superfights, all)
+    python3 _build/cards.py pages      (or beyond, podcast, superfights, articles, all)
 """
 import asyncio, html, mimetypes, sys
 sys.dont_write_bytecode = True
@@ -11,6 +11,7 @@ from shell import ROOT
 from beyond import EPS, names
 from podcast import FULL
 from superfights import EVENTS, NUMBERED, og
+from articles import ALL as ARTICLES
 
 CSS = """@font-face{font-family:A;src:url(/assets/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0-2FF,U+2000-20FF,U+2190-22FF}@font-face{font-family:A;src:url(/assets/fonts/archivo-vi.woff2);font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;font-family:A,sans-serif;position:relative;background:var(--b);color:var(--f)}
@@ -83,6 +84,9 @@ def jobs(which):
         yield "chris-kennedy", card("blue", "Chris<br>Kennedy", "Face to Face with Zac Crush in Phnom Penh", "chris", 112, "--p:50% 30%")
         yield "johnny-tri-nguyen", card("blue", "Johnny Tri Nguyen", "Two interviews with the man behind Gods of Martial Arts, by Zac Crush", "jtn", 104, "--p:50% 34%")
         yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)
+    if which in ("articles", "all"):
+        yield "articles", card("blue", "You asked Google", "Zac Crush answers the questions people keep asking about fighting in Southeast Asia", "palms", 108, "--p:50% 30%")
+        for a in ARTICLES: yield f"article-{a['slug']}", card(a["tone"][2:], e(a["q"]), "Answered by Zac Crush", a["pic"], None, f"--p:{a.get('card') or IMAGES[a['pic']].get('pos', '50% 30%')}")
     if which in ("beyond", "all"):
         yield "beyond-the-fight", card("blue", "GMA Beyond The Fight", "13 episodes, hosted by Zac Crush", "on-set", 108, "--p:54% 40%")
         for x in EPS: yield f"beyond-the-fight-{x['n']:02d}", card("blue", e(names(x)), f"{BTF_SUB[x['n']]}<br>GMA Beyond The Fight, Ep. {x['n']}", "g-" + GUEST[x["n"]] if x["n"] in GUEST else {1: "e-01", 2: "host"}[x["n"]], None, "--p:50% 0" if x["n"] in GUEST else "--p:54% 50%" if x["n"] == 1 else "--p:78% 50%")

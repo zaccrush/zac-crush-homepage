@@ -27,7 +27,7 @@ FOOTER = FOOTER.replace("__PEOPLE__", "\n".join(f'            <li><a href="{p["u
 
 def header_html(path):
     def tab(href, label):
-        cur = ' aria-current="page"' if href == path else ' aria-current="true"' if UNDER.get(path) == href else ""
+        cur = ' aria-current="page"' if href == path else ' aria-current="true"' if (UNDER.get(path) or ("/about/" if path.startswith("/articles/") else "")) == href else ""
         return f'      <a href="{href}"{cur}>{label}</a>'
     # FightBook MMA, on the homepage only (Zac, Dec 24, 2026). On phones it's a strip under the tabs.
     fb = f'    <a class="fbk" href="{FIGHTBOOK_LINKS[0][1]}" target="_blank" rel="noopener"><b>FIGHTBOOK MMA</b><span>Our US media partner</span></a>\n' if path == "/" else ""
