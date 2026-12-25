@@ -53,6 +53,7 @@ def jobs(which):
         yield "zac-crush-book", card("red", "Book<br>Zac Crush", "Commentary, hosting, matchmaking, seminars and partnerships", "host", 112, "--p:78% 50%")
         yield "zac-crush-websites", card("blue", "Your story, online", "I ask the questions, then I build the website. Live in seven days", "on-set", 96, "--p:50% 30%")
         yield "zac-crush-sponsor", card("blue", "Put your name on the fights", "Sponsor Da Lat Superfights, a fighter or a show", "mcring", 96, "--p:52% 40%")
+        yield "zac-crush-crush-combat", card("red", "We open doors for fighters", "Crush Combat: fights, film and sponsors in Southeast Asia", "cc-hand", 96, "--p:50% 30%")
         yield "zac-crush-faq", card("blue", "Questions, answered", f"{(ROOT / 'faq/index.html').read_text().count('class=\"qa\"') // 50 * 50}+ answers on Zac Crush, KF Arena, The Jungle Grind and training in Southeast Asia", "on-set-smile", 92, "--p:50% 30%")
         yield "zac-crush-cambodia", card("blue", "Zac Crush in Cambodia", "Kun Khmer, KF Arena and a free gym in Ratanakiri", "swim", 100)
         yield "zac-crush-vietnam", card("blue", "Zac Crush in Vietnam", "Superfights, a podcast and a lot of motorbikes", "helmet", 100)

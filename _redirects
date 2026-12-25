@@ -55,6 +55,9 @@
 /sponsorship         /sponsor/             301
 /partner             /sponsor/             301
 /advertise           /sponsor/             301
+/crushcombat         /crush-combat/        301
+/crush               /crush-combat/        301
+/agency              /crush-combat/        301
 /website             /websites/            301
 /your-website        /websites/            301
 /story-website       /websites/            301
