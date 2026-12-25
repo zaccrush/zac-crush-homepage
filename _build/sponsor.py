@@ -186,6 +186,7 @@ def build(lang, T, out, url, og):
         <h2 id="h-backed">{T["backed_h"]}</h2>
         <ul class="crew">
           <li><b><a class="lnk" href="/the-jungle-grind/bam/">BAM Media</a></b><span>{e_(T["bam"])}</span></li>
+          <li><b><a class="lnk" href="/combat-matrix/">Combat Matrix</a></b><span>{e_(T["matrix"])}</span></li>
           <li><b>{evolve("sponsor")}</b><span>{e_(T["evolve"])}</span></li>
 {nl.join(f"          <li><b>{e_(x)}</b><span>{e_(y)}</span></li>" for x, y in T["backed"])}
         </ul>
