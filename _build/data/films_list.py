@@ -3,6 +3,15 @@
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Strong language" next to the length.
 """
 FILMS = [
+ dict(key="5000-years", name="5,000 Years", date="2026-12-25", secs=368, pic="film-5000-years", swears=True, place="Saigon",
+      line="In April 2024 I set out to run the first Saigon Superfights. Almost nobody had signed up. I was also in the main event, in a gi, with a belt I had just bought.",
+      desc="A short film by Zac Crush about the first Saigon Superfights, May 4, 2024 at Dragon MMA in Saigon: twenty days of planning, a black belt matched with a blue belt, and a main event that two cameras mostly missed. Every line comes from the real recordings.",
+      head=["Two cameras.", "One empty mat."],
+      story=["We called it the first Saigon Superfights in Vietnam’s 5,000-year history. That part was true. Nine days before, the word on the street was that no one was doing it.",
+             "Then more than a hundred people walked in. A blue belt went the distance with a black belt. Rob Degle refereed, and got compared to a Nintendo character. And I sat down on purpose in front of Cory Ou, who is also a black belt.",
+             "We finished on time. I forgot to give out the medals."],
+      facts=[("Filmed", "Saigon, April and May 2024"), ("Where", "Dragon MMA, Phú Nhuận"), ("Main event", "Cory Ou 10, Zac Crush 0"), ("Champion", "Trần Triệu Vĩ, 66 kg"), ("With", "Rob Degle, Cory Ou, Sighmaan, Vince and Adam Oscienny"), ("Photos", "cgto")],
+      links=[("/saigon-superfights/i/", "All the results from that day"), ("/saigon-superfights/", "Every Saigon Superfights")]),
  dict(key="one-take", name="One Take", date="2026-12-25", secs=177, pic="film-one-take", swears=True, place="Saigon",
       line="On April 4, 2024, I sat down with my co-host Adam to record a one-minute video about our podcast. It took us twenty days.",
       desc="A short film by Zac Crush. On April 4, 2024, he and his co-host Adam sit down in Saigon to record a one-minute video about their podcast. It goes badly. Every line comes from the real tapes.",

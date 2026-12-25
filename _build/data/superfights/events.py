@@ -67,6 +67,7 @@ dict(key="i", num="I", name="Saigon Superfights I", date="2024-05-04", when="Sat
           ("8, gi", "Cory Ou", OU, "Zac Crush", "", "red", "", "pXC1csavOVg")])],
  note="The card is the one printed on the event poster, and the winners come from Zac. Yero vs Quốc Bảo is still to be confirmed. The full event is in the video at the top.",
  films=["pXC1csavOVg", "ae7L9CmQdB4"],
+ short=("5000-years", "film-5000-years", "There’s a film about this day.", "5,000 Years: how it nearly had no fighters, and what happened when Zac sat down in front of a black belt. Six minutes, strong language."),
  h_ideas="How it went",
  ideas=[("The match everyone warned him about.", "Dien Wally is a black belt. Daniel Anderson was a blue belt. People kept telling Zac it was a bad idea, and he booked it anyway. Wally won it on points, and Zac calls it an incredible match."),
         ("The promoter took a match too.", "Zac was in the last superfight on the poster, in the gi, against Cory Ou. Cory won."),

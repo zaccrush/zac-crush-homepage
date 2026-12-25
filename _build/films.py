@@ -9,8 +9,10 @@ from films_list import FILMS
 
 U, nl = f"{SITE}/films/", "\n"
 TITLE = "Films | Short True Stories by Zac Crush"
-DESC = "Short films by Zac Crush, cut from real tapes: One Take is about a one-minute video that took twenty days. Funny, true, and the swearing stays in."
+DESC = "Short films by Zac Crush, cut from real tapes: how the first Saigon Superfights nearly had no fighters, and a one-minute video that took twenty days."
 OG = f"{SITE}/assets/og/films.jpg"
+def links(f):
+    L = f.get("links"); return "" if not L else nl + '          <p class="btns">' + "".join(f'<a class="btn" href="{h}">{e_(t)}</a>' for h, t in L) + "</p>"
 def film(f, k):
     v = f"/assets/video/{f['key']}"; meta = [tc(f["secs"]), day(f["date"])] + (["Strong language"] if f.get("swears") else [])
     return f'''    <section class="t-deep film-room" id="{f['key']}" aria-labelledby="h-{f['key']}">
@@ -27,7 +29,7 @@ def film(f, k):
       <div class="wrap two">
         <div class="prose">
           <h2 id="h-{f['key']}-how">{'<br>'.join(e_(x) for x in f['head'])}</h2>
-{nl.join(f"          <p>{e_(p)}</p>" for p in f["story"])}
+{nl.join(f"          <p>{e_(p)}</p>" for p in f["story"])}{links(f)}
         </div>
         <dl class="facts">
 {nl.join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in f["facts"])}
@@ -72,5 +74,5 @@ SCRIPT = '''    // A film loads when someone presses play. Captions are off unti
       }
       document.querySelectorAll('.film-room .screen').forEach(function (box) { box.querySelector('.facade').addEventListener('click', function () { play(box); }); });
     })();'''
-render("films/index.html", U, TITLE, DESC, "video.other", OG, "One Take, a short film by Zac Crush: Zac laughing behind a studio microphone", [person, website, page, *vids, *press, crumbs([("Zac Crush", SITE + "/"), ("Films", U)])], main, SCRIPT, "a-blue")
+render("films/index.html", U, TITLE, DESC, "video.other", OG, "5,000 Years, a short film by Zac Crush: Zac ties his belt before his match with Cory Ou at the first Saigon Superfights", [person, website, page, *vids, *press, crumbs([("Zac Crush", SITE + "/"), ("Films", U)])], main, SCRIPT, "a-blue")
 print("built Films:", len(FILMS))
