@@ -2183,5 +2183,16 @@
   ],
   "alt": "Zac Crush laughing hard behind a big studio microphone, by a curtained window in Saigon",
   "pos": "80% 40%"
+ },
+ "ssf2-banners": {
+  "w": 2400,
+  "h": 1600,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "Two grapplers hand fighting at Saigon Superfights II, in front of banners for Saigon Saga, Shade Protocol, Recover, Eddie’s, Chief, Açaí Bliss and Dragon MMA",
+  "pos": "50% 40%"
  }
 }

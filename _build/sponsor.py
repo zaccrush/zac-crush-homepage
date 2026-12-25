@@ -4,6 +4,7 @@ Packages and prices: data/prices.py. The past sponsors, the crowd and BAM’s vi
 Two numbers are Zac’s own (Dec 25, 2026): 250 million+ VND in sponsorship for Saigon Superfights, and over 1 million views on The Jungle Grind across platforms since late October 2026.
 Other pages still say Saigon Superfights put 150 million VND of support into Vietnamese grapplers in 2024. That may be a different count, so it stays until Zac says to change it.
 Only say what has happened. Da Lat Superfights is new, so there's no crowd figure for it until it's over.
+The banner photo (ssf2-banners) is from the photographer’s set of Saigon Superfights II, September 21, 2024. Zac asked for a clear shot of the sponsors’ banners (Dec 25, 2026).
 """
 from datetime import date
 from offers import PAID, P, WRITES_JS, choices, evolve, field, low, nl, usd, writes
@@ -61,7 +62,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-sp"
     </section>
 
     <section class="air" aria-label="Sponsors at Saigon Superfights">
-      <figure class="team whole">{pic("corner", "100vw")}<figcaption>Sponsors’ banners round the ring in Saigon</figcaption></figure>
+      <figure class="team whole">{pic("ssf2-banners", "100vw")}<figcaption>Sponsors’ banners at Saigon Superfights II</figcaption></figure>
     </section>
 
     <section aria-labelledby="h-proof">
