@@ -144,6 +144,7 @@ def build(lang, T, out, url, og):
       <ul class="reels four" tabindex="0" aria-label="{e_(T["videos"])}">
 {nl.join(card(c) for c in CLIPS)}
       </ul>
+      <div class="wrap"><div class="btns"><a class="btn" href="/gyms/vietnam/ocean-club/">{T["club"]}</a></div></div>
     </section>
 
     <section id="answers" aria-labelledby="h-qa">

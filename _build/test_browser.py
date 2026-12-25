@@ -62,6 +62,13 @@ async def main():
                         want, got = await a.get_attribute("data-captions-src"), await pg.evaluate("(()=>{const t=document.querySelector('.cinema track');return t&&t.getAttribute('src')})()")
                         assert want == got, (w, path, want, got); await pg.locator(".cinema form button").click(); plays += 1
                     continue
+                if path == "gyms/vietnam/ocean-club/":     # every card opens the two-language player; the arrows move on; Close goes back to the card
+                    for a in (await pg.locator("[data-set]").all() if w == SIZES[0][0] else (await pg.locator("[data-set]").all())[:3]):
+                        await a.scroll_into_view_if_needed(); await a.click(); src = await pg.get_attribute(".oc-box video", "src"); assert src == await a.get_attribute("href") or await a.get_attribute("data-auto") is not None, (w, path, src)
+                        try: await pg.wait_for_function("(()=>{const v=document.querySelector('.oc-box video');return v.readyState>0&&!v.error})()", timeout=20000)
+                        except Exception: raise AssertionError((w, path, src))
+                        await pg.locator("[data-step='1']").click(); assert await pg.get_attribute(".oc-box video", "src") != src, (w, path, "next"); await pg.locator(".oc-close").click(); plays += 1
+                    continue
                 n = await pg.locator(".chapters a").count()
                 if n:
                     a = pg.locator(".chapters a").nth(min(3, n - 1)); await tap(pg, a)
