@@ -695,3 +695,7 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 .billing h2 { font-size: clamp(56px, 6.4vw, 118px); line-height: .9; } .billing .lede { font-size: clamp(20px, 1.6vw, 25px); line-height: 1.4; }
 @media (max-width: 800px) { .billing { grid-template-columns: minmax(0, 1fr); } .film-room .screen { margin-inline: calc(var(--gutter) * -1); } }
 .prose .btns { margin-top: 1.6em; } .prose .btns .btn { text-decoration: none; background-image: none; }
+/* Booking page: the four services that come after commentary and hosting. Rows, not blocks, so the two above stay the main thing. */
+.also { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg); } .also li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 8px clamp(24px, 3.4vw, 60px); align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 16px; } .also h3 { font-weight: 900; font-size: clamp(23px, 1.9vw, 30px); line-height: 1.04; letter-spacing: -.02em; } .also p { line-height: 1.42; } .also .from { font-weight: 800; font-size: 18px; line-height: 1.35; } #services .price { font-size: 21px; }
+@media (max-width: 800px) { #hosting > picture { order: 1; } }
+@media (max-width: 960px) { .also li { grid-template-columns: minmax(0, 1fr); } }
