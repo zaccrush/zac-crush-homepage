@@ -12,7 +12,7 @@ CM = "https://combatmatrix.com/"; JOIN = CM + "signup"; TERMS = CM + "terms"
 CHECKED = "2026-12-23"
 EP = "/beyond-the-fight/tommy-hayden/"; VID = "SLMkuglan28"; FROM = 1026
 TITLE = "Combat Matrix x Zac Crush | How Fighters Get Paid Online"
-DESC = "Combat Matrix gives fighters a channel of their own and a way to earn from it. How it works, why social media is part of a fight career, and Tommy Hayden in his own words."
+DESC = "Combat Matrix gives fighters their own channel and a way to earn from it: how it works, why social media is part of a fight career, and Tommy Hayden&#x27;s take."
 MOMENTS = [(1026, "What Combat Matrix does"), (1110, "What promoters look for in a fighter"), (1188, "The mistake he made as a young fighter"), (1269, "How a following helps the matchmaker")]
 WAYS = [("Subscriptions", "Fans pay to follow you, and get what everyone else doesn’t."), ("Lessons", "Film your best technique once. Sell it for as long as people want to learn it."),
         ("Locked posts", "Photos and videos that open when a fan pays."), ("Paid messages", "Your inbox can earn too.")]
