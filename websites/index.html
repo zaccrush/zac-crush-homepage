@@ -293,14 +293,6 @@
             "@type": "Answer",
             "text": "Zac asks the questions, shapes the story and decides what goes on the page. The code is written with Claude, an AI made by Anthropic. This site was built the same way."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "What kind of website does Zac Crush not build?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Online stores with hundreds of products, apps and anything people log in to. For a store, a service like Shopify fits better."
-          }
         }
       ]
     },
@@ -394,7 +386,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=aa135f1b">
+  <link rel="stylesheet" href="/assets/css/site.css?v=a7aff316">
 </head>
 <body class="a-blue">
 
@@ -422,6 +414,145 @@
           <div class="btns"><a class="btn primary" href="#start">Start yours</a><a class="btn" href="#prices">See the prices</a></div>
         </div>
         <picture><source type="image/avif" srcset="/assets/img/z/on-set-480.avif 480w, /assets/img/z/on-set-800.avif 800w, /assets/img/z/on-set-1280.avif 1280w, /assets/img/z/on-set-1920.avif 1920w" sizes="(max-width: 960px) 100vw, 50vw"><img src="/assets/img/z/on-set-800.webp" srcset="/assets/img/z/on-set-480.webp 480w, /assets/img/z/on-set-800.webp 800w, /assets/img/z/on-set-1280.webp 1280w, /assets/img/z/on-set-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 50vw" alt="Zac Crush in a black suit, both hands up mid-story, hosting GMA Beyond The Fight" width="1920" height="1197" fetchpriority="high" style="object-position:54% 24%"></picture>
+      </div>
+    </section>
+
+    <section class="t-mist" id="who" aria-labelledby="h-who">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-who">Who is it for?</h2><p>Tap one. The pages, the questions and the form change to fit.</p></div>
+        <div class="chips" role="group" aria-labelledby="h-who">
+          <button class="chip" type="button" data-kind="fighter" aria-pressed="true" aria-controls="for-fighter">A fighter or coach</button>
+          <button class="chip" type="button" data-kind="gym" aria-pressed="false" aria-controls="for-gym">A gym</button>
+          <button class="chip" type="button" data-kind="event" aria-pressed="false" aria-controls="for-event">An event</button>
+          <button class="chip" type="button" data-kind="business" aria-pressed="false" aria-controls="for-business">A small business</button>
+          <button class="chip" type="button" data-kind="story" aria-pressed="false" aria-controls="for-story">A person or a family</button>
+        </div>
+        <div class="ws-for" id="for-fighter" data-for="fighter">
+          <div>
+            <h3 class="ws-h3">Everything a sponsor needs, in two minutes.</h3>
+            <p class="lede">Your record, your fights and why you do it, in one place. When a promoter asks who you are, you send one link.</p>
+            <p class="ws-cap">What I’d ask you</p>
+            <ul class="ws-qs">
+              <li>Which fight should people watch first?</li>
+              <li>Who was there when nobody else was?</li>
+              <li>What would you do with a real sponsor?</li>
+            </ul>
+            <p class="ws-cap">See one I’ve made here</p>
+            <p class="ws-see"><a class="lnk" href="/highlights/">My highlights</a> <a class="lnk" href="/high-school/">My high school tapes</a> <a class="lnk" href="/story/">My story</a></p>
+          </div>
+          <div>
+            <p class="ws-cap">Five pages I’d start with</p>
+            <ol class="steps">
+              <li><span><b>Front page</b> Your name, your weight and your next fight</span></li>
+              <li><span><b>Fights</b> Your record, with the video beside it</span></li>
+              <li><span><b>My story</b> How you started, in your words</span></li>
+              <li><span><b>Sponsors</b> Who backs you, and what they get</span></li>
+              <li><span><b>Book me</b> Fights, seminars and private lessons</span></li>
+            </ol>
+            <a class="btn primary" href="#start" data-pick="fighter">Start your fighter site</a>
+          </div>
+        </div>
+        <div class="ws-for" id="for-gym" data-for="gym" hidden>
+          <div>
+            <h3 class="ws-h3">People see the room before they walk in.</h3>
+            <p class="lede">Who teaches, what a class looks like and when to come. It opens fast on a phone, because that’s where they’ll be standing when they look you up.</p>
+            <p class="ws-cap">What I’d ask you</p>
+            <ul class="ws-qs">
+              <li>What happens in somebody’s first class?</li>
+              <li>Who walked in scared and stayed?</li>
+              <li>Why does the gym have that name?</li>
+            </ul>
+            <p class="ws-cap">See one I’ve made here</p>
+            <p class="ws-see"><a class="lnk" href="/gyms/vietnam/ocean-club/">Ocean Club, in two languages</a> <a class="lnk" href="/gyms/cambodia/kick-center/">The Kick Center</a> <a class="lnk" href="/gyms/cambodia/kiri-jiu-jitsu/">Kiri Jiu-Jitsu</a></p>
+          </div>
+          <div>
+            <p class="ws-cap">Five pages I’d start with</p>
+            <ol class="steps">
+              <li><span><b>Front page</b> The room, the town and the next class</span></li>
+              <li><span><b>Classes</b> What you teach, when, and what it costs</span></li>
+              <li><span><b>Coaches</b> A face and a story for each one</span></li>
+              <li><span><b>First visit</b> What to bring, where to park, who to ask for</span></li>
+              <li><span><b>Contact</b> A map and a WhatsApp button</span></li>
+            </ol>
+            <a class="btn primary" href="#start" data-pick="gym">Start your gym’s site</a>
+          </div>
+        </div>
+        <div class="ws-for" id="for-event" data-for="event" hidden>
+          <div>
+            <h3 class="ws-h3">One link for the card, the date and the sign-up.</h3>
+            <p class="lede">Fighters sign up on their phones, sponsors see what they get, and the results stay up after the mats are rolled away.</p>
+            <p class="ws-cap">What I’d ask you</p>
+            <ul class="ws-qs">
+              <li>Why does this event exist?</li>
+              <li>Which match do you want people talking about?</li>
+              <li>What does somebody get for buying a ticket?</li>
+            </ul>
+            <p class="ws-cap">See one I’ve made here</p>
+            <p class="ws-see"><a class="lnk" href="/da-lat-superfights/">Da Lat Superfights, with sign-ups</a> <a class="lnk" href="/saigon-superfights/">Saigon Superfights, five cards</a> <a class="lnk" href="/sponsor/">The sponsor page</a></p>
+          </div>
+          <div>
+            <p class="ws-cap">Five pages I’d start with</p>
+            <ol class="steps">
+              <li><span><b>Front page</b> The date, the place and the poster</span></li>
+              <li><span><b>Sign up</b> One phone screen for the fighters</span></li>
+              <li><span><b>The card</b> Who’s fighting, and why it matters</span></li>
+              <li><span><b>Sponsors</b> What a sponsor gets, with prices</span></li>
+              <li><span><b>Results</b> Every winner, photo and video</span></li>
+            </ol>
+            <a class="btn primary" href="#start" data-pick="event">Start your event’s site</a>
+          </div>
+        </div>
+        <div class="ws-for" id="for-business" data-for="business" hidden>
+          <div>
+            <h3 class="ws-h3">What you do, what it costs, how to book.</h3>
+            <p class="lede">Prices on the page, so people stop asking. And the reason you started it, so they remember which one you were.</p>
+            <p class="ws-cap">What I’d ask you</p>
+            <ul class="ws-qs">
+              <li>What do people ask you every single day?</li>
+              <li>What were you doing before this?</li>
+              <li>Which customer do you still talk about?</li>
+            </ul>
+            <p class="ws-cap">See one I’ve made here</p>
+            <p class="ws-see"><a class="lnk" href="/sponsor/">A page with prices</a> <a class="lnk" href="/book/">A booking page</a> <a class="lnk" href="/faq/">Questions, with a search box</a></p>
+          </div>
+          <div>
+            <p class="ws-cap">Five pages I’d start with</p>
+            <ol class="steps">
+              <li><span><b>Front page</b> What you do, in one line</span></li>
+              <li><span><b>Prices</b> What it costs and what’s included</span></li>
+              <li><span><b>Our story</b> How it started, and who’s behind the counter</span></li>
+              <li><span><b>Questions</b> The ones you answer every day</span></li>
+              <li><span><b>Book</b> A form that writes you a WhatsApp message</span></li>
+            </ol>
+            <a class="btn primary" href="#start" data-pick="business">Start your business site</a>
+          </div>
+        </div>
+        <div class="ws-for" id="for-story" data-for="story" hidden>
+          <div>
+            <h3 class="ws-h3">If there are photos and somebody to ask, there’s a website in it.</h3>
+            <p class="lede">A parent’s life, a trip, a career, a team. I ask the questions, so nobody has to sit down and write a book.</p>
+            <p class="ws-cap">What I’d ask you</p>
+            <ul class="ws-qs">
+              <li>What’s the story they always tell?</li>
+              <li>Which photo would you save first?</li>
+              <li>Who should see this in twenty years?</li>
+            </ul>
+            <p class="ws-cap">See one I’ve made here</p>
+            <p class="ws-see"><a class="lnk" href="/travels/">Highway 1, and Mom and Dad’s visit</a> <a class="lnk" href="/high-school/">Family tapes from 2003</a> <a class="lnk" href="/story/">My story, in chapters</a></p>
+          </div>
+          <div>
+            <p class="ws-cap">Five pages I’d start with</p>
+            <ol class="steps">
+              <li><span><b>Front page</b> One photo and one line</span></li>
+              <li><span><b>The story</b> In chapters, in their words</span></li>
+              <li><span><b>The photos</b> In order, with who’s who</span></li>
+              <li><span><b>The voice</b> The recordings and the old tapes</span></li>
+              <li><span><b>The people</b> Everybody who was there</span></li>
+            </ol>
+            <a class="btn primary" href="#start" data-pick="story">Start their story</a>
+          </div>
+        </div>
+        <noscript><style>.ws-for[hidden] { display: grid; } #who .chips { display: none; }</style></noscript>
       </div>
     </section>
 
@@ -512,7 +643,7 @@
           <p>I’ll be straight about how it’s made. I ask the questions, shape the story and decide what goes on the page. The code is written with Claude, an AI made by Anthropic. That’s why it takes a week and not two months.</p>
         </div>
         <ol class="steps">
-          <li>You fill in the form. It takes two minutes.</li>
+          <li>You tap who it’s for and fill in the form. It takes two minutes.</li>
           <li>We talk, or you send me your photos, videos and answers.</li>
           <li>Day three: you get a link to the first draft.</li>
           <li>You tell me what to change. Two rounds are included.</li>
@@ -561,7 +692,7 @@
             <tr><th scope="row">An agency</th><td>$3,000 to $30,000 and up</td><td>A team</td><td>Around six weeks</td></tr>
             <tr class="me"><th scope="row">With me</th><td>$490, $990 or $1,900, once. Care is $29 a month if you want it</td><td>I ask, write and build. You talk</td><td>7 days</td></tr>
           </tbody></table></div>
-        <p class="note">A builder suits you better if you like doing it yourself, want to change things every day, or need a big online store. A Wix site also has to stay on Wix: it can’t be moved to another host. Mine can.</p>
+        <p class="note">A builder suits you better if you like doing it yourself or want to change things every day. A Wix site also has to stay on Wix: it can’t be moved to another host. Mine can.</p>
         <ul class="srcs">
           <li><a href="https://gizmodo.com/best-website-builder/wix/pricing" target="_blank" rel="noopener">Wix plan prices for the first year, Gizmodo</a></li>
           <li><a href="https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere" target="_blank" rel="noopener">Wix: why a Wix site can’t be hosted anywhere else</a></li>
@@ -578,19 +709,6 @@
       </div>
     </section>
 
-    <section id="who" aria-labelledby="h-who">
-      <div class="wrap">
-        <h2 id="h-who">Who it’s for</h2>
-        <div class="answers">
-          <div><h3>Fighters and coaches</h3><p>Your record, your fights and why you do it, in one place a sponsor can read in two minutes. <a class="lnk" href="/highlights/">My highlights</a> <a class="lnk" href="/story/">My story</a></p></div>
-          <div><h3>Gyms and promotions</h3><p>Who teaches, what a class looks like, the next event and a sign-up that works on a phone. <a class="lnk" href="/gyms/vietnam/ocean-club/">A gym page</a> <a class="lnk" href="/da-lat-superfights/">An event with sign-ups</a></p></div>
-          <div><h3>Small businesses</h3><p>What you do, what it costs and how to book you. Prices on the page, so people stop asking. <a class="lnk" href="/sponsor/">A page with prices</a> <a class="lnk" href="/book/">A booking page</a></p></div>
-          <div><h3>Anyone with a story</h3><p>A parent’s life, a trip, a career, a team. If there are photos and somebody to ask, there’s a website in it. <a class="lnk" href="/travels/">A week on Highway 1</a> <a class="lnk" href="/high-school/">Family tapes from 2003</a></p></div>
-        </div>
-        <p class="note">I don’t build online stores with hundreds of products, apps, or anything people log in to.</p>
-      </div>
-    </section>
-
     <section class="t-red" id="start" aria-labelledby="h-start">
       <div class="wrap split asking calm ws-ask">
         <div>
@@ -600,22 +718,80 @@
         <div class="ws-or">
           <p>Or just message me</p>
           <div class="channels">
-            <a class="btn" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%E2%80%99d%20like%20a%20website%20that%20tells%20my%20story." target="_blank" rel="noopener"><span>WhatsApp</span><span>+1 540 618 0904</span></a>
+            <a class="btn" data-wa href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%E2%80%99d%20like%20a%20website%20that%20tells%20my%20story." target="_blank" rel="noopener"><span>WhatsApp</span><span>+1 540 618 0904</span></a>
             <a class="btn" href="https://t.me/zaccrush" target="_blank" rel="noopener"><span>Telegram</span><span>@zaccrush</span></a>
             <a class="btn" href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="noopener"><span>LinkedIn</span><span>Zac Crush</span></a>
           </div>
         </div>
         <div class="ws-form">
           <form class="req story-form" action="/api/story/new" method="post" novalidate aria-labelledby="h-start">
-            <fieldset class="wide"><legend>Which one</legend>
+            <fieldset class="wide" id="ws-kind"><legend>Who is it for?</legend>
+              <label><input type="radio" name="kind" value="fighter"><span>A fighter or coach</span></label>
+              <label><input type="radio" name="kind" value="gym"><span>A gym</span></label>
+              <label><input type="radio" name="kind" value="event"><span>An event</span></label>
+              <label><input type="radio" name="kind" value="business"><span>A small business</span></label>
+              <label><input type="radio" name="kind" value="story"><span>A person or a family</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="fighter" hidden disabled><legend>What should it do for you? <span>Tap all that fit</span></legend>
+              <label><input type="checkbox" name="goal" value="sponsors"><span>Find sponsors</span></label>
+              <label><input type="checkbox" name="goal" value="fights"><span>Get booked for fights</span></label>
+              <label><input type="checkbox" name="goal" value="teach"><span>Sell seminars and privates</span></label>
+              <label><input type="checkbox" name="goal" value="story"><span>Tell my story</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="gym" hidden disabled><legend>What should it do for the gym? <span>Tap all that fit</span></legend>
+              <label><input type="checkbox" name="goal" value="members"><span>Bring in new members</span></label>
+              <label><input type="checkbox" name="goal" value="coaches"><span>Show the coaches</span></label>
+              <label><input type="checkbox" name="goal" value="kids"><span>Fill the kids’ classes</span></label>
+              <label><input type="checkbox" name="goal" value="visitors"><span>Host visitors and camps</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="event" hidden disabled><legend>What should it do for the event? <span>Tap all that fit</span></legend>
+              <label><input type="checkbox" name="goal" value="signups"><span>Sign up fighters</span></label>
+              <label><input type="checkbox" name="goal" value="seats"><span>Fill the seats</span></label>
+              <label><input type="checkbox" name="goal" value="sponsors"><span>Win sponsors</span></label>
+              <label><input type="checkbox" name="goal" value="results"><span>Keep the results</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="business" hidden disabled><legend>What should it do for the business? <span>Tap all that fit</span></legend>
+              <label><input type="checkbox" name="goal" value="bookings"><span>Take bookings</span></label>
+              <label><input type="checkbox" name="goal" value="prices"><span>Show my prices</span></label>
+              <label><input type="checkbox" name="goal" value="explain"><span>Explain what we do</span></label>
+              <label><input type="checkbox" name="goal" value="start"><span>Tell how it started</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="story" hidden disabled><legend>What is it? <span>Tap all that fit</span></legend>
+              <label><input type="checkbox" name="goal" value="gift"><span>A gift for someone</span></label>
+              <label><input type="checkbox" name="goal" value="life"><span>A life or a career</span></label>
+              <label><input type="checkbox" name="goal" value="trip"><span>A trip</span></label>
+              <label><input type="checkbox" name="goal" value="team"><span>A team</span></label>
+            </fieldset>
+            <div class="wide"><label for="ws-story">Whose story is it?</label><textarea id="ws-story" name="story" rows="2" maxlength="600" aria-describedby="ws-story-h"></textarea><small id="ws-story-h">A sentence is enough.</small></div>
+            <div class="wide"><label for="ws-link">Your Instagram or old site</label><input id="ws-link" name="link" type="text" inputmode="url" maxlength="160" enterkeyhint="next" autocapitalize="none" spellcheck="false" aria-describedby="ws-link-h"><small id="ws-link-h">If you have one, so I can look before I answer.</small></div>
+            <fieldset class="wide"><legend>Which way in</legend>
               <label><input type="radio" name="tier" value="page"><span>The page, $490</span></label>
               <label><input type="radio" name="tier" value="story" checked><span>The story, $990</span></label>
               <label><input type="radio" name="tier" value="film"><span>The film, $1,900</span></label>
               <label><input type="radio" name="tier" value="unsure"><span>Not sure yet</span></label>
+              <small class="ws-way" aria-live="polite"></small>
+            </fieldset>
+            <fieldset class="wide" data-only="fighter" hidden disabled><legend>Worth adding <span>Only if you want it</span></legend>
+              <label><input type="checkbox" name="extra" value="form"><span>A sign-up form, $150</span></label>
+              <label><input type="checkbox" name="extra" value="lang"><span>A second language, $190</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="gym" hidden disabled><legend>Worth adding <span>Only if you want it</span></legend>
+              <label><input type="checkbox" name="extra" value="form"><span>A sign-up form, $150</span></label>
+              <label><input type="checkbox" name="extra" value="lang"><span>A second language, $190</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="event" hidden disabled><legend>Worth adding <span>Only if you want it</span></legend>
+              <label><input type="checkbox" name="extra" value="form"><span>A sign-up form, $150</span></label>
+              <label><input type="checkbox" name="extra" value="lang"><span>A second language, $190</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="business" hidden disabled><legend>Worth adding <span>Only if you want it</span></legend>
+              <label><input type="checkbox" name="extra" value="form"><span>A sign-up form, $150</span></label>
+              <label><input type="checkbox" name="extra" value="answers"><span>Ten answer pages, $290</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="story" hidden disabled><legend>Worth adding <span>Only if you want it</span></legend>
+              <label><input type="checkbox" name="extra" value="lang"><span>A second language, $190</span></label>
             </fieldset>
             <div><label for="ws-name">Your name</label><input id="ws-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next" required></div>
             <div><label for="ws-reach">WhatsApp, email or Telegram</label><input id="ws-reach" name="reach" type="text" maxlength="80" enterkeyhint="next" autocapitalize="none" aria-describedby="ws-reach-h" required><small id="ws-reach-h">Where I answer you</small></div>
-            <div class="wide"><label for="ws-story">Whose story is it?</label><textarea id="ws-story" name="story" rows="3" maxlength="600" aria-describedby="ws-story-h"></textarea><small id="ws-story-h">A sentence is enough. Paste your Instagram or your old site if you have one.</small></div>
             <div class="trap" aria-hidden="true"><label for="ws-website">Leave this empty</label><input id="ws-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="wide"><p class="sum" aria-live="polite"></p><button class="btn primary" type="submit">Send it to me</button><p class="told" role="status"></p><small>Only I read this. No list, no newsletter.</small></div>
           </form>
@@ -641,7 +817,6 @@
           <div><h3>What do I need to send Zac Crush for a website?</h3><p>Your photos and videos, links to your pages, and answers to a short list of questions. With The story, the call replaces the questions.</p></div>
           <div><h3>How do I pay Zac Crush for a website?</h3><p>Half to start and half when it goes live. Zac sends a payment link, Wise or bank details, or an invoice after you’ve talked.</p></div>
           <div><h3>Who builds the websites Zac Crush sells?</h3><p>Zac asks the questions, shapes the story and decides what goes on the page. The code is written with Claude, an AI made by Anthropic. This site was built the same way.</p></div>
-          <div><h3>What kind of website does Zac Crush not build?</h3><p>Online stores with hundreds of products, apps and anything people log in to. For a store, a service like Shopify fits better.</p></div>
         </div>
       </div>
     </section>
@@ -663,23 +838,25 @@
       </div>
       <nav class="foot-nav" aria-label="Footer">
         <div>
-          <h2><a href="/interviews/">Face to Face</a></h2>
+          <h2>Zac</h2>
           <ul>
-            <li><a href="/interviews/chris-kennedy/">Chris Kennedy</a></li>
-            <li><a href="/interviews/jasper-paas/">Jasper Paas</a></li>
-            <li><a href="/interviews/michael-hillebrand/">Michael Hillebrand</a></li>
-            <li><a href="/interviews/pato/">Pato</a></li>
-            <li><a href="/johnny-tri-nguyen/">Johnny Tri Nguyen</a></li>
-            <li><a href="/bloopers/">Bloopers</a></li>
+            <li><a href="/story/">My story</a></li>
+            <li><a href="/where-is-zac/">Where is Zac today?</a></li>
+            <li><a href="/highlights/">Highlights</a></li>
+            <li><a href="/articles/">Articles</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/about/#media-kit">Media kit</a></li>
           </ul>
         </div>
         <div>
-          <h2>Shows</h2>
+          <h2>Watch</h2>
           <ul>
+            <li><a href="/interviews/">Face to Face</a></li>
             <li><a href="/the-jungle-grind/">The Jungle Grind</a></li>
             <li><a href="/beyond-the-fight/">GMA Beyond The Fight</a></li>
             <li><a href="/vietnam-grappling-podcast/">Vietnam Grappling Podcast</a></li>
             <li><a href="/films/">Films</a></li>
+            <li><a href="/bloopers/">Bloopers</a></li>
           </ul>
         </div>
         <div>
@@ -693,30 +870,35 @@
           </ul>
         </div>
         <div>
-          <h2><a href="/travels/">Zac Crush in</a></h2>
+          <h2>Cambodia</h2>
           <ul>
-            <li><a href="/cambodia/"><span class="sr-only">Zac Crush in </span>Cambodia</a></li>
+            <li><a href="/cambodia/">Zac Crush in Cambodia</a></li>
+            <li><a href="https://kf-arena.com/" target="_blank" rel="noopener">KF Arena</a></li>
+            <li><a href="https://kunkhmer.org/" target="_blank" rel="noopener">Kun Khmer news</a></li>
+            <li><a href="https://kunkhmer.live/" target="_blank" rel="noopener">Watch Kun Khmer live</a></li>
+            <li><a href="https://kunkhmer.world/" target="_blank" rel="noopener">Kun Khmer worldwide</a></li>
+            <li><a href="https://fridaynightfights.live/" target="_blank" rel="noopener">Friday night fights guide</a></li>
+            <li><a href="https://khmer.foundation/" target="_blank" rel="noopener">Free training in Cambodia</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2><a href="/travels/">Southeast Asia</a></h2>
+          <ul>
             <li><a href="/vietnam/"><span class="sr-only">Zac Crush in </span>Vietnam</a></li>
             <li><a href="/thailand/"><span class="sr-only">Zac Crush in </span>Thailand</a></li>
             <li><a href="/malaysia/"><span class="sr-only">Zac Crush in </span>Malaysia</a></li>
             <li><a href="/indonesia/"><span class="sr-only">Zac Crush in </span>Indonesia</a></li>
             <li><a href="/myanmar/"><span class="sr-only">Zac Crush in </span>Myanmar</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Zac</h2>
-          <ul>
-            <li><a href="/where-is-zac/">Where is Zac today?</a></li>
-            <li><a href="/story/">My story</a></li>
-            <li><a href="/highlights/">Highlights</a></li>
             <li><a href="/gyms/">Where to train</a></li>
-            <li><a href="/websites/" aria-current="page">Your website</a></li>
-            <li><a href="/articles/">Articles</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/about/#media-kit">Media kit</a></li>
           </ul>
         </div>
         <div>
+          <h2>Work with Zac</h2>
+          <ul>
+            <li><a href="/websites/" aria-current="page">Your website</a></li>
+            <li><a href="/sponsor/">Become a sponsor</a></li>
+            <li><a href="/crush-combat/">Crush Combat</a></li>
+          </ul>
           <h2>Partners</h2>
           <ul>
             <li><a href="/the-jungle-grind/bam/">BAM Media</a></li>
@@ -724,9 +906,6 @@
             <li><a href="/combat-matrix/">Combat Matrix</a></li>
             <li><a href="https://www.district0.me/" target="_blank" rel="noopener">District 0</a></li>
             <li><a href="https://linktr.ee/jasoncavness" target="_blank" rel="noopener">Jason Cavness</a></li>
-            <li><a href="https://kf-arena.com/" target="_blank" rel="noopener">KF Arena</a></li>
-            <li><a href="/crush-combat/">Crush Combat</a></li>
-            <li><a href="/sponsor/">Become a sponsor</a></li>
           </ul>
         </div>
       </nav>
@@ -746,39 +925,59 @@
 
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
-    // Websites: the form saves a request for Zac, then offers the same words on WhatsApp, Telegram or LinkedIn.
+    // Websites: say who it's for, and the page and the form fit. The form saves a request for Zac, then offers the same words on WhatsApp, Telegram or LinkedIn.
     (function () {
       var f = document.querySelector('.story-form'); if (!f) return;
-      var T = {"page": ["The page", 490], "story": ["The story", 990], "film": ["The film", 1900]}, X = {"lang": ["A second language", 190], "form": ["A sign-up form", 150], "answers": ["Ten answer pages", 290], "day": ["Another day of filming", 400]}, CARE = 29, picked = [], sum = f.querySelector('.sum'), told = f.querySelector('.told'), b = f.querySelector('button[type=submit]'), sent = document.querySelector('.sent');
+      var T = {"page": ["The page", 490], "story": ["The story", 990], "film": ["The film", 1900]}, X = {"lang": ["A second language", 190], "form": ["A sign-up form", 150], "answers": ["Ten answer pages", 290], "day": ["Another day of filming", 400]}, CARE = 29, K = {"fighter": {"start": "Start your fighter site.", "h1": "I’ll build the website that tells your fight story.", "hi": "I’d like a website for me as a fighter or coach.", "q": "Who are you on the mat or in the ring?", "hint": "Your sport, your record and your gym. One line is enough.", "link": "Your Instagram, Tapology or Sherdog", "name": "A fighter or coach", "goals": {"sponsors": "Find sponsors", "fights": "Get booked for fights", "teach": "Sell seminars and privates", "story": "Tell my story"}}, "gym": {"start": "Start your gym’s site.", "h1": "I’ll build the website that tells your gym’s story.", "hi": "I’d like a website for my gym.", "q": "Your gym, in a sentence", "hint": "Its name, the town and what you teach.", "link": "The gym’s Instagram, Facebook or map link", "name": "A gym", "goals": {"members": "Bring in new members", "coaches": "Show the coaches", "kids": "Fill the kids’ classes", "visitors": "Host visitors and camps"}}, "event": {"start": "Start your event’s site.", "h1": "I’ll build the website that tells your event’s story.", "hi": "I’d like a website for my event.", "q": "Your event, in a sentence", "hint": "Its name, the next date and the town.", "link": "The event’s page, or last year’s", "name": "An event", "goals": {"signups": "Sign up fighters", "seats": "Fill the seats", "sponsors": "Win sponsors", "results": "Keep the results"}}, "business": {"start": "Start your business site.", "h1": "I’ll build the website that tells your business’s story.", "hi": "I’d like a website for my business.", "q": "What do you do, and where?", "hint": "Say it the way you’d say it to a customer.", "link": "Your Instagram, map listing or old site", "name": "A small business", "goals": {"bookings": "Take bookings", "prices": "Show my prices", "explain": "Explain what we do", "start": "Tell how it started"}}, "story": {"start": "Start their story.", "h1": "I’ll build the website that tells the whole story.", "hi": "I’d like a website that tells a story.", "q": "Whose story is it?", "hint": "A name and one thing about them is enough.", "link": "A link to photos or a page, if there is one", "name": "A person or a family", "goals": {"gift": "A gift for someone", "life": "A life or a career", "trip": "A trip", "team": "A team"}}}, WAY = {"page": "You send it, I build it", "story": "I interview you first", "film": "I come and film you"}, HI = 'I’d like a website that tells my story.';
+      var kind = '', picked = [], sum = f.querySelector('.sum'), told = f.querySelector('.told'), b = f.querySelector('button[type=submit]'), sent = document.querySelector('.sent'), way = f.querySelector('.ws-way');
+      function $(id) { return document.getElementById(id); }
+      function all(q, go) { document.querySelectorAll(q).forEach(go); }
       function usd(n) { return '$' + n.toLocaleString('en-US'); }
       function tier() { return f.elements.tier.value; }
+      function goals() { return [].slice.call(f.querySelectorAll('[data-only="' + kind + '"] [name=goal]:checked')).map(function (x) { return x.value; }); }
+      function hi() { return 'Hi Zac, ' + (kind ? K[kind].hi : HI); }
       function build() {
         var t = T[tier()], parts = t ? [t[0] + ' ' + usd(t[1])] : [], n = t ? t[1] : 0;
         picked.forEach(function (k) { parts.push(X[k][0] + ' ' + usd(X[k][1])); n += X[k][1]; });
         if (!t) return picked.length ? 'Not sure which one yet, with ' + parts.join(' and ').toLowerCase() + '.' : 'Not sure yet? Send it anyway and I’ll help you pick.';
         return parts.join(' + ') + (parts.length > 1 ? ' = ' + usd(n) : '') + (tier() === 'film' ? ', plus travel.' : '.') + ' Care is ' + usd(CARE) + ' a month, if you want it.';
       }
-      function draw() { sum.textContent = build(); }
+      function draw() {
+        sum.textContent = build(); way.textContent = WAY[tier()] || 'I’ll help you pick.';
+        all('[data-add]', function (x) { var on = picked.indexOf(x.dataset.add) >= 0; x.setAttribute('aria-pressed', on); x.firstElementChild.textContent = on ? 'Added' : 'Add'; });
+        f.querySelectorAll('[name=extra]').forEach(function (x) { x.checked = picked.indexOf(x.value) >= 0; });
+      }
+      function add(k, on) { var i = picked.indexOf(k); if (on && i < 0) picked.push(k); if (!on && i >= 0) picked.splice(i, 1); draw(); }
+      function setKind(k) {
+        if (!K[k]) return; kind = k; var d = K[k];
+        all('[data-kind]', function (x) { x.setAttribute('aria-pressed', x.dataset.kind === k); });
+        all('[data-for]', function (x) { x.hidden = x.dataset.for !== k; });
+        f.querySelectorAll('[data-only]').forEach(function (x) { x.hidden = x.disabled = x.dataset.only !== k; });
+        f.querySelector('[name=kind][value="' + k + '"]').checked = true; $('ws-kind').removeAttribute('aria-invalid'); told.textContent = '';
+        $('h-start').textContent = d.start; f.querySelector('[for=ws-story]').textContent = d.q; $('ws-story-h').textContent = d.hint; f.querySelector('[for=ws-link]').textContent = d.link;
+        document.querySelector('[data-wa]').href = 'https://wa.me/15406180904?text=' + encodeURIComponent(hi());
+      }
       function words() {
-        var e = f.elements, out = ['Hi Zac, I’d like a website that tells my story.', 'My name: ' + e.name.value.trim(), 'I’d like: ' + (T[tier()] ? T[tier()][0] : 'not sure yet') + picked.map(function (k) { return ', ' + X[k][0].toLowerCase(); }).join('')];
-        if (e.story.value.trim()) out.push('The story: ' + e.story.value.trim());
+        var e = f.elements, g = goals(), out = [hi(), 'My name: ' + e.name.value.trim()];
+        if (g.length) out.push('What it should do: ' + g.map(function (x) { return K[kind].goals[x].toLowerCase(); }).join(', '));
+        if (e.story.value.trim()) out.push(K[kind].q.replace(/\?$/, '') + ': ' + e.story.value.trim());
+        if (e.link.value.trim()) out.push('Link: ' + e.link.value.trim());
+        out.push('I’d like: ' + (T[tier()] ? T[tier()][0] : 'not sure yet') + picked.map(function (k) { return ', ' + X[k][0].toLowerCase(); }).join(''));
         return out.join('\n');
       }
-      document.querySelectorAll('[data-add]').forEach(function (x) {
-        x.addEventListener('click', function () {
-          var k = x.dataset.add, on = x.getAttribute('aria-pressed') !== 'true', i = picked.indexOf(k);
-          x.setAttribute('aria-pressed', on); x.firstElementChild.textContent = on ? 'Added' : 'Add';
-          if (on && i < 0) picked.push(k); if (!on && i >= 0) picked.splice(i, 1); draw();
-        });
-      });
-      document.querySelectorAll('[data-tier]').forEach(function (a) { a.addEventListener('click', function () { var r = f.querySelector('[name=tier][value="' + a.dataset.tier + '"]'); if (r) { r.checked = true; draw(); } }); });
-      f.addEventListener('change', draw); f.addEventListener('input', function (ev) { ev.target.removeAttribute('aria-invalid'); });
+      all('[data-kind]', function (x) { x.addEventListener('click', function () { setKind(x.dataset.kind); }); });
+      all('[data-pick]', function (x) { x.addEventListener('click', function () { setKind(x.dataset.pick); }); });
+      all('[data-add]', function (x) { x.addEventListener('click', function () { add(x.dataset.add, x.getAttribute('aria-pressed') !== 'true'); }); });
+      all('[data-tier]', function (a) { a.addEventListener('click', function () { var r = f.querySelector('[name=tier][value="' + a.dataset.tier + '"]'); if (r) { r.checked = true; draw(); } }); });
+      f.addEventListener('change', function (ev) { var x = ev.target; if (x.name === 'kind') setKind(x.value); else if (x.name === 'extra') add(x.value, x.checked); else draw(); });
+      f.addEventListener('input', function (ev) { ev.target.removeAttribute('aria-invalid'); });
       f.addEventListener('submit', function (ev) {
         ev.preventDefault(); var e = f.elements, bad = null;
+        if (!kind) { $('ws-kind').setAttribute('aria-invalid', ''); told.textContent = 'Tap who it’s for, at the top of the form.'; f.querySelector('[name=kind]').focus(); return; }
         [e.name, e.reach].forEach(function (x) { var no = x.value.trim().length < (x === e.name ? 2 : 5); x.toggleAttribute('aria-invalid', no); if (no && !bad) bad = x; });
         if (bad) { told.textContent = bad === e.name ? 'Tell me your name.' : 'Give me a WhatsApp number, an email or a Telegram name, so I can answer.'; bad.focus(); return; }
         b.disabled = true; told.textContent = 'Sending';
-        fetch('/api/story/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier: tier(), extras: picked, name: e.name.value, reach: e.reach.value, story: e.story.value, website: e.website.value }) })
+        fetch('/api/story/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, goals: goals(), tier: tier(), extras: picked, name: e.name.value, reach: e.reach.value, story: e.story.value, link: e.link.value, website: e.website.value }) })
           .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var x = new Error(d.error); x.field = d.field; throw x; } return d; }); })
           .then(function (d) {
             var w = words(), q = encodeURIComponent(w);
@@ -796,6 +995,8 @@
           .catch(function (x) { b.disabled = false; told.textContent = x.message && x.message !== 'Failed to fetch' ? x.message : 'That didn’t send. Your words are still here, so try again, or message me.'; if (x.field && e[x.field]) { e[x.field].setAttribute('aria-invalid', ''); e[x.field].focus(); } });
       });
       draw();
+      var from = new URLSearchParams(location.search).get('for');   // links Zac sends: /websites/?for=gym
+      if (Object.prototype.hasOwnProperty.call(K, from || '')) { setKind(from); $('h-ws').textContent = K[from].h1; }
     })();
   </script>
 </body>

@@ -4,9 +4,12 @@ What he decided that day: he and Claude build each one; it's for fighters and co
 a one-time price plus monthly care; five new websites a month; seven days; English only; half to start. Prices: data/prices.py (SITES, EXTRAS, CARE). He asked for them to be "set from research", so they're Claude's until he changes them.
 The form saves a request for his private page (/website-desk, netlify/functions/story-*.mjs, netlify/lib/story.mjs) and, once he has connected a bot there, tells his Telegram. Then it offers WhatsApp, Telegram and LinkedIn with the message written.
 THEM is what other ways cost. Every number has its source in SRC and was read on CHECKED. Recheck them together and move the date; don't change one row alone.
-Rules: no "best", no invented clients, quotes or results. The proof is this site, and the numbers about it are counted from the files. Say plainly that Claude writes the code.
+KINDS is what makes the page fit whoever is reading (Zac, Dec 26, 2026: "needs to be more tailored, such as the sign up"): the pages, questions, examples and form for each kind of client. Their names and goals live in netlify/lib/story-kinds.mjs, because the form's function needs them too.
+/websites/?for=gym (fighter, gym, event, business, story) opens it already set, for links in messages.
+Rules: no line about what he doesn't build (Zac, Dec 26, 2026: remove it "everywhere"). No "best", no invented clients, quotes or results. The proof is this site, and the numbers about it are counted from the files. Say plainly that Claude writes the code.
 """
 import json, re
+from urllib.parse import quote
 from offers import WA, P, nl, usd
 from shell import CTA, ROOT, SITE, W, Z, crumbs, e_, faq, person, pic, press, render, website
 from nav import site_pages
@@ -37,7 +40,7 @@ def pack(p):
             <a class="btn{' primary' if k == 'story' else ''}" href="#start" data-tier="{k}">Start with this one</a>
           </article>'''
 
-STEPS = ["You fill in the form. It takes two minutes.", "We talk, or you send me your photos, videos and answers.", "Day three: you get a link to the first draft.",
+STEPS = ["You tap who it’s for and fill in the form. It takes two minutes.", "We talk, or you send me your photos, videos and answers.", "Day three: you get a link to the first draft.",
          "You tell me what to change. Two rounds are included.", f"Day {P.SITE_DAYS}: it’s live on your own address."]
 FREE = ["Your colours and your typeface", "Which pages you want, and what they’re called", "Your own address, in your name", "Your photos and videos, where you want them", "A form that sends you a WhatsApp message"]
 
@@ -61,18 +64,81 @@ SRC = [("Wix plan prices for the first year, Gizmodo", "https://gizmodo.com/best
        ("How long an agency takes, Website Builder Expert", "https://www.websitebuilderexpert.com/?p=59138"),
        ("What maintenance costs, GoDaddy", "https://www.godaddy.com/resources/skills/website-maintenance-cost"),
        ("What an address costs, GoDaddy", "https://www.godaddy.com/resources/skills/how-much-domain-name-cost")]
-WHO = [("Fighters and coaches", "Your record, your fights and why you do it, in one place a sponsor can read in two minutes.", [("My highlights", "/highlights/"), ("My story", "/story/")]),
-       ("Gyms and promotions", "Who teaches, what a class looks like, the next event and a sign-up that works on a phone.", [("A gym page", "/gyms/vietnam/ocean-club/"), ("An event with sign-ups", "/da-lat-superfights/")]),
-       ("Small businesses", "What you do, what it costs and how to book you. Prices on the page, so people stop asking.", [("A page with prices", "/sponsor/"), ("A booking page", "/book/")]),
-       ("Anyone with a story", "A parent’s life, a trip, a career, a team. If there are photos and somebody to ask, there’s a website in it.", [("A week on Highway 1", "/travels/"), ("Family tapes from 2003", "/high-school/")])]
+NAMES = json.loads(re.search(r"^export default (\{.*\});\s*$", (ROOT / "netlify/lib/story-kinds.mjs").read_text(), re.S | re.M)[1])
+# head, line: the block under "Who is it for?". pages: five, because The page has up to five. ask: what he would ask them. see: this site's own pages. add: extras worth offering.
+# start: the form's headline. h1: the page's headline when somebody arrives with ?for=. hi: the first line of the message. q, hint: the text box. link, link_hint: the link box. goals: the question over the buttons.
+KINDS = {
+    "fighter": dict(head="Everything a sponsor needs, in two minutes.", line="Your record, your fights and why you do it, in one place. When a promoter asks who you are, you send one link.",
+        pages=[("Front page", "Your name, your weight and your next fight"), ("Fights", "Your record, with the video beside it"), ("My story", "How you started, in your words"), ("Sponsors", "Who backs you, and what they get"), ("Book me", "Fights, seminars and private lessons")],
+        ask=["Which fight should people watch first?", "Who was there when nobody else was?", "What would you do with a real sponsor?"],
+        see=[("My highlights", "/highlights/"), ("My high school tapes", "/high-school/"), ("My story", "/story/")], add=["form", "lang"],
+        start="Start your fighter site.", h1="I’ll build the website that tells your fight story.", hi="I’d like a website for me as a fighter or coach.", goals="What should it do for you?",
+        q="Who are you on the mat or in the ring?", hint="Your sport, your record and your gym. One line is enough.", link="Your Instagram, Tapology or Sherdog"),
+    "gym": dict(head="People see the room before they walk in.", line="Who teaches, what a class looks like and when to come. It opens fast on a phone, because that’s where they’ll be standing when they look you up.",
+        pages=[("Front page", "The room, the town and the next class"), ("Classes", "What you teach, when, and what it costs"), ("Coaches", "A face and a story for each one"), ("First visit", "What to bring, where to park, who to ask for"), ("Contact", "A map and a WhatsApp button")],
+        ask=["What happens in somebody’s first class?", "Who walked in scared and stayed?", "Why does the gym have that name?"],
+        see=[("Ocean Club, in two languages", "/gyms/vietnam/ocean-club/"), ("The Kick Center", "/gyms/cambodia/kick-center/"), ("Kiri Jiu-Jitsu", "/gyms/cambodia/kiri-jiu-jitsu/")], add=["form", "lang"],
+        start="Start your gym’s site.", h1="I’ll build the website that tells your gym’s story.", hi="I’d like a website for my gym.", goals="What should it do for the gym?",
+        q="Your gym, in a sentence", hint="Its name, the town and what you teach.", link="The gym’s Instagram, Facebook or map link"),
+    "event": dict(head="One link for the card, the date and the sign-up.", line="Fighters sign up on their phones, sponsors see what they get, and the results stay up after the mats are rolled away.",
+        pages=[("Front page", "The date, the place and the poster"), ("Sign up", "One phone screen for the fighters"), ("The card", "Who’s fighting, and why it matters"), ("Sponsors", "What a sponsor gets, with prices"), ("Results", "Every winner, photo and video")],
+        ask=["Why does this event exist?", "Which match do you want people talking about?", "What does somebody get for buying a ticket?"],
+        see=[("Da Lat Superfights, with sign-ups", "/da-lat-superfights/"), ("Saigon Superfights, five cards", "/saigon-superfights/"), ("The sponsor page", "/sponsor/")], add=["form", "lang"],
+        start="Start your event’s site.", h1="I’ll build the website that tells your event’s story.", hi="I’d like a website for my event.", goals="What should it do for the event?",
+        q="Your event, in a sentence", hint="Its name, the next date and the town.", link="The event’s page, or last year’s"),
+    "business": dict(head="What you do, what it costs, how to book.", line="Prices on the page, so people stop asking. And the reason you started it, so they remember which one you were.",
+        pages=[("Front page", "What you do, in one line"), ("Prices", "What it costs and what’s included"), ("Our story", "How it started, and who’s behind the counter"), ("Questions", "The ones you answer every day"), ("Book", "A form that writes you a WhatsApp message")],
+        ask=["What do people ask you every single day?", "What were you doing before this?", "Which customer do you still talk about?"],
+        see=[("A page with prices", "/sponsor/"), ("A booking page", "/book/"), ("Questions, with a search box", "/faq/")], add=["form", "answers"],
+        start="Start your business site.", h1="I’ll build the website that tells your business’s story.", hi="I’d like a website for my business.", goals="What should it do for the business?",
+        q="What do you do, and where?", hint="Say it the way you’d say it to a customer.", link="Your Instagram, map listing or old site"),
+    "story": dict(head="If there are photos and somebody to ask, there’s a website in it.", line="A parent’s life, a trip, a career, a team. I ask the questions, so nobody has to sit down and write a book.",
+        pages=[("Front page", "One photo and one line"), ("The story", "In chapters, in their words"), ("The photos", "In order, with who’s who"), ("The voice", "The recordings and the old tapes"), ("The people", "Everybody who was there")],
+        ask=["What’s the story they always tell?", "Which photo would you save first?", "Who should see this in twenty years?"],
+        see=[("Highway 1, and Mom and Dad’s visit", "/travels/"), ("Family tapes from 2003", "/high-school/"), ("My story, in chapters", "/story/")], add=["lang"],
+        start="Start their story.", h1="I’ll build the website that tells the whole story.", hi="I’d like a website that tells a story.", goals="What is it?",
+        q="Whose story is it?", hint="A name and one thing about them is enough.", link="A link to photos or a page, if there is one"),
+}
+XN = {k: (n, c) for k, n, c, _ in P.EXTRAS}
+assert set(KINDS) == set(NAMES) and all(len(k["pages"]) == 5 for k in KINDS.values())
+
+def who(k, first):
+    d = KINDS[k]
+    return f'''        <div class="ws-for" id="for-{k}" data-for="{k}"{"" if first else " hidden"}>
+          <div>
+            <h3 class="ws-h3">{e_(d["head"])}</h3>
+            <p class="lede">{e_(d["line"])}</p>
+            <p class="ws-cap">What I’d ask you</p>
+            <ul class="ws-qs">
+{nl.join(f"              <li>{e_(q)}</li>" for q in d["ask"])}
+            </ul>
+            <p class="ws-cap">See one I’ve made here</p>
+            <p class="ws-see">{" ".join(f'<a class="lnk" href="{u}">{e_(x)}</a>' for x, u in d["see"])}</p>
+          </div>
+          <div>
+            <p class="ws-cap">Five pages I’d start with</p>
+            <ol class="steps">
+{nl.join(f"              <li><span><b>{e_(a)}</b> {e_(b)}</span></li>" for a, b in d["pages"])}
+            </ol>
+            <a class="btn primary" href="#start" data-pick="{k}">{e_(d["start"].rstrip("."))}</a>
+          </div>
+        </div>'''
+
+def goals(k):
+    return f'''            <fieldset class="wide" data-only="{k}" hidden disabled><legend>{e_(KINDS[k]["goals"])} <span>Tap all that fit</span></legend>
+{nl.join(f'              <label><input type="checkbox" name="goal" value="{g}"><span>{e_(w)}</span></label>' for g, w in NAMES[k]["goals"].items())}
+            </fieldset>'''
+def adds(k):
+    return f'''            <fieldset class="wide" data-only="{k}" hidden disabled><legend>Worth adding <span>Only if you want it</span></legend>
+{nl.join(f'              <label><input type="checkbox" name="extra" value="{x}"><span>{e_(XN[x][0])}, {usd(XN[x][1])}</span></label>' for x in KINDS[k]["add"])}
+            </fieldset>'''
 QA = [("How much does a website from Zac Crush cost?", f"{usd(page_[2])} if you send the photos and words, {usd(story[2])} if Zac interviews you first, and {usd(film[2])} plus travel if he comes and films you. Those are one-time prices in US dollars."),
       ("How long does Zac Crush take to build a website?", f"Seven days. The first draft comes on day three. The clock starts when he has your photos and answers, or the day after your call."),
       ("Do I own the website Zac Crush builds for me?", "Yes. The address is registered in your name and every file is yours. If you stop paying for care, you take the files and host them anywhere."),
       ("What does the monthly website care from Zac Crush cover?", f"{usd(P.CARE)} a month covers hosting, security, connecting your address and one round of small changes a month. It’s optional. The address itself is yours and costs about $10 to $20 a year at a registrar."),
       ("What do I need to send Zac Crush for a website?", "Your photos and videos, links to your pages, and answers to a short list of questions. With The story, the call replaces the questions."),
       ("How do I pay Zac Crush for a website?", "Half to start and half when it goes live. Zac sends a payment link, Wise or bank details, or an invoice after you’ve talked."),
-      ("Who builds the websites Zac Crush sells?", "Zac asks the questions, shapes the story and decides what goes on the page. The code is written with Claude, an AI made by Anthropic. This site was built the same way."),
-      ("What kind of website does Zac Crush not build?", "Online stores with hundreds of products, apps and anything people log in to. For a store, a service like Shopify fits better.")]
+      ("Who builds the websites Zac Crush sells?", "Zac asks the questions, shapes the story and decides what goes on the page. The code is written with Claude, an AI made by Anthropic. This site was built the same way.")]
 
 SUM = {k: (n, c) for k, n, c, *_ in P.SITES}
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws">
@@ -84,6 +150,17 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
           <div class="btns"><a class="btn primary" href="#start">Start yours</a><a class="btn" href="#prices">See the prices</a></div>
         </div>
         {pic("on-set", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+      </div>
+    </section>
+
+    <section class="t-mist" id="who" aria-labelledby="h-who">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-who">Who is it for?</h2><p>Tap one. The pages, the questions and the form change to fit.</p></div>
+        <div class="chips" role="group" aria-labelledby="h-who">
+{nl.join(f'          <button class="chip" type="button" data-kind="{k}" aria-pressed="{str(i == 0).lower()}" aria-controls="for-{k}">{e_(v["name"])}</button>' for i, (k, v) in enumerate(NAMES.items()))}
+        </div>
+{nl.join(who(k, i == 0) for i, k in enumerate(KINDS))}
+        <noscript><style>.ws-for[hidden] {{ display: grid; }} #who .chips {{ display: none; }}</style></noscript>
       </div>
     </section>
 
@@ -170,20 +247,10 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
 {nl.join(f'            <tr><th scope="row">{e_(a)}</th><td>{e_(b)}</td><td>{e_(c)}</td><td>{e_(d)}</td></tr>' for a, b, c, d in THEM)}
             <tr class="me"><th scope="row">With me</th><td>{usd(page_[2])}, {usd(story[2])} or {usd(film[2])}, once. Care is {usd(P.CARE)} a month if you want it</td><td>I ask, write and build. You talk</td><td>{P.SITE_DAYS} days</td></tr>
           </tbody></table></div>
-        <p class="note">A builder suits you better if you like doing it yourself, want to change things every day, or need a big online store. A Wix site also has to stay on Wix: it can’t be moved to another host. Mine can.</p>
+        <p class="note">A builder suits you better if you like doing it yourself or want to change things every day. A Wix site also has to stay on Wix: it can’t be moved to another host. Mine can.</p>
         <ul class="srcs">
 {nl.join(f'          <li><a href="{u}" target="_blank" rel="noopener">{e_(t)}</a></li>' for t, u in SRC)}
         </ul>
-      </div>
-    </section>
-
-    <section id="who" aria-labelledby="h-who">
-      <div class="wrap">
-        <h2 id="h-who">Who it’s for</h2>
-        <div class="answers">
-{nl.join(f'          <div><h3>{e_(a)}</h3><p>{e_(b)} ' + " ".join(f'<a class="lnk" href="{u}">{e_(t)}</a>' for t, u in links) + "</p></div>" for a, b, links in WHO)}
-        </div>
-        <p class="note">I don’t build online stores with hundreds of products, apps, or anything people log in to.</p>
       </div>
     </section>
 
@@ -196,20 +263,27 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
         <div class="ws-or">
           <p>Or just message me</p>
           <div class="channels">
-            <a class="btn" href="{WA}?text={e_("Hi%20Zac%2C%20I%E2%80%99d%20like%20a%20website%20that%20tells%20my%20story.")}" target="_blank" rel="noopener"><span>WhatsApp</span><span>+1 540 618 0904</span></a>
+            <a class="btn" data-wa href="{WA}?text={quote("Hi Zac, I’d like a website that tells my story.")}" target="_blank" rel="noopener"><span>WhatsApp</span><span>+1 540 618 0904</span></a>
             <a class="btn" href="{TG}" target="_blank" rel="noopener"><span>Telegram</span><span>@zaccrush</span></a>
             <a class="btn" href="{LI}" target="_blank" rel="noopener"><span>LinkedIn</span><span>Zac Crush</span></a>
           </div>
         </div>
         <div class="ws-form">
           <form class="req story-form" action="/api/story/new" method="post" novalidate aria-labelledby="h-start">
-            <fieldset class="wide"><legend>Which one</legend>
+            <fieldset class="wide" id="ws-kind"><legend>Who is it for?</legend>
+{nl.join(f'              <label><input type="radio" name="kind" value="{k}"><span>{e_(v["name"])}</span></label>' for k, v in NAMES.items())}
+            </fieldset>
+{nl.join(goals(k) for k in KINDS)}
+            <div class="wide"><label for="ws-story">Whose story is it?</label><textarea id="ws-story" name="story" rows="2" maxlength="600" aria-describedby="ws-story-h"></textarea><small id="ws-story-h">A sentence is enough.</small></div>
+            <div class="wide"><label for="ws-link">Your Instagram or old site</label><input id="ws-link" name="link" type="text" inputmode="url" maxlength="160" enterkeyhint="next" autocapitalize="none" spellcheck="false" aria-describedby="ws-link-h"><small id="ws-link-h">If you have one, so I can look before I answer.</small></div>
+            <fieldset class="wide"><legend>Which way in</legend>
 {nl.join(f'              <label><input type="radio" name="tier" value="{k}"{" checked" if k == "story" else ""}><span>{e_(n)}, {usd(c)}</span></label>' for k, n, c, *_ in P.SITES)}
               <label><input type="radio" name="tier" value="unsure"><span>Not sure yet</span></label>
+              <small class="ws-way" aria-live="polite"></small>
             </fieldset>
+{nl.join(adds(k) for k in KINDS)}
             <div><label for="ws-name">Your name</label><input id="ws-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next" required></div>
             <div><label for="ws-reach">WhatsApp, email or Telegram</label><input id="ws-reach" name="reach" type="text" maxlength="80" enterkeyhint="next" autocapitalize="none" aria-describedby="ws-reach-h" required><small id="ws-reach-h">Where I answer you</small></div>
-            <div class="wide"><label for="ws-story">Whose story is it?</label><textarea id="ws-story" name="story" rows="3" maxlength="600" aria-describedby="ws-story-h"></textarea><small id="ws-story-h">A sentence is enough. Paste your Instagram or your old site if you have one.</small></div>
             <div class="trap" aria-hidden="true"><label for="ws-website">Leave this empty</label><input id="ws-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="wide"><p class="sum" aria-live="polite"></p><button class="btn primary" type="submit">Send it to me</button><p class="told" role="status"></p><small>Only I read this. No list, no newsletter.</small></div>
           </form>
@@ -235,57 +309,9 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
 
 {CTA}'''
 
-JS = '''    // Websites: the form saves a request for Zac, then offers the same words on WhatsApp, Telegram or LinkedIn.
-    (function () {
-      var f = document.querySelector('.story-form'); if (!f) return;
-      var T = __T__, X = __X__, CARE = __CARE__, picked = [], sum = f.querySelector('.sum'), told = f.querySelector('.told'), b = f.querySelector('button[type=submit]'), sent = document.querySelector('.sent');
-      function usd(n) { return '$' + n.toLocaleString('en-US'); }
-      function tier() { return f.elements.tier.value; }
-      function build() {
-        var t = T[tier()], parts = t ? [t[0] + ' ' + usd(t[1])] : [], n = t ? t[1] : 0;
-        picked.forEach(function (k) { parts.push(X[k][0] + ' ' + usd(X[k][1])); n += X[k][1]; });
-        if (!t) return picked.length ? 'Not sure which one yet, with ' + parts.join(' and ').toLowerCase() + '.' : 'Not sure yet? Send it anyway and I’ll help you pick.';
-        return parts.join(' + ') + (parts.length > 1 ? ' = ' + usd(n) : '') + (tier() === 'film' ? ', plus travel.' : '.') + ' Care is ' + usd(CARE) + ' a month, if you want it.';
-      }
-      function draw() { sum.textContent = build(); }
-      function words() {
-        var e = f.elements, out = ['Hi Zac, I’d like a website that tells my story.', 'My name: ' + e.name.value.trim(), 'I’d like: ' + (T[tier()] ? T[tier()][0] : 'not sure yet') + picked.map(function (k) { return ', ' + X[k][0].toLowerCase(); }).join('')];
-        if (e.story.value.trim()) out.push('The story: ' + e.story.value.trim());
-        return out.join('\\n');
-      }
-      document.querySelectorAll('[data-add]').forEach(function (x) {
-        x.addEventListener('click', function () {
-          var k = x.dataset.add, on = x.getAttribute('aria-pressed') !== 'true', i = picked.indexOf(k);
-          x.setAttribute('aria-pressed', on); x.firstElementChild.textContent = on ? 'Added' : 'Add';
-          if (on && i < 0) picked.push(k); if (!on && i >= 0) picked.splice(i, 1); draw();
-        });
-      });
-      document.querySelectorAll('[data-tier]').forEach(function (a) { a.addEventListener('click', function () { var r = f.querySelector('[name=tier][value="' + a.dataset.tier + '"]'); if (r) { r.checked = true; draw(); } }); });
-      f.addEventListener('change', draw); f.addEventListener('input', function (ev) { ev.target.removeAttribute('aria-invalid'); });
-      f.addEventListener('submit', function (ev) {
-        ev.preventDefault(); var e = f.elements, bad = null;
-        [e.name, e.reach].forEach(function (x) { var no = x.value.trim().length < (x === e.name ? 2 : 5); x.toggleAttribute('aria-invalid', no); if (no && !bad) bad = x; });
-        if (bad) { told.textContent = bad === e.name ? 'Tell me your name.' : 'Give me a WhatsApp number, an email or a Telegram name, so I can answer.'; bad.focus(); return; }
-        b.disabled = true; told.textContent = 'Sending';
-        fetch('/api/story/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tier: tier(), extras: picked, name: e.name.value, reach: e.reach.value, story: e.story.value, website: e.website.value }) })
-          .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var x = new Error(d.error); x.field = d.field; throw x; } return d; }); })
-          .then(function (d) {
-            var w = words(), q = encodeURIComponent(w);
-            sent.querySelector('h3').textContent = (d.test ? 'Test copy: this works. ' : '') + 'Got it, ' + e.name.value.trim().split(' ')[0] + '.';
-            sent.querySelector('blockquote').textContent = w;
-            sent.querySelector('[data-go=wa]').href = '__WA__?text=' + q; sent.querySelector('[data-go=tg]').href = '__TG__?text=' + q;
-            sent.querySelector('[data-go=li]').onclick = function () {
-              var t = sent.querySelector('.told');
-              function open() { window.open('__LI__', '_blank', 'noopener'); }
-              if (!navigator.clipboard) { t.textContent = 'Your browser won’t let me copy. Select the words above and copy them.'; return; }
-              navigator.clipboard.writeText(w).then(function () { t.textContent = 'Copied. Paste it into a message to me on LinkedIn.'; open(); }, function () { t.textContent = 'Your browser won’t let me copy. Select the words above and copy them.'; });
-            };
-            f.hidden = true; sent.hidden = false; sent.focus({ preventScroll: true }); sent.scrollIntoView({ block: 'start' });
-          })
-          .catch(function (x) { b.disabled = false; told.textContent = x.message && x.message !== 'Failed to fetch' ? x.message : 'That didn’t send. Your words are still here, so try again, or message me.'; if (x.field && e[x.field]) { e[x.field].setAttribute('aria-invalid', ''); e[x.field].focus(); } });
-      });
-      draw();
-    })();'''.replace("__T__", json.dumps(SUM, ensure_ascii=False)).replace("__X__", json.dumps({k: (n, c) for k, n, c, _ in P.EXTRAS}, ensure_ascii=False)).replace("__CARE__", str(P.CARE)).replace("__WA__", WA).replace("__TG__", TG).replace("__LI__", LI)
+JS = (ROOT / "_build/templates/websites.js").read_text().rstrip()
+for k, v in {"__T__": SUM, "__X__": XN, "__CARE__": P.CARE, "__K__": {k: {**{x: d[x] for x in ("start", "h1", "hi", "q", "hint", "link")}, **NAMES[k]} for k, d in KINDS.items()}, "__WAY__": {k: w for k, _, _, w, _ in P.SITES}}.items(): JS = JS.replace(k, json.dumps(v, ensure_ascii=False))
+JS = JS.replace("__WA__", WA).replace("__TG__", TG).replace("__LI__", LI)
 
 offers = [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": f"{n}: a website that tells your story", "description": ". ".join(g) + ".", "price": c, "priceCurrency": "USD", "url": f"{U}#{k}", "availability": "https://schema.org/LimitedAvailability"} for k, n, c, _, g in P.SITES]
 service = {"@type": "Service", "@id": U + "#service", "name": "Websites that tell your story, by Zac Crush", "serviceType": "Website design and storytelling", "provider": Z, "url": U, "description": DESC, "offers": [{"@id": o["@id"]} for o in offers]}

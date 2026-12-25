@@ -1,4 +1,4 @@
-"""Face to Face: the people in the interviews section. This list feeds /interviews/, the strip at the end of each page, and the footer.
+"""Face to Face: the people in the interviews section. This list feeds /interviews/ and the strip at the end of each page.
 
 New interview: add the person here (newest first), then their page in _build/interviews.py.
 line: one or two short sentences, in Zac's words. length: what the card shows.

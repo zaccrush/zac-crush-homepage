@@ -66,6 +66,11 @@
 /your-website        /websites/            301
 /story-website       /websites/            301
 /web                 /websites/            301
+/website/fighter     /websites/?for=fighter       302
+/website/gym         /websites/?for=gym           302
+/website/event       /websites/?for=event         302
+/website/business    /websites/?for=business      302
+/website/family      /websites/?for=story         302
 # Zac's referral link to his sponsor, for captions and bios. It pays him a commission, so say so wherever it is used.
 /evolve              https://phongkhamevolve.com/booking?utm_source=zaccrush.com&utm_medium=referral&utm_campaign=zac-crush&utm_content=short-link  302
 /contact             /book/                301

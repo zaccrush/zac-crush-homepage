@@ -359,7 +359,7 @@ dict(slug="how-many-fields-should-a-contact-form-have", g="web", up=UP, tone="t-
            "My booking form doesn’t even save anything. It writes a WhatsApp message for you, because that’s where people out here already talk.",
            ("h", "Rules I’d bet on"),
            ("ul", ["Ask only what you need to send the first reply.", "Taps beat typing. Use buttons for choices.", "One big text box at most.", "Say what happens next and how fast you answer.", "Test it on an iPhone. One of my buttons worked everywhere except Safari."]),
-           "The form on [my websites page](/websites/#start) has three boxes and a set of buttons."],
+           "The form on [my websites page](/websites/#start) asks who it’s for first, then shows only the questions that fit: a gym gets other buttons than a fighter. Most of it is taps. What you type is your name, how to reach you and a sentence, plus a link if you have one."],
      qa=[("Do shorter forms get more sign-ups?", "Usually. In NP Digital’s 2024 study, one-field forms converted at 18.2 percent and four-field forms at 9.9 percent. One test reported by CXL found the opposite, so test your own."),
          ("Should I ask for a phone number on my contact form?", "Only if you’ll call or message it. Let people choose how you reach them: an email, a WhatsApp number or a handle."),
          ("Is a WhatsApp button better than a contact form?", "Where people already use WhatsApp, it’s often easier for them. A form that writes the message for them gives you both."),
@@ -371,7 +371,7 @@ dict(slug="how-much-does-shopify-cost", g="web", up=UP, tone="t-mist", pic="nood
      q="How much does Shopify cost?", title="How Much Does Shopify Cost in 2026?",
      desc="Shopify’s plans in 2026: Basic at $39 a month, Grow at $105, Advanced at $399, less if you pay yearly. When you need it, and when a payment link is enough.",
      short="Shopify Basic is $39 a month, or $29 a month if you pay for the year. Grow is $105 a month and Advanced is $399, or $79 and $299 paid yearly. Plus starts at $2,300 a month. Card fees on each sale come on top of every plan.",
-     body=["I don’t build stores. So when somebody asks me for one, this is the page I send them.",
+     body=["Three plans, each cheaper if you pay for the year, and Plus above them.",
            ("h", "The plans"),
            ("table", ["Plan", "Paid monthly", "Paid yearly, per month"], [
                ["Basic", "$39", "$29"],

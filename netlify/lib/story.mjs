@@ -3,11 +3,13 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { getStore } from "./blobs.mjs";
 import { newId, tidy } from "./dalat.mjs";
+import KINDS from "./story-kinds.mjs";
 
 // SHA-256 of the key in Zac's private link. The key itself (192 random bits) is only in his link.
 const ZAC = "c618a5dfbe1969e849733630def5f2315f9e893573abedd34b0bee287aa8fc2f";
 export const TIERS = { page: "The page", story: "The story", film: "The film", unsure: "Not sure yet" };
 export const EXTRAS = { lang: "A second language", form: "A sign-up form", answers: "Ten answer pages", day: "Another day of filming" };
+export { KINDS };
 const FULL = 600;                                                      // more than this unread, and the form says to message him instead
 
 // Test deploys keep their own list, so trying the form never touches the real one.
@@ -25,11 +27,13 @@ export function check(b) {
   const story = String(b.story ?? "").normalize("NFC").replace(/\r/g, "").replace(/[^\S\n]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
   const tier = Object.hasOwn(TIERS, b.tier) ? b.tier : "unsure";
   const extras = Array.isArray(b.extras) ? [...new Set(b.extras.filter((x) => Object.hasOwn(EXTRAS, x)))] : [];
+  const kind = typeof b.kind === "string" && Object.hasOwn(KINDS, b.kind) ? b.kind : "";                      // who it's for; empty when an older page sent it
+  const goals = kind && Array.isArray(b.goals) ? [...new Set(b.goals.filter((x) => typeof x === "string" && Object.hasOwn(KINDS[kind].goals, x)))] : [];
   if (name.length < 2 || name.length > 60) return no("name", "Tell me your name.");
   if (!REACH.test(reach) || (/^@?[\w.]+$/.test(reach) && !/[a-z]/i.test(reach) && reach.replace(/\D/g, "").length < 7)) return no("reach", "Give me a WhatsApp number, an email or a Telegram name, so I can answer.");
   if (link.length > 160) return no("link", "That link is too long.");
   if (story.length > 600) return no("story", "Keep it under 600 characters. We’ll talk about the rest.");
-  return { lead: { name, reach, tier, extras, ...(link ? { link } : {}), ...(story ? { story } : {}) } };
+  return { lead: { name, reach, tier, extras, ...(kind ? { kind } : {}), ...(goals.length ? { goals } : {}), ...(link ? { link } : {}), ...(story ? { story } : {}) } };
 }
 
 export async function read(context) {
@@ -54,7 +58,7 @@ export async function act(context, b) {
 
 // What a request looks like as a message. Plain text, so nothing somebody typed can turn into a link or a command.
 export function words(p) {
-  return ["New website request", "", p.name, "Reach: " + p.reach, "Wants: " + TIERS[p.tier] + (p.extras?.length ? " + " + p.extras.map((x) => EXTRAS[x]).join(", ") : ""),
+  return ["New website request", "", p.name, "Reach: " + p.reach, ...(p.kind ? ["For: " + KINDS[p.kind].name.toLowerCase()] : []), ...(p.goals?.length ? ["Goals: " + p.goals.map((x) => KINDS[p.kind].goals[x].toLowerCase()).join(", ")] : []), "Wants: " + TIERS[p.tier] + (p.extras?.length ? " + " + p.extras.map((x) => EXTRAS[x]).join(", ") : ""),
     ...(p.link ? ["Link: " + p.link] : []), ...(p.story ? ["", p.story] : [])].join("\n");
 }
 

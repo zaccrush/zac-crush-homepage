@@ -22,8 +22,6 @@ TPL = ROOT / "_build/templates"
 HEADER = (TPL / "header.html").read_text().rstrip()
 FOOTER = (TPL / "footer.html").read_text().rstrip()
 sys.path.insert(0, str(ROOT / "_build/data"))
-from people import PEOPLE
-FOOTER = FOOTER.replace("__PEOPLE__", "\n".join(f'            <li><a href="{p["url"]}">{p["name"]}</a></li>' for p in PEOPLE))
 
 def header_html(path):
     def tab(href, label):

@@ -1,6 +1,6 @@
 // Zac's private page for website requests: read them, mark them answered, delete them, and connect Telegram alerts. Opens only with the key in his link.
 import { body, isId, json, sameSite } from "../lib/dalat.mjs";
-import { EXTRAS, TIERS, act, alerts, findChat, isZac, read, setToken, shownAlerts, stopAlerts } from "../lib/story.mjs";
+import { EXTRAS, KINDS, TIERS, act, alerts, findChat, isZac, read, setToken, shownAlerts, stopAlerts } from "../lib/story.mjs";
 
 const PAGE = String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><title>Website requests</title><link rel="icon" href="/zac-crush-helmet.svg">
 <style nonce="@@N@@">@font-face{font-family:Archivo;src:url(/assets/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
@@ -14,12 +14,13 @@ button,.b{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;
 <label for="tok">Bot token</label><input id="tok" autocomplete="off" spellcheck="false"><button id="save" class="main" type="button">Save the token</button></div>
 <div id="tgfind" hidden><p>Now open your bot in Telegram and press Start. Then:</p><button id="find" class="main" type="button">Find me</button></div><button id="stop" type="button" hidden>Turn alerts off</button></div>
 <script nonce="@@N@@">
-var key=location.hash.slice(1),list=[],al={},T=@@T@@,X=@@X@@,$=function(i){return document.getElementById(i)};
+var key=location.hash.slice(1),list=[],al={},T=@@T@@,X=@@X@@,K=@@K@@,$=function(i){return document.getElementById(i)};
 function el(t,x,c){var n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n}
 function call(b){return fetch('/api/story/desk',{method:b?'POST':'GET',cache:'no-store',headers:Object.assign({Authorization:'Bearer '+key},b?{'Content-Type':'application/json'}:{}),body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error);list=d.leads;al=d.alerts;draw()})}).catch(function(e){$('sum').textContent=e.message||'That didn’t work. Check your connection.';$('sum').scrollIntoView();document.querySelectorAll('button').forEach(function(x){x.disabled=false})})}
 function btn(t,go,c){var b=el('button',t,c);b.type='button';b.onclick=function(){go(b)};return b}
 function reach(r){var d=r.replace(/\D/g,'');if(/@.+\./.test(r))return 'mailto:'+r;if(/^\+?[\d\s().-]+$/.test(r)&&d.length>6)return 'https://wa.me/'+d;return 'https://t.me/'+r.replace(/^@/,'')}
 function box(p){var li=el('li',null,'c');li.append(el('p',p.name,'q'),el('p',T[p.tier]+(p.extras&&p.extras.length?' + '+p.extras.map(function(x){return X[x]}).join(', '):''),''));
+if(K[p.kind])li.append(el('p',K[p.kind].name+(p.goals&&p.goals.length?': '+p.goals.map(function(x){return K[p.kind].goals[x]}).join(', '):''),''));
 if(p.story)li.append(el('p',p.story,'s'));if(p.link)li.append(el('p',p.link,'w'));
 li.append(el('p',p.reach+', '+new Date(p.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),'w'));
 var a=el('a','Answer','b main');a.href=reach(p.reach);a.target='_blank';a.rel='noopener noreferrer';li.append(a);
@@ -34,7 +35,7 @@ $('tgsetup').hidden=!!al.bot;$('tgfind').hidden=!al.bot||al.on;$('stop').hidden=
 $('again').onclick=function(){call()};$('save').onclick=function(){this.disabled=true;call({act:'tg-token',token:$('tok').value.trim()});$('tok').value=''};
 $('find').onclick=function(){this.disabled=true;call({act:'tg-find'})};$('stop').onclick=function(){this.disabled=true;call({act:'tg-stop'})};
 if(key)call();else $('sum').textContent='Open this page with your full private link.';
-</script></body></html>`.replace("@@T@@", JSON.stringify(TIERS)).replace("@@X@@", JSON.stringify(EXTRAS));
+</script></body></html>`.replace("@@T@@", JSON.stringify(TIERS)).replace("@@X@@", JSON.stringify(EXTRAS)).replace("@@K@@", JSON.stringify(KINDS));
 
 export default async (req, context) => {
   if (new URL(req.url).pathname === "/website-desk") {

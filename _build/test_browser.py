@@ -48,6 +48,12 @@ async def main():
                     assert got == [True, True, True], (w, path, got); plays += 2
                     await tap(pg, pg.locator("#rounds [data-t]").nth(3)); assert await pg.evaluate("!document.querySelector('.asked video').paused"), (w, path, "rounds")
                     await pg.fill("#rq-name", "Test"); assert "Name: Test" in await pg.input_value(".req [name=text]"), (w, path, "form"); continue
+                if path == "websites/":                    # say who it's for, and the page and the form fit; nothing is sent
+                    for k in await pg.evaluate("[...document.querySelectorAll('#who [data-kind]')].map(b=>b.dataset.kind)"):
+                        await tap(pg, pg.locator(f'#who [data-kind="{k}"]'))
+                        got = await pg.evaluate("k=>[[...document.querySelectorAll('.ws-for')].filter(x=>!x.hidden).map(x=>x.dataset.for).join(), [...document.querySelectorAll('.story-form [data-only]')].filter(x=>!x.hidden&&!x.disabled&&x.dataset.only===k).length, document.querySelector('.story-form [name=kind]:checked').value, document.documentElement.scrollWidth<=innerWidth]", k)
+                        assert got == [k, 2, k, True], (w, path, k, got)
+                    continue
                 if path == "highlights/":                  # our own film in two cuts (a phone held upright gets the tall one), and the tape of whole matches
                     await tap(pg, pg.locator("#reel .facade")); await pg.wait_for_timeout(900)
                     got = await pg.evaluate("(()=>{const v=document.querySelector('#reel video');return [v.src.includes('-tall.mp4'), !v.error, v.textTracks[0].mode]})()")
