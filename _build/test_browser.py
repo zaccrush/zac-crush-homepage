@@ -54,6 +54,18 @@ async def main():
                     assert got == [w < 700, True, "disabled"], (w, path, got); plays += 1
                     a = pg.locator(".tape-item").nth(2); await tap(pg, a)
                     assert await a.get_attribute("data-play") in await pg.get_attribute("#tape-screen iframe", "src"), (w, path, "tape"); plays += 1; continue
+                if path == "high-school/":                 # the film in two cuts, then one player for the family's tapes: the poster, a tape from the list, then "Watch" in the results
+                    await tap(pg, pg.locator("#film .facade")); await pg.wait_for_function("(()=>{const v=document.querySelector('#film video');return v&&v.readyState>0&&!v.error})()", timeout=20000)
+                    got = await pg.evaluate("(()=>{const v=document.querySelector('#film video');return [v.src.includes('senior-year-tall.mp4'), v.src.includes('senior-year'), v.textTracks[0].mode]})()")
+                    assert got == [w < 700, True, "disabled"], (w, path, got); plays += 1
+                    await tap(pg, pg.locator("#tape-screen .facade")); await pg.wait_for_function("(()=>{const v=document.querySelector('#tape-screen video');return v&&v.readyState>0&&!v.error})()", timeout=20000)
+                    assert "hs-salem-2003.mp4" in await pg.evaluate("document.querySelector('#tape-screen video').src"), (w, path, "first tape"); plays += 1
+                    a = pg.locator(".tape-item").nth(2); await tap(pg, a); await pg.wait_for_function("(()=>{const v=document.querySelector('#tape-screen video');return v.readyState>0&&!v.error})()", timeout=20000)
+                    got = await pg.evaluate("(()=>{const v=document.querySelector('#tape-screen video');return [v.dataset.key, document.getElementById('tape-won').textContent]})()")
+                    assert got == [await a.get_attribute("data-tape"), await a.get_attribute("data-won")] and await a.get_attribute("aria-current") == "true", (w, path, got); plays += 1
+                    btn = pg.locator("[data-watch]").first; await btn.scroll_into_view_if_needed(); await btn.click(); await pg.wait_for_timeout(600)
+                    assert await pg.evaluate("document.querySelector('#tape-screen video').dataset.key") == await btn.get_attribute("data-watch") and await on_screen(pg, "#tape-screen"), (w, path, "watch")
+                    assert await pg.evaluate("document.querySelector('#film video').paused"), (w, path, "the film should stop when a tape plays"); plays += 1; continue
                 if path in ("interviews/", "gyms/vietnam/lien-phong/", "bloopers/", "where-is-zac/"):          # every card opens the pop-up player with a video that works
                     for a in (await pg.locator(".reels button").all() if w == SIZES[0][0] else (await pg.locator(".reels button").all())[:2]):
                         await a.scroll_into_view_if_needed(); await a.click()

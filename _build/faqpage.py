@@ -23,7 +23,7 @@ PAGES = [
     ("big-questions", "The big questions", "What people type into Google about fighting and training out here. Every group has a full article behind it.", "Read the article", [f"articles/{a['slug']}" for a in ARTICLES]),
     ("events", "Events and dates", "The fight nights Zac has put on, and where to find him next.", "See the page", ["schedule", "da-lat-superfights", "sponsor", "fights-by-request", SSF, f"{SSF}/i", f"{SSF}/ii", f"{SSF}/iii", f"{SSF}/iv", f"{SSF}/v", f"{SSF}/thursday-night", "vietnam-grappling-invitational"]),
     ("countries", "Zac Crush in six countries", "What he did there, what he won and who he met.", "See the page", ["vietnam", "cambodia", "thailand", "malaysia", "indonesia", "myanmar"]),
-    ("on-the-mat", "Zac Crush on the mat", "His matches, his medals and the highlight film.", "See the page", ["highlights"]),
+    ("on-the-mat", "Zac Crush on the mat", "His matches, his medals, the highlight film and the high school tapes.", "See the page", ["highlights", "high-school"]),
     ("gyms", "Where to train in Southeast Asia", "Gyms in Vietnam, Cambodia, Malaysia and Indonesia.", "See the gyms", ["gyms/vietnam", "gyms/vietnam/lien-phong", "gyms/vietnam/ocean-club", "gyms/cambodia", "gyms/malaysia", "gyms/indonesia"]),
     ("shows", "GMA Beyond The Fight", "Thirteen long talks with fighters, coaches and promoters, and what they said.", "Watch the episode", [BTF, BTF + "/*"]),
     ("podcast", "Vietnam Grappling Podcast", "54 episodes on the people who build grappling in Vietnam.", "Watch the episode", [VGP, VGP + "/*"]),

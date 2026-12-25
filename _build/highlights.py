@@ -67,7 +67,7 @@ main = f'''    <section class="t-deep hl-top" aria-labelledby="h-hl">
       <div class="wrap two">
         <div class="prose">
           <h2 id="h-record">On the record.</h2>
-          <p>I wrestled through school and at NCAA Division I level. Everything I do on a mat started there.</p>
+          <p>I wrestled through school and at NCAA Division I level. Everything I do on a mat started there, and <a href="/high-school/">the high school tapes</a> still exist.</p>
           <p>Since 2023 I’ve won 17+ grappling golds across Southeast Asia, and I’ve had more than 250 matches in wrestling, jiu-jitsu, submission wrestling and grappling.</p>
           <p>Four of those golds are here with their dates. The rest go up as I dig out the brackets.</p>
         </div>
@@ -122,7 +122,7 @@ main = f'''    <section class="t-deep hl-top" aria-labelledby="h-hl">
         <div class="answers">
 {nl.join(f"          <div><h3>{e_(q)}</h3><p>{e_(a)}</p></div>" for q, a in QA)}
         </div>
-        <p class="note">More of the mat: <a href="/work/#competitor">the competitor</a>, <a href="/thailand/">Thailand</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/films/">the short films</a>.</p>
+        <p class="note">More of the mat: <a href="/high-school/">high school</a>, <a href="/work/#competitor">the competitor</a>, <a href="/thailand/">Thailand</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/films/">the short films</a>.</p>
       </div>
     </section>
 

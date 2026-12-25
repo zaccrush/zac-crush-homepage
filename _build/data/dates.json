@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "3a8549fc1293",
+  "content": "d184222d4d6b",
   "updated": "2026-12-25"
  },
  "articles/adcc-rules/index.html": {
@@ -152,7 +152,7 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "840c28a6275f",
+  "content": "997cfdbe20da",
   "updated": "2026-12-25"
  },
  "cambodia/index.html": {
@@ -172,7 +172,7 @@
   "updated": "2026-12-25"
  },
  "faq/index.html": {
-  "content": "d8e27e030ea6",
+  "content": "a3852d8b81be",
   "updated": "2026-12-25"
  },
  "fightbook-mma/index.html": {
@@ -215,12 +215,16 @@
   "content": "4fdfbd0adeb7",
   "updated": "2026-12-25"
  },
+ "high-school/index.html": {
+  "content": "ce5b1bcd102e",
+  "updated": "2026-12-25"
+ },
  "highlights/index.html": {
-  "content": "f628ab8c79ca",
+  "content": "553da64ef2d4",
   "updated": "2026-12-25"
  },
  "index.html": {
-  "content": "fd97b30c89ed",
+  "content": "4a42ee31a3f5",
   "updated": "2026-12-25"
  },
  "indonesia/index.html": {

@@ -1499,6 +1499,59 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/high-school/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/high-school.jpg?v=48a8c44f</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/senior-year.jpg</video:thumbnail_loc>
+      <video:title>Senior year: Zac Crush’s last high school season</video:title>
+      <video:description>A minute and a half from the Crush family’s camcorder tapes of the 2002-03 season at Alleghany High School in Virginia: the first match of the year, at home against Covington; a 10-7 win at Salem over a wrestler Zac says was ranked second in the state; a pin with eight seconds left; second in the district and the region; and the state tournament. With the gyms’ own sound and an original score.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/senior-year.mp4</video:content_loc>
+      <video:duration>90</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/hs-salem-2003.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush wins 10-7 at Salem High School, January 8, 2003</video:title>
+      <video:description>The whole 135-pound match from Alleghany’s dual meet at Salem High School on January 8, 2003, filmed by Zac Crush’s family. He wins 10-7 and the referee raises his hand.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/hs-salem-2003.mp4</video:content_loc>
+      <video:duration>488</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/hs-covington-2002.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush wins 15-4 against Covington, December 9, 2002</video:title>
+      <video:description>Zac Crush’s 135-pound match in Alleghany High School’s home dual with Covington on December 9, 2002. He wins by major decision, 15-4.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/hs-covington-2002.mp4</video:content_loc>
+      <video:duration>321</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/hs-northside-2003.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush pins Northside’s 135-pounder, January 29, 2003</video:title>
+      <video:description>Zac Crush’s 135-pound match against Northside High School on January 29, 2003. He wins by pin at 5:52 of a six-minute match.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/hs-northside-2003.mp4</video:content_loc>
+      <video:duration>451</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/hs-region-2003.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush on the Region III podium, February 22, 2003</video:title>
+      <video:description>The last seconds of the 135-pound final at Virginia’s Region III tournament on February 22, 2003, and the medal ceremony. Zac Crush of Alleghany finished second.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/hs-region-2003.mp4</video:content_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/hs-states-2003.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush wins his first match at the Virginia state tournament, March 7, 2003</video:title>
+      <video:description>Zac Crush’s first-round match at 135 pounds in Virginia’s Group AA state wrestling tournament on March 7, 2003, filmed from the stands. He wins by major decision, 10-1.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/hs-states-2003.mp4</video:content_loc>
+      <video:duration>440</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://zaccrush.com/highlights/</loc>
     <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/highlights.jpg?v=fd0d5a68</image:loc></image:image>

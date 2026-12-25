@@ -2455,5 +2455,72 @@
    1080
   ],
   "alt": "Coach Biển laughing and giving a boy a high five"
+ },
+ "hs-hand": {
+  "w": 944,
+  "h": 708,
+  "widths": [
+   480,
+   720,
+   944
+  ],
+  "alt": "A referee raises Zac Crush’s arm after his match at Salem High School, on a home video stamped 7:22 PM, January 8, 2003",
+  "pos": "36% 38%"
+ },
+ "hs-podium": {
+  "w": 944,
+  "h": 708,
+  "widths": [
+   480,
+   720,
+   944
+  ],
+  "alt": "Zac Crush in a white T-shirt on the second step of the podium at the Region III tournament, on a home video stamped February 22, 2003",
+  "pos": "52% 55%"
+ },
+ "hs-arena": {
+  "w": 944,
+  "h": 708,
+  "widths": [
+   480,
+   720,
+   944
+  ],
+  "alt": "Wrestling mats across the arena floor at Virginia’s Group AA state tournament, on a home video stamped March 7, 2003",
+  "pos": "45% 55%"
+ },
+ "hs-home": {
+  "w": 944,
+  "h": 708,
+  "widths": [
+   480,
+   720,
+   944
+  ],
+  "alt": "Zac Crush in a red Alleghany singlet on top of a Covington wrestler, under the Mountaineers banner in his home gym, on a home video stamped 6:58 PM, December 9, 2002",
+  "pos": "62% 55%"
+ },
+ "hs-film": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush walks onto the mat in a red Alleghany singlet, on a home video stamped January 29, 2003, beside his signature and the words Senior year",
+  "pos": "30% 55%"
+ },
+ "hs-film-tall": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush walks onto the mat in a red Alleghany singlet, on a home video from January 2003, above his signature and the words Senior year",
+  "pos": "50% 40%"
  }
 }
