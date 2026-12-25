@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "ef763fae1f63",
+  "content": "a92e270d9a92",
   "updated": "2026-12-26"
  },
  "articles/adcc-rules/index.html": {
@@ -232,7 +232,7 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "139c72d41a5e",
+  "content": "07f4e1020b00",
   "updated": "2026-12-26"
  },
  "cambodia/index.html": {
@@ -256,7 +256,7 @@
   "updated": "2026-12-25"
  },
  "faq/index.html": {
-  "content": "0875bfab8b8a",
+  "content": "156d960130f1",
   "updated": "2026-12-26"
  },
  "fightbook-mma/index.html": {
@@ -271,12 +271,24 @@
   "content": "c06f1122b539",
   "updated": "2026-12-25"
  },
+ "gyms/cambodia/cambodian-top-team/index.html": {
+  "content": "eb1834329b5c",
+  "updated": "2026-12-26"
+ },
  "gyms/cambodia/index.html": {
-  "content": "0de2cd150204",
+  "content": "22c5cb57faf4",
   "updated": "2026-12-26"
  },
  "gyms/cambodia/kick-center/index.html": {
   "content": "5de831249911",
+  "updated": "2026-12-26"
+ },
+ "gyms/cambodia/kiri-jiu-jitsu/index.html": {
+  "content": "895eb873573d",
+  "updated": "2026-12-26"
+ },
+ "gyms/cambodia/mekong-grappling-club/index.html": {
+  "content": "4de98475e10b",
   "updated": "2026-12-26"
  },
  "gyms/index.html": {

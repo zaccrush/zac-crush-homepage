@@ -2672,5 +2672,76 @@
   ],
   "alt": "Zac Crush, microphone in hand, raises a winner’s arm in the ring at Saigon Superfights III",
   "pos": "35% 30%"
+ },
+ "ctt-hero": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Zac Crush wrestling a Cambodian Top Team fighter on the cage floor, champions’ posters and trophies behind them",
+  "pos": "50% 40%"
+ },
+ "ctt-cage": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "A Cambodian Top Team fighter in the team’s blue jersey tying up with Zac Crush, trophies and flags behind them",
+  "pos": "45% 35%"
+ },
+ "kiri-hero": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "The way in to Kiri Jiu Jitsu in Phnom Penh, with the mats and a painted Khmer face at the far end",
+  "pos": "50% 50%"
+ },
+ "kiri-rooftop": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "The mats at Kiri Jiu Jitsu under a huge painted Khmer face, a class sitting at the far wall",
+  "pos": "40% 40%"
+ },
+ "kiri-wrestle": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Zac Crush locked up with a training partner at Kiri Jiu Jitsu, the timer running behind them",
+  "pos": "60% 40%"
+ },
+ "kiri-room": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": "Two grapplers at Kiri Jiu Jitsu laughing and throwing peace signs at the camera",
+  "pos": "50% 40%"
+ },
+ "mekong-hero": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush, the Mekong Grappling Club coach and two of the Jungle Grind team under the club’s wave logo",
+  "pos": "50% 30%"
  }
 }
