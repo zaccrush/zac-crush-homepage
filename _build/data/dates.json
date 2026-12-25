@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "8302416d1dcc",
+  "content": "398926cd9e99",
   "updated": "2026-12-25"
  },
  "beyond-the-fight/adam-kayoom/index.html": {
@@ -64,7 +64,7 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "5425ce838263",
+  "content": "0c55d0bf35e9",
   "updated": "2026-12-25"
  },
  "cambodia/index.html": {
@@ -76,11 +76,11 @@
   "updated": "2026-12-23"
  },
  "da-lat-superfights/index.html": {
-  "content": "c99533f57c3f",
+  "content": "d73b7897c012",
   "updated": "2026-12-25"
  },
  "faq/index.html": {
-  "content": "9a29f9b851ad",
+  "content": "72df80935864",
   "updated": "2026-12-25"
  },
  "fightbook-mma/index.html": {
@@ -112,19 +112,23 @@
   "updated": "2026-12-23"
  },
  "gyms/vietnam/index.html": {
-  "content": "a9fd3ff21b92",
-  "updated": "2026-12-24"
+  "content": "df3d96784c22",
+  "updated": "2026-12-25"
  },
  "gyms/vietnam/lien-phong/index.html": {
   "content": "9a2420564f21",
   "updated": "2026-12-24"
+ },
+ "gyms/vietnam/ocean-club/index.html": {
+  "content": "21d8039c7572",
+  "updated": "2026-12-25"
  },
  "highlights/index.html": {
   "content": "f7b5284b8734",
   "updated": "2026-12-25"
  },
  "index.html": {
-  "content": "552f12a233a0",
+  "content": "e2abc9975e8e",
   "updated": "2026-12-25"
  },
  "indonesia/index.html": {
@@ -292,7 +296,7 @@
   "updated": "2026-12-25"
  },
  "where-is-zac/index.html": {
-  "content": "879e7e1153b6",
+  "content": "5062e654a46b",
   "updated": "2026-12-25"
  },
  "work/index.html": {

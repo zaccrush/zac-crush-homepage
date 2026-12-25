@@ -270,7 +270,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-vietnam.jpg?v=9110da39</image:loc></image:image>
   </url>
   <url>
@@ -508,6 +508,147 @@
       <video:content_loc>https://zaccrush.com/assets/video/lp-match-5.mp4</video:content_loc>
       <video:duration>409</video:duration>
       <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/ocean-club/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/ocean-club.jpg?v=de76d365</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-flex.jpg</video:thumbnail_loc>
+      <video:title>Everybody flex | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>The whole Ocean Club class lines up in the evening sun and flexes for Zac Crush’s camera, ending with Coach Biển.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-flex.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-rolls.jpg</video:thumbnail_loc>
+      <video:title>Forward rolls, straight at my camera | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Ocean Club grapplers warm up with forward rolls and jumps on a sunlit mat.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-rolls.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-cartwheels.jpg</video:thumbnail_loc>
+      <video:title>Cartwheels in the last of the sun | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Cartwheels and handstands at Jiu-Jitsu Ocean Club as the sun goes down on Christmas Day.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-cartwheels.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-hello.jpg</video:thumbnail_loc>
+      <video:title>A wave on the way past | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>A wave at the camera, and a look around the Ocean Club mat on Christmas Day.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-hello.mp4</video:content_loc>
+      <video:duration>9</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-thrown.jpg</video:thumbnail_loc>
+      <video:title>Coach Zac on the mat. Twice | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Zac Crush trains with one of the Ocean Club grapplers, who takes him down twice.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-thrown.mp4</video:content_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-grips.jpg</video:thumbnail_loc>
+      <video:title>First, win the grips | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Young grapplers at Ocean Club practise fighting for the grip.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-grips.mp4</video:content_loc>
+      <video:duration>14</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-lesson.jpg</video:thumbnail_loc>
+      <video:title>The lesson: hip to hip, then lift | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Zac Crush teaches the body-lock lift: don’t lift straight up, go to the side, hip to hip.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-lesson.mp4</video:content_loc>
+      <video:duration>43</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-your-turn.jpg</video:thumbnail_loc>
+      <video:title>I throw him. Then he throws me | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>The class tries the lift. Zac Crush throws a student, and then the student throws him.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-your-turn.mp4</video:content_loc>
+      <video:duration>101</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-sideways.jpg</video:thumbnail_loc>
+      <video:title>Lift him sideways. Then everyone tries | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Zac Crush shows the sideways lift, and the whole class practises it in pairs.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-sideways.mp4</video:content_loc>
+      <video:duration>75</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-back.jpg</video:thumbnail_loc>
+      <video:title>Takes the back, gets the choke, then a grin | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Two Ocean Club grapplers go from a takedown to back control and a choke, and laugh about it.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-back.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-little.jpg</video:thumbnail_loc>
+      <video:title>Small, and not scared of anyone | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>One of the smallest grapplers at Ocean Club wrestles a bigger partner while Zac Crush cheers them on.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-little.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-over.jpg</video:thumbnail_loc>
+      <video:title>All the way over | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>A throw that goes all the way over, during takedown practice at Ocean Club.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-over.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-game-1.jpg</video:thumbnail_loc>
+      <video:title>A minute and a half, and nobody gives in | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>The first wrestling game of the night at Ocean Club, with Coach Biển as the referee.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-game-1.mp4</video:content_loc>
+      <video:duration>94</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-game-2.jpg</video:thumbnail_loc>
+      <video:title>It ends with a hug | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Two grapplers go hard, and hug when it’s over.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-game-2.mp4</video:content_loc>
+      <video:duration>52</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-game-3.jpg</video:thumbnail_loc>
+      <video:title>He stretches first, like a pro | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>One grappler warms up properly before his wrestling game, and Coach Biển lifts the winner’s arm at the end.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-game-3.mp4</video:content_loc>
+      <video:duration>41</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-handshake.jpg</video:thumbnail_loc>
+      <video:title>High five from Coach Biển | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>A high five and a handshake after a wrestling game at Ocean Club.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-handshake.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-main-event.jpg</video:thumbnail_loc>
+      <video:title>The main event | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Almost eight minutes of grappling between two Ocean Club teammates on Christmas Day 2026, with Coach Biển as the referee.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-main-event.mp4</video:content_loc>
+      <video:duration>462</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>

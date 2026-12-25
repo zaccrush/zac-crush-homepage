@@ -115,6 +115,7 @@ main = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-dl"
           <h2 id="h-gym">In November I came to teach. In February I’m back with matches.</h2>
           <p>Jiu-Jitsu Ocean Club has a huge open mat, a row of heavy bags and whole families who train together. I taught two days of wrestling there.</p>
           <p>There’s a kitchen, a garden for the barbecue and three bunk rooms where fighters can stay. It gets cool up there at night, so bring a hoodie.</p>
+          <div class="btns"><a class="btn" href="/gyms/vietnam/ocean-club/">Meet Ocean Club</a></div>
         </div>
         <dl class="facts">
 {nl.join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in FACTS)}
