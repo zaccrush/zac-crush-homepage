@@ -51,6 +51,12 @@
 /booking             /book/                301
 /bookings            /book/                301
 /hire                /book/                301
+/sponsors            /sponsor/             301
+/sponsorship         /sponsor/             301
+/partner             /sponsor/             301
+/advertise           /sponsor/             301
+# Zac's referral link to his sponsor, for captions and bios. It pays him a commission, so say so wherever it is used.
+/evolve              https://phongkhamevolve.com/booking?utm_source=zaccrush.com&utm_medium=referral&utm_campaign=zac-crush&utm_content=short-link  302
 /contact             /book/                301
 
 # Work / portfolio short links -> canonical page

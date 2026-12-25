@@ -9,6 +9,7 @@ The form and the wall (Zac, Dec 24, 2026: dead easy, show who registered, and le
 Words: netlify/lib/dalat-words.mjs (English and Vietnamese). Sentences: netlify/lib/dalat-say.mjs. Rules and storage: netlify/lib/dalat.mjs. Page scripts: templates/dalat.js and templates/dalat-poster.js.
 """
 import json, re
+from offers import low, usd
 from urllib.parse import quote
 from cinema import BOX, JS
 from shell import CTA, HERE, PLAY, ROOT, SITE, W, Z, crumbs, day, e_, faq, iso, person, pic, press, render, website
@@ -20,7 +21,7 @@ UP = "2026-12-23"; DATE = "2027-02-20"; OG = f"{SITE}/assets/og/da-lat-superfigh
 MAP = "https://maps.app.goo.gl/aytCKECHLD6Q6KNk8"; LAT, LNG = 11.7449277, 108.2073105; CID = 0xebfd082b86a481f2
 WA = "https://wa.me/15406180904?text="
 FIGHT = WA + quote("Hi Zac, I'd like to sign up for Da Lat Superfights on February 20. My name, gym and weight:")
-HELP = WA + quote("Hi Zac, I'd like to talk about sponsoring or helping with Da Lat Superfights.")
+HELP = WA + quote("Hi Zac, I'd like to help with Da Lat Superfights.")
 CLIPS = [
     dict(key="tour", src="/assets/video/ocean-club-tour.mp4", vtt="/assets/video/ocean-club-tour.vtt", secs=97, date="2026-12-10", pic="dl-tour", b="A walk around the gym", line="Mats, bags, bunk beds, kitchen, garden.", len="1:37",
          name="A tour of Jiu-Jitsu Ocean Club with Zac Crush", desc="Zac Crush shows you around Jiu-Jitsu Ocean Club in Tân Hà, Lâm Đồng, the home of Da Lat Superfights."),
@@ -43,6 +44,7 @@ QA = [("When is Da Lat Superfights?", "Saturday, February 20, 2027. The start ti
       ("Can I compete?", "Yes, if you’re 18 or over: put up a challenge or take one. For anyone under 18, a parent signs up and Zac helps find them a match."),
       ("Who can come?", "Everyone. Adults, children and every gym in Vietnam are invited."),
       ("Can I just come and watch?", "Yes, come. Say hello to Zac and the jungle team. If you have a story, he’ll have a microphone."),
+      ("Can my gym or business sponsor it?", f"Yes. There are three packages, from {usd(low)}. They’re all at zaccrush.com/sponsor."),
       ("Who’s behind it?", "Zac Crush. He created Saigon Superfights, which ran five times between 2024 and 2025, and Phnom Penh Superfights in Cambodia.")]
 nl = "\n"
 LIB = ROOT / "netlify/lib"
@@ -146,8 +148,15 @@ main = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-dl"
         <div>
           <h2 id="h-map">It’s not in the city. That’s the good part.</h2>
           <p class="lede">Ocean Club is in Tân Hà, in the hills of Lâm Đồng. From the middle of Đà Lạt it’s about 53 km, a little over an hour by car.</p>
-          <div class="btns"><a class="btn primary" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn" href="{e_(HELP)}" target="_blank" rel="noopener">Sponsor or help out</a></div>
+          <div class="btns"><a class="btn primary" href="{MAP}" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn" href="{e_(HELP)}" target="_blank" rel="noopener">Help out</a></div>
         </div>
+      </div>
+    </section>
+
+    <section class="t-deep" id="sponsor" aria-labelledby="h-back">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-back">Put your name on it</h2><p>Your banner on the wall, your name on a match, or the whole event. From {usd(low)}.</p></div>
+        <div class="btns"><a class="btn primary" href="/sponsor/">See the packages</a></div>
       </div>
     </section>
 

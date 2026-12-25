@@ -41,7 +41,7 @@
       "url": "https://zaccrush.com/book/",
       "name": "Book Zac Crush",
       "inLanguage": "en",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "isPartOf": {
         "@id": "https://zaccrush.com/#website"
       },
@@ -59,12 +59,22 @@
             "@type": "Offer",
             "itemOffered": {
               "@id": "https://zaccrush.com/book/#commentary"
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 400,
+              "priceCurrency": "USD"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@id": "https://zaccrush.com/book/#hosting"
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 400,
+              "priceCurrency": "USD"
             }
           },
           {
@@ -77,12 +87,22 @@
             "@type": "Offer",
             "itemOffered": {
               "@id": "https://zaccrush.com/book/#seminars"
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 300,
+              "priceCurrency": "USD"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@id": "https://zaccrush.com/book/#partnerships"
+            },
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 150,
+              "priceCurrency": "USD"
             }
           },
           {
@@ -503,7 +523,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=e1b9fb79">
+  <link rel="stylesheet" href="/assets/css/site.css?v=58c932ae">
 </head>
 <body>
 
@@ -529,9 +549,8 @@
         <h1 id="h-book">Book Zac Crush</h1>
         <p class="lede">English-language fight commentary, hosting, matchmaking, seminars and brand partnerships, from the first English voice of Gods of Martial Arts and the co-founder of KF Arena.</p>
         <div class="btns">
-          <a class="btn primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27d%20like%20to%20talk%20about%20a%20booking." target="_blank" rel="noopener">WhatsApp Zac</a>
-          <a class="btn" href="https://ig.me/m/zaccrush_" target="_blank" rel="noopener">Instagram DM</a>
-          <a class="btn" href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn primary" href="#ask">Tell me the plan</a>
+          <a class="btn" href="#services">See the prices</a>
         </div>
         </div>
         <!--pic host|(max-width: 960px) 100vw, 50vw||eager--><picture><source type="image/avif" srcset="/assets/img/z/host-480.avif 480w, /assets/img/z/host-800.avif 800w, /assets/img/z/host-1280.avif 1280w" sizes="(max-width: 960px) 100vw, 50vw"><img src="/assets/img/z/host-800.webp" srcset="/assets/img/z/host-480.webp 480w, /assets/img/z/host-800.webp 800w, /assets/img/z/host-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 50vw" alt="Zac Crush in a black suit, talking with his hands on the set of GMA Beyond The Fight" width="1280" height="720" fetchpriority="high" style="object-position:76% 40%"></picture><!--/pic-->
@@ -540,56 +559,82 @@
 
     <section id="services" aria-labelledby="h-svcs">
       <div class="wrap">
-        <h2 id="h-svcs">Six ways to work together</h2>
+        <div class="head-row"><h2 id="h-svcs">Six ways to work together</h2><p>Prices are in US dollars, and they’re where we start. Travel and a room are on top.</p></div>
         <div class="svcs">
           <article class="svc t-mist" id="commentary">
             <h3>Fight commentary</h3>
             <p>English-language play-by-play and colour for MMA, Kun Khmer, Muay Thai, Lethwei and grappling. Zac was the first English commentator for Gods of Martial Arts.</p>
+            <p class="from"><!--offer from-day-->From $400 a day, plus travel<!--/offer--></p>
           </article>
           <article class="svc t-mist" id="hosting">
             <h3>Show &amp; podcast hosting</h3>
             <p>On-camera hosting, interviews and podcasts. Host of GMA Beyond The Fight and Fight Stories, Uncut!, and founder of the Vietnam Grappling Podcast.</p>
+            <p class="from"><!--offer from-day-->From $400 a day, plus travel<!--/offer--></p>
           </article>
           <article class="svc t-mist" id="events">
             <h3>Event promotion &amp; matchmaking</h3>
             <p>Card building, matchmaking and international relations. Built the GMA International Tournament Series, Saigon and Phnom Penh Superfights, and co-founded KF Arena.</p>
+            <p class="from">Every card is different, so ask me for a price</p>
           </article>
           <article class="svc t-mist" id="seminars">
             <h3>Wrestling &amp; grappling seminars</h3>
             <p>Takedowns, takedown defense, clinch and top control for grapplers, MMA fighters and youth teams, including a two-day youth seminar in Da Lat, Vietnam.</p>
+            <p class="from"><!--offer from-seminar-->From $300, plus travel<!--/offer--></p>
           </article>
           <article class="svc t-mist" id="partnerships">
             <h3>Brand partnerships &amp; sponsorship</h3>
             <p>Sponsor a fighter, an event or a video series through The Jungle Grind, featured across YouTube, Instagram, TikTok and Facebook.</p>
+            <p class="from"><!--offer from-sponsor-->From $150. <a class="lnk" href="/sponsor/">See the packages</a><!--/offer--></p>
           </article>
           <article class="svc t-mist" id="training">
             <h3>Train with Zac in Cambodia</h3>
             <p>Day, week and month training at Jungle Grind MMA in Banlung, private lessons, and the Document Your Journey showcase package.</p>
+            <p class="from"><!--offer from-training-->$15 a day, $90 a week, $280 a month. <a class="lnk" href="/the-jungle-grind/#your-story">We film your story: $1,000</a><!--/offer--></p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="how" aria-labelledby="h-how">
+    <!--offer quotes--><!--/offer-->
+    <!--offer book-form-->
+    <section class="t-red" id="ask" aria-labelledby="h-how">
+      <div class="wrap split asking calm">
+        <div>
+          <h2 id="h-how">Tell me the plan.</h2>
+          <p class="lede">I answer within two days. If I’m free and it fits, I’ll send you a price.</p>
+          <p class="bubble" aria-hidden="true">Hi Zac, I’d like to book you.</p>
+        </div>
+        <form class="req writes" action="https://wa.me/15406180904" method="get" target="_blank" rel="noopener" aria-labelledby="h-how">
+          <input type="hidden" name="text" value="Hi Zac, I’d like to book you.">
+          <fieldset class="wide"><legend>What you need</legend>
+            <label><input type="radio" name="need" value="Commentary" data-says="What I need" data-key="commentary"><span>Commentary</span></label>
+            <label><input type="radio" name="need" value="Hosting" data-says="What I need" data-key="hosting"><span>Hosting</span></label>
+            <label><input type="radio" name="need" value="A seminar" data-says="What I need" data-key="seminar"><span>A seminar</span></label>
+            <label><input type="radio" name="need" value="Matchmaking" data-says="What I need" data-key="events"><span>Matchmaking</span></label>
+            <label><input type="radio" name="need" value="Something else" data-says="What I need" data-key="other"><span>Something else</span></label>
+          </fieldset>
+          <div><label for="bk-name">Your name</label><input id="bk-name" name="bk-name" type="text" maxlength="100" enterkeyhint="next" data-says="My name" autocomplete="name" required></div>
+          <div><label for="bk-when">Dates</label><input id="bk-when" name="bk-when" type="text" maxlength="100" enterkeyhint="next" data-says="Dates" required></div>
+          <div><label for="bk-where">City and venue</label><input id="bk-where" name="bk-where" type="text" maxlength="100" enterkeyhint="next" data-says="City and venue" aria-describedby="bk-where-h"><small id="bk-where-h">Or “online”</small></div>
+          <div><label for="bk-seen">How people will see it</label><input id="bk-seen" name="bk-seen" type="text" maxlength="100" enterkeyhint="next" data-says="How people will see it" aria-describedby="bk-seen-h"><small id="bk-seen-h">A crowd, a stream, TV, a podcast</small></div>
+          <div class="wide"><label for="bk-more">What you have in mind</label><textarea id="bk-more" name="bk-more" rows="3" maxlength="600" data-says="What I have in mind"></textarea></div>
+          <div class="wide"><div class="btns"><button class="btn primary" type="submit">Send it on WhatsApp</button><button class="btn" type="button" data-copy>Copy it instead</button></div><p class="told" role="status"></p><small>WhatsApp opens with your message written. No WhatsApp? Copy it and send it on <a class="lnk" href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="noopener">LinkedIn</a> or <a class="lnk" href="https://ig.me/m/zaccrush_" target="_blank" rel="noopener">Instagram</a>. Nothing you type is saved on this site.</small></div>
+        </form>
+      </div>
+    </section>
+    <!--/offer-->
+
+    <section id="reach" aria-labelledby="h-reach">
       <div class="wrap two">
         <div>
-          <h2 id="h-how">Send these four things</h2>
-          <ol class="steps">
-            <li>Your event or project, and the dates.</li>
-            <li>The city and venue, or “online”.</li>
-            <li>What you need: commentary, hosting, matchmaking, a seminar or a partnership.</li>
-            <li>Your audience and how it will be broadcast or shared.</li>
-          </ol>
-          <p class="note">Training at the gym in Banlung is booked separately: <a href="https://thejunglegrind.com/mma#book" target="_blank" rel="noopener" class="lnk">book training</a></p>
+          <h2 id="h-reach">Or just say hello</h2>
+          <p class="note">Coming to train in Banlung? <a href="https://thejunglegrind.com/mma#book" target="_blank" rel="noopener" class="lnk">Book training here</a>. Writing about me? Bios and a headshot are in the <a href="/about/#media-kit" class="lnk">media kit</a>.</p>
         </div>
-        <div>
-          <div class="channels">
-            <a class="btn primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27d%20like%20to%20talk%20about%20a%20booking." target="_blank" rel="noopener"><span>WhatsApp / Telegram</span><span>+1 540 618 0904</span></a>
-            <a class="btn" href="https://ig.me/m/zaccrush_" target="_blank" rel="noopener"><span>Instagram</span><span>@zaccrush_</span></a>
-            <a class="btn" href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="noopener"><span>LinkedIn</span><span>zac-crush</span></a>
-            <a class="btn" href="https://www.facebook.com/crushza" target="_blank" rel="noopener"><span>Facebook</span><span>crushza</span></a>
-          </div>
-          <p class="note">Writing about Zac? Bios and a headshot are in the <a href="/about/#media-kit" class="lnk">media kit</a>.</p>
+        <div class="channels">
+          <a class="btn primary" href="https://wa.me/15406180904?text=Hi%20Zac%2C%20I%27d%20like%20to%20talk%20about%20a%20booking." target="_blank" rel="noopener"><span>WhatsApp / Telegram</span><span>+1 540 618 0904</span></a>
+          <a class="btn" href="https://ig.me/m/zaccrush_" target="_blank" rel="noopener"><span>Instagram</span><span>@zaccrush_</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/zac-crush/" target="_blank" rel="noopener"><span>LinkedIn</span><span>zac-crush</span></a>
+          <a class="btn" href="https://www.facebook.com/crushza" target="_blank" rel="noopener"><span>Facebook</span><span>crushza</span></a>
         </div>
       </div>
     </section>
@@ -598,7 +643,7 @@
       <div class="wrap two">
         <div>
           <h2 id="h-faqb">Before you message</h2>
-          <p class="lede"><a href="/faq/" class="lnk">All 589 answers</a></p>
+          <p class="lede"><a href="/faq/" class="lnk">All 597 answers</a></p>
         </div>
         <div>
           <details class="qa">
@@ -607,7 +652,7 @@
           </details>
           <details class="qa">
             <summary><h3>How can brands sponsor Cambodian fighters or The Jungle Grind?</h3><span class="pm" aria-hidden="true"></span></summary>
-            <div class="ans"><p>Brands can sponsor the gym, a fighter, an event or a video series through The Jungle Grind in Ratanakiri. Every sponsored athlete’s story is shared across YouTube, Instagram, TikTok and Facebook, alongside the story of martial arts growing in northeast Cambodia. Zac Crush has built media and sponsorship for GMA and KF Arena. Reach him on LinkedIn or Instagram, or see <a href="/book/#partnerships">partnerships on the booking page</a>.</p></div>
+            <div class="ans"><p>Brands can sponsor the gym, a fighter, an event or a video series through The Jungle Grind in Ratanakiri. Every sponsored athlete’s story is shared across YouTube, Instagram, TikTok and Facebook, alongside the story of martial arts growing in northeast Cambodia. Zac Crush has built media and sponsorship for GMA and KF Arena. Reach him on LinkedIn or Instagram, or see <a href="/sponsor/">the sponsor packages</a>.</p></div>
           </details>
           <details class="qa">
             <summary><h3>How can I donate gear or sponsor a local fighter?</h3><span class="pm" aria-hidden="true"></span></summary>
@@ -688,6 +733,7 @@
             <li><a href="/combat-matrix/">Combat Matrix</a></li>
             <li><a href="https://kf-arena.com/" target="_blank" rel="noopener">KF Arena</a></li>
             <li><a href="https://www.linkedin.com/company/crush-combat-agency/" target="_blank" rel="noopener">Crush Combat</a></li>
+            <li><a href="/sponsor/">Become a sponsor</a></li>
           </ul>
         </div>
       </nav>
@@ -707,6 +753,29 @@
 
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
+    // offer script, written by _build/offers.py
+    // The form writes one message. Only that message goes in the WhatsApp link.
+    (function () {
+      var f = document.querySelector('.writes'); if (!f) return;
+      var text = f.elements.text, bubble = document.querySelector('.bubble'), told = f.querySelector('.told'), start = text.value;
+      function write() {
+        var out = [start];
+        f.querySelectorAll('[data-says]').forEach(function (x) { var v = x.type === 'radio' ? (x.checked ? x.value : '') : x.value.trim(); if (v) out.push(x.dataset.says + ': ' + v); });
+        text.value = bubble.textContent = out.join('\n');
+      }
+      function pick(k) { var r = f.querySelector('[data-key="' + k + '"]'); if (r) { r.checked = true; write(); } }
+      f.addEventListener('input', write); f.addEventListener('submit', write);
+      f.addEventListener('formdata', function (e) { Array.from(e.formData.keys()).forEach(function (k) { if (k !== 'text') e.formData.delete(k); }); });
+      f.querySelector('[data-copy]').addEventListener('click', function () {
+        write(); if (!f.reportValidity()) return;
+        function no() { told.textContent = 'Your browser won’t let me copy. Send it on WhatsApp, or write to me on LinkedIn.'; }
+        if (!navigator.clipboard) return no();
+        navigator.clipboard.writeText(text.value).then(function () { told.textContent = 'Copied. Paste it into a message to me.'; }, no);
+      });
+      document.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function () { pick(a.dataset.pick); }); });
+      write();
+    })();
+    // end of offer script
   </script>
 </body>
 </html>

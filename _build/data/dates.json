@@ -1,7 +1,7 @@
 {
  "about/index.html": {
-  "content": "8f9c97c366b8",
-  "updated": "2026-12-24"
+  "content": "649b33cf2776",
+  "updated": "2026-12-25"
  },
  "beyond-the-fight/adam-kayoom/index.html": {
   "content": "fe43c1034cbe",
@@ -64,8 +64,8 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "ac7ad5c177a9",
-  "updated": "2026-12-24"
+  "content": "91cc32d7c634",
+  "updated": "2026-12-25"
  },
  "cambodia/index.html": {
   "content": "e3a3fe08d9f6",
@@ -76,12 +76,12 @@
   "updated": "2026-12-23"
  },
  "da-lat-superfights/index.html": {
-  "content": "10e9b07bb125",
-  "updated": "2026-12-24"
+  "content": "c99533f57c3f",
+  "updated": "2026-12-25"
  },
  "faq/index.html": {
-  "content": "3281bf2e5a83",
-  "updated": "2026-12-24"
+  "content": "4899b8c5d34e",
+  "updated": "2026-12-25"
  },
  "fightbook-mma/index.html": {
   "content": "2bc779331c08",
@@ -120,7 +120,7 @@
   "updated": "2026-12-24"
  },
  "index.html": {
-  "content": "a921a95169f1",
+  "content": "9abada5ca1b1",
   "updated": "2026-12-25"
  },
  "indonesia/index.html": {
@@ -132,8 +132,8 @@
   "updated": "2026-12-23"
  },
  "interviews/index.html": {
-  "content": "1f1a993c96b2",
-  "updated": "2026-12-24"
+  "content": "6606768bc1c5",
+  "updated": "2026-12-25"
  },
  "interviews/jasper-paas/index.html": {
   "content": "559594ca0e84",
@@ -191,6 +191,10 @@
   "content": "bf25becc70ea",
   "updated": "2026-12-24"
  },
+ "sponsor/index.html": {
+  "content": "260801b05519",
+  "updated": "2026-12-25"
+ },
  "story/index.html": {
   "content": "134876eab6be",
   "updated": "2026-12-24"
@@ -204,8 +208,8 @@
   "updated": "2026-12-24"
  },
  "the-jungle-grind/index.html": {
-  "content": "80f13c2a72f7",
-  "updated": "2026-12-24"
+  "content": "c5b8ab0e3d8e",
+  "updated": "2026-12-25"
  },
  "travels/index.html": {
   "content": "58ee0c6f4e34",
@@ -288,7 +292,7 @@
   "updated": "2026-12-24"
  },
  "work/index.html": {
-  "content": "b087e3385c43",
-  "updated": "2026-12-24"
+  "content": "2f985e18d4b7",
+  "updated": "2026-12-25"
  }
 }

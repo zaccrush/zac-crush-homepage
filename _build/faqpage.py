@@ -19,7 +19,7 @@ MORE = json.loads((DATA / "faq_more.json").read_text())
 SSF, VGP, BTF = "saigon-superfights", "vietnam-grappling-podcast", "beyond-the-fight"
 # (id, heading, line, what the link at the end of a group says, pages in order; * is every page under that one, by episode number)
 PAGES = [
-    ("events", "Events and dates", "The fight nights Zac has put on, and where to find him next.", "See the page", ["schedule", "da-lat-superfights", "fights-by-request", SSF, f"{SSF}/i", f"{SSF}/ii", f"{SSF}/iii", f"{SSF}/iv", f"{SSF}/v", f"{SSF}/thursday-night", "vietnam-grappling-invitational"]),
+    ("events", "Events and dates", "The fight nights Zac has put on, and where to find him next.", "See the page", ["schedule", "da-lat-superfights", "sponsor", "fights-by-request", SSF, f"{SSF}/i", f"{SSF}/ii", f"{SSF}/iii", f"{SSF}/iv", f"{SSF}/v", f"{SSF}/thursday-night", "vietnam-grappling-invitational"]),
     ("countries", "Zac Crush in six countries", "What he did there, what he won and who he met.", "See the page", ["vietnam", "cambodia", "thailand", "malaysia", "indonesia", "myanmar"]),
     ("gyms", "Where to train in Southeast Asia", "Gyms in Vietnam, Cambodia, Malaysia and Indonesia.", "See the gyms", ["gyms/vietnam", "gyms/vietnam/lien-phong", "gyms/cambodia", "gyms/malaysia", "gyms/indonesia"]),
     ("shows", "GMA Beyond The Fight", "Thirteen long talks with fighters, coaches and promoters, and what they said.", "Watch the episode", [BTF, BTF + "/*"]),

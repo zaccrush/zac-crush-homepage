@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/work/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work.jpg?v=47644cb0</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LUoRhPot8Fc/maxresdefault.jpg</video:thumbnail_loc>
@@ -94,12 +94,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/about/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-about.jpg?v=052ee253</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/the-jungle-grind/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/the-jungle-grind.jpg?v=23a5f005</image:loc></image:image>
   </url>
   <url>
@@ -519,17 +519,22 @@
   </url>
   <url>
     <loc>https://zaccrush.com/faq/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq.jpg?v=09651ac7</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/book/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-book.jpg?v=15209281</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zaccrush.com/sponsor/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor.jpg?v=644b831d</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/interviews/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/face-to-face.jpg?v=6f7e72a6</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-alexis.jpg</video:thumbnail_loc>
@@ -1173,7 +1178,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/da-lat-superfights/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/da-lat-superfights.jpg?v=4e2eda03</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-tour.jpg</video:thumbnail_loc>

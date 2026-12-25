@@ -98,7 +98,8 @@ ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, e
 
 tpl = (HERE / "templates/work.html").read_text()
 m0 = MATCHES[0]
-tpl = (tpl.replace("__TAPE__", tape_items(MATCHES)).replace("__N__", str(len(MATCHES)))
+from offers import PAID, evolve
+tpl = (tpl.replace("__EVOLVE__", evolve("work")).replace("__PAID__", PAID).replace("__TAPE__", tape_items(MATCHES)).replace("__N__", str(len(MATCHES)))
           .replace("__FIRST_TITLE__", mtitle(m0)).replace("__FIRST__", m0[0]))
 work = (expand(tpl).replace("__CSS__", css_tag()).replace("__JSONLD__", ld)
         .replace("__HEADER__", header_html("/work/")).replace("__FOOTER__", footer_html("/work/")))

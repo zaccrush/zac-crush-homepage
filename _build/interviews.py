@@ -393,6 +393,10 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff"
       </div>
     </section>
 
+    <section aria-label="Sponsor the interviews">
+      <div class="wrap"><div class="site-cta top"><p>Want your business on these interviews, or on a fight night?</p><div class="btns"><a class="btn primary" href="/sponsor/">Sponsor me</a></div></div></div>
+    </section>
+
 {CTA}
 {BOX}'''
 UP = "2026-12-24"

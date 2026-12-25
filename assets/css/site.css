@@ -533,16 +533,26 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 .bubble { position: relative; margin: clamp(28px, 3vw, 48px) 0 18px; padding: 18px 22px; max-width: 460px; background: #fff; color: var(--ink); font-size: 18px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; } .bubble::after { content: ""; position: absolute; left: 0; bottom: -17px; border: 9px solid transparent; border-top-color: #fff; border-left-color: #fff; }
 .req { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(16px, 2vw, 28px); } .req .wide { grid-column: 1 / -1; }
 .req > div > label, .req legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 800; } .req small { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; }
-.req :is(input[type="text"], textarea) { display: block; width: 100%; min-height: 58px; padding: 14px 18px; border: 0; border-radius: 0; background: #fff; color: var(--ink); font: inherit; line-height: 1.4; } .req textarea { resize: vertical; }
+.req :is(input[type="text"], input[type="email"], textarea) { display: block; width: 100%; min-height: 58px; padding: 14px 18px; border: 0; border-radius: 0; background: #fff; color: var(--ink); font: inherit; line-height: 1.4; } .req textarea { resize: vertical; }
 .req fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; } .req legend { float: left; width: 100%; }
 .req :is(fieldset, .over) label { position: relative; display: inline-flex; align-items: center; margin: 0; min-height: 52px; cursor: pointer; font-weight: 800; } .req fieldset label { padding: 0 20px; border: 2px solid #fff; }
 .req :is(input[type="radio"], input[type="checkbox"]) { flex: none; width: 22px; height: 22px; margin: 0 12px 0 0; accent-color: var(--ink); } .req fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.req fieldset label:hover, .req fieldset label:has(:checked) { background: #fff; color: var(--red); }
-.req :is(input[type="text"], textarea, input[type="checkbox"]):focus-visible, .req fieldset label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
-.req :is(input[type="text"], textarea):user-invalid { box-shadow: inset 0 0 0 4px var(--ink); } .req .btn { min-height: 60px; padding-inline: 30px; font-size: 19px; }
+.req fieldset label:hover, .req fieldset label:has(:checked) { background: #fff; color: var(--bg); }
+.req :is(input[type="text"], input[type="email"], textarea, input[type="checkbox"]):focus-visible, .req fieldset label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.req :is(input[type="text"], input[type="email"], textarea):user-invalid { box-shadow: inset 0 0 0 4px var(--ink); } .req .btn { min-height: 60px; padding-inline: 30px; font-size: 19px; }
 @media (max-width: 960px) { .split.asking { grid-template-columns: minmax(0, 1fr); } .asking > div { position: static; } .bubble { display: none; } }
 @media (max-width: 800px) { .half.latest.flip.asked { grid-template-columns: minmax(0, 1fr); } .half.latest.flip.asked > .pic { aspect-ratio: 4 / 5; } }
 @media (max-width: 560px) { .req { grid-template-columns: minmax(0, 1fr); } .req .btn { width: 100%; } }
+
+/* ---------- Prices, sponsor packages, the weekly email (_build/offers.py, _build/sponsor.py) ---------- */
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 26px; font-weight: 700; line-height: 1.25; } .price b { font-weight: 900; font-size: clamp(46px, 4.6vw, 76px); line-height: .9; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.svc .from { margin-top: auto; padding-top: 16px; border-top: 2px solid var(--fg); font-weight: 800; font-size: 18px; line-height: 1.35; } .svc > h3 + p { margin-bottom: auto; } .svc:has(> .from) { gap: 22px; }
+.pack { justify-content: flex-start; gap: 26px; } .pack .price { margin-top: 18px; } .pack .plain { margin: 0; font-size: 18px; } .pack .btn { margin-top: auto; }
+.facts.big div { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; padding: 20px 0; } .facts.big dt { font-weight: 900; font-size: clamp(24px, 2vw, 32px); line-height: 1.05; letter-spacing: -.022em; }
+.asking.calm h2 { font-size: clamp(42px, 5vw, 84px); } .req .btns { margin: 0; } .told { margin-top: 14px; font-weight: 700; line-height: 1.4; } .told:empty { display: none; } .req [aria-invalid] { box-shadow: inset 0 0 0 4px var(--ink); }
+.channels .btn span:last-child { white-space: nowrap; } .site-cta.top { margin-top: 0; } .kind { margin: 0; padding: 24px 0; border-bottom: 1px solid var(--rule); } .kind blockquote { margin: 0 0 12px; font-weight: 700; font-size: 21px; line-height: 1.35; }
+@media (max-width: 960px) { .svcs:has(.pack) { grid-template-columns: minmax(0, 1fr); } .pack { min-height: 0; } }
+@media (max-width: 560px) { .facts.big div { grid-template-columns: minmax(0, 1fr); } .req .btns { display: grid; } }
 
 /* ---------- FightBook stories (/fightbook-mma/) ---------- */
 .fb { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 20px clamp(28px, 5vw, 88px); align-items: start; scroll-margin-top: 20px; } .fb[hidden] { display: none; } .fb + .fb { margin-top: clamp(44px, 5vw, 80px); } .fb.solo { display: block; margin-top: 26px; }
