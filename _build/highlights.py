@@ -1,6 +1,6 @@
 """Builds /highlights/: Zac's competition highlights (he asked for the page on Dec 25, 2026, and for the film to be cinematic).
 
-The film (second cut, Dec 25, 2026: a story in four parts) is in two cuts, wide and tall; a phone held upright gets the tall one. Under it: the moves as silent loops, the medals with dates, podium photos,
+The film (third cut, Dec 26, 2026: the second cut's story in four parts, with a darker score, whole sentences and smoother motion) is in two cuts, wide and tall; a phone held upright gets the tall one. Under it: the moves as silent loops, the medals with dates, podium photos,
 a line from each broadcast, and the eleven full matches from data/matches.py. Everything on the page is in data/highlights_data.py.
 Captions are there but off until someone wants them, because Zac likes a clean picture.
 """

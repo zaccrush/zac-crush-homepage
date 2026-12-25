@@ -2,6 +2,10 @@
 
 The reel is cut from Zac's own match recordings, his family's camcorder tapes from 2003 and the events' broadcasts, which he says he is cleared to use. Real footage only, nothing blurred.
 Second cut, Dec 25, 2026, after Zac's notes on the first: it is a story now (2003, the run of wins, Rafael Raimond, why), and nothing is credited to him that wasn't his.
+Third cut, Dec 26, 2026, after his notes on the second ("more serious and cinematic", "no playful background music", finish his last sentence, "much smoother", "don't take anything out"):
+same shots and order; a new score in D minor; no white flashes, shakes or punch zooms; every spoken line starts and ends between words, which is checked by having speech recognition
+listen to each clip as cut and again with more room on both sides (a gap inside a word can look like a pause), and his own sentences run to their end (so the third coaching line now ends "when you're on top");
+every real-speed shot shows real frames only, so the 25-frames-a-second broadcasts (Roll Pro, C88) run a fifth fast instead of repeating frames, and slow motion gets in-between frames worked out from the real ones.
 Rafael Raimond is the one opponent named on the picture, because Zac asked the film to say it was an honor to share the mat with him. Nobody else is named.
 Move names are our reading of the footage, so Zac corrects them. In the film a move has a name only where a commentator says it. A medal goes on the list once the site has its date, place and division; the rest of his 17+ golds are added as he sends them.
 To change the film: put the new files under the same names in assets/video/ and build. The page adds ?v= to their addresses, so nobody is shown the old cut.
@@ -52,6 +56,6 @@ QA = [
     ("How many matches has Zac Crush had?", "More than 250, across wrestling, jiu-jitsu, submission wrestling and grappling. He wrestled at NCAA Division I level before he moved to Southeast Asia."),
     ("What has Zac Crush won in grappling?", "17+ gold medals across Southeast Asia since 2023. Four are listed here with dates: the ADCC Indonesian Open in Bali in 2023, and the ADCC Phuket Open, ADCC Malaysia and the ADCC Asian Open in 2024."),
     ("Whose voices are in Zac Crush’s highlight reel?", "His own, the ring announcer at Roll Pro 1, the commentators on the ADCC Thailand broadcasts and at Roll Pro 1, and a high school gym in Virginia in 2003, where his father is cheering behind the camera. Nothing was recorded again for the film."),
-    ("Is the footage in the highlight reel real?", "Yes. Every shot is from a real match or from his own recordings, and the 2003 pictures are from his family’s tapes. Nothing is generated and nothing is blurred. The music was written for the film."),
+    ("Is the footage in the highlight reel real?", "Yes. Every shot is from a real match or from his own recordings, and the 2003 pictures are from his family’s tapes. No shot is generated and nothing is blurred. Where the film slows down, and where a recording of a broadcast had skipped a frame, the frames in between are worked out from the real ones on either side. Some broadcast footage runs slightly fast, so that each of its frames is a real one. The music was written for the film."),
     ("Where can I watch Zac Crush’s full matches?", "On the highlights page, under the film. Eleven matches play there from start to finish, and not all of them are wins."),
 ]
