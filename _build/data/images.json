@@ -2523,6 +2523,79 @@
   "alt": "Zac Crush walks onto the mat in a red Alleghany singlet, on a home video stamped January 29, 2003. Above it his signature and the words Senior year, under it: I lost most of my first fifty matches",
   "pos": "50% 40%"
  },
+ "kc-hero": {
+  "w": 2160,
+  "h": 2700,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Chris Kennedy holding a student’s feet at the ankles while he shows a guard pass on the mat at The Kick Center",
+  "pos": "50% 30%"
+ },
+ "kc-leg": {
+  "w": 2160,
+  "h": 2700,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Chris Kennedy explaining a guard pass to his class, a student on his back in front of him",
+  "pos": "60% 30%"
+ },
+ "kc-box": {
+  "w": 2160,
+  "h": 2700,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Chris Kennedy talking into Zac Crush’s microphone at The Kick Center, mid-explanation",
+  "pos": "52% 28%"
+ },
+ "site-home": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ],
+  "alt": "The front page of zaccrush.com: a wall of Zac Crush’s interview clips above a red block that says “You’ve got a story. I’ve got a mic.”",
+  "pos": "50% 0"
+ },
+ "site-story": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ],
+  "alt": "The My story page on zaccrush.com: “From the mat to the mic” in white on blue, beside photos of Zac Crush wrestling and recording a podcast",
+  "pos": "50% 0"
+ },
+ "site-dalat": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ],
+  "alt": "The sign-up form for Da Lat Superfights on zaccrush.com: belt buttons, four boxes and one red button",
+  "pos": "50% 0"
+ },
+ "site-travels": {
+  "w": 1440,
+  "h": 1080,
+  "widths": [
+   720,
+   1440
+  ],
+  "alt": "The Travels page on zaccrush.com: “Fights take me places” over a drone photo of a bay full of fish farms",
+  "pos": "50% 0"
+ },
  "cc-hand": {
   "w": 2400,
   "h": 1745,

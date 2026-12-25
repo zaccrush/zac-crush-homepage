@@ -58,6 +58,10 @@
 /crushcombat         /crush-combat/        301
 /crush               /crush-combat/        301
 /agency              /crush-combat/        301
+/website             /websites/            301
+/your-website        /websites/            301
+/story-website       /websites/            301
+/web                 /websites/            301
 # Zac's referral link to his sponsor, for captions and bios. It pays him a commission, so say so wherever it is used.
 /evolve              https://phongkhamevolve.com/booking?utm_source=zaccrush.com&utm_medium=referral&utm_campaign=zac-crush&utm_content=short-link  302
 /contact             /book/                301
@@ -114,6 +118,9 @@
 /ocean-club          /gyms/vietnam/ocean-club/ 301
 /oceanclub           /gyms/vietnam/ocean-club/ 301
 /ocean               /gyms/vietnam/ocean-club/ 301
+/kick-center         /gyms/cambodia/kick-center/ 301
+/kickcenter          /gyms/cambodia/kick-center/ 301
+/the-kick-center     /gyms/cambodia/kick-center/ 301
 /johnny              /johnny-tri-nguyen/   301
 /jtn                 /johnny-tri-nguyen/   301
 /johnny-nguyen       /johnny-tri-nguyen/   301
