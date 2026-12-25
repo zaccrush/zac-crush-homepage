@@ -67,6 +67,7 @@ def jobs(which):
         yield "films", card("deep", "Films", "True stories by Zac Crush, cut from the real tapes", "film-5000-years", 150, "--p:42% 40%;--w:640px")
         yield "bloopers", card("blue", "Bloopers", "I talk to strangers on camera for a living. Sometimes it goes well.", "bl-hero", 128, "--p:45% 30%")
         yield "ocean-club", card("deep", "Ocean<br>Club", "Christmas Day wrestling with Coach Biển in Tân Hà, Lâm Đồng", "oc-hero", 150, "--p:50% 40%;--w:560px")
+        yield "kick-center", card("blue", "The Kick<br>Center", "Chris Kennedy’s grappling class in Phnom Penh, in Khmer and English", "kc-hero", 132, "--p:50% 24%;--w:560px")
         yield "lien-phong", card("blue", "A month at Liên Phong", "12 interviews and the training, by Zac Crush in Saigon", "lp-hero", 104, "--p:66% 60%;--w:560px")
         yield "gyms-cambodia", card("deep", "Where to train in Cambodia", "Banlung, Phnom Penh, Siem Reap and Koh Rong", "yard", 88)
         yield "gyms-malaysia", card("blue", "Where to train in Malaysia", "Kuching in Borneo, and Kuala Lumpur", "my-coach", 92, "--p:50% 30%")
