@@ -694,3 +694,4 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 .billing { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px clamp(32px, 6vw, 104px); align-items: start; margin-top: clamp(26px, 3vw, 48px); }
 .billing h2 { font-size: clamp(56px, 6.4vw, 118px); line-height: .9; } .billing .lede { font-size: clamp(20px, 1.6vw, 25px); line-height: 1.4; }
 @media (max-width: 800px) { .billing { grid-template-columns: minmax(0, 1fr); } .film-room .screen { margin-inline: calc(var(--gutter) * -1); } }
+.prose .btns { margin-top: 1.6em; } .prose .btns .btn { text-decoration: none; background-image: none; }

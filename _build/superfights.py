@@ -150,6 +150,16 @@ for k, e in enumerate(EVENTS):
         </dl>
       </div>
     </section>''']
+    if e.get("short"):   # a short film about this night, on /films/
+        fk, pc, hd, tx = e["short"]
+        m.append(f'''    <section class="half flip t-deep" aria-labelledby="h-short">
+      <div>
+        <h2 id="h-short">{e_(hd)}</h2>
+        <p class="lede">{e_(tx)}</p>
+        <div class="btns"><a class="btn primary" href="/films/#{fk}">Watch the film</a></div>
+      </div>
+      <div class="pic">{pic(pc, "(max-width: 800px) 100vw, 47vw")}</div>
+    </section>''')
     if e.get("photo"):
         f, w, h, alt, cap = e["photo"]
         m.append(f'''    <section class="shot" aria-label="Photo">
