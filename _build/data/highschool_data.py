@@ -9,7 +9,7 @@ but several teammates bleached their hair too, so a match also has to fit a resu
 To add a tape: assets/video/KEY.mp4 (640x480, under 100 MB, metadata stripped) and KEY.jpg, then a line in TAPES. The page adds ?v= to the addresses.
 
 The film at the top is "Senior year" (Zac asked for a showcase video of his high school career, Dec 25, 2026): senior-year.mp4 (wide), senior-year-tall.mp4
-(9:16, also the cut for Instagram and TikTok), senior-year.vtt and the posters hs-film and hs-film-tall. Same rules as the page, and the story is the one Zac told that evening:
+(9:16, also the cut for Instagram and TikTok), senior-year.vtt and the posters hs-film and hs-film-phone (the phone one is drawn for the page, see CLAUDE.md). Same rules as the page, and the story is the one Zac told that evening:
 STORY below is Claude's wording of his messages, so it is his to change. Where his memory and the record differ (he remembers 16-4 against Covington, the results say 15-4), the page goes with the record.
 """
 

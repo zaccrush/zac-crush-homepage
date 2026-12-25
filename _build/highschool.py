@@ -26,9 +26,9 @@ PHONE = "(max-width: 700px) and (orientation: portrait)"          # who gets the
 def srcset(name, ext): return ", ".join(f"/assets/img/z/{name}-{w}.{ext} {w}w" for w in IMAGES[name]["widths"])
 def poster():
     """One picture, two shapes: the tall poster on a phone held upright, the wide one everywhere else."""
-    w, t = IMAGES["hs-film"], IMAGES["hs-film-tall"]; out = []
+    w, t = IMAGES["hs-film"], IMAGES["hs-film-phone"]; out = []
     for ext, kind in (("avif", "image/avif"), ("webp", "image/webp")):
-        out.append(f'<source type="{kind}" media="{PHONE}" srcset="{srcset("hs-film-tall", ext)}" sizes="100vw" width="{t["w"]}" height="{t["h"]}">')
+        out.append(f'<source type="{kind}" media="{PHONE}" srcset="{srcset("hs-film-phone", ext)}" sizes="100vw" width="{t["w"]}" height="{t["h"]}">')
         out.append(f'<source type="{kind}" srcset="{srcset("hs-film", ext)}" sizes="(min-width: 1500px) 1400px, 100vw" width="{w["w"]}" height="{w["h"]}">')
     return f'<picture>{"".join(out)}<img src="/assets/img/z/hs-film-1280.webp" alt="{e_(w["alt"])}" width="{w["w"]}" height="{w["h"]}" fetchpriority="high"></picture>'
 def tape(k, t):
