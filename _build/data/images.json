@@ -2872,5 +2872,16 @@
   ],
   "alt": "Grassroots, a short film by Zac Crush: the crowd at the first Saigon Superfights, gathered for one photo",
   "pos": "50% 50%"
+ },
+ "ssf2-zac": {
+  "w": 2400,
+  "h": 1600,
+  "widths": [
+   900,
+   1600,
+   2400
+  ],
+  "alt": "Zac Crush sitting on the mat at Saigon Superfights II with the microphone beside him, the crowd and Shade Protocol’s banner behind him",
+  "pos": "40% 50%"
  }
 }

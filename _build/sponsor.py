@@ -11,7 +11,7 @@ The numbers. Only say what has happened: Da Lat Superfights is new, so there's n
 - Instagram's followers were counted on the public profile on Dec 26, 2026 (2,140). Say the count and its date, never a rounder, bigger one.
 - The crowd, the stream and BAM's views come from the Saigon Superfights pages and /the-jungle-grind/bam/, so change them there first.
 Shade Protocol: main sponsor of Saigon Superfights II (Sep 21, 2024), back for III (Mar 16, 2025). Euclid Protocol: III, IV and V, main sponsor of V (Zac, Dec 25, 2026). BAM Media may be named as a backer (Zac, Dec 26, 2026).
-Photos: ssf2-banners, ssf2-wall, ssf2-hand and ssf2-shade are from the photographer's set of Saigon Superfights II.
+Photos: ssf2-zac (the top of the page: Zac, the microphone, the crowd and a sponsor’s banner in one shot; it replaced a soft video frame on Dec 26, 2026), ssf2-banners, ssf2-wall, ssf2-hand and ssf2-shade are from the photographer's set of Saigon Superfights II.
 
 One rule keeps the exclusives from clashing: an event has one presenting sponsor; the year's presenting partner gets that spot at every event unless it's already sold; whatever is sold first runs to its end.
 #packages, #prices, #jungle, #fighters, #year and #investors are older addresses, so they still land somewhere sensible.
@@ -230,7 +230,7 @@ def build(lang, T, out, url, og):
           <div class="btns"><a class="btn primary" href="#packages">{T["see"]}</a><a class="btn" href="#ask">{T["talk"]}</a></div>
           <p class="note"><a class="lnk" href="{stamp(PDF[lang])}" target="_blank">{T["pdf"]}</a></p>
         </div>
-        {photo("mcring", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+        {photo("ssf2-zac", "(max-width: 960px) 100vw, 72vw", "", "eager")}
       </div>
     </section>
 
