@@ -3292,28 +3292,5 @@
   ],
   "alt": "On the mic, a short film by Zac Crush: Zac in a suit with a microphone in the ring at Gods of Martial Arts 09",
   "pos": "50% 40%"
- },
- "film-overtime": {
-  "w": 1920,
-  "h": 1080,
-  "widths": [
-   480,
-   800,
-   1280,
-   1920
-  ],
-  "alt": "Overtime, a short film by Zac Crush: Zac beside the referee after his match at Roll Pro 1 in the Dominican Republic",
-  "pos": "50% 50%"
- },
- "film-overtime-tall": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Overtime, a short film by Zac Crush: Zac after his match at Roll Pro 1 in the Dominican Republic",
-  "pos": "50% 40%"
  }
 }

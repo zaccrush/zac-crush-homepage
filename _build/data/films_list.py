@@ -3,15 +3,6 @@
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Cuss words beeped" next to the length; beep them in the sound and the .vtt first.
 """
 FILMS = [
- dict(key="overtime", name="Overtime", date="2026-12-26", secs=68, pic="film-overtime", tall=True, place="Dominican Republic", genre=["Documentary", "Sports"],
-      line="One match at Roll Pro 1 in the Dominican Republic, from the walk to the mat to a rear naked choke in the first overtime, in the broadcast’s own voices.",
-      desc="A short film of one match: Zac Crush at Roll Pro 1 in the Dominican Republic, a submission-only match against a bigger opponent that he finishes with a rear naked choke in the first overtime. The voices are the broadcast’s ring announcer and commentators, in Spanish, with English captions.",
-      head=["The fight", "is over."],
-      story=["Roll Pro 1 was submission only: nobody wins on points. Zac is the smaller man, and the commentators call him the fighter with the wrestling base.",
-             "He throws his opponent, rides him and takes his back. Regulation ends without a tap.",
-             "In the first overtime the choke goes in. The commentary is in Spanish; turn on the captions for English."],
-      facts=[("Event", "Roll Pro 1, Dominican Republic"), ("Rules", "Submission only, with overtime"), ("Finish", "Rear naked choke, first overtime"), ("Voices", "The broadcast’s ring announcer and commentators, in Spanish")],
-      links=[("/highlights/", "The Wrestler and every match")]),
  dict(key="on-the-mic", name="On the Mic", date="2026-12-26", secs=74, pic="film-on-the-mic", tall=True, place="Saigon", genre=["Documentary"],
       line="Being a part of this event is an opportunity to further promote jiu-jitsu and martial arts throughout the country, and have a big impact on people of all ages.",
       desc="A short film about how Zac Crush went from competing to holding the microphone: his first time as MC at the C88 Championship in a Saigon mall in August 2023, the commentary desk for the ADCC Thailand Superfights on UFC Fight Pass in March 2024, and the ring at Gods of Martial Arts 09 in October 2025.",
