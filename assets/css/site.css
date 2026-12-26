@@ -293,8 +293,6 @@ h2 + :is(.press, .crew, .chapters, .answers, .themes, .eps-grid, .srcs, .pn, .ch
 .toc a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--fg); font-weight: 700; font-size: 16.5px; transition: background-color .16s, color .16s; }
 .toc a:hover { background: var(--fg); color: var(--bg); }
 .toc .n { margin-left: 8px; font-weight: 500; } .toc[hidden] { display: none; } section.first.first { padding-top: clamp(48px, 5vw, 84px); }
-.stats { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 40px; font-size: 17px; line-height: 1.3; }
-.stats b { display: block; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -.02em; margin-bottom: 6px; }
 @media (max-width: 960px) {
   .hero-pic .wrap { grid-template-columns: minmax(0, 1fr); padding: 0; min-height: 0; }
   .hero-pic .wrap > :first-child { padding: 44px var(--gutter); max-width: none; }
@@ -388,7 +386,6 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 @media (max-width: 560px) { .versus table { font-size: 15px; } .versus th, .versus td { padding: 11px 9px; } .versus thead th { font-size: 16px; } .versus .sum td { font-size: 18px; } }
 .qlist { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg); } .qlist a { display: block; padding: 17px 0; border-bottom: 1px solid var(--rule); font-weight: 700; line-height: 1.35; } .qlist a:hover { box-shadow: inset 0 -3px 0 var(--accent); }
 .faq-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 88px); align-items: start; } .faq-side { position: sticky; top: 24px; } .faq-side h2 { font-size: clamp(34px, 3.6vw, 56px); }
-.faq-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: clamp(24px, 3vw, 44px); background: var(--ink); color: #fff; --fg: #fff; --bg: var(--ink); --btn: #fff; --btn-fg: var(--ink); } .faq-cta p { font-weight: 800; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.2; } .faq-cta .btns { margin: 0; }
 .find { margin-top: 30px; max-width: 560px; } .find label, .pick label { display: block; margin-bottom: 8px; font-weight: 700; }
 .find input, .pick input { width: 100%; min-height: 58px; padding: 10px 18px; border: 0; border-radius: 0; background: #fff; color: var(--ink); font-size: 18px; } .find input::placeholder, .pick input::placeholder { color: #41566e; opacity: 1; }
 .found { margin-top: 12px; font-weight: 600; min-height: 1.5em; }

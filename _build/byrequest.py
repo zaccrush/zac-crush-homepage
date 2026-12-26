@@ -5,7 +5,6 @@ First on the page: Johnathan Lytle vs Dirkie, MMA at RAM Muay Thai in Saigon, Ap
 To add a fight: put its story here, its file in assets/video/, and a SportsEvent node below. Only fights Zac has confirmed.
 The form writes a WhatsApp message. Nothing is stored or sent anywhere else.
 """
-from urllib.parse import quote
 from shell import CTA, PLAY, SITE, W, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
 
 U = f"{SITE}/fights-by-request/"

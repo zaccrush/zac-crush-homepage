@@ -1,6 +1,5 @@
 """Checks the built site. Any problem stops the build with a list of what to fix."""
 import collections, html, json, re, sys
-from pathlib import Path
 import xml.etree.ElementTree as ET
 from nav import ROOT, site_pages
 

@@ -3,7 +3,7 @@
 Zac asked for it on December 24, 2026: he drops a video in the chat, and it goes on the site. Don't edit data/days.json by hand for a new video; post_day.py does all of it.
 "Last seen … days ago" is counted in the visitor's browser, in Vietnam time, so nothing needs a build to stay true.
 """
-import itertools, json, sys
+import itertools, json
 import say
 from shell import CTA, DATA, HERE, PLAY, SITE, Z, crumbs, day, e_, iso, person, pic, press, render, tc, website
 

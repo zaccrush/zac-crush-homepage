@@ -6,7 +6,7 @@ The words are in data/articles/: arts.py, mat.py, biz.py and trips.py. To add on
   qa: related questions, worded so they make sense alone, because they also appear on /faq/. src: where the facts come from. rel: three other articles.
 Rules: check every fact and list the source. First person only for things Zac has said or done. Prices and pay need a month and a year in the text. No page without something of Zac's own in it: a match, a guest, a photo, a number.
 """
-import html, json, re, sys, unicodedata
+import json, re, sys, unicodedata
 from shell import CTA, DATA, IMAGES, ROOT, SITE, Z, crumbs, day, e_, faq, person, pic, plain, press, render, website
 sys.path.insert(0, str(DATA / "articles"))
 import arts, mat, biz, trips, web
