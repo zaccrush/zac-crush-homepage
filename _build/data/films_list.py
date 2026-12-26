@@ -46,7 +46,7 @@ FILMS = [
       story=["We called it the first Saigon Superfights in Vietnam’s 5,000-year history. That part was true. Nine days before, the word on the street was that no one was doing it.",
              "Then Sighmaan stood up from the commentary table, looked behind him, and the gym was full. Everyone he had ever trained with or learned from was sitting there.",
              "I fought Cory Ou in the main event. He’s a black belt and I had just bought my belt. I had one goal, which was not to get submitted. We’ve done four more since."],
-      facts=[("Filmed", "Saigon, April and May 2024"), ("Where", "Dragon MMA, Phú Nhuận"), ("Main event", "Cory Ou 10, Zac Crush 0"), ("Champion", "Trần Triệu Vĩ, 66 kg"), ("With", "Cory Ou, Sighmaan, Vince, Rob Degle and Adam Oscienny"), ("Photos", "cgto and PD"), ("Piano", "Salamander Grand Piano by Alexander Holm, CC BY 3.0")],
+      facts=[("Filmed", "Saigon, April and May 2024"), ("Where", "Dragon MMA, Phú Nhuận"), ("Main event", "Cory Ou 10, Zac Crush 0"), ("Champion", "Trần Triệu Vĩ, 66 kg"), ("With", "Cory Ou, Sighmaan, Vince, Rob Degle and Adam Oscienny"), ("Photos", "PD (Saigon Superfights II) and cgto (the first one)"), ("Piano", "Salamander Grand Piano by Alexander Holm, CC BY 3.0")],
       links=[("/saigon-superfights/i/", "All the results from that day"), ("/saigon-superfights/", "Every Saigon Superfights")]),
  dict(key="one-take", name="One Take", date="2026-12-25", secs=177, pic="film-one-take", swears=True, place="Saigon",
       line="On April 4, 2024, I sat down with my co-host Adam to record a one-minute video about our podcast. It took us twenty days.",
