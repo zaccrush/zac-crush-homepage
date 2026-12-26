@@ -3,7 +3,7 @@ import json, re, sys
 from nav import KF_PRESS, PRESS, css_tag, footer_html, header_html, update_person
 from shell import DATA, HERE, ROOT, expand
 sys.path.insert(0, str(DATA))
-from matches import MATCHES, tape_items, title as mtitle
+from matches import MATCHES, YT, tape_items, title as mtitle
 
 TODAY = "2026-12-21"
 
@@ -76,16 +76,17 @@ for m in MATCHES:
         "description": f"Grappling match film: {mtitle(m)}. {ev}. Video by {ch}.",
         "thumbnailUrl": [f"https://i.ytimg.com/vi/{i}/maxresdefault.jpg", f"https://i.ytimg.com/vi/{i}/hqdefault.jpg"],
         "embedUrl": f"https://www.youtube.com/embed/{i}", "url": f"https://www.youtube.com/watch?v={i}",
-        "author": {"@type": "Organization", "name": ch, "url": chu}, "actor": Z, "genre": "Grappling", "inLanguage": "en"})
+        "author": {"@type": "Organization", "name": ch, "url": chu}, "actor": Z, "genre": "Grappling", "inLanguage": "en",
+        "uploadDate": YT[i][0], "duration": "PT%dM%dS" % divmod(YT[i][1], 60)})
 graph.append({"@type": "ItemList", "@id": W + "#match-film", "name": "Zac Crush match film", "numberOfItems": len(videos),
     "itemListElement": [{"@type": "ListItem", "position": k, "item": {"@id": v["@id"]}} for k, v in enumerate(videos, 1)]})
 graph.extend(videos)
-EPISODES = [("6teQ-U7zbQI", 6, "Liam Resnekov: How Vietnam’s Heritage Could Reshape Combat Sports", "2025-05-18", "Liam Resnekov, a Brazilian jiu-jitsu black belt and MMA coach"),
-            ("SLMkuglan28", 10, "Tommy Hayden: The Architect of Thailand MMA", "2025-07-13", "Tommy Hayden, a former UFC fighter")]
+EPISODES = [("6teQ-U7zbQI", 6, "Liam Resnekov: How Vietnam’s Heritage Could Reshape Combat Sports", "2025-05-18", "Liam Resnekov, a Brazilian jiu-jitsu black belt and MMA coach", "PT1H17M53S"),
+            ("SLMkuglan28", 10, "Tommy Hayden: The Architect of Thailand MMA", "2025-07-13", "Tommy Hayden, a former UFC fighter", "PT24M59S")]
 BTFU = {6: "https://zaccrush.com/beyond-the-fight/liam-resnekov/", 10: "https://zaccrush.com/beyond-the-fight/tommy-hayden/"}
-for i, num, t, up, guest in EPISODES:
+for i, num, t, up, guest, length in EPISODES:
     vid = {"@type": "VideoObject", "@id": BTFU[num] + "#video", "name": "GMA Beyond The Fight Ep. %d: %s" % (num, t),
-           "description": "Zac Crush hosts %s, on GMA Beyond The Fight." % guest, "uploadDate": up,
+           "description": "Zac Crush hosts %s, on GMA Beyond The Fight." % guest, "uploadDate": up + "T00:00:00+07:00", "duration": length,
            "thumbnailUrl": "https://i.ytimg.com/vi/%s/maxresdefault.jpg" % i, "embedUrl": "https://www.youtube.com/embed/" + i,
            "url": "https://www.youtube.com/watch?v=" + i, "inLanguage": "en", "actor": Z, "publisher": {"@id": W + "#gma"}}
     graph.append({"@type": "PodcastEpisode", "@id": BTFU[num] + "#episode", "name": vid["name"], "episodeNumber": num, "datePublished": up,

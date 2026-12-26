@@ -75,14 +75,10 @@ graph = [
    {"@type": "Question", "name": q, "url": U + "#" + s, "acceptedAnswer": {"@type": "Answer", "text": " ".join(strip(a) for a in ans)}} for s, q, ans in FAQ]},
  {"@type": "VideoObject", "@id": U + "#trailer", "name": "A Coconut Farmer, a River Swim, and a Big Dream: Welcome to The Jungle Grind!",
   "description": "Trailer for The Jungle Grind With Zac, filmed in Ratanakiri, Cambodia.", "thumbnailUrl": "https://i.ytimg.com/vi/5tVYYxE5B3c/maxresdefault.jpg",
-  "embedUrl": "https://www.youtube.com/embed/5tVYYxE5B3c", "url": "https://www.youtube.com/watch?v=5tVYYxE5B3c", "duration": "PT1M1S",
+  "embedUrl": "https://www.youtube.com/embed/5tVYYxE5B3c", "url": "https://www.youtube.com/watch?v=5tVYYxE5B3c", "uploadDate": "2026-11-30T05:28:34-08:00", "duration": "PT1M",
   "contentLocation": {"@id": U + "#banlung"}, "actor": Z},
  person, website, gym, *places, *keep.values(),
 ]
-# existing trailer node elsewhere may carry uploadDate; copy if present
-tjg = (ROOT / "the-jungle-grind/index.html").read_text()
-m = re.search(r'"uploadDate":\s*"([^"]+)"', tjg)
-if m: graph[3]["uploadDate"] = m.group(1)
 ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
 t = (HERE / "templates/cambodia.html").read_text()
 t = expand(t).replace("__CSS__", css_tag()).replace("__JSONLD__", ld).replace("__HEADER__", header_html("/cambodia/")).replace("__FOOTER__", footer_html("/cambodia/")).replace("__FAQ__", faq_html())

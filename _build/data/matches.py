@@ -12,6 +12,20 @@ MATCHES = [
   ("XE9HoJyN6cg", "Omar A Sathar", "Grappling Industries Asia 2025, Kuala Lumpur", ["Grappling Industries"], "Vietnam Grappling Podcast", "https://www.youtube.com/@vietnam-grappling-podcast"),
   ("z4XI1MNfCf8", "Hiệp Nguyễn", "NoGi Beach Battle, ELAB Sport, Vũng Tàu", ["NoGi Beach Battle"], "ELAB Sport Vung Tau", "https://www.youtube.com/@ELABSportVungtau"),
 ]
+# When each went up on YouTube, and how long it is in seconds. Read from YouTube on Dec 26, 2026. Google refuses a video without a full upload date, so a new match needs a line here too.
+YT = {
+  "LUoRhPot8Fc": ("2024-12-26T18:00:10-08:00", 554),
+  "x8qRViODQzk": ("2026-04-10T02:25:05-07:00", 332),
+  "MOakDTVDxVM": ("2023-12-17T04:30:11-08:00", 723),
+  "-iZd_s33PlY": ("2026-01-11T20:37:20-08:00", 420),
+  "wNddH1HgB14": ("2025-10-04T23:22:36-07:00", 516),
+  "NEWBPBOIaxs": ("2021-04-11T18:56:22-07:00", 723),
+  "_kTdlWF3VBk": ("2023-10-12T01:59:37-07:00", 492),
+  "pXC1csavOVg": ("2024-05-16T01:00:34-07:00", 383),
+  "iDCKg2yT3FY": ("2025-03-12T07:32:29-07:00", 468),
+  "XE9HoJyN6cg": ("2025-02-24T09:52:38-08:00", 335),
+  "z4XI1MNfCf8": ("2024-03-26T09:08:06-07:00", 199),
+}
 def title(m):
     i, opp = m[0], m[1]
     if i == "MOakDTVDxVM": return "Zac Crush beats Vietnam's champion"

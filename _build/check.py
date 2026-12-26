@@ -6,6 +6,11 @@ from nav import ROOT, site_pages
 
 bad = []
 def flag(page, msg): bad.append(f"{page}: {msg}")
+def videos(x):
+    """Every video described in a page's structured data, however deep. A bare {"@id": …} is only a pointer."""
+    if isinstance(x, list): return [v for y in x for v in videos(y)]
+    if not isinstance(x, dict): return []
+    return ([x] if x.get("@type") == "VideoObject" and set(x) - {"@type", "@id"} else []) + [v for y in x.values() for v in videos(y)]
 pages = site_pages(); src = {p: (ROOT / p).read_text() for p in pages}; ids = {}
 for p, s in src.items():
     body = re.sub(r"<script.*?</script>|<style.*?</style>", "", s, flags=re.S)
@@ -21,6 +26,11 @@ for p, s in src.items():
         except ValueError as e: flag(p, f"broken structured data: {e}"); continue
         for k, n in collections.Counter(n.get("@id") for n in d.get("@graph", [d]) if n.get("@id")).items():
             if n > 1: flag(p, f"structured data has {k} {n} times")
+        # Google drops a video that lacks any of these, and wants the hour and time zone with the date (Search Console, Dec 26, 2026).
+        for v in videos(d):
+            gone = [k for k in ("name", "description", "thumbnailUrl", "uploadDate") if not v.get(k)] + ([] if v.get("contentUrl") or v.get("embedUrl") else ["contentUrl or embedUrl"])
+            if gone: flag(p, f"video “{v.get('name')}” has no {', '.join(gone)}")
+            elif not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)", v["uploadDate"]): flag(p, f"video “{v['name']}” needs an upload date with a time and time zone, not {v['uploadDate']}")
     for img in re.findall(r"<img [^>]+>", body):
         if "alt=" not in img: flag(p, "image without alt text")
     canon = re.search(r'<link rel="canonical" href="([^"]+)"', s); want = "https://zaccrush.com/" + p.replace("index.html", "")
