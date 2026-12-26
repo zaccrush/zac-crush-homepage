@@ -150,6 +150,21 @@ QA = [("How much does a website from Zac Crush cost?", f"{usd(page_[2])} if you 
       ("Can Zac Crush get my domain back?", f"Often, if it’s yours and it hasn’t been sold to somebody else. He starts with a {usd(P.LOOK)} look at who controls it and tells you what can be done. A domain rescue is {usd(P.RESCUE[0][2])}, and the look comes off that price. Registrar fees are extra."),
       ("What does Zac Crush charge to move Cloudflare or GitHub into my name?", f"{usd(P.RESCUE[1][2])} for Cloudflare and {usd(P.RESCUE[2][2])} for GitHub, or {usd(P.RESCUE[3][2])} for the domain, Cloudflare, the code and the hosting together. Anything else is {usd(P.HOUR)} an hour, {P.HOURS_MIN} hours or more. You have to show that you’re the owner.")]
 
+QA += [("What does a one-time price mean for a website from Zac Crush?", f"You pay for the build once: {usd(page_[2])}, {usd(story[2])} or {usd(film[2])}. You never pay that again. Two things do come back: your domain’s yearly fee, which you pay to your registrar, and care at {usd(P.CARE)} a month, which is optional."),
+       ("Is the domain included in the price of a website from Zac Crush?", "No. You register the domain yourself, in your own name and on your own card, and Zac connects it. A normal .com is about $10 to $20 a year. That way nobody but you can ever hold it."),
+       ("Which domain registrar does Zac Crush recommend?", "One that charges the same price every year. In a registrar guide dated December 2, 2026, a .com at Cloudflare Registrar was $10.46 a year and at Porkbun $11.08, both the same on renewal. Check the renewal price before you buy, not the first-year offer."),
+       ("What if I want an expensive domain for my website?", "That’s your choice and your bill. Names sold as premium, and endings like .ai or .io, cost more every year. Zac’s price for the website doesn’t change, because the domain is never part of it."),
+       ("Does Zac Crush buy or hold domains for clients?", "No. He doesn’t resell domains or take a commission on them. The domain stays in your account, you keep the login, and he only gets access to its settings to connect the site."),
+       ("Is there a contract for a website from Zac Crush?", "Yes. Before work starts you get a short agreement in plain language: what’s built, the price, the dates, who owns what, and a one-page sheet about your domain. Care has its own, and you can stop it any time.")]
+# The four rules about a client's domain (Zac, Dec 26, 2026). The same four are in the client agreement's domain sheet: change both.
+RULES = [("You buy it, in your own name.", "On your own card, in your own account. I’m never the owner."),
+         ("It isn’t in my price.", "A normal .com is about $10 to $20 a year. A premium name or an ending like .ai costs more, and that’s your call."),
+         ("Pick a registrar with one price every year.", "Look at the renewal price, not the first-year offer. I make nothing on it, so I’ll tell you straight."),
+         ("You keep the login. I get the settings.", "I only need the domain’s settings to connect it. Never send anybody your password.")]
+DSRC = [("Registrar prices compared, Instant Domain Search, December 2, 2026", "https://instantdomainsearch.com/learn/guides/best-domain-registrars-2026"),
+        ("Why a domain can’t be bought forever, NameSilo", "https://www.namesilo.com/blog/en/domain-name-search/can-you-buy-a-domain-name-forever-maximum-registration-limits-explained"),
+        ("Cloudflare Registrar", "https://www.cloudflare.com/products/registrar/")]
+
 SUM = {k: (n, c) for k, n, c, *_ in P.SITES}
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws">
       <div class="wrap">
@@ -219,6 +234,22 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
           <li>Stop whenever you like and keep every file</li>
         </ul>
         <p class="note">For comparison, GoDaddy puts the upkeep of a small business site at $50 to $500 a month. Your address is separate and stays in your name: a .com is about $10 to $20 a year.</p>
+      </div>
+    </section>
+
+    <section id="address" aria-labelledby="h-addr">
+      <div class="wrap two">
+        <div class="prose">
+          <h2 id="h-addr">Your address stays yours</h2>
+          <p>The price above is paid once. Your address, the domain, is the one thing you pay for every year, and you pay the registrar, not me.</p>
+          <p>Nobody can buy a domain forever. It’s registered for up to ten years at a time and renewed for as long as you want it. So turn on auto-renew, and it’s yours for good.</p>
+          <ul class="srcs">
+{nl.join(f'            <li><a href="{u}" target="_blank" rel="noopener">{e_(t)}</a></li>' for t, u in DSRC)}
+          </ul>
+        </div>
+        <ol class="steps">
+{nl.join(f"          <li><span><b>{e_(a)}</b> {e_(b)}</span></li>" for a, b in RULES)}
+        </ol>
       </div>
     </section>
 
