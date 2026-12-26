@@ -2895,5 +2895,368 @@
   ],
   "alt": "Zac Crush smiling in a black suit and tie",
   "pos": "44% 40%"
+ },
+ "vn-arkain-beach": {
+  "w": 1800,
+  "h": 1200,
+  "widths": [
+   480,
+   900,
+   1800
+  ],
+  "alt": "Zac Crush over Hiep Nguyen, in an Arkain shirt, on the beach mats in Vũng Tàu",
+  "pos": "52% 40%"
+ },
+ "vn-arkain-tie": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Zac Crush and Hiep Nguyen tied up on the beach mats in Vũng Tàu, umbrellas and sea behind them",
+  "pos": "60% 40%"
+ },
+ "vn-arkain-trang": {
+  "w": 1440,
+  "h": 1025,
+  "widths": [
+   480,
+   900,
+   1440
+  ],
+  "alt": "Lâm Thị Đoan Trang of Arkain Grappling, in braids, tied up with Bạch Dương at Saigon Superfights II",
+  "pos": "45% 40%"
+ },
+ "vn-shark-tape": {
+  "w": 1368,
+  "h": 1600,
+  "widths": [
+   480,
+   720,
+   1368
+  ],
+  "alt": "Alex Jung in his Team Shark shirt, taping his fingers before his match at Saigon Superfights II",
+  "pos": "55% 30%"
+ },
+ "vn-shark-mic": {
+  "w": 1069,
+  "h": 1400,
+  "widths": [
+   480,
+   720,
+   1069
+  ],
+  "alt": "Alex Jung on the microphone at Saigon Superfights II",
+  "pos": "50% 25%"
+ },
+ "vn-shark-tien": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Alex Jung reaches for Vũ Đình Tiến’s leg in their match at Saigon Superfights II",
+  "pos": "50% 40%"
+ },
+ "vn-shark-duong": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "The referee raises Bạch Dương’s hand beside Lâm Thị Đoan Trang at Saigon Superfights II",
+  "pos": "40% 25%"
+ },
+ "vn-dragon-room": {
+  "w": 1800,
+  "h": 1200,
+  "widths": [
+   480,
+   900,
+   1800
+  ],
+  "alt": "Dragon MMA full of people for Saigon Superfights II, with flags along the wall",
+  "pos": "50% 60%"
+ },
+ "vn-dragon-class": {
+  "w": 1600,
+  "h": 769,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "A class at Dragon MMA lined up in front of the yellow bags, under a row of flags",
+  "pos": "45% 60%"
+ },
+ "vn-dragon-zac": {
+  "w": 1124,
+  "h": 1400,
+  "widths": [
+   480,
+   720,
+   1124
+  ],
+  "alt": "Zac Crush sitting on the mat at Dragon MMA with a microphone, watching a match",
+  "pos": "45% 20%"
+ },
+ "vn-soi-hero": {
+  "w": 1687,
+  "h": 1800,
+  "widths": [
+   480,
+   720,
+   1687
+  ],
+  "alt": "Vũ Đình Tiến and Zac Crush on the mat under the flag of Vietnam, with Tiến’s students watching",
+  "pos": "60% 45%"
+ },
+ "vn-soi-lesson": {
+  "w": 1446,
+  "h": 1600,
+  "widths": [
+   480,
+   720,
+   1446
+  ],
+  "alt": "Vũ Đình Tiến explains a position from the floor while Zac Crush holds him down",
+  "pos": "45% 60%"
+ },
+ "vn-soi-laugh": {
+  "w": 1333,
+  "h": 1600,
+  "widths": [
+   480,
+   720,
+   1333
+  ],
+  "alt": "Vũ Đình Tiến teaching, laughing on the floor with a training partner, under the flag of Vietnam",
+  "pos": "40% 70%"
+ },
+ "vn-soi-smile": {
+  "w": 1600,
+  "h": 1536,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "One of Vũ Đình Tiến’s students laughing on the mat, with the podcast flag on the wall",
+  "pos": "75% 30%"
+ },
+ "vn-soi-cheer": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Sói Jiu-Jitsu teammates cheering from the edge of the mat at Saigon Superfights II",
+  "pos": "55% 45%"
+ },
+ "vn-soi-final": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Two Sói Jiu-Jitsu teammates wrestling each other at Saigon Superfights II",
+  "pos": "60% 35%"
+ },
+ "vn-final-66": {
+  "w": 933,
+  "h": 1400,
+  "widths": [
+   480,
+   720,
+   933
+  ],
+  "alt": "A grappler waits on one knee between matches at Saigon Superfights II",
+  "pos": "55% 40%"
+ },
+ "vn-tie-66": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Two grapplers fight for a grip in the 66 kg bracket at Saigon Superfights II",
+  "pos": "60% 30%"
+ },
+ "vn-10p-seminar": {
+  "w": 1700,
+  "h": 797,
+  "widths": [
+   480,
+   900,
+   1700
+  ],
+  "alt": "Michael Hillebrand’s seminar in Saigon, January 11, 2025: 10th Planet shirts, Arkain shirts and Zac Crush in blue",
+  "pos": "58% 55%"
+ },
+ "vn-hoian-ring": {
+  "w": 1700,
+  "h": 956,
+  "widths": [
+   480,
+   900,
+   1700
+  ],
+  "alt": "Two grapplers on the floor of the bamboo ring at BJJ Hoi An, with a painted tiger and a full crowd behind them",
+  "pos": "28% 60%"
+ },
+ "vn-hoian-cat": {
+  "w": 1400,
+  "h": 984,
+  "widths": [
+   480,
+   900,
+   1400
+  ],
+  "alt": "The cat at BJJ Hoi An, on the mat at the Vietnam Grappling Invitational",
+  "pos": "20% 40%"
+ },
+ "vn-hoian-wide": {
+  "w": 1700,
+  "h": 956,
+  "widths": [
+   480,
+   900,
+   1700
+  ],
+  "alt": "The bamboo ring at BJJ Hoi An from above, lit up at night",
+  "pos": "50% 45%"
+ },
+ "vn-hoian-tiger": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "A match on the mat at BJJ Hoi An in front of the painted tiger",
+  "pos": "40% 50%"
+ },
+ "vn-hoian-crowd": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "The crowd on the steps beside the bamboo ring at BJJ Hoi An",
+  "pos": "30% 40%"
+ },
+ "vn-hoian-talk": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Three men talk in the middle of the bamboo ring at the Vietnam Grappling Invitational",
+  "pos": "45% 40%"
+ },
+ "vn-vtt-hand": {
+  "w": 1700,
+  "h": 1236,
+  "widths": [
+   480,
+   900,
+   1700
+  ],
+  "alt": "Phạm Lê Hoàng Linh’s hand goes up after the main event of Saigon Superfights II",
+  "pos": "30% 20%"
+ },
+ "vn-vtt-arms": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Phạm Lê Hoàng Linh flexes with his arm around Jovidon after their match",
+  "pos": "42% 25%"
+ },
+ "vn-vtt-match": {
+  "w": 1600,
+  "h": 1067,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "Phạm Lê Hoàng Linh plays from his back against Jovidon in the main event of Saigon Superfights II",
+  "pos": "45% 45%"
+ },
+ "vn-c88": {
+  "w": 1700,
+  "h": 956,
+  "widths": [
+   480,
+   900,
+   1700
+  ],
+  "alt": "The red and blue mats at the C88 gym in Saigon, with a cage wall and bags",
+  "pos": "52% 50%"
+ },
+ "vn-gisdio": {
+  "w": 998,
+  "h": 619,
+  "widths": [
+   480,
+   900,
+   998
+  ],
+  "alt": "The class at Gisdio in Saigon in their gis, from Zac Crush’s film",
+  "pos": "50% 40%"
+ },
+ "vn-hoian-team": {
+  "w": 1700,
+  "h": 930,
+  "widths": [
+   480,
+   900,
+   1700
+  ],
+  "alt": "Zac Crush and the people of the first Vietnam Grappling Invitational, from Hội An, Đà Nẵng, Saigon and Las Vegas, after the last match",
+  "pos": "50% 45%"
+ },
+ "vn-hoian-low": {
+  "w": 1600,
+  "h": 900,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "A match on the floor of the bamboo ring at BJJ Hoi An, seen from the edge of the mat",
+  "pos": "62% 60%"
+ },
+ "vn-10p-shorts": {
+  "w": 1600,
+  "h": 1073,
+  "widths": [
+   480,
+   900,
+   1600
+  ],
+  "alt": "A grappler in 10th Planet shorts reaches for a grip at Saigon Superfights II",
+  "pos": "28% 50%"
  }
 }

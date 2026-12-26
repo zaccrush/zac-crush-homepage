@@ -4,6 +4,7 @@ from urllib.parse import quote_plus
 from cinema import BOX, JS
 from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
+from vngyms import same_as, two_blocks
 from lien_phong import CLIPS, D, MATCHES, QA, SOURCES, TALKS
 
 U, UP, nl = f"{SITE}/gyms/vietnam/lien-phong/", "2026-12-24", "\n"
@@ -97,6 +98,8 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-lp"
       </div>
     </section>
 
+{two_blocks("lien-phong", "Liên Phong", True)}
+
     <section id="answers" aria-labelledby="h-qa">
       <div class="wrap">
         <h2 id="h-qa">Quick answers</h2>
@@ -118,7 +121,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-lp"
 {CTA}
 {BOX}'''
 GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#gym", "name": "Liên Phong MMA", "alternateName": ["Lien Phong", "Liên Phong Dojo", "Võ đường Liên Phong"], "description": "MMA gym in Ho Chi Minh City run by Johnny Tri Nguyen.",
-       "address": {"@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressRegion": "District 7", "addressCountry": "VN"}, "hasMap": MAP}
+       "address": {"@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressRegion": "District 7", "addressCountry": "VN"}, "hasMap": MAP, "sameAs": same_as("lien-phong")}
 def video(x, name, desc, sec):
     who = {"@type": "Person", "name": x["who"]} if x.get("who") else None
     return {"@type": "VideoObject", "@id": f"{U}#{x['key']}-video", "name": name, "description": desc, "thumbnailUrl": f"{SITE}/assets/video/{x['file']}.jpg", "contentUrl": f"{SITE}/assets/video/{x['file']}.mp4", "url": f"{U}#{sec}",

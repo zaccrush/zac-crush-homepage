@@ -8,6 +8,7 @@ The children are kept out of the structured data, the sitemap, the llms files an
 import json, sys
 from shell import CTA, DATA, PLAY, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
 from dalat import CID, LAT, LNG, MAP
+from vngyms import same_as, two_blocks
 sys.path.insert(0, str(DATA))
 from ocean_club import ADULTS, D, GAMES, MAIN, PRACTICE, QA
 try: from ocean_club_kids import KIDS
@@ -128,6 +129,8 @@ main = f'''    <section class="page-hero hero-pic t-deep oc-hero" aria-labelledb
       </div>
     </section>
 
+{two_blocks("ocean-club", "Ocean Club")}
+
     <section class="air" aria-label="Cả nhà Ocean Club. The Ocean Club family">
       <figure class="team">{pic("dl-group", "100vw")}<figcaption>{both(("Cả nhà Ocean Club, 28 tháng 11, 2026", "The Ocean Club family, November 28, 2026"))}</figcaption></figure>
     </section>
@@ -156,7 +159,7 @@ main = f'''    <section class="page-hero hero-pic t-deep oc-hero" aria-labelledb
 
 # ---------- structured data: the gym and the clips, never the children by name ----------
 GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": SITE + "/da-lat-superfights/#ocean-club", "name": "Jiu-Jitsu Ocean Club", "alternateName": ["Ocean Club", "Ocean Jiujitsu Club", "BJJ Ocean Club"], "url": U, "description": "Jiu-jitsu, boxing, wrestling and MMA gym in Tân Hà Lâm Hà, Lâm Đồng, Vietnam, owned and coached by Trần Đình Biển.",
-       "employee": {"@type": "Person", "name": "Trần Đình Biển", "jobTitle": "Owner and coach"}, "address": {"@type": "PostalAddress", "addressLocality": "Tân Hà Lâm Hà", "addressRegion": "Lâm Đồng", "addressCountry": "VN"}, "geo": {"@type": "GeoCoordinates", "latitude": LAT, "longitude": LNG}, "hasMap": MAP}
+       "employee": {"@type": "Person", "name": "Trần Đình Biển", "jobTitle": "Owner and coach"}, "address": {"@type": "PostalAddress", "addressLocality": "Tân Hà Lâm Hà", "addressRegion": "Lâm Đồng", "addressCountry": "VN"}, "geo": {"@type": "GeoCoordinates", "latitude": LAT, "longitude": LNG}, "hasMap": MAP, "sameAs": same_as("ocean-club")}
 def video(c, sec):
     return {"@type": "VideoObject", "@id": f"{U}#{c['key']}-video", "name": f"{c['t'][1].rstrip('.!')} | Ocean Club, Christmas Day 2026", "description": c["d"], "thumbnailUrl": f"{SITE}{V}ocean-club-{c['key']}.jpg", "contentUrl": f"{SITE}{V}ocean-club-{c['key']}.mp4", "url": f"{U}#{sec}",
             "uploadDate": D + "T00:00:00+07:00", "dateCreated": D, "duration": iso(c["secs"]), "author": Z, "contentLocation": {"@id": GYM["@id"]}}

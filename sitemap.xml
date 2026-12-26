@@ -287,12 +287,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-vietnam.jpg?v=9110da39</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/lien-phong/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/lien-phong.jpg?v=3eb5461d</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-hoai.jpg</video:thumbnail_loc>
@@ -529,7 +529,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/ocean-club/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/ocean-club.jpg?v=de76d365</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-flex.jpg</video:thumbnail_loc>
@@ -1210,7 +1210,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-invitational/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-invitational.jpg?v=3e3ac448</image:loc></image:image>
   </url>
   <url>
@@ -1721,6 +1721,92 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/gyms/vietnam/10th-planet-saigon/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/10th-planet-saigon.jpg?v=892f2852</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/hillebrand-seminar-photo.jpg</video:thumbnail_loc>
+      <video:title>The group photo | 10th Planet Saigon, Ho Chi Minh City</video:title>
+      <video:description>The group photo after Michael Hillebrand’s no-gi seminar in Ho Chi Minh City on January 11, 2025, with Zac Crush running into the frame.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/hillebrand-seminar-photo.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/arkain-grappling/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/arkain-grappling.jpg?v=332154ba</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/bjj-hoi-an/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/bjj-hoi-an.jpg?v=0ab1b05a</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/dragon-mma/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/dragon-mma.jpg?v=f2d3827e</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/dragon-mma-class-photo.jpg</video:thumbnail_loc>
+      <video:title>The photo after class | Dragon MMA, Ho Chi Minh City</video:title>
+      <video:description>Zac Crush and a class at Dragon MMA in Phú Nhuận, Ho Chi Minh City, line up for a photo after training in October 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/dragon-mma-class-photo.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/gisdio/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/gisdio.jpg?v=2d1f0e90</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/jiboia-martial-arts/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/jiboia-martial-arts.jpg?v=4f31dbcd</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/ram-muay-thai/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/ram-muay-thai.jpg?v=c458d210</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/renzo-gracie-da-nang/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/renzo-gracie-da-nang.jpg?v=79f6aeb1</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/ronin-bjj/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/ronin-bjj.jpg?v=3b99509a</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/saigon-sports-club/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/saigon-sports-club.jpg?v=3bc3ae70</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/soi-jiu-jitsu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/soi-jiu-jitsu.jpg?v=9f3c60a6</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/team-shark-saigon/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/team-shark-saigon.jpg?v=b8504e4a</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/thao-dien-jiu-jitsu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/thao-dien-jiu-jitsu.jpg?v=b76b3423</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/vietnam/vietnam-top-team/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-top-team.jpg?v=3aa249ab</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/high-school/</loc>
     <lastmod>2026-12-25</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/high-school.jpg?v=48a8c44f</image:loc></image:image>
@@ -1815,7 +1901,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/ii/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-ii.jpg?v=331c1873</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/oeg1JEVvbsg/maxresdefault.jpg</video:thumbnail_loc>
@@ -1841,7 +1927,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/iii/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-iii.jpg?v=ba3f53e2</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/eUUcM7Vgf2U/maxresdefault.jpg</video:thumbnail_loc>
@@ -1853,7 +1939,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/iv/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-iv.jpg?v=144b667a</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/vrNz-ul0RQ8/hqdefault.jpg</video:thumbnail_loc>
@@ -1885,7 +1971,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/v/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-v.jpg?v=c3017879</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/la3lHRmBw2k/maxresdefault.jpg</video:thumbnail_loc>

@@ -44,10 +44,13 @@ def film(i):
             <p>{e_(line)}</p>
           </a>'''
 
+GYM_PAGE = {"Arkain Grappling": "arkain-grappling", "Team Shark Saigon": "team-shark-saigon", "RAM Muay Thai": "ram-muay-thai", "Gisdio": "gisdio", "Dragon MMA": "dragon-mma", "Sói Jiu-Jitsu": "soi-jiu-jitsu", "Thao Dien BJJ": "thao-dien-jiu-jitsu",
+            "BJJ Hoi An": "bjj-hoi-an", "Renzo Gracie Da Nang": "renzo-gracie-da-nang", "Vietnam Top Team": "vietnam-top-team", "C88": "jiboia-martial-arts"}      # gyms with a page of their own (vngyms.py)
+def team_link(team, link): return f'<a href="/gyms/vietnam/{GYM_PAGE[team]}/">{e_(team)}</a>' if link and team in GYM_PAGE else e_(team)
 def who(name, team, cls, link=True):
     n = e_(name)
     if link and name in PEOPLE: n = f'<a href="{PEOPLE[name]}">{n}</a>'
-    return f'<span class="f{cls}"><b>{n}</b>' + (f"<small>{e_(team)}</small>" if team else "") + "</span>"
+    return f'<span class="f{cls}"><b>{n}</b>' + (f"<small>{team_link(team, link)}</small>" if team else "") + "</span>"
 
 def bout(b):
     label, red, rt, blue, bt, win, how, vid = b
