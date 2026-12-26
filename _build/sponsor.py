@@ -39,16 +39,22 @@ assert abs(sum(YT["ages"]) - 100) < .05 and YT["men"] + YT["women"] == 100
 ZALO = "https://zalo.me/84938964170"; ZALO_SHOWN = "+84 938 964 170"            # the code beside the form is assets/img/zalo-zac.svg, drawn from the one Zac sent
 PDF = {"en": "/assets/pdf/zac-crush-sponsor.pdf", "vi": "/assets/pdf/zac-crush-tai-tro.pdf"}
 PHOTOS = dict(gym="ssf2-wall", match="ssf2-hand", title="ssf2-shade")
-# Each backer's own website and accounts (Zac, Dec 26, 2026: "Add links to websites and socials to all sponsors"). Only addresses read from the backer's own site on that day, or printed by the backer:
-# never guess a handle. A backer with no confirmed address has no entry and shows as words. "site" is written out per language; the rest are names.
+# Each backer's own website and accounts (Zac, Dec 26, 2026: "Add links to websites and socials to all sponsors", then "Find the links and socials for all missing").
+# Every address was opened that day and shows the backer's own name or logo. Never guess a handle: several of these names belong to other companies too. "site" is written out per language; the rest are names.
 LINKS = {
     "BAM Media": [("site", "https://www.bamcambodia.com/"), ("TikTok", "https://www.tiktok.com/@bamkhmer01"), ("Facebook", "https://www.facebook.com/profile.php?id=61575654457813")],
-    "Combat Matrix": [("site", "https://combatmatrix.com/")],
+    "Combat Matrix": [("site", "https://combatmatrix.com/"), ("Instagram", "https://www.instagram.com/combatmatrix/"), ("Facebook", "https://www.facebook.com/CombatMatrix"), ("YouTube", "https://www.youtube.com/@combatmatrix1")],
     "Evolve": [("Facebook", "https://www.facebook.com/Phongkhamevolve/"), ("TikTok", "https://www.tiktok.com/@phongkhamevolve")],
     "Shade Protocol": [("site", "https://shadeprotocol.io/"), ("X", "https://twitter.com/Shade_Protocol"), ("YouTube", "https://www.youtube.com/@ShadeProtocol"), ("Telegram", "https://t.me/ShadeProtocol")],
     "Euclid Protocol": [("site", "https://www.euclidprotocol.io/"), ("X", "https://x.com/EuclidProtocol"), ("YouTube", "https://www.youtube.com/@euclidprotocol"), ("Medium", "https://euclidprotocol.medium.com/")],
     "RAM Muay Thai": [("site", "https://rammuaythai.com/"), ("Instagram", "https://www.instagram.com/ram.muaythai/"), ("Facebook", "https://www.facebook.com/RamSaiGon")],
-    "Eddie’s Diner": [("Facebook", "https://www.facebook.com/EddiesSaigon")],
+    "Pure Bowls": [("site", "https://purebowls.com/"), ("Instagram", "https://www.instagram.com/purebowlsvn/"), ("Facebook", "https://www.facebook.com/purebowlsvn/")],          # their own site links to an Instagram that's gone (purebowls.vn)
+    "Eddie’s Diner": [("site", "https://eddiesdiner.vn/"), ("Instagram", "https://www.instagram.com/eddies.vn/"), ("Facebook", "https://www.facebook.com/EddiesD1ner/"), ("TikTok", "https://www.tiktok.com/@eddiesvn")],
+    "Recover Thao Dien": [("Instagram", "https://www.instagram.com/recover.vietnam/"), ("Facebook", "https://www.facebook.com/recovervietnam")],          # their website only says that Recover Thao Dien has closed, so it isn't linked
+    "Acai Bliss": [("site", "https://acaiblissvn.com/"), ("Instagram", "https://www.instagram.com/acaiblissvn/"), ("Facebook", "https://www.facebook.com/acaiblissd3"), ("TikTok", "https://www.tiktok.com/@acaiblissvn")],
+    "PowerBitez": [("Instagram", "https://www.instagram.com/powerbitez/")],          # Brian from podcast Ep. 27; our own podcast account tags it
+    "Develhope": [("Instagram", "https://www.instagram.com/develhopeofficial/"), ("Facebook", "https://www.facebook.com/Develhope")],          # the Vietnamese maker of hair products and Stella soap, not the Italian coding school (develhope.co)
+    "Miocen": [("site", "https://miocen.com/"), ("Instagram", "https://www.instagram.com/miocenwater/"), ("Facebook", "https://www.facebook.com/miocenofficial"), ("TikTok", "https://www.tiktok.com/@miocenwater")],
 }
 # In the head of the English page, so nobody sees it flash by. #en is the switch's own link: it always stays in English.
 def switch(there): return "<script>(function(){var l='';try{l=localStorage.getItem('dl-lang')}catch(e){}if(location.hash!=='#en'&&l!=='en'&&(l==='vi'||/^vi\\b/i.test(navigator.language||'')))location.replace('" + there + "'+location.hash)})()</script>"
