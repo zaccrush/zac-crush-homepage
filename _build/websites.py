@@ -28,7 +28,9 @@ FACTS = [(f"{pages}+ pages", "Every one written for this site. There’s no temp
          (f"{asked}+ questions answered", "On one page you can search, each with a link of its own."),
          ("5 colours, 1 typeface", "Picked once, used everywhere. Yours will be your own."),
          ("2 languages", "Vietnamese and English, where the readers need both.")]
-SHOTS = [("site-home", "The front page", "/"), ("site-travels", "Travels, from the drone", "/travels/"), ("site-dalat", "A sign-up form with one button", "/da-lat-superfights/#join")]
+# The sample designs, drawn by samples.py (Zac, Dec 26, 2026: the pictures here "should look like what a client would want"). kind -> (picture, what it is)
+LOOKS = {"fighter": ("look-fighter-a", "Your name, big enough for a sponsor to remember."), "gym": ("look-gym-a", "The place, the prices and a button that says come in."), "event": ("look-event-a", "The winner’s hand up, and the sign-up one tap away."),
+         "business": ("look-business-a", "What you sell, what it costs, book."), "story": ("look-story-a", "An album the whole family can open.")}
 
 def pack(p):
     k, name, price, who, gets = p
@@ -173,6 +175,16 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
       </div>
     </section>
 
+    <section id="looks" aria-labelledby="h-looks">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-looks">What yours could look like</h2><p>Five sample designs, on a computer and a phone. Every site gets its own colours, its own type and its own words.</p></div>
+      </div>
+      <ul class="ws-looks">
+{nl.join(f'        <li><a href="#start" data-pick="{k}">{pic(n, "(max-width: 800px) 100vw, " + ("50vw" if i < 2 else "33vw"))}<span class="say"><b>{e_(NAMES[k]["name"])}</b> <span>{e_(line)}</span> <span class="go">{e_(KINDS[k]["start"].rstrip("."))}</span></span></a></li>' for i, (k, (n, line)) in enumerate(LOOKS.items()))}
+      </ul>
+      <div class="wrap"><p class="note">These are samples, not clients’ sites. Four are drawn with my own things: me, my gym, my events and my parents’ visit. The motorbike tour is made up.</p></div>
+    </section>
+
     <section id="example" aria-labelledby="h-ex">
       <div class="wrap two">
         <div class="prose">
@@ -182,11 +194,6 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
         <dl class="facts big">
 {nl.join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in FACTS)}
         </dl>
-      </div>
-      <div class="hs-shots ws-shots">
-        <ul>
-{nl.join(f'          <li><figure><a href="{u}">{pic(n, "(max-width: 800px) 100vw, 33vw")}</a><figcaption>{e_(c)}</figcaption></figure></li>' for n, c, u in SHOTS)}
-        </ul>
       </div>
     </section>
 

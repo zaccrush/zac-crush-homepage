@@ -2799,5 +2799,55 @@
   ],
   "alt": "The Coach, a short film by Zac Crush: Zac stands in the middle of the mat at SBG Borneo, waiting for the next student",
   "pos": "50% 40%"
+ },
+ "look-fighter-a": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Sample design for a fighter’s website, on a computer and a phone: Zac Crush flexing on bright lime, his name in huge black letters behind him"
+ },
+ "look-gym-a": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Sample design for a gym’s website, on a computer and a phone: The Jungle Grind in dark green, two men wrestling on a river bank, and the prices"
+ },
+ "look-event-a": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Sample design for an event’s website, on a computer and a phone: Saigon Superfights in black and red-orange, a referee raising the winner’s hand"
+ },
+ "look-business-a": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Sample design for a small business website, on a computer and a phone: a made-up motorbike tour company with a green headland over a blue sea and three priced rides"
+ },
+ "look-story-a": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   720,
+   1080,
+   1600
+  ],
+  "alt": "Sample design for a family’s website, on a computer and a phone: snapshots of Zac’s mom and dad on a motorbike in Vietnam, laid out like an album"
  }
 }
