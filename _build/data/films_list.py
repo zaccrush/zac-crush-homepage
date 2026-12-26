@@ -1,8 +1,17 @@
-"""The short films on /films/, newest first. To add one: put its files in assets/video/ (KEY.mp4 under 100 MB, KEY.vtt, KEY.jpg), its poster in images.json, and a block here. Then build and look.
+"""The short films on /films/, newest first. To add one: put its files in assets/video/ (KEY.mp4 under 100 MB, KEY.vtt, KEY.jpg), its poster in images.json, and a block here. A film with a cut for phones held upright has tall=True, KEY-tall.mp4 and a second poster named PIC-tall. Then build and look.
 
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Strong language" next to the length.
 """
 FILMS = [
+ dict(key="the-coach", name="The Coach", date="2026-12-26", secs=116, pic="film-the-coach", tall=True, place="Kuching", genre=["Documentary"],
+      line="At the end of a seminar I line the whole class up. Every one of them has to take me down and submit me. It’s the only way I know they’ve got it.",
+      desc="A short film by Zac Crush about how he coaches. At the end of a seminar at SBG Borneo in Kuching, Malaysia, he lines up the class, and every student has to take him down and submit him. Told in his own words.",
+      head=["I have to feel it.", "Then I know."],
+      story=["I teach a few simple things that work on the mat, in the ring and on the street. I don’t sit and talk much. I don’t know a lot of jiu-jitsu, and I say so.",
+             "What I do is check. Watching isn’t enough, so at SBG Borneo in Kuching I lined up the room, and one after another they took me down and choked me.",
+             "Coach Doreen almost had it the first time. Almost isn’t it, so I didn’t give it to her. She came back and did it right, and the whole gym chanted her name."],
+      facts=[("Filmed", "Kuching, November 2024, and Saigon"), ("Where", "SBG Borneo"), ("With", "Coach Doreen, Coach Eric and the students of SBG Borneo"), ("Voices", "Zac Crush and the gym’s own commentator")],
+      links=[("/malaysia/", "The weekend at SBG Borneo")]),
  dict(key="5000-years", name="5,000 Years", date="2026-12-25", secs=314, pic="film-5000-years", swears=True, place="Saigon",
       line="In April 2024 I set out to run the first Saigon Superfights. Almost nobody had signed up. I was also in the main event, in a gi, with a belt I had just bought.",
       desc="A short film by Zac Crush about the first Saigon Superfights, May 4, 2024 at Dragon MMA in Saigon: two people had signed up, then a full gym walked in, and the promoter fought a black belt in the main event. It ends with the four events that followed. Every line comes from the real recordings.",

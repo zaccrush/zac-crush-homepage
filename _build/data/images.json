@@ -2776,5 +2776,28 @@
   ],
   "alt": "Zac Crush, the Mekong Grappling Club coach and two of the Jungle Grind team under the club’s wave logo",
   "pos": "50% 30%"
+ },
+ "film-the-coach": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "The Coach, a short film by Zac Crush: Zac stands in the middle of the mat at SBG Borneo, arms out, waiting for the next student",
+  "pos": "50% 40%"
+ },
+ "film-the-coach-tall": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "The Coach, a short film by Zac Crush: Zac stands in the middle of the mat at SBG Borneo, waiting for the next student",
+  "pos": "50% 40%"
  }
 }
