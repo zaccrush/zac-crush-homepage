@@ -3080,7 +3080,7 @@
    720,
    933
   ],
-  "alt": "A grappler waits on one knee between matches at Saigon Superfights II",
+  "alt": "Kai Bro of Thao Dien Jiu Jitsu waits on one knee at Saigon Superfights II",
   "pos": "55% 40%"
  },
  "vn-tie-66": {
@@ -3091,7 +3091,7 @@
    900,
    1600
   ],
-  "alt": "Two grapplers fight for a grip in the 66 kg bracket at Saigon Superfights II",
+  "alt": "Kai Bro, in red, fights for a grip in the 66 kg bracket at Saigon Superfights II",
   "pos": "60% 30%"
  },
  "vn-10p-seminar": {
@@ -3258,5 +3258,16 @@
   ],
   "alt": "A grappler in 10th Planet shorts reaches for a grip at Saigon Superfights II",
   "pos": "28% 50%"
+ },
+ "vn-kai-bracket": {
+  "w": 933,
+  "h": 1400,
+  "widths": [
+   480,
+   720,
+   933
+  ],
+  "alt": "Kai Bro of Thao Dien Jiu Jitsu crouching on the mat at Saigon Superfights II, with the bracket sheet beside him",
+  "pos": "55% 45%"
  }
 }

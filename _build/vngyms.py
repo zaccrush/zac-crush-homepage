@@ -208,6 +208,7 @@ PLAYER = '''    // One player. Without JavaScript the link opens the video itsel
 
 for g in GYMS:
     U = f"{SITE}/gyms/vietnam/{g['key']}/"; OG = f"{SITE}/assets/og/{g['key']}.jpg"; MAP = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(g["geo"])
+    MAP2 = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(g["geo2"]) if g.get("geo2") else ""      # a gym with two addresses
     files = [c for c in g.get("cards", []) if c.get("file")]; idx = {c["file"]: k for k, c in enumerate(files)}
     make = {"own": lambda: own(g), "crew": lambda: crew(g), "ssf": lambda: ssf_block(g, g["name"]), "watch": lambda: watch(g, idx), "follow": lambda: follow_block(g)}
     first = next(k for k in g["flow"]); JUMP = {"own": ("#rieng", ("Câu chuyện", "Their story")), "crew": ("#nguoi", ("Gặp họ", "Meet them")), "watch": ("#xem", ("Xem", "Watch")), "ssf": ("#superfights", ("Ở Superfights", "At Superfights"))}
@@ -231,7 +232,7 @@ for g in GYMS:
     <section class="t-mist" id="where" aria-labelledby="h-where">
       <div class="wrap">
 {facing("h-where", ("Đến đó thế nào?", "How do you find it?"), [g['where']], more=f"""
-          <div class="btns">{btn(MAP, ("Chỉ đường", "Get directions"), "btn primary")}{btn("/gyms/vietnam/", ("Phòng tập khác ở Việt Nam", "More gyms in Vietnam"))}</div>""")}
+          <div class="btns">{btn(MAP, ("Địa chỉ 1", "First address") if MAP2 else ("Chỉ đường", "Get directions"), "btn primary")}{btn(MAP2, ("Địa chỉ 2", "Second address"), "btn primary") if MAP2 else ""}{btn("/gyms/vietnam/", ("Phòng tập khác ở Việt Nam", "More gyms in Vietnam"))}</div>""")}
         <div class="map oc-map"><iframe title="Bản đồ tới {e_(g['name'])}. Map to {e_(g['name'])}, {e_(g['city'])}" src="https://maps.google.com/maps?q={quote_plus(g['geo'])}&amp;z=16&amp;hl=vi&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       </div>
     </section>
@@ -249,6 +250,7 @@ for g in GYMS:
     # ---------- structured data ----------
     GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#gym", "name": g["name"], "url": U, "description": g["does"], "sameAs": [u for n, h, u in g["follow"]],
            "address": {"@type": "PostalAddress", "streetAddress": g["street"], "addressLocality": g["city"], "addressCountry": "VN"}, "hasMap": MAP}
+    if g.get("street2"): GYM["address"] = [GYM["address"], {**GYM["address"], "streetAddress": g["street2"]}]
     if not GYM["sameAs"]: del GYM["sameAs"]
     staff = [p for p in g.get("crew", []) if re.search(r"coach|founder|instructor|runs|boxing|women", p["role"][1], re.I) and not re.search(r"C88 days|Oakland|partner", p["role"][1])]
     if staff: GYM["employee"] = [{"@type": "Person", "name": p["name"], "jobTitle": p["role"][1], **({"sameAs": s} if (s := [u for n, h, u in p.get("links", []) if u.startswith("http") and n in ("Instagram", "LinkedIn", "YouTube")]) else {})} for p in staff]
