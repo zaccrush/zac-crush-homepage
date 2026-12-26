@@ -3292,5 +3292,109 @@
   ],
   "alt": "On the mic, a short film by Zac Crush: Zac in a suit with a microphone in the ring at Gods of Martial Arts 09",
   "pos": "50% 40%"
+ },
+ "iv-mirko": {
+  "w": 720,
+  "h": 900,
+  "widths": [
+   480,
+   720
+  ],
+  "alt": "Zac Crush pointing at the camera with both hands while Mirko Horn, in a black Saigon Superfights shirt, laughs in the folding chair beside him",
+  "pos": "50% 24%"
+ },
+ "oc-meet-intro": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "A grappler in a white shirt lifted off the mat by one in black, with Coach Biển and the crowd watching at Ocean Club"
+ },
+ "oc-meet-boxing": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Two boxers in red and blue facing each other on the mat at Ocean Club, with the judges’ table behind them"
+ },
+ "oc-meet-moments": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Two grapplers in black mid-takedown, hair flying, in front of the crowd at Ocean Club"
+ },
+ "oc-meet-openmat": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Grapplers grinning at the camera during the open mat at Ocean Club"
+ },
+ "oc-match-boys-1": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": ""
+ },
+ "oc-match-big": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": ""
+ },
+ "oc-match-boys-2": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": ""
+ },
+ "oc-match-girls": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": ""
+ },
+ "oc-match-white": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": ""
+ },
+ "oc-match-women": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   400,
+   720
+  ],
+  "alt": ""
  }
 }

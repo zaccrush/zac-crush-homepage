@@ -1,4 +1,4 @@
-"""Builds Face to Face: /interviews/ and the pages for Michael Hillebrand, Jasper Paas, Chris Kennedy and Pato. Johnny Tri Nguyen's page is johnny.py.
+"""Builds Face to Face: /interviews/ and the pages for Mirko Horn, Michael Hillebrand, Jasper Paas, Chris Kennedy and Pato. Johnny Tri Nguyen's page is johnny.py.
 
 The people with a page of their own are listed in data/people.py; the short talks that play on /interviews/ itself are in data/talks.py. Two kinds of page: our own video files (own_page, with captions and chapters) and YouTube (Jasper, Pato).
 Michael: two takes filmed January 11, 2025 after his seminar in Saigon. The full interview is the second; two short bits come from the first. One swear word is silenced.
@@ -149,6 +149,47 @@ guest = {"@type": "Person", **G, "name": "Michael Hillebrand", "jobTitle": "Foun
          "worksFor": {"@type": "SportsActivityLocation", "name": "10th Planet Oakland", "url": "https://www.10thplanetoakland.com/"}, "sameAs": ["https://www.youtube.com/@HillebrandJiuJitsu"]}
 render("interviews/michael-hillebrand/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/michael-hillebrand.jpg", "Zac Crush holding the microphone for Michael Hillebrand in Saigon",
        nodes(U, TITLE, DESC, "Michael Hillebrand", guest, QA, [video(U, "interview", MAIN, G, MOMENTS), video(U, "street", STREET, G), video(U, "pizza", PIZZA, G)], "2026-12-23"), main, own_script("interview"), "a-blue")
+
+# ---------- Mirko Horn: Christmas Day 2026 at Ocean Club ----------
+U = HUB + "mirko-horn/"; G = {"@id": U + "#mirko-horn"}
+TALK = dict(src="/assets/video/mirko-horn.mp4", captions="/assets/video/mirko-horn.vtt", thumb="/assets/video/mirko-horn.jpg", secs=170, pic="iv-mirko", title="Mirko Horn at Ocean Club on Christmas Day, with Zac Crush",
+            desc="After a day of wrestling at Jiu-Jitsu Ocean Club in Lâm Đồng, Mirko Horn tells Zac Crush what he saw in the kids there, and what comes next for pool jitsu.", date="2026-12-25", up="2026-12-26")
+MOMENTS = [(0, "A gym in the mountains, called Ocean Club"), (24, "“Raw potential”"), (42, "Why this is the place to be"), (62, "What he saw in the takedown games"), (96, "The tough match at the end"), (120, "The future of pool jitsu")]
+QA = [("Who is Mirko Horn?", "A German grappler and MMA fighter, and my best friend. He started MMA at 34, and he was the guest on episode 7 of the Vietnam Grappling Podcast.", None),
+      ("What did he think of Ocean Club?", "That everybody there is highly motivated, with raw potential. If you live west of Đà Lạt and don’t want to drive an hour and a half to train, he says, this is the place to be.", 24),
+      ("What did he see in the kids?", "About 90 percent play and 10 percent discipline, with a bit more discipline in the older ones. They had fun, and they were laughing.", 74),
+      ("What is pool jitsu?", "Jiu-jitsu in a swimming pool. Mirko invented it. Asked about its future, he said the possibilities are infinite, and that he’s lost in the sauce.", 125),
+      ("When was this filmed?", "On Christmas Day, December 25, 2026, at Jiu-Jitsu Ocean Club in Tân Hà, Lâm Đồng, right after the wrestling games.", None)]
+TITLE = "Mirko Horn Interview, Christmas 2026 | Zac Crush"
+DESC = "Mirko Horn sits down with Zac Crush on Christmas Day at Jiu-Jitsu Ocean Club in Lâm Đồng, Vietnam: the kids, the takedown games and the future of pool jitsu."
+main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
+      {box("interview", TALK, "(max-width: 800px) 100vw, 53vw", "Play the interview with Mirko Horn", "eager")}
+      <div>
+        {nav("Mirko Horn")}
+        <h1 id="h-iv">Mirko Horn is lost in the sauce.</h1>
+        <p class="lede">It was Christmas Day at Ocean Club. We’d just finished wrestling with the whole class. I got my best friend into a folding chair and asked him what he saw, and then the question everybody keeps asking: what is the future of pool jitsu?</p>
+        <div class="meta"><span>Tân Hà, Lâm Đồng</span><time datetime="2026-12-25">{day("2026-12-25", True)}</time><span>3 min</span></div>
+        <div class="btns"><button class="btn primary" type="button" data-plays="interview">Play the interview</button><a class="btn" href="/gyms/vietnam/ocean-club/#buoi-tap">See that day’s practice</a></div>
+      </div>
+    </section>
+
+{chapters(MOMENTS, "It’s just play. They had fun. They were laughing.", "Mirko, on the kids at Ocean Club", 87)}
+
+{about("Who he is", ["Mirko is a German grappler who started MMA at 34. He was one of the first guests on my podcast, back when it was called The Saigon Saga. <a href=\"/vietnam-grappling-podcast/?ep=7\">Episode 7</a> is where pool jitsu gets explained.",
+  "On August 10, 2024, he fought at LION Championship 16 and lost to Nguyễn Vũ Phương Hoài. Six weeks later he went to Hoài’s gym to train with him. <a href=\"/gyms/vietnam/lien-phong/\">That’s on the Liên Phong page</a>.",
+  "We’ve wrestled <a href=\"/malaysia/#matches\">in a shopping mall in Kuala Lumpur</a>, he sat in my corner <a href=\"/thailand/\">in Phuket</a>, and he fought twice in one day at <a href=\"/saigon-superfights/iii/\">Saigon Superfights III</a>."],
+  [("From", "Germany"), ("Started MMA", "At 34"), ("Invented", "Pool jitsu"), ("On my podcast", "Episodes 7 and 10")])}
+
+{answers(QA)}
+
+{others("mirko-horn")}
+
+{sources([("Hoài beats Mirko Horn at LION Championship 16 (Lao Động)", "https://news.laodong.vn/photo/hang-loat-don-siet-co-tai-mma-lion-championship-16-1378914.ldo"), ("Mirko on the Vietnam Grappling Podcast, episode 7 (YouTube)", "https://www.youtube.com/watch?v=QlCRkFi7GWc")])}
+
+{CTA}'''
+guest = {"@type": "Person", **G, "name": "Mirko Horn", "jobTitle": "Grappler and MMA fighter", "description": "German grappler and MMA fighter, and the inventor of pool jitsu.", "nationality": {"@type": "Country", "name": "Germany"}}
+render("interviews/mirko-horn/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/mirko-horn.jpg", "Zac Crush and Mirko Horn laughing in folding chairs at Jiu-Jitsu Ocean Club",
+       nodes(U, TITLE, DESC, "Mirko Horn", guest, QA, [video(U, "interview", TALK, G, MOMENTS)], "2026-12-26"), main, own_script("interview"), "a-blue")
 
 # ---------- Chris Kennedy ----------
 U = HUB + "chris-kennedy/"; G = {"@id": U + "#chris-kennedy"}
@@ -350,6 +391,7 @@ LIEN = f'''    <section class="half t-deep" id="lien-phong" aria-labelledby="h-l
         <div class="btns"><a class="btn primary" href="/gyms/vietnam/lien-phong/">Watch the Liên Phong interviews</a></div>
       </div>
     </section>'''
+WORDS = {5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}
 TITLE = "Face to Face | Interviews by Zac Crush"
 DESC = f"{len(PEOPLE) + len(TALKS)} interviews by Zac Crush: fighters, coaches, promoters and first-timers in Vietnam, Cambodia, Malaysia and Thailand. Every one plays here, with who, where and when."
 order = [group(k, g) for k, g in enumerate(GROUPS)]
@@ -366,7 +408,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff"
     </section>
 
     <section class="more-people" id="people" aria-labelledby="h-people">
-      <div class="wrap head-row"><h2 id="h-people">The long hellos</h2><p>Five people with a page of their own. Tap a face.</p></div>
+      <div class="wrap head-row"><h2 id="h-people">The long hellos</h2><p>{WORDS[len(PEOPLE)]} people with a page of their own. Tap a face.</p></div>
       <ul class="wall three">
 {nl.join(tile(p) for p in PEOPLE)}
         <li><a class="who you" href="/book/"><span class="pic"><b>You?</b></span><h3 class="nametape">Your name here</h3><p>Got something to say? I’ll bring the mic.</p></a></li>

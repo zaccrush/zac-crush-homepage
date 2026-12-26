@@ -4,6 +4,8 @@ New interview: add the person here (newest first), then their page in _build/int
 line: one or two short sentences, in Zac's words. length: what the card shows.
 """
 PEOPLE = [
+    dict(key="mirko-horn", name="Mirko Horn", url="/interviews/mirko-horn/", pic="iv-mirko", date="2026-12-25", place="Tân Hà, Lâm Đồng", length="3 min",
+         line="My best friend, on Christmas Day. He invented pool jitsu, and he’s lost in the sauce."),
     dict(key="chris-kennedy", name="Chris Kennedy", url="/interviews/chris-kennedy/", pic="chris", date="2026-11-14", place="Phnom Penh", length="10 min",
          line="25 years of grappling. He keeps class simple, then tells you to go and break it."),
     dict(key="jasper-paas", name="Jasper Paas", url="/interviews/jasper-paas/", pic="sch-jasper", pos="86% 30%", date="2026-03-06", place="Phnom Penh", length="On YouTube",

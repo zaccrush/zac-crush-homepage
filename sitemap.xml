@@ -530,7 +530,87 @@
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/ocean-club/</loc>
     <lastmod>2026-12-26</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/ocean-club.jpg?v=de76d365</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/ocean-club.jpg?v=81946ed6</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-meet-intro.jpg</video:thumbnail_loc>
+      <video:title>One day, one mat | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>People came from all over Lâm Đồng to Jiu-Jitsu Ocean Club on December 26, 2026. The introduction to the day Ocean Club met Bảo Lộc Sport Club, filmed by Zac Crush.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-meet-intro.mp4</video:content_loc>
+      <video:duration>72</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-meet-boxing.jpg</video:thumbnail_loc>
+      <video:title>One round on, one round off | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>Two bouts, two rounds each, taking turns on one mat at Jiu-Jitsu Ocean Club in Lâm Đồng: a boxing bout and a kickboxing bout that goes to the ground, December 26, 2026.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-meet-boxing.mp4</video:content_loc>
+      <video:duration>162</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-meet-moments.jpg</video:thumbnail_loc>
+      <video:title>Listen to the mat | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>The loudest moments of the day Ocean Club met Bảo Lộc Sport Club: takedowns, scrambles, gloves and a very happy crowd, December 26, 2026.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-meet-moments.mp4</video:content_loc>
+      <video:duration>56</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-match-boys-1.jpg</video:thumbnail_loc>
+      <video:title>The kids open the show | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>Two young grapplers in one of the first matches at Jiu-Jitsu Ocean Club on the day Bảo Lộc Sport Club came.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-match-boys-1.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-match-big.jpg</video:thumbnail_loc>
+      <video:title>Black shirt, white shirt | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>A long, hard grappling match at Jiu-Jitsu Ocean Club, in front of a full room, with Coach Biển as the referee.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-match-big.mp4</video:content_loc>
+      <video:duration>107</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-match-boys-2.jpg</video:thumbnail_loc>
+      <video:title>Red shirt, white trousers | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>Two young grapplers go from the feet to the ground at Jiu-Jitsu Ocean Club, with Coach Biển watching closely.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-match-boys-2.mp4</video:content_loc>
+      <video:duration>43</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-match-girls.jpg</video:thumbnail_loc>
+      <video:title>Right off the mat | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>Two young grapplers go so hard that they slide off the edge of the mat at Jiu-Jitsu Ocean Club.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-match-girls.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-match-white.jpg</video:thumbnail_loc>
+      <video:title>Two white shirts | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>A grappling match between two white shirts at Jiu-Jitsu Ocean Club, with Coach Biển as the referee.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-match-white.mp4</video:content_loc>
+      <video:duration>69</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-match-women.jpg</video:thumbnail_loc>
+      <video:title>Nobody gives an inch | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>Two grapplers in black fight for every grip at Jiu-Jitsu Ocean Club, on the feet and on the ground.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-match-women.mp4</video:content_loc>
+      <video:duration>117</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-meet-openmat.jpg</video:thumbnail_loc>
+      <video:title>Three o’clock. Open mat | Ocean Club and Bảo Lộc Sport Club, December 26, 2026</video:title>
+      <video:description>After the matches, everybody got on the mat together at Jiu-Jitsu Ocean Club: the open mat on December 26, 2026.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/oc-meet-openmat.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-26T18:00:00+07:00</video:publication_date>
+    </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-flex.jpg</video:thumbnail_loc>
       <video:title>Everybody flex | Ocean Club, Christmas Day 2026</video:title>
@@ -718,7 +798,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/face-to-face.jpg?v=6f7e72a6</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-alexis.jpg</video:thumbnail_loc>
@@ -1140,8 +1220,21 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/interviews/mirko-horn/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/mirko-horn.jpg?v=7d15719a</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/mirko-horn.jpg</video:thumbnail_loc>
+      <video:title>Mirko Horn at Ocean Club on Christmas Day, with Zac Crush</video:title>
+      <video:description>After a day of wrestling at Jiu-Jitsu Ocean Club in Lâm Đồng, Mirko Horn tells Zac Crush what he saw in the kids there, and what comes next for pool jitsu.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/mirko-horn.mp4</video:content_loc>
+      <video:duration>170</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://zaccrush.com/interviews/michael-hillebrand/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/michael-hillebrand.jpg?v=1fca9d7f</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/michael-hillebrand.jpg</video:thumbnail_loc>
@@ -1170,7 +1263,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/jasper-paas/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/jasper-paas.jpg?v=7ac9705d</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/XkybGAmyO38/maxresdefault.jpg</video:thumbnail_loc>
@@ -1182,17 +1275,17 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/chris-kennedy/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/chris-kennedy.jpg?v=81cc7222</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/pato/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/pato.jpg?v=af96667b</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/johnny-tri-nguyen/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/johnny-tri-nguyen.jpg?v=d12b5b33</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/johnny-tri-nguyen-gma-02.jpg</video:thumbnail_loc>

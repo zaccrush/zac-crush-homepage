@@ -13,7 +13,8 @@ ADULTS = [
     dict(key="bien", who="Biển", s="vi", file="ocean-club-bien", secs=7, pic="oc-bien", title=("Chủ phòng tập", "He owns the gym"), lines=[
         (1.1, 2.4, "Tôi là Biển,", "I’m Biển,"), (2.5, 3.9, "chủ phòng tập ở tại đây.", "the owner of this gym."),
         (4.1, 5.2, "Tôi rất thích Jiu Jitsu", "I really love jiu-jitsu,"), (5.28, 6.8, "và chia sẻ với các bạn.", "and sharing it with all of you.")]),
-    dict(key="mirko", who="Mirko", s="en", file="ocean-club-friend", secs=12, pic="oc-friend", title=("Bạn thân của tôi", "My best friend"), lines=[
+    dict(key="mirko", who="Mirko Horn", s="en", file="ocean-club-friend", secs=12, pic="oc-friend", title=("Bạn thân của tôi", "My best friend"),
+        more=[(("Cuộc phỏng vấn ngày Giáng Sinh", "Our Christmas interview"), "/interviews/mirko-horn/"), (("Tập podcast của anh ấy", "His podcast episode"), "/vietnam-grappling-podcast/?ep=7")], lines=[
         (.4, 2.75, "Tôi thích Jiu Jitsu vì được gặp nhiều người mới…", "I like jiu-jitsu because I meet new people…"), (2.8, 5.6, "những phòng tập tuyệt vời như Ocean Jiu Jitsu Club.", "such awesome gyms, like the Ocean Jiu Jitsu Club."),
         (5.8, 9.0, "Và tất nhiên, một ngày nào đó tôi sẽ mạnh như thần tượng của tôi, Zac.", "And obviously, one day I will be as strong as my idol, Zac."),
         (9.2, 12.4, "Hơn nữa, nó giúp tôi tránh xa rắc rối, chắc bạn hiểu ý tôi.", "And on top of that, it keeps me out of trouble, if you know what I mean.")]),
@@ -48,6 +49,7 @@ MAIN = dict(key="main-event", secs=462, t=("Trận chính", "The main event"), s
         (361.4, 363.5, "Mà nó có thế khóa tay hai lần rồi đấy.", "But he had the armbar twice."), (363.55, 364.9, "Rồi nó lại buông ra.", "And then he let go."), (365.0, 366.5, "Nó cẩn thận lắm.", "He was very careful."),
         (367.5, 369.2, "Ở đây có thầy giỏi.", "They have a good coach."), (370.8, 372.4, "Không ai được chấn thương.", "No injury allowed.")])
 QA = [
+    (("Ngày 26 tháng 12, 2026 có gì ở Ocean Club?", "What happened at Ocean Club on December 26, 2026?"), ("Ocean Club gặp Bảo Lộc Sport Club: hai trận đánh đứng xen kẽ, mỗi trận hai hiệp, sáu trận jiu-jitsu và vật có trên trang này, rồi open mat lúc ba giờ chiều. Người đến từ khắp Lâm Đồng.", "Ocean Club met Bảo Lộc Sport Club: two bouts of two rounds each, taking turns, the six grappling matches on this page, and an open mat at three o’clock. People came from all over Lâm Đồng.")),
     (("Jiu-Jitsu Ocean Club ở đâu?", "Where is Jiu-Jitsu Ocean Club?"), ("Ở Tân Hà Lâm Hà, Lâm Đồng, vùng Tây Nguyên. Từ trung tâm Đà Lạt khoảng 53 km, hơn một tiếng đi ô tô.", "In Tân Hà Lâm Hà, Lâm Đồng, in Vietnam’s Central Highlands. From the middle of Đà Lạt it’s about 53 km, a little over an hour by car.")),
     (("Ai là chủ Ocean Club?", "Who runs Ocean Club?"), ("Thầy Trần Đình Biển, vừa là chủ phòng tập vừa là huấn luyện viên.", "Trần Đình Biển. He’s the owner and the coach.")),
     (("Trẻ em có tập ở Ocean Club không?", "Do children train at Ocean Club?"), ("Có. Trẻ em, thiếu niên và người lớn tập chung một thảm, như bạn thấy trong các video.", "Yes. Children, teenagers and adults share one mat, as you can see in the videos.")),

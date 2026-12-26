@@ -1,4 +1,4 @@
-"""Builds /gyms/vietnam/ocean-club/: Jiu-Jitsu Ocean Club in Tân Hà, Lâm Đồng. Zac asked for it on December 25, 2026: the kids and why they like jiu-jitsu, then Christmas Day wrestling practice and wrestling games.
+"""Builds /gyms/vietnam/ocean-club/: Jiu-Jitsu Ocean Club in Tân Hà, Lâm Đồng. Zac asked for it on December 25, 2026: the kids and why they like jiu-jitsu, then Christmas Day wrestling practice and wrestling games. On December 26 came the day with Bảo Lộc Sport Club, which now opens the page (data/ocean_club_meet.py).
 
 Vietnamese and English stand side by side everywhere, like facing pages in a bilingual book. The heavy line is what was said (or the Vietnamese), the light one is the translation.
 In the player the line being spoken lights up in both languages at once.
@@ -11,12 +11,13 @@ from dalat import CID, LAT, LNG, MAP
 from vngyms import same_as, two_blocks
 sys.path.insert(0, str(DATA))
 from ocean_club import ADULTS, D, GAMES, MAIN, PRACTICE, QA
+import ocean_club_meet as MEET
 try: from ocean_club_kids import KIDS
 except ImportError: KIDS = []
 
 U, nl = f"{SITE}/gyms/vietnam/ocean-club/", "\n"
-TITLE = "Ocean Club Jiu-Jitsu, Lâm Đồng | Christmas Day with Zac Crush"
-DESC = "Jiu-Jitsu Ocean Club in Tân Hà, outside Đà Lạt, in Vietnamese and English: Coach Biển, Christmas Day wrestling practice and wrestling games, filmed by Zac Crush."
+TITLE = "Ocean Club Jiu-Jitsu, Lâm Đồng | Filmed by Zac Crush"
+DESC = "Jiu-Jitsu Ocean Club in Tân Hà, outside Đà Lạt, in Vietnamese and English: the day Bảo Lộc Sport Club came, with boxing and grappling, and Christmas wrestling practice."
 OG = f"{SITE}/assets/og/ocean-club.jpg"
 V = "/assets/video/"
 def vi(t, tag="span", cls=""): return f'<{tag} lang="vi"{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}>{e_(t)}</{tag}>'
@@ -47,6 +48,7 @@ def who(p, k, sizes, h="h3"):
     name = f'<{h} class="nametape" lang="vi">{e_(p["who"])}</{h}>' if p.get("who") else f'<{h} class="untaped">{both(p["title"], p["s"])}</{h}>'
     label = f"Xem video của {p['who']}. Play {p['who']}’s video" if p.get("who") else f"Xem video. Play the video: {p['title'][1]}"
     sub = f'<p class="is">{both(p["title"])}</p>' if p.get("who") and p.get("title") else ""
+    if p.get("more"): sub += '<p class="follow">' + "".join(f'<a class="lnk" href="{u}">{both(t)}</a>' for t, u in p["more"]) + "</p>"
     return f'''        <li class="oc-who" id="{p['key']}"><a class="pic" href="{V}{p['file']}.mp4" data-set="people" data-at="{k}" aria-label="{e_(label)}">{pic(p["pic"], sizes, alt="")}{PLAY}</a>{name}{sub}{said(p)}</li>'''
 PEOPLE = KIDS + ADULTS
 kids = f'''    <section class="oc-kids" id="cac-em" aria-labelledby="h-kids" data-nosnippet>
@@ -77,17 +79,60 @@ def card(c, kind, k):
 def row(cs, kind, label): return f'''      <ul class="reels four" tabindex="0" aria-label="{e_(label)}">
 {nl.join(card(c, kind, k) for k, c in enumerate(cs))}
       </ul>'''
+ROWS = [MEET.INTRO, MEET.BOXING, MEET.MOMENTS, *MEET.MATCHES, MEET.OPEN]      # the order the player moves through
+SO = {6: ("Sáu", "Six"), 7: ("Bảy", "Seven"), 8: ("Tám", "Eight"), 9: ("Chín", "Nine"), 10: ("Mười", "Ten")}[len(MEET.MATCHES)]
+def film(c, i, cls, go, more=""):
+    """One of the day's films, as a half-and-half band: picture on one side, both languages on the other."""
+    k = ROWS.index(c); a = f'href="{V}oc-{c["key"]}.mp4" data-set="meet" data-at="{k}"'
+    return f'''    <section class="half {cls} oc-main oc-day" id="{i}" aria-labelledby="h-{i}">
+      <a class="pic" {a} aria-label="{e_(go[0])}. {e_(go[1])}">{pic("oc-" + c["key"], "(max-width: 800px) 100vw, 53vw", "")}{PLAY}</a>
+      <div>
+        <h2 class="duo" id="h-{i}">{both(c["t"])}</h2>
+{nl.join("        " + vi(p[0], "p") + en(p[1], "p") for p in c["p"])}
+        <div class="btns"><a class="btn primary two-line" {a}>{both(go)}</a>{more}</div>
+      </div>
+    </section>'''
+def match(c): return f'''        <li><a href="{V}oc-{c['key']}.mp4" data-set="meet" data-at="{ROWS.index(c)}"><span class="pic">{pic("oc-" + c["key"], "(max-width: 680px) 58vw, 33vw", alt="")}{PLAY}</span>{vi(c["t"][0], "b")}{en(c["t"][1], cls="line")}<span class="when">{tc(c["secs"])}</span></a></li>'''
+meet = f'''    <section class="fresh oc-clips oc-meet" id="giao-luu" aria-labelledby="h-meet">
+      <div class="wrap">
+        <p class="arrival" style="--fs:.185"><span>Vietnam</span><b>Tân Hà</b><time datetime="{MEET.DAY}">{day(MEET.DAY, True)}</time></p>
+{facing("h-meet", ("Ocean Club gặp Bảo Lộc Sport Club", "Ocean Club meets Bảo Lộc Sport Club"),
+        ("Người từ khắp Lâm Đồng về Tân Hà. Trẻ em, phụ nữ, võ sĩ quyền anh, hai đội, cùng một tấm thảm.", "People came to Tân Hà from all over Lâm Đồng. Kids, women, boxers, two teams, one mat."),
+        ("Cả ngày toàn tiếng Việt, và tiếng hò reo.", "It was all in Vietnamese, and there was a lot of excitement."),
+        more=f'{nl}          <p lang="vi"><a class="lnk" href="{MEET.CLUB}" target="_blank" rel="noopener">Bảo Lộc Sport Club trên Facebook</a></p><p lang="en"><a class="lnk" href="{MEET.CLUB}" target="_blank" rel="noopener">Bảo Lộc Sport Club on Facebook</a></p>')}
+      </div>
+    </section>
+
+{film(MEET.INTRO, "giao-luu-phim", "t-blue", ("Xem phim mở đầu", "Watch the introduction"))}
+
+{film(MEET.BOXING, "quyen-anh", "flip t-red", ("Xem hai trận đấu", "Watch the boxing"))}
+
+{film(MEET.MOMENTS, "khoanh-khac", "t-deep", ("Bật tiếng lên", "Turn it up"))}
+
+    <section class="fresh oc-clips" id="tung-tran" aria-labelledby="h-each">
+      <div class="wrap">
+{facing("h-each", ("Từng trận một", "The matches, one by one"),
+        (f"Thầy Biển làm trọng tài. {SO[0]} trận, theo đúng thứ tự trong ngày.", f"Coach Biển was the referee. {SO[1]} matches, in the order they happened."))}
+      </div>
+      <ul class="reels three oc-six" tabindex="0" aria-label="Từng trận một. The matches, one by one">
+{nl.join(match(c) for c in MEET.MATCHES)}
+      </ul>
+    </section>
+
+{film(MEET.OPEN, "mo-tham", "flip t-mist", ("Xem open mat", "Watch the open mat"))}'''
 main = f'''    <section class="page-hero hero-pic t-deep oc-hero" aria-labelledby="h-oc">
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/gyms/">Where to train</a><span aria-hidden="true">/</span><a href="/gyms/vietnam/">Vietnam</a><span aria-hidden="true">/</span><span aria-current="page">Ocean Club</span></nav>
           <h1 id="h-oc">Ocean Club</h1>
           <p class="oc-pun">{both(("Trên này không có biển. Chỉ có thầy Biển.", "There’s no sea up here in the hills. Just a coach named Biển, and biển means sea."))}</p>
-          <div class="btns">{btn("#cac-em", ("Gặp các em", "Meet the kids"), "btn primary") if KIDS else btn("#buoi-tap", ("Xem buổi tập", "Watch the practice"), "btn primary")}{btn("#buoi-tap", ("Buổi tập Giáng Sinh", "Christmas practice")) if KIDS else btn("#dau-vat", ("Trò chơi đấu vật", "The wrestling games"))}</div>
+          <div class="btns">{btn("#giao-luu", ("Ngày gặp Bảo Lộc", "The day Bảo Lộc came"), "btn primary")}{btn("#cac-em", ("Gặp các em", "Meet the kids")) if KIDS else btn("#buoi-tap", ("Buổi tập Giáng Sinh", "Christmas practice"))}</div>
         </div>
         <div class="pic oc-film">{pic("oc-hero", "(max-width: 960px) 100vw, 50vw", "", "eager")}<video muted loop playsinline preload="none" width="864" height="1080" data-src="{V}ocean-club-hero.mp4" aria-hidden="true" tabindex="-1"></video><button type="button" class="oc-pause" aria-label="Dừng video. Pause the video" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/><path class="i-play" d="M3 1l11 7-11 7z" fill="currentColor"/></svg></button></div>
       </div>
     </section>
+
+{meet}
 
 {kids}{grown}
 
@@ -163,14 +208,19 @@ GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": SITE + "/da-la
 def video(c, sec):
     return {"@type": "VideoObject", "@id": f"{U}#{c['key']}-video", "name": f"{c['t'][1].rstrip('.!')} | Ocean Club, Christmas Day 2026", "description": c["d"], "thumbnailUrl": f"{SITE}{V}ocean-club-{c['key']}.jpg", "contentUrl": f"{SITE}{V}ocean-club-{c['key']}.mp4", "url": f"{U}#{sec}",
             "uploadDate": D + "T00:00:00+07:00", "dateCreated": D, "duration": iso(c["secs"]), "author": Z, "contentLocation": {"@id": GYM["@id"]}}
-vids = [video(c, "buoi-tap") for c in PRACTICE] + [video(c, "dau-vat") for c in GAMES] + [video(MAIN, "tran-chinh")]
+def meet_video(c, sec):
+    return {"@type": "VideoObject", "@id": f"{U}#{c['key']}-video", "name": f"{c['t'][1].rstrip('.!')} | Ocean Club and Bảo Lộc Sport Club, December 26, 2026", "description": c["d"], "thumbnailUrl": f"{SITE}{V}oc-{c['key']}.jpg", "contentUrl": f"{SITE}{V}oc-{c['key']}.mp4", "url": f"{U}#{sec}",
+            "uploadDate": MEET.DAY + "T18:00:00+07:00", "dateCreated": MEET.DAY, "duration": iso(c["secs"]), "author": Z, "contentLocation": {"@id": GYM["@id"]}}
+SEC = {"meet-intro": "giao-luu-phim", "meet-boxing": "quyen-anh", "meet-moments": "khoanh-khac", "meet-openmat": "mo-tham"}
+vids = [meet_video(c, SEC.get(c["key"], "tung-tran")) for c in ROWS] + [video(c, "buoi-tap") for c in PRACTICE] + [video(c, "dau-vat") for c in GAMES] + [video(MAIN, "tran-chinh")]
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Ocean Club", "description": DESC, "inLanguage": ["vi", "en"], "isPartOf": {"@id": website["@id"]}, "about": [{"@id": GYM["@id"]}, Z], "mainEntity": {"@id": GYM["@id"]}, "author": Z,
-        "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": D, "dateModified": D, "video": [{"@id": v["@id"]} for v in vids], "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG}
+        "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": D, "dateModified": MEET.DAY, "video": [{"@id": v["@id"]} for v in vids], "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG}
 
 # ---------- what the player needs ----------
 def entry(p): return {"n": p.get("who", ""), "t": list(p["title"]) if p.get("title") else [], "src": f"{V}{p['file']}.mp4", "s": p["s"], "l": [list(x) for x in p["lines"]] or [[None, None, *p["note"]]]}
 def clip(c): return {"n": "", "t": list(c["t"]), "src": f"{V}ocean-club-{c['key']}.mp4", "s": c.get("s", "vi"), "tall": 1, "l": [list(x) for x in c.get("lines", [])]}
-SETS = {"people": [entry(p) for p in PEOPLE], "practice": [clip(c) for c in PRACTICE], "games": [clip(c) for c in [*GAMES, MAIN]]}
+def meet_clip(c): return {"n": "", "t": list(c["t"]), "src": f"{V}oc-{c['key']}.mp4", "s": "vi", "l": [[None, None, *p] for p in c.get("p", [])]}
+SETS = {"meet": [meet_clip(c) for c in ROWS], "people": [entry(p) for p in PEOPLE], "practice": [clip(c) for c in PRACTICE], "games": [clip(c) for c in [*GAMES, MAIN]]}
 SCRIPT = '''    // The opening loop plays only while it's on screen. With Reduce Motion or data saver the picture stays still until someone presses play.
     (function () {
       var film = document.querySelector('.oc-film'), v = film.querySelector('video'), b = film.querySelector('.oc-pause');
@@ -214,4 +264,4 @@ SCRIPT = '''    // The opening loop plays only while it's on screen. With Reduce
     })();'''.replace("__SETS__", json.dumps(SETS, ensure_ascii=False, separators=(",", ":")))
 render("gyms/vietnam/ocean-club/index.html", U, TITLE, DESC, "article", OG, "Coach Biển smiling in the evening sun at Jiu-Jitsu Ocean Club",
        [person, website, page, GYM, *vids, faq(U, [(q[1], a[1]) for q, a in QA]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", SITE + "/gyms/"), ("Vietnam", SITE + "/gyms/vietnam/"), ("Ocean Club", U)])], main, SCRIPT, "a-blue")
-print("built the Ocean Club page:", len(KIDS), "children,", len(ADULTS), "grown-ups,", len(PRACTICE) + len(GAMES) + 1, "clips")
+print("built the Ocean Club page:", len(KIDS), "children,", len(ADULTS), "grown-ups,", len(PRACTICE) + len(GAMES) + 1, "clips,", len(ROWS), "films from the day with Bảo Lộc")

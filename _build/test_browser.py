@@ -37,7 +37,7 @@ async def main():
                     await tap(pg, pg.locator(".chapters a").first); await tap(pg, pg.locator("#finals .facade")); await pg.wait_for_timeout(800)
                     got = await pg.evaluate("[...document.querySelectorAll('.talk video')].map(v=>[v.id||v.parentNode.id,v.src.endsWith('.mp4'),!v.error,v.paused])")
                     assert got == [["gma-02", True, True, True], ["finals", True, True, False]], (w, path, got); plays += 2; continue
-                if path in ("interviews/michael-hillebrand/", "interviews/chris-kennedy/"):
+                if path in ("interviews/mirko-horn/", "interviews/michael-hillebrand/", "interviews/chris-kennedy/"):
                     want = await pg.locator(".talk .facade").count(); await tap(pg, pg.locator(".chapters a").nth(2))
                     for key in await pg.evaluate("[...document.querySelectorAll('[data-plays]')].slice(1).map(b=>b.dataset.plays)"): await tap(pg, pg.locator(f'[data-plays="{key}"]')); await pg.wait_for_timeout(500)
                     got = await pg.evaluate("[...document.querySelectorAll('.talk video')].map(v=>!v.error)")
