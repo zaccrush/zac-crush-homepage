@@ -1,6 +1,6 @@
 """Builds /films/: Zac's short films, cut from real recordings (he asked for the page on Dec 25, 2026). The films are listed in data/films_list.py, newest first.
 
-Each film: the player, then what happened. Captions are there but off until someone wants them, because Zac likes a clean picture. The swearing stays in, so a film that has any says so next to its length and is marked isFamilyFriendly: false.
+Each film: the player, then what happened. Captions are there but off until someone wants them, because Zac likes a clean picture. The F word and "shit" are beeped like on TV (Zac, Dec 26, 2026), in the sound and in the captions. A film that has any says so next to its length and is marked isFamilyFriendly: false. The uncut versions are in git history before that day.
 """
 import hashlib, sys
 from shell import CTA, DATA, IMAGES, PLAY, ROOT, SITE, Z, crumbs, day, e_, iso, person, pic, press, render, tc, website
@@ -26,7 +26,7 @@ def poster(f, k):
         out.append(f'<source type="{kind}" srcset="{srcset(f["pic"], ext)}" sizes="(min-width: 1500px) 1400px, 100vw" width="{w["w"]}" height="{w["h"]}">')
     return f'<picture>{"".join(out)}<img src="/assets/img/z/{f["pic"]}-1280.webp" alt="{e_(w["alt"])}" width="{w["w"]}" height="{w["h"]}"{"" if k else ' fetchpriority="high"'}{' loading="lazy"' if k else ""}></picture>'
 def film(f, k):
-    v = f"/assets/video/{f['key']}"; meta = [tc(f["secs"]), day(f["date"])] + (["Strong language"] if f.get("swears") else [])
+    v = f"/assets/video/{f['key']}"; meta = [tc(f["secs"]), day(f["date"])] + (["Cuss words beeped"] if f.get("swears") else [])
     tall = f' data-tall="{fresh(v + "-tall.mp4")}"' if f.get("tall") else ""
     return f'''    <section class="t-deep film-room" id="{f['key']}" aria-labelledby="h-{f['key']}">
       <div class="wrap">

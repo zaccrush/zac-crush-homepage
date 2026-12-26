@@ -1,6 +1,6 @@
 """The short films on /films/, newest first. To add one: put its files in assets/video/ (KEY.mp4 under 100 MB, KEY.vtt, KEY.jpg), its poster in images.json, and a block here. A film with a cut for phones held upright has tall=True, KEY-tall.mp4 and a second poster named PIC-tall. Then build and look.
 
-Real recordings only, and every line in a film is one somebody really said. swears=True puts "Strong language" next to the length.
+Real recordings only, and every line in a film is one somebody really said. swears=True puts "Cuss words beeped" next to the length; beep them in the sound and the .vtt first.
 """
 FILMS = [
  dict(key="grassroots", name="Grassroots", date="2026-12-26", secs=82, pic="film-grassroots", tall=True, place="Saigon", genre=["Documentary"],
