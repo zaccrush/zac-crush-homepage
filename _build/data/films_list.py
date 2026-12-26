@@ -3,6 +3,15 @@
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Cuss words beeped" next to the length; beep them in the sound and the .vtt first.
 """
 FILMS = [
+ dict(key="on-the-mic", name="On the Mic", date="2026-12-26", secs=74, pic="film-on-the-mic", tall=True, place="Saigon", genre=["Documentary"],
+      line="Being a part of this event is an opportunity to further promote jiu-jitsu and martial arts throughout the country, and have a big impact on people of all ages.",
+      desc="A short film about how Zac Crush went from competing to holding the microphone: his first time as MC at the C88 Championship in a Saigon mall in August 2023, the commentary desk for the ADCC Thailand Superfights on UFC Fight Pass in March 2024, and the ring at Gods of Martial Arts 09 in October 2025.",
+      head=["Thank you,", "and good night."],
+      story=["August 2023, a shopping mall in Saigon. Zac is competing at the C88 Championship and coaching students in their first tournament, and somebody hands him a microphone.",
+             "Seven months later he is at the commentary desk in Phuket, calling the ADCC Thailand Superfights for UFC Fight Pass.",
+             "By October 2025 he is in a suit in the ring at Gods of Martial Arts 09, at The Grand Ho Tram, asking Rin Saroth of Cambodian Top Team how his win feels. Every word in the film is one he said on the night."],
+      facts=[("Filmed", "Saigon, Phuket and Hồ Tràm, 2023 to 2025"), ("Events", "C88 Championship, ADCC Thailand Superfights, Gods of Martial Arts 09"), ("Voices", "Zac Crush, at the microphone")],
+      links=[("/work/#on-the-mic", "On the mic"), ("/book/#hosting", "Book Zac to host")]),
  dict(key="grassroots", name="Grassroots", date="2026-12-26", secs=82, pic="film-grassroots", tall=True, place="Saigon", genre=["Documentary"],
       line="Grappling is under-resourced, and if we’re honest it isn’t the funnest thing to watch. So I started putting on shows, and putting them on camera.",
       desc="A short film by Zac Crush about why he runs small grappling shows: the first Saigon Superfights in May 2024, four more in Saigon, a night in a bamboo ring in Hội An and the first Phnom Penh Superfights in August 2026. In his own words, from an interview at Saigon Superfights V.",

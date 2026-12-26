@@ -942,6 +942,14 @@
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/films.jpg?v=567ba5ed</image:loc></image:image>
     <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/on-the-mic.jpg</video:thumbnail_loc>
+      <video:title>On the Mic, a short film by Zac Crush</video:title>
+      <video:description>A short film about how Zac Crush went from competing to holding the microphone: his first time as MC at the C88 Championship in a Saigon mall in August 2023, the commentary desk for the ADCC Thailand Superfights on UFC Fight Pass in March 2024, and the ring at Gods of Martial Arts 09 in October 2025.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/on-the-mic.mp4</video:content_loc>
+      <video:duration>74</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/grassroots.jpg</video:thumbnail_loc>
       <video:title>Grassroots, a short film by Zac Crush</video:title>
       <video:description>A short film by Zac Crush about why he runs small grappling shows: the first Saigon Superfights in May 2024, four more in Saigon, a night in a bamboo ring in Hội An and the first Phnom Penh Superfights in August 2026. In his own words, from an interview at Saigon Superfights V.</video:description>

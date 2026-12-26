@@ -3269,5 +3269,28 @@
   ],
   "alt": "Kai Bro of Thao Dien Jiu Jitsu crouching on the mat at Saigon Superfights II, with the bracket sheet beside him",
   "pos": "55% 45%"
+ },
+ "film-on-the-mic": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "On the mic, a short film by Zac Crush: Zac in a suit with a microphone in the ring at Gods of Martial Arts 09, beside a fighter wrapped in the Cambodian flag",
+  "pos": "50% 50%"
+ },
+ "film-on-the-mic-tall": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "On the mic, a short film by Zac Crush: Zac in a suit with a microphone in the ring at Gods of Martial Arts 09",
+  "pos": "50% 40%"
  }
 }
