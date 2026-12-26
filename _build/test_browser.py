@@ -59,7 +59,7 @@ async def main():
                     continue
                 if path in ("sponsor/", "sponsor/vi/"):       # a package's button ticks it on the form, and the business name lands in the form; nothing is sent
                     await pg.fill("#you", "Pure Bowls"); await pg.locator("#you").blur(); await tap(pg, pg.locator('#presenting [data-pick]'))
-                    got = await pg.evaluate("[[...document.querySelectorAll('.sp-form [name=want]:checked')].map(x=>x.value).join(), document.getElementById('sp-biz').value, document.querySelector('h1').textContent.includes('Pure Bowls')]")
+                    got = await pg.evaluate("[[...document.querySelectorAll('.sp-form [name=want]:checked')].map(x=>x.value).join(), document.getElementById('sp-biz').value, document.querySelector('[data-get=match]').textContent.includes('Pure Bowls')]")
                     assert got == ["presenting", "Pure Bowls", True], (w, path, got); continue
                 if path == "highlights/":                  # our own film in two cuts (a phone held upright gets the tall one), and the tape of whole matches
                     await tap(pg, pg.locator("#reel .facade")); await pg.wait_for_timeout(900)

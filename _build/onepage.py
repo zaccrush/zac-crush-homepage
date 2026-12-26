@@ -35,7 +35,7 @@ def photo(n, name):
     from PIL import Image
     im = Image.open(ROOT / f"assets/img/z/{n}-{IMAGES[n]['widths'][-1]}.webp").convert("RGB"); im.thumbnail((1500, 1500)); f = pathlib.Path(f"/tmp/onepage-{name}.jpg"); im.save(f, quality=84); return f.as_uri()      # a small photo, so the PDF is easy to send
 def page(lang, T):
-    M = MORE[lang]; vi = lang == "vi"; you = "doanh nghiệp của bạn" if vi else "your brand"; name = T["h1"][1]
+    M = MORE[lang]; vi = lang == "vi"; you = "doanh nghiệp của bạn" if vi else "your brand"; name = T["name"]
     big = (lambda p: dong(p[-1])) if vi else (lambda p: usd(p[-2])); other = (lambda p: do(p[-2])) if vi else (lambda p: vnd(p[-1]))
     def line(x):
         for a, b in () if vi else (("I say", "Zac says"), ("from me", "from Zac"), ("with me", "with Zac"), ("when I", "when he"), ("my own", "his own")): x = x.replace(a, b)      # a boss reads this without the page around it, so it names him

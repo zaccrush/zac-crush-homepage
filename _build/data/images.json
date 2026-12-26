@@ -2883,5 +2883,17 @@
   ],
   "alt": "Zac Crush sitting on the mat at Saigon Superfights II with the microphone beside him, the crowd and Shade Protocol’s banner behind him",
   "pos": "40% 50%"
+ },
+ "suit-smile": {
+  "w": 1800,
+  "h": 1440,
+  "widths": [
+   600,
+   900,
+   1300,
+   1800
+  ],
+  "alt": "Zac Crush smiling in a black suit and tie",
+  "pos": "44% 40%"
  }
 }

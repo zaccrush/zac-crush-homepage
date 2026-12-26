@@ -11,11 +11,12 @@ The numbers. Only say what has happened: Da Lat Superfights is new, so there's n
 - Instagram's followers were counted on the public profile on Dec 26, 2026 (2,140). Say the count and its date, never a rounder, bigger one.
 - The crowd, the stream and BAM's views come from the Saigon Superfights pages and /the-jungle-grind/bam/, so change them there first.
 Shade Protocol: main sponsor of Saigon Superfights II (Sep 21, 2024), back for III (Mar 16, 2025). Euclid Protocol: III, IV and V, main sponsor of V (Zac, Dec 25, 2026). BAM Media may be named as a backer (Zac, Dec 26, 2026).
-Photos: ssf2-zac (the top of the page: Zac, the microphone, the crowd and a sponsor’s banner in one shot; it replaced a soft video frame on Dec 26, 2026), ssf2-banners, ssf2-wall, ssf2-hand and ssf2-shade are from the photographer's set of Saigon Superfights II.
+The top of the page (Zac, Dec 26, 2026: “find a way sponsors get excited because they finally found how they get value and return”): tap an amount, see what comes back, and type a name into the line he says on the mic. It promises only what the packages below promise, and never money back.
+Photos: suit-smile (the top; his own pick of podcast photos, on his Mac), ssf2-banners, ssf2-wall, ssf2-hand and ssf2-shade are from the photographer's set of Saigon Superfights II.
 
 One rule keeps the exclusives from clashing: an event has one presenting sponsor; the year's presenting partner gets that spot at every event unless it's already sold; whatever is sold first runs to its end.
 #packages, #prices, #jungle, #fighters, #year and #investors are older addresses, so they still land somewhere sensible.
-Type a business name at the top and it appears in the headline and in the lines Zac would say (every [data-you]); it also fills the form.
+Type a business name on the photo at the top and it appears in the lines Zac would say (every [data-you]); it also fills the form.
 The form (templates/sponsor.js) saves to the same private list as the website requests (netlify/lib/story.mjs), which Zac reads on /website-desk, and then offers the same words on WhatsApp and Zalo. His Zalo number and code are public at his request (Dec 26, 2026).
 Which language: like Da Lat Superfights, a phone set to Vietnamese goes to the Vietnamese page by itself until somebody taps “English”, and the pages share that choice (dl-lang).
 Investors: Zac wants them to ask for a call. The page states no valuation, terms or return, and says it is not an offer.
@@ -64,22 +65,20 @@ JS = '''    // The language somebody picks is remembered, here and on Da Lat Sup
       document.querySelectorAll('.langs a').forEach(function (a) { a.addEventListener('click', function () { keep(a.lang); }); });
       if (location.hash === '#en') keep('en');
     })();
-    // Type a business name and it goes wherever the page says “your name”, and into the form. Nothing is sent or saved.
+    // Type a business name into the line Zac says and it goes wherever the page says “your name”, and into the form. Nothing is sent or saved.
     (function () {
       var box = document.getElementById('you'); if (!box) return;
       var spots = document.querySelectorAll('[data-you]'), biz = document.getElementById('sp-biz');
-      // The headline is above the box. It changes when they've finished typing, so the box doesn't jump while they type.
-      function fill(all) {
+      function fill() {
         var v = box.value.replace(/\\s+/g, ' ').trim();
-        spots.forEach(function (s) { if (all || !s.closest('h1')) s.textContent = v || s.dataset.you; });
-        if (all) document.getElementById('h-sp').classList.toggle('long', v.length > 14);      // a long name gets smaller letters, so the headline stays a headline
+        spots.forEach(function (s) { s.textContent = v || s.dataset.you; });
+        box.style.setProperty('--n', Math.max(v.length, box.placeholder.length));
         if (biz && !biz.dataset.own) { biz.value = v; biz.dispatchEvent(new Event('input', { bubbles: true })); }
       }
       if (biz) biz.addEventListener('input', function (e) { if (e.isTrusted) biz.dataset.own = biz.value ? '1' : ''; });
-      box.addEventListener('input', function () { fill(false); });
-      box.addEventListener('change', function () { fill(true); });
+      box.addEventListener('input', fill);
       box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) box.blur(); });      // not while a Vietnamese keyboard is still putting a letter together
-      if (box.value) fill(true);
+      fill();
     })();'''
 
 def rich(t): return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a class="lnk" href="{m[2]}">{m[1]}</a>', e_(t))
@@ -162,7 +161,7 @@ def build(lang, T, out, url, og):
     def say(t): return t.format(**facts)
     def you(t, plain=False):
         """{you} and {name}: the spots where the visitor's business name appears once they type it."""
-        a, b = T["you"], T["h1"][1]
+        a, b = T["you"], T["name"]
         return t.replace("{you}", a).replace("{name}", b) if plain else e_(t).replace("{you}", f'<span data-you="{e_(a)}">{e_(a)}</span>').replace("{name}", f'<span data-you="{e_(b)}">{e_(b)}</span>')
     def photo(name, sizes, cls="", eager=""): return pic(name, sizes, cls, eager, alt=T["pics"][name] if vi else None)       # the photo's description, in the page's language
     def price(p, before="", after=""):
@@ -180,6 +179,11 @@ def build(lang, T, out, url, og):
             </ul>
             <footer><a class="btn{' primary' if k == 'title' else ''}" href="#ask" data-pick="{k}">{T["pick"]}</a></footer>
           </article>'''
+    def got(k):
+        """What comes back for one amount. The three lists share one spot, so choosing another amount doesn't move the page."""
+        return f'''              <div data-get="{k}"><ul>
+{nl.join(f"                <li>{you(x)}</li>" for x in T["get"][k])}
+              </ul><a class="btn primary" href="#ask" data-pick="{k}">{T["get_pick"]}</a></div>'''
     def way(k, img, tone):
         w = T[k]; side = photo(img, "(max-width: 800px) 100vw, 47vw"); flip = "flip" in tone
         text = f'''      <div>
@@ -214,23 +218,32 @@ def build(lang, T, out, url, og):
     def bars(labels, values):
         top = max(YT["ages"] + YT["places"])      # one scale for both lists, so any two bars can be compared
         return nl.join(f'              <li><span>{e_(a)}</span><i style="--v:{v / top * 100:.1f}" aria-hidden="true"></i><b>{pct(v)}</b></li>' for a, v in zip(labels, values))
-    a, b, c = T["h1"]; papers = ", ".join(f'<a class="lnk" href="{p["url"]}" target="_blank" rel="noopener">{e_((p.get("publisher") or p.get("partOfSeries"))["name"])}</a>' for p in reversed(PRESS) if "fightbook" not in p["url"])
+    papers = ", ".join(f'<a class="lnk" href="{p["url"]}" target="_blank" rel="noopener">{e_((p.get("publisher") or p.get("partOfSeries"))["name"])}</a>' for p in reversed(PRESS) if "fightbook" not in p["url"])
     main = f'''    <section class="page-hero hero-pic t-blue sp-hero" id="{lang}" aria-labelledby="h-sp">
       <div class="wrap">
-        <div>
+        <div class="sp-top">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">{T["work"]}</a><span aria-hidden="true">/</span><span aria-current="page">{T["here"]}</span></nav>
           {langs(T, vi, PATH, PATH + "vi/")}
-          <h1 id="h-sp">{e_(a)}<span data-you="{e_(b)}">{e_(b)}</span>{e_(c)}</h1>
+          <h1 id="h-sp">{" ".join(f"<span>{e_(x)}</span>" for x in re.findall(r"[^.]+[.]", T["h1"]))}</h1>
           <p class="lede">{e_(T["lede"])}</p>
-          <div class="sp-try">
-            <label for="you">{e_(T["try_label"])}</label>
-            <input id="you" name="you" type="text" maxlength="32" autocomplete="organization" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="{e_(T["try_ph"])}" aria-describedby="you-line">
-            <p class="sp-mic" id="you-line">{e_(T["try_line"][0])}<span data-you="{e_(b)}">{e_(b)}</span>{e_(T["try_line"][1])}</p>
-          </div>
-          <div class="btns"><a class="btn primary" href="#packages">{T["see"]}</a><a class="btn" href="#ask">{T["talk"]}</a></div>
-          <p class="note"><a class="lnk" href="{stamp(PDF[lang])}" target="_blank">{T["pdf"]}</a></p>
         </div>
-        {photo("ssf2-zac", "(max-width: 960px) 100vw, 72vw", "", "eager")}
+        <div class="pic sp-shot">
+          {photo("suit-smile", "(max-width: 960px) 100vw, 60vw", "", "eager")}
+          <p class="sp-say"><label class="sr-only" for="you">{e_(T["try_label"])}</label>{e_(T["try_line"][0])} <input id="you" name="you" type="text" maxlength="32" autocomplete="organization" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="{e_(T["try_ph"])}">{"" if T["try_line"][1].startswith("!") else " "}{e_(T["try_line"][1])}</p>
+        </div>
+        <div class="sp-low">
+          <div class="sp-get" role="group" aria-labelledby="h-get">
+            <p class="sp-when" id="h-get">{e_(T["get_when"])}</p>
+            <fieldset><legend>{e_(T["put_in"])}</legend>
+{nl.join(f'              <label><input type="radio" name="sp-put" value="{p[0]}"{" checked" if p[0] == "match" else ""}><b>{e_(" ".join(x for x in big(p) if x))}</b><span>{e_(other(p))}</span></label>' for p in P.PACKAGES)}
+            </fieldset>
+            <p class="sp-back-h">{e_(T["get_back"])}</p>
+            <div class="sp-out" aria-live="polite">
+{nl.join(got(p[0]) for p in P.PACKAGES)}
+            </div>
+          </div>
+          <p class="note">{e_(T["get_proof"])} <a class="lnk" href="{stamp(PDF[lang])}" target="_blank">{T["pdf"]}</a></p>
+        </div>
       </div>
     </section>
 
