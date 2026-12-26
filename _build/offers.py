@@ -24,7 +24,13 @@ low = min(p[1] for p in P.PACKAGES); low_vnd = min(p[2] for p in P.PACKAGES)
 def evolve(where, cls="lnk"): return f'<a class="{cls}" href="https://phongkhamevolve.com/booking?utm_source=zaccrush.com&amp;utm_medium=referral&amp;utm_campaign=zac-crush&amp;utm_content={where}" target="_blank" rel="sponsored noopener">Phòng Khám Evolve</a>'
 PAID = "Paid partnership: Evolve sponsors me, and I earn a commission if you book through my link."
 
-def journey(tone="t-mist"): return f'''    <section class="half flip {tone}" id="your-story" aria-labelledby="h-journey">
+def journey(tone="t-mist", home=False):
+    """The $1,000 package. The homepage shows the offer without a price (Zac, Dec 26, 2026) and sends people to The Jungle Grind page, where the prices are."""
+    sell = '''        <p class="lede">I only take a few people.</p>
+        <div class="btns"><a class="btn primary" href="/the-jungle-grind/#your-story">See what’s included</a></div>''' if home else f'''        <p class="price"><b>{usd(P.JOURNEY)}</b> <span>Training and your room are separate</span></p>
+        <div class="btns"><a class="btn primary" href="{e_(APPLY)}" target="_blank" rel="noopener">Apply on WhatsApp</a><a class="btn" href="https://thejunglegrind.com/mma#prices" target="_blank" rel="noopener">What’s included</a></div>
+        <p class="note">You apply, then we talk. I only take a few people. If you just want to train, it’s {usd(P.TRAINING[0][1])} a day, {usd(P.TRAINING[1][1])} a week or {usd(P.TRAINING[2][1])} a month.</p>'''
+    return f'''    <section class="half flip {tone}" id="your-story" aria-labelledby="h-journey">
       <div>
         <h2 id="h-journey">Come and be the story.</h2>
         <p class="lede">Train with us in the Cambodian jungle and I’ll film the whole thing: the first day, the setbacks and the fight.</p>
@@ -34,9 +40,7 @@ def journey(tone="t-mist"): return f'''    <section class="half flip {tone}" id=
           <li>You get a full podcast episode</li>
           <li>The videos are yours for life</li>
         </ul>
-        <p class="price"><b>{usd(P.JOURNEY)}</b> <span>Training and your room are separate</span></p>
-        <div class="btns"><a class="btn primary" href="{e_(APPLY)}" target="_blank" rel="noopener">Apply on WhatsApp</a><a class="btn" href="https://thejunglegrind.com/mma#prices" target="_blank" rel="noopener">What’s included</a></div>
-        <p class="note">You apply, then we talk. I only take a few people. If you just want to train, it’s {usd(P.TRAINING[0][1])} a day, {usd(P.TRAINING[1][1])} a week or {usd(P.TRAINING[2][1])} a month.</p>
+{sell}
       </div>
       {pic("bam-river", "(max-width: 800px) 100vw, 53vw", "up")}
     </section>'''
