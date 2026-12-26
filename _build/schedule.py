@@ -80,6 +80,10 @@ main = f'''    <section class="page-hero hero-pic t-mist" aria-labelledby="h-sch
       </ol>
     </section>
 
+    <section class="snug" aria-label="Sponsors">
+      <div class="wrap"><div class="site-cta top"><p>Want your business’s name on the next fight night?</p><div class="btns"><a class="btn primary" href="/sponsor/">Sponsor Da Lat Superfights</a></div></div></div>
+    </section>
+
     <section class="half flip t-mist" id="your-story" aria-labelledby="h-you">
       <div>
         <h2 id="h-you">Got a story? I’ve got a mic.</h2>

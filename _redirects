@@ -56,9 +56,10 @@
 /partner             /sponsor/             301
 /advertise           /sponsor/             301
 /tai-tro             /sponsor/vi/          301
-/invest              /sponsor/#investors   301
-/investors           /sponsor/#investors   301
-/investor            /sponsor/#investors   301
+/dau-tu              /sponsor/vi/investors/ 301
+/invest              /sponsor/investors/   301
+/investors           /sponsor/investors/   301
+/investor            /sponsor/investors/   301
 /crushcombat         /crush-combat/        301
 /crush               /crush-combat/        301
 /agency              /crush-combat/        301

@@ -116,6 +116,7 @@ h2 + :is(.press, .crew, .chapters, .answers, .themes, .eps-grid, .srcs, .pn, .ch
 .film .tile { position: absolute; left: 0; bottom: 0; width: max-content; max-width: 62vw; padding: clamp(26px, 2.7vw, 46px) clamp(24px, 3vw, 52px) clamp(28px, 2.9vw, 50px) var(--gutter); box-shadow: 0 0 0 6px var(--paper); }
 .film h1 { font-size: clamp(38px, 4.55vw, 84px); white-space: nowrap; } .film h1 span { display: block; }
 .film .tile p { margin-top: clamp(14px, 1.3vw, 22px); max-width: 25em; font-weight: 600; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.35; }
+.film .tile .tile-more { margin-top: 18px; font-size: 17px; font-weight: 700; }
 .film .btns { margin-top: clamp(18px, 1.7vw, 28px); }
 .hold { position: absolute; right: 16px; bottom: 16px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 0; background: var(--ink); color: #fff; cursor: pointer; transition: background-color .18s, color .18s; } .hold[hidden] { display: none; }
 .hold:hover { background: var(--red); } .hold svg { width: 22px; fill: currentColor; } .hold .pa, .film.on .hold .pl { display: none; } .film.on .hold .pa { display: block; }
@@ -886,26 +887,26 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 /* The three packages: a photo of the real thing on top. Where the browser can, the photo, the price, the list and the button line up across all three. */
 .sp-card > picture { max-width: none; margin: calc(-1 * clamp(22px, 2.4vw, 36px)) calc(-1 * clamp(22px, 2.4vw, 36px)) 0; background: var(--ink); } .sp-card > picture img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .sp-card > footer { display: grid; margin-top: auto; }
-.sp-card .price { margin-top: 16px; } .sp-card .price b { font-size: clamp(44px, 4.2vw, 68px); } .sp-for { margin-top: 12px; font-weight: 800; } #packages .note + .btns { margin-top: 22px; } #fighters { scroll-margin-top: 40vh; }
+.sp-card .price { margin-top: 16px; } .sp-card .price b { font-size: clamp(44px, 4.2vw, 68px); } .sp-for { margin-top: 12px; font-weight: 800; } #packages .note + .btns { margin-top: 22px; } #fighters, #investors { scroll-margin-top: 40vh; } #levels .sp-card.t-mist { background: #fff; }
 @supports (grid-template-rows: subgrid) { @media (min-width: 961px) { .sp-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; } .sp-card > .plain { align-self: start; } .sp-card > footer { align-self: end; } .sp-card:not(:has(> picture)) { grid-row: span 3; } } }
-.sp-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; } .crew .sp-links { color: inherit; font-size: 15.5px; font-weight: 700; } .sp-links a { padding: 6px 0; } .sp-press { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sp-press b { font-size: 19px; line-height: 1.25; text-wrap: pretty; } .sp-press span { display: block; margin-top: 6px; }
-@media (max-width: 960px) { .sp-press { grid-template-columns: minmax(0, 1fr); } }
-.sp-pending { margin-top: 22px; max-width: 46ch; padding: 14px 16px; border-left: 4px solid var(--blue, #1249c6); background: #fff; }
-/* Every price on one screen: a plain table that turns into a list on a phone. */
-.sp-rates { width: 100%; border-collapse: collapse; border-top: 2px solid var(--fg); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.3; } .sp-rates :is(th, td) { padding: 16px 20px 16px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
-.sp-rates thead th { font-weight: 800; font-size: 16.5px; color: var(--sub); } .sp-rates tbody th { font-weight: 800; } .sp-rates td b { font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; } .sp-rates td span { color: var(--sub); white-space: nowrap; } .sp-rates td:last-child { color: var(--sub); padding-right: 0; }
-@media (max-width: 680px) { .sp-rates thead { display: none; } .sp-rates, .sp-rates tbody, .sp-rates tr, .sp-rates :is(th, td) { display: block; } .sp-rates tr { padding: 14px 0; border-bottom: 1px solid var(--rule); } .sp-rates :is(th, td) { padding: 2px 0; border: 0; } .sp-rates td span { white-space: normal; } .sp-rates td[data-label]::before { content: attr(data-label) ": "; } }
-/* The year, in two levels, and how its price was worked out. */
-.sp-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sp-year { margin-top: 6px; font-weight: 700; } .sp-sub { margin-top: clamp(36px, 4vw, 60px); font-weight: 900; font-size: clamp(24px, 2.2vw, 34px); line-height: 1; letter-spacing: -.02em; } .sp-sub + :is(.facts, .plain) { margin-top: 18px; } #levels .facts div { grid-template-columns: 220px minmax(0, 1fr); } .prose .plain { font-size: 18px; }
-@media (max-width: 680px) { #levels .facts div { grid-template-columns: minmax(0, 1fr); } }
-/* The Jungle Grind, a show, all year: half photo, half words, ending in a "from" price. */
-:is(.sp-way, .sp-invest) h2 { font-size: clamp(36px, 4.3vw, 66px); } .sp-way .note { margin-top: 18px; color: var(--fg); font-weight: 600; font-size: 17.5px; } .sp-way .price { margin-top: clamp(26px, 2.6vw, 38px); } .sp-way .btns { margin-top: 24px; }
-/* Investors: two ways in, side by side, then the record. */
+.sp-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; } .crew .sp-links { color: inherit; font-size: 15.5px; font-weight: 700; } .sp-links a { padding: 6px 0; }
+/* The year, in two levels. */
+.sp-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sp-year { margin-top: 6px; font-weight: 700; }
+/* A show: half photo, half words, ending in a "from" price. */
+:is(.sp-way h2, .sp-invest h1) { font-size: clamp(36px, 4.3vw, 66px); } .sp-way .note { margin-top: 18px; color: var(--fg); font-weight: 600; font-size: 17.5px; } .sp-way .price { margin-top: clamp(26px, 2.6vw, 38px); } .sp-way .btns { margin-top: 24px; }
+/* They came back: two backers, side by side, then the counts. */
+.sp-back { margin: clamp(26px, 3vw, 48px) 0 clamp(36px, 4vw, 64px); } .sp-back p { font-size: 18px; } .sp-line { margin-top: 30px; font-size: 18px; line-height: 1.5; max-width: 60ch; }
+.sp-more { margin-top: 26px; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--rule); } .sp-more > summary { padding: 20px 0; font-weight: 800; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.2; cursor: pointer; } .sp-more > p { max-width: 60ch; font-size: 18px; line-height: 1.5; } .sp-more > .sp-yt { margin: 28px 0 32px; }
+.snug > .wrap { padding-block: 0; } section.snug { padding-block: clamp(30px, 3.4vw, 54px); }
+/* His Zalo code, for somebody reading on a computer. A phone gets the button. */
+.sp-zalo { display: flex; align-items: center; gap: 18px; margin: 22px 0 0; font-weight: 700; } .sp-zalo img { width: 150px; height: 150px; } @media (max-width: 960px) { .sp-zalo { display: none; } }
+.sp-form[hidden] { display: none; } .ws-ask .sent h3 + p { margin-top: 14px; } .ws-ask .sent .told { min-height: 1.4em; }
+/* Investors: two ways in, side by side. */
 .sp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px clamp(20px, 3vw, 44px); margin-top: 32px; } .sp-two > div { padding-top: 16px; border-top: 2px solid var(--fg); } .sp-two p { margin-top: 8px; color: var(--sub); line-height: 1.5; }
-.sp-invest .facts { margin-top: 34px; } .sp-invest .btns { margin-top: 30px; } .sp-invest .note { margin-top: 20px; }
+.sp-invest h1 { font-weight: 900; line-height: 1; letter-spacing: -.03em; } .sp-invest .langs { margin-bottom: 22px; } .sp-two :is(h2, h3) { font-size: clamp(24px, 2.2vw, 34px); font-weight: 900; line-height: 1.05; letter-spacing: -.02em; } .sp-invest .btns { margin-top: 30px; } .sp-invest .note { margin-top: 20px; }
 @media (max-width: 1100px) { .sp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 800px) { .sp-cols { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 560px) { .sp-kpis, .sp-two { grid-template-columns: minmax(0, 1fr); } .sp-try input { max-width: none; }
+@media (max-width: 560px) { .sp-two { grid-template-columns: minmax(0, 1fr); } .sp-kpis b, [lang="vi"] .sp-kpis b { font-size: clamp(22px, 7vw, 29px); } .sp-try input { max-width: none; }
   .sp-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 10px; } .sp-bars i { grid-column: 1 / -1; grid-row: 2; height: 10px; } } /* on a phone the bar gets a line of its own, so it has the whole width */
 /* ---------- Websites (/websites/) ---------- */
 .ws-looks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) 6px; } .ws-looks li { grid-column: span 2; } .ws-looks li:nth-child(-n + 2) { grid-column: span 3; }

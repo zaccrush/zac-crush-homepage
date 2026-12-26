@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "67a9f6743a06",
+  "content": "1e8829369181",
   "updated": "2026-12-26"
  },
  "articles/adcc-rules/index.html": {
@@ -228,7 +228,7 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "0fb8de4d23f6",
+  "content": "7500c70520c7",
   "updated": "2026-12-26"
  },
  "cambodia/index.html": {
@@ -252,7 +252,7 @@
   "updated": "2026-12-26"
  },
  "faq/index.html": {
-  "content": "3710524b151a",
+  "content": "d09b49830ccd",
   "updated": "2026-12-26"
  },
  "fightbook-mma/index.html": {
@@ -320,7 +320,7 @@
   "updated": "2026-12-26"
  },
  "index.html": {
-  "content": "6a783591e520",
+  "content": "42f970d727b7",
   "updated": "2026-12-26"
  },
  "indonesia/index.html": {
@@ -388,15 +388,23 @@
   "updated": "2026-12-23"
  },
  "schedule/index.html": {
-  "content": "778b01d69853",
-  "updated": "2026-12-25"
+  "content": "764b61a4a679",
+  "updated": "2026-12-26"
  },
  "sponsor/index.html": {
-  "content": "fd320d8cf738",
+  "content": "b3d639ca5071",
+  "updated": "2026-12-26"
+ },
+ "sponsor/investors/index.html": {
+  "content": "3d7c5a6bf7c0",
   "updated": "2026-12-26"
  },
  "sponsor/vi/index.html": {
-  "content": "d22483f83e0b",
+  "content": "1f81caef9346",
+  "updated": "2026-12-26"
+ },
+ "sponsor/vi/investors/index.html": {
+  "content": "3828aac1a1d0",
   "updated": "2026-12-26"
  },
  "story/index.html": {

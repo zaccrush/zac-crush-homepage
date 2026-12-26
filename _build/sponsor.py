@@ -1,24 +1,29 @@
-"""Builds the sponsor page twice: /sponsor/ in English and /sponsor/vi/ in Vietnamese (Zac asked for both languages and both currencies, Dec 26, 2026).
+"""Builds the sponsor page and the investors page, each in English and Vietnamese: /sponsor/, /sponsor/vi/, /sponsor/investors/ and /sponsor/vi/investors/ (Zac asked for both languages and both currencies, Dec 26, 2026).
 
-Who it's for: a local business near an event, a Saigon business, a brand, a crypto project, and an investor. So it leads with who sees a sponsor's name, then what there is to buy, then how to ask.
-Words: data/sponsor_text.py, once per language. Prices: data/prices.py, in US dollars and Vietnamese dong. Change both languages and both currencies together.
-Four things to sponsor: Da Lat Superfights (three packages), The Jungle Grind, a show, and Zac all year. After Feb 20, 2027, swap the packages for the next event.
+Rebuilt the same day, when Zac asked how to make the site better for sponsors and said “fix all”. The order: proof first (they came back), then Da Lat Superfights, then the year, then one show, where the name goes, how it works, the form.
+It used to be 18 screens long and led with The Jungle Grind's views, which a sponsor can't buy. Keep it short, and keep those views folded away under “Where your name goes”.
+Words: data/sponsor_text.py, once per language. Prices: data/prices.py, in US dollars and Vietnamese dong. Change both languages and both currencies together. The one-page PDF (onepage.py, run by hand) has the same prices: draw it again when they change.
+After Feb 20, 2027, swap the packages for the next event.
 
 The numbers. Only say what has happened: Da Lat Superfights is new, so there's no crowd figure for it until it's over.
 - Zac's own (Dec 25, 2026): 250 million+ VND in sponsorship for Saigon Superfights, and over 1 million views on The Jungle Grind across platforms since late October 2026. Don't bring “150 million” back.
 - YT below: YouTube Studio for The Jungle Grind With Zac, read on YT["read"] with Zac's OK. Views are for the channel's whole life; the audience figures are YouTube's last 28 days. When you read them again, change all of them and the dates together.
+- Instagram's followers were counted on the public profile on Dec 26, 2026 (2,140). Say the count and its date, never a rounder, bigger one.
 - The crowd, the stream and BAM's views come from the Saigon Superfights pages and /the-jungle-grind/bam/, so change them there first.
-Euclid Protocol sponsored Saigon Superfights III, IV and V and was the main sponsor of V (Zac, Dec 25, 2026). BAM Media may be named as a backer (Zac, Dec 26, 2026).
-Photos: ssf2-banners, ssf2-wall, ssf2-hand and ssf2-shade are from the photographer's set of Saigon Superfights II, September 21, 2024.
+Shade Protocol: main sponsor of Saigon Superfights II (Sep 21, 2024), back for III (Mar 16, 2025). Euclid Protocol: III, IV and V, main sponsor of V (Zac, Dec 25, 2026). BAM Media may be named as a backer (Zac, Dec 26, 2026).
+Photos: ssf2-banners, ssf2-wall, ssf2-hand and ssf2-shade are from the photographer's set of Saigon Superfights II.
 
-#packages and #fighters are the old page’s addresses for the packages and for backing a fighter, so they still work.
-Type a business name at the top and it appears in the headline and in the lines Zac would say (every [data-you]); it also fills the form. Nothing is stored.
-Which language: like Da Lat Superfights, a phone set to Vietnamese goes to the Vietnamese page by itself until somebody taps “English”, and the two pages share that choice (dl-lang).
-Investors (#investors, /invest): Zac wants them to ask for a call. The page states no valuation, terms or return, and says it is not an offer.
+One rule keeps the exclusives from clashing: an event has one presenting sponsor; the year's presenting partner gets that spot at every event unless it's already sold; whatever is sold first runs to its end.
+#packages, #prices, #jungle, #fighters, #year and #investors are older addresses, so they still land somewhere sensible.
+Type a business name at the top and it appears in the headline and in the lines Zac would say (every [data-you]); it also fills the form.
+The form (templates/sponsor.js) saves to the same private list as the website requests (netlify/lib/story.mjs), which Zac reads on /website-desk, and then offers the same words on WhatsApp and Zalo. His Zalo number and code are public at his request (Dec 26, 2026).
+Which language: like Da Lat Superfights, a phone set to Vietnamese goes to the Vietnamese page by itself until somebody taps “English”, and the pages share that choice (dl-lang).
+Investors: Zac wants them to ask for a call. The page states no valuation, terms or return, and says it is not an offer.
 """
-import re, sys
-from offers import P, SAYS, choices, do, dong, evolve, field, nl, usd, vnd, writes, writes_js
-from shell import CTA, DATA, SITE, W, Z, crumbs, day, e_, faq, person, pic, press, render, website, ROOT
+import json, re, sys
+from urllib.parse import quote
+from offers import P, WA, do, dong, evolve, nl, usd, vnd
+from shell import CTA, DATA, HERE, SITE, W, Z, crumbs, day, e_, faq, person, pic, press, render, website, ROOT
 import bam
 from nav import PRESS
 from fightbook import STORIES
@@ -26,11 +31,13 @@ sys.path.insert(0, str(DATA))
 from sponsor_text import EN, VI
 from dalat_text import BAND
 
-PATH = "/sponsor/"; U = SITE + PATH; UV = U + "vi/"; DL = f"{SITE}/da-lat-superfights/"
+PATH = "/sponsor/"; U = SITE + PATH; UV = U + "vi/"; INV = {"en": "/sponsor/investors/", "vi": "/sponsor/vi/investors/"}; DL = f"{SITE}/da-lat-superfights/"
 BORN = dict(en="2026-12-25", vi="2026-12-26")      # the day each page first went up; the build keeps "dateModified" itself (finish.py)
 # YouTube Studio, The Jungle Grind With Zac. Views: the channel's whole life, first day to last. Ages, places, men, women and phone: YouTube's last 28 days of that.
 YT = dict(views=143000, views28=54700, first="2026-10-29", to="2026-12-24", read="2026-12-26", ages=[8.6, 8.2, 45.0, 26.6, 11.6], places=[19.0, 17.9, 12.0, 4.0, 3.9], men=56, women=44, phone=85)
 assert abs(sum(YT["ages"]) - 100) < .05 and YT["men"] + YT["women"] == 100
+ZALO = "https://zalo.me/84938964170"; ZALO_SHOWN = "+84 938 964 170"            # the code beside the form is assets/img/zalo-zac.svg, drawn from the one Zac sent
+PDF = {"en": "/assets/pdf/zac-crush-sponsor.pdf", "vi": "/assets/pdf/zac-crush-tai-tro.pdf"}
 PHOTOS = dict(gym="ssf2-wall", match="ssf2-hand", title="ssf2-shade")
 # Each backer's own website and accounts (Zac, Dec 26, 2026: "Add links to websites and socials to all sponsors"). Only addresses read from the backer's own site on that day, or printed by the backer:
 # never guess a handle. A backer with no confirmed address has no entry and shows as words. "site" is written out per language; the rest are names.
@@ -43,9 +50,8 @@ LINKS = {
     "RAM Muay Thai": [("site", "https://rammuaythai.com/"), ("Instagram", "https://www.instagram.com/ram.muaythai/"), ("Facebook", "https://www.facebook.com/RamSaiGon")],
     "Eddie’s Diner": [("Facebook", "https://www.facebook.com/EddiesSaigon")],
 }
-WAYS = [("jungle", "kayak", "t-mist"), ("show", "iv-hillebrand", "t-blue flip"), ("year", "medal", "t-mist")]
 # In the head of the English page, so nobody sees it flash by. #en is the switch's own link: it always stays in English.
-SWITCH = "<script>(function(){var l='';try{l=localStorage.getItem('dl-lang')}catch(e){}if(location.hash!=='#en'&&l!=='en'&&(l==='vi'||/^vi\\b/i.test(navigator.language||'')))location.replace('" + PATH + "vi/'+location.hash)})()</script>"
+def switch(there): return "<script>(function(){var l='';try{l=localStorage.getItem('dl-lang')}catch(e){}if(location.hash!=='#en'&&l!=='en'&&(l==='vi'||/^vi\\b/i.test(navigator.language||'')))location.replace('" + there + "'+location.hash)})()</script>"
 JS = '''    // The language somebody picks is remembered, here and on Da Lat Superfights.
     (function () {
       function keep(v) { try { localStorage.setItem('dl-lang', v); } catch (e) {} }
@@ -71,14 +77,77 @@ JS = '''    // The language somebody picks is remembered, here and on Da Lat Sup
     })();'''
 
 def rich(t): return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a class="lnk" href="{m[2]}">{m[1]}</a>', e_(t))
+def stamp(p):
+    """An address that changes when the file does, because files under /assets/ are kept for a day."""
+    import hashlib
+    f = ROOT / p[1:]; return p + ("?v=" + hashlib.sha256(f.read_bytes()).hexdigest()[:8] if f.exists() else "")
 def words(lang):
     """How this language writes a number, a percentage and a date, and the counted facts written that way."""
     vi = lang == "vi"
     num = (lambda n: f"{n:,}".replace(",", ".")) if vi else (lambda n: f"{n:,}")
     pct = (lambda x: f"{x:.1f}".replace(".", ",") + "%") if vi else (lambda x: f"{x:.1f}%")
     when = (lambda d: f"{int(d[8:])}/{int(d[5:7])}/{d[:4]}") if vi else day
-    cash = do if vi else usd; lo, hi = (round(YT["views28"] / 1000 * 24 * x / 50) * 50 for x in (.3, .5))      # the page's own sum: $24 a thousand, and a third to a half of it for short videos
-    return num, pct, when, dict(v28=num(YT["views28"]), lo=cash(lo), hi=cash(hi), views=num(YT["views"]), to=when(YT["to"]), read=when(YT["read"]), men=YT["men"], women=YT["women"], phone=YT["phone"], bam=num(bam.total // 100000 * 100000), bam_day=when(bam.COUNTED))
+    return num, pct, when, dict(views=num(YT["views"]), to=when(YT["to"]), read=when(YT["read"]), men=YT["men"], women=YT["women"], phone=YT["phone"], bam=num(bam.total // 100000 * 100000), bam_day=when(bam.COUNTED))
+
+def form(T, lang, picks, first, head, lede):
+    """The words, the form that's saved, and the ways to skip it. One form for sponsors and one for investors."""
+    F = T["form"]; vi = lang == "vi"; text = quote(first)
+    ways = [f'            <a class="btn" href="{WA}?text={text}" target="_blank" rel="noopener"><span>WhatsApp</span><span>+1 540 618 0904</span></a>', f'            <a class="btn" href="{ZALO}" target="_blank" rel="noopener"><span>Zalo</span><span>{ZALO_SHOWN}</span></a>']
+    after = [f'<a class="btn" data-go="wa" href="{WA}" target="_blank" rel="noopener">{e_(F["wa"])}</a>', f'<a class="btn" data-go="zalo" href="{ZALO}" target="_blank" rel="noopener">{e_(F["zalo"])}</a>']
+    if vi: ways.reverse(); after.reverse()                               # in Vietnam people reach for Zalo first
+    def box(k, auto="", wide=False, hint="", more=""):
+        w = ' class="wide"' if wide else ""; h = f'<small id="sp-{k}-h">{e_(hint)}</small>' if hint else ""; d = f' aria-describedby="sp-{k}-h"' if hint else ""
+        el = f'<textarea id="sp-{k}" name="{k}" rows="3" maxlength="600"{d}></textarea>' if k == "more" else f'<input id="sp-{k}" name="{k}" type="text" maxlength="{160 if k == "link" else 80 if k == "reach" else 60}"{f""" autocomplete="{auto}\"""" if auto else ""}{more}{d}>'
+        return f'            <div{w}><label for="sp-{k}">{e_(F[k])}</label>{el}{h}</div>'
+    return f'''        <div>
+          <h2 id="h-ask">{e_(head)}</h2>
+          <p class="lede">{e_(lede)}</p>
+        </div>
+        <div class="ws-or">
+          <p>{e_(T["direct"])}</p>
+          <div class="channels">
+{nl.join(ways)}
+          </div>
+          <figure class="sp-zalo"><img src="{stamp("/assets/img/zalo-zac.svg")}" alt="{e_(T["zalo_scan"])}: Zac Crush" width="150" height="150" loading="lazy"><figcaption>{e_(T["zalo_scan"])}</figcaption></figure>
+        </div>
+        <div class="ws-form">
+          <form class="req sp-form" action="/api/story/new" method="post" novalidate aria-labelledby="h-ask">
+            <fieldset class="wide"><legend>{e_(F["want"])}</legend>
+{nl.join(f'              <label><input type="checkbox" name="want" value="{k}">{e_(v)}</label>' for k, v in picks)}
+            </fieldset>
+{box("name", "name", more=" required")}
+{box("biz", "organization", more=' autocorrect="off" spellcheck="false"')}
+{box("reach", "", hint=F["reach_h"], more=' required autocapitalize="none" autocorrect="off" spellcheck="false"')}
+{box("link", "url", more=' autocapitalize="none" autocorrect="off" spellcheck="false"')}
+{box("more", wide=True, hint=F["more_h"])}
+            <div class="sr-only" aria-hidden="true"><label>{e_(F["trap"])}<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <div class="wide"><div class="btns"><button class="btn primary" type="submit">{e_(F["send"])}</button></div><p class="told" role="status"></p><small>{e_(F["small"])}</small></div>
+          </form>
+          <div class="sent" tabindex="-1" hidden>
+            <h3></h3>
+            <p>{e_(F["after"])}</p>
+            <blockquote></blockquote>
+            <div class="btns">{"".join(after)}</div>
+            <p class="told" role="status"></p>
+          </div>
+        </div>'''
+def form_js(T, first):
+    t = (HERE / "templates/sponsor.js").read_text().rstrip(); skip = ("name", "biz", "reach", "reach_h", "link", "more", "more_h", "want", "send", "small", "trap", "after", "wa", "zalo")
+    js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+    return t.replace("__FORM__", js({k: v for k, v in T["form"].items() if k not in skip})).replace("__FIRST__", js(first)).replace("__WA__", WA)
+def in_vietnamese(band):
+    for a, b in BAND: assert a in band, a; band = band.replace(a, b)
+    return band
+def langs(T, vi, en_path, vi_path):
+    on = ' aria-current="true"'
+    return f'<nav class="langs" aria-label="{T["langs"]}"><a href="{vi_path}" lang="vi" hreflang="vi"{on if vi else ""}>Tiếng Việt</a><a href="{en_path}#en" lang="en" hreflang="en"{"" if vi else on}>English</a></nav>'
+def both_languages(out, url, vi, en_url, vi_url):
+    """What only a page in two languages needs in its head: the other language's address, and the switch on the English one."""
+    f = ROOT / out; s = f.read_text(); canon = f'<link rel="canonical" href="{url}">'; assert s.count(canon) == 1
+    s = s.replace(canon, canon + "".join(f'\n  <link rel="alternate" hreflang="{h}" href="{x}">' for h, x in (("en", en_url), ("vi", vi_url), ("x-default", en_url))))
+    if vi: s = s.replace('<html lang="en">', '<html lang="vi">', 1).replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="vi_VN">\n  <meta property="og:locale:alternate" content="en_US">', 1)
+    else: s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + switch(vi_url.replace(SITE, "")), 1).replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="en_US">\n  <meta property="og:locale:alternate" content="vi_VN">', 1)
+    f.write_text(s)
 
 def build(lang, T, out, url, og):
     vi = lang == "vi"; num, pct, when, facts = words(lang)
@@ -110,23 +179,16 @@ def build(lang, T, out, url, og):
         text = f'''      <div>
         <h2 id="h-{k}">{e_(w["h"])}</h2>
         <p class="lede">{e_(w["lede"])}</p>
-{f"""        <ul class="plain">
+        <ul class="plain">
 {nl.join(f"          <li>{you(x)}</li>" for x in w["gets"])}
-        </ul>""" if w["gets"] else ""}{f"""
-        <p class="note" id="fighters">{e_(w["extra"])}</p>""" if w["extra"] else ""}
-        {price(P.FROM[k], T["frm"], w["per"]) if P.FROM[k] else f'<p class="sp-pending"><b>{e_(T["pending"])}</b></p>'}
+        </ul>
+        {price(P.FROM[k], T["frm"], w["per"])}
         <div class="btns"><a class="btn primary" href="#ask" data-pick="{k}">{T["ask"]}</a><a class="btn" href="{w["more"][1]}">{e_(w["more"][0])}</a></div>
       </div>'''
         return f'''    <section class="half {tone} sp-way" id="{k}" aria-labelledby="h-{k}">
 {text if flip else "      " + side}
 {"      " + side if flip else text}
     </section>'''
-    def rate(k, p, link):
-        """One line of the price table: what, the price in both currencies, how many there are."""
-        name, before, after, many = T["card"][k]
-        if not p: return f'            <tr><th scope="row"><a class="lnk" href="#{link}">{e_(name)}</a></th><td><span>{e_(T["pending_short"])}</span></td><td data-label="{e_(T["card_cols"][2])}">{e_(many)}</td></tr>'
-        b, word = big(p); unit = " ".join(x for x in (word, after) if x)
-        return (f'            <tr><th scope="row"><a class="lnk" href="#{link}">{e_(name)}</a></th><td><b>{e_((before + " ") if before else "")}{e_(b)}{e_(" " + unit) if unit else ""}</b> <span>{T["orr"]} {e_(other(p))}</span></td><td data-label="{e_(T["card_cols"][2])}">{e_(many)}</td></tr>')
     def level(p):
         k = p[0]; name, who, gets = T["tiers"][k]; y = (p[1] * P.YEAR_PAYS, p[2] * P.YEAR_PAYS); whole = f"{dong(y[1])} ({do(y[0])})" if vi else f"{usd(y[0])} ({vnd(y[1])})"
         return f'''          <article class="svc pack sp-card {'t-deep' if k == 'presenting' else 't-mist'}" id="{k}">
@@ -134,7 +196,7 @@ def build(lang, T, out, url, og):
             <ul class="plain">
 {nl.join(f"              <li>{you(x)}</li>" for x in gets)}
             </ul>
-            <footer><a class="btn{' primary' if k == 'presenting' else ''}" href="#ask" data-pick="year">{T["ask"]}</a></footer>
+            <footer><a class="btn{' primary' if k == 'presenting' else ''}" href="#ask" data-pick="{k}">{T["ask"]}</a></footer>
           </article>'''
     def links(name, paid=False):
         """The backer's own website and accounts, as a short row under its line. Evolve pays Zac, so its links are marked sponsored."""
@@ -146,20 +208,12 @@ def build(lang, T, out, url, og):
     def bars(labels, values):
         top = max(YT["ages"] + YT["places"])      # one scale for both lists, so any two bars can be compared
         return nl.join(f'              <li><span>{e_(a)}</span><i style="--v:{v / top * 100:.1f}" aria-hidden="true"></i><b>{pct(v)}</b></li>' for a, v in zip(labels, values))
-    f, says = T["fields"], T["says"] or SAYS
-    rows = [choices("pack", T["legend"][0], T["picks"], T["legend"][1]),
-            field("sp-name", f["name"][0], auto="name", says=f["name"][1]), field("sp-biz", f["biz"][0], auto="organization", says=f["biz"][1], more=' autocorrect="off" spellcheck="false"'),
-            field("sp-link", f["link"][0], says=f["link"][1], more=' autocapitalize="none" autocorrect="off" spellcheck="false"'), field("sp-where", f["where"][0], says=f["where"][1]),
-            field("sp-more", f["more"][0], wide=True, area=True, hint=T["hint"], says=f["more"][1])]
-    band = CTA
-    if vi:
-        for a, b in BAND: assert a in band, a; band = band.replace(a, b)
-    here, there = ' aria-current="true"', ""; a, b, c = T["h1"]
+    a, b, c = T["h1"]; papers = ", ".join(f'<a class="lnk" href="{p["url"]}" target="_blank" rel="noopener">{e_((p.get("publisher") or p.get("partOfSeries"))["name"])}</a>' for p in reversed(PRESS) if "fightbook" not in p["url"])
     main = f'''    <section class="page-hero hero-pic t-blue sp-hero" id="{lang}" aria-labelledby="h-sp">
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">{T["work"]}</a><span aria-hidden="true">/</span><span aria-current="page">{T["here"]}</span></nav>
-          <nav class="langs" aria-label="{T["langs"]}"><a href="{PATH}vi/" lang="vi" hreflang="vi"{here if vi else there}>Tiếng Việt</a><a href="{PATH}#en" lang="en" hreflang="en"{there if vi else here}>English</a></nav>
+          {langs(T, vi, PATH, PATH + "vi/")}
           <h1 id="h-sp">{e_(a)}<span data-you="{e_(b)}">{e_(b)}</span>{e_(c)}</h1>
           <p class="lede">{e_(T["lede"])}</p>
           <div class="sp-try">
@@ -168,32 +222,21 @@ def build(lang, T, out, url, og):
             <p class="sp-mic" id="you-line">{e_(T["try_line"][0])}<span data-you="{e_(b)}">{e_(b)}</span>{e_(T["try_line"][1])}</p>
           </div>
           <div class="btns"><a class="btn primary" href="#packages">{T["see"]}</a><a class="btn" href="#ask">{T["talk"]}</a></div>
-          <p class="note"><a class="lnk" href="#investors">{T["inv_link"]}</a></p>
+          <p class="note"><a class="lnk" href="{stamp(PDF[lang])}" target="_blank">{T["pdf"]}</a></p>
         </div>
         {photo("mcring", "(max-width: 960px) 100vw, 50vw", "", "eager")}
       </div>
     </section>
 
-    <section id="audience" aria-labelledby="h-aud">
+    <section id="backed" aria-labelledby="h-proof">
       <div class="wrap">
-        <div class="head-row"><h2 id="h-aud">{T["aud_h"]}</h2><p>{rich(T["aud_p"])}</p></div>
+        <h2 id="h-proof">{T["proof_h"]}</h2>
+        <div class="sp-two sp-back">
+{nl.join(f"          <div><h3>{e_(x)}</h3><p>{e_(y)}</p></div>" for x, y in T["proof"])}
+        </div>
         <ul class="sp-kpis">
 {nl.join(f"          <li><b>{e_(say(x))}</b><span>{e_(say(y))}</span></li>" for x, y in T["kpis"])}
         </ul>
-        <div class="sp-yt t-mist">
-          <h3>{T["yt_h"]}</h3>
-          <p>{e_(say(T["yt_p"]))}</p>
-          <div class="sp-cols">
-            <div><h4 id="h-age">{T["age_h"]}</h4><ul class="sp-bars" aria-labelledby="h-age">
-{bars(T["ages"], YT["ages"])}
-            </ul></div>
-            <div><h4 id="h-where">{T["where_h"]}</h4><ul class="sp-bars" aria-labelledby="h-where">
-{bars(T["places"], YT["places"])}
-            </ul></div>
-          </div>
-          <p class="sp-both">{" ".join(e_(say(x)) for x in T["also"])}</p>
-          <p class="note">{e_(say(T["source"]))}</p>
-        </div>
       </div>
     </section>
 
@@ -201,7 +244,57 @@ def build(lang, T, out, url, og):
       <figure class="team whole">{photo("ssf2-banners", "100vw")}<figcaption>{e_(T["band"])}</figcaption></figure>
     </section>
 
-    <section id="backed" aria-labelledby="h-backed">
+    <section id="packages" aria-labelledby="h-packs">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-packs">{T["ev_h"]}</h2><p>{e_(T["ev_p"])}</p></div>
+        <div class="svcs" id="prices">
+{nl.join(pack(p) for p in P.PACKAGES)}
+        </div>
+        <p class="note">{e_(T["ev_note"])}</p>
+        <div class="btns"><a class="btn" href="{T["ev_href"]}">{T["ev_about"]}</a></div>
+      </div>
+    </section>
+
+    <section class="t-mist" id="levels" aria-labelledby="h-levels">
+      <div class="wrap" id="year">
+        <div class="head-row"><h2 id="h-levels">{T["tiers_h"]}</h2><p>{e_(T["tiers_p"])}</p></div>
+        <div class="svcs sp-pair">
+{nl.join(level(p) for p in P.YEAR)}
+        </div>
+        <p class="note">{e_(T["tiers_note"])}</p>
+      </div>
+    </section>
+
+{way("show", "iv-hillebrand", "t-blue flip")}
+
+    <section id="audience" aria-labelledby="h-aud">
+      <div class="wrap">
+        <h2 id="h-aud">{T["aud_h"]}</h2>
+        <dl class="facts">
+{nl.join(f"          <div><dt>{e_(x)}</dt><dd>{rich(y)}</dd></div>" for x, y in T["spots"])}
+        </dl>
+        <p class="sp-line" id="jungle"><span id="fighters">{rich(T["jungle_line"]).replace('href="#ask"', 'href="#ask" data-pick="other"')}</span></p>
+        <details class="sp-more"><summary>{e_(T["grown"])}</summary>
+          <p>{rich(say(T["grown_p"]))}</p>
+          <div class="sp-yt t-mist">
+            <h3>{T["yt_h"]}</h3>
+            <p>{e_(say(T["yt_p"]))}</p>
+            <div class="sp-cols">
+              <div><h4 id="h-age">{T["age_h"]}</h4><ul class="sp-bars" aria-labelledby="h-age">
+{bars(T["ages"], YT["ages"])}
+              </ul></div>
+              <div><h4 id="h-where">{T["where_h"]}</h4><ul class="sp-bars" aria-labelledby="h-where">
+{bars(T["places"], YT["places"])}
+              </ul></div>
+            </div>
+            <p class="sp-both">{" ".join(e_(say(x)) for x in T["also"])}</p>
+            <p class="note">{e_(say(T["source"]))}</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-backed">
       <div class="wrap">
         <h2 id="h-backed">{T["backed_h"]}</h2>
         <ul class="crew">
@@ -211,56 +304,7 @@ def build(lang, T, out, url, og):
 {nl.join(backer(x, e_(x), y) for x, y in T["backed"])}
         </ul>
         <p class="note">{e_(T["paid"])}</p>
-      </div>
-    </section>
-
-    <section class="t-mist" id="press" aria-labelledby="h-press">
-      <div class="wrap">
-        <div class="head-row"><h2 id="h-press">{T["press_h"]}</h2><p>{e_(T["press_p"])}</p></div>
-        <ul class="crew sp-press">
-{nl.join(f"""          <li><b><a class="lnk" href="{p["url"]}" target="_blank" rel="noopener">{e_(p.get("headline") or p["name"])}</a></b><span>{e_((p.get("publisher") or p.get("partOfSeries"))["name"])}{T["press_en"]}</span></li>""" for p in reversed(PRESS))}
-          <li><b><a class="lnk" href="/fightbook-mma/">{e_(T["press_fb"].format(n=len(STORIES)))}</a></b><span>FightBook MMA{T["press_en"]}</span></li>
-          <li><b><a class="lnk" href="/work/#press">{e_(T["press_all"])}</a></b><span>{e_(T["press_all_p"])}</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="prices" aria-labelledby="h-card">
-      <div class="wrap">
-        <div class="head-row"><h2 id="h-card">{T["card_h"]}</h2><p>{e_(T["card_p"])}</p></div>
-        <table class="sp-rates" aria-labelledby="h-card">
-          <thead><tr>{"".join(f'<th scope="col">{e_(x)}</th>' for x in T["card_cols"])}</tr></thead>
-          <tbody>
-{nl.join([*(rate(p[0], p, p[0]) for p in P.PACKAGES), rate("jungle", P.FROM["jungle"], "jungle"), rate("show", P.FROM["show"], "show"), *(rate(p[0], p, p[0]) for p in P.YEAR)])}
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="packages" aria-labelledby="h-packs">
-      <div class="wrap">
-        <div class="head-row"><h2 id="h-packs">{T["ev_h"]}</h2><p>{e_(T["ev_p"])}</p></div>
-        <div class="svcs">
-{nl.join(pack(p) for p in P.PACKAGES)}
-        </div>
-        <p class="note">{e_(T["ev_note"])}</p>
-        <div class="btns"><a class="btn" href="{T["ev_href"]}">{T["ev_about"]}</a></div>
-      </div>
-    </section>
-
-{nl.join(way(*w) for w in WAYS)}
-
-    <section id="levels" aria-labelledby="h-levels">
-      <div class="wrap">
-        <div class="head-row"><h2 id="h-levels">{T["tiers_h"]}</h2><p>{e_(T["tiers_p"])}</p></div>
-        <div class="svcs sp-pair">
-{nl.join(level(p) for p in P.YEAR)}
-        </div>
-        <h3 class="sp-sub" id="h-math">{T["math_h"]}</h3>
-        <dl class="facts" aria-labelledby="h-math">
-{nl.join(f"          <div><dt>{e_(x)}</dt><dd>{rich(say(y))}</dd></div>" for x, y in T["math"])}
-        </dl>
-        <p class="note">{e_(T["math_note"])}</p>
+        <p class="sp-line" id="press"><b>{e_(T["press_h"])}:</b> {papers}, <a class="lnk" href="/fightbook-mma/">{e_(T["press_fb"].format(n=len(STORIES)))}</a>. <a class="lnk" href="/work/#press">{e_(T["press_all"])}</a>.</p>
       </div>
     </section>
 
@@ -269,10 +313,6 @@ def build(lang, T, out, url, og):
         <div class="prose">
           <h2 id="h-how">{T["how_h"]}</h2>
           <p>{e_(T["how_p"])}</p>
-          <h3 class="sp-sub" id="h-rules">{T["rules_h"]}</h3>
-          <ul class="plain" aria-labelledby="h-rules">
-{nl.join(f"            <li>{e_(x)}</li>" for x in T["rules"])}
-          </ul>
         </div>
         <ol class="steps">
 {nl.join(f"          <li>{e_(x)}</li>" for x in T["steps"])}
@@ -280,25 +320,9 @@ def build(lang, T, out, url, og):
       </div>
     </section>
 
-    <section class="half flip t-deep sp-invest" id="investors" aria-labelledby="h-inv">
-      <div>
-        <h2 id="h-inv">{T["inv_h"]}</h2>
-        <p class="lede">{e_(T["inv_p"])}</p>
-        <div class="sp-two">
-{nl.join(f"          <div><h3>{e_(x)}</h3><p>{e_(y)}</p></div>" for x, y in T["inv_ways"])}
-        </div>
-        <dl class="facts">
-{nl.join(f"          <div><dt>{e_(x)}</dt><dd>{rich(y)}</dd></div>" for x, y in T["inv_facts"])}
-        </dl>
-        <div class="btns"><a class="btn primary" href="#ask" data-pick="invest">{T["inv_call"]}</a><a class="btn" href="{T["inv_work"][1]}">{e_(T["inv_work"][0])}</a></div>
-        <p class="note">{e_(T["inv_small"])}</p>
-      </div>
-      {photo("suit-hand", "(max-width: 800px) 100vw, 47vw")}
-    </section>
-
     <section class="t-red" id="ask" aria-labelledby="h-ask">
-      <div class="wrap split asking calm">
-{writes(T["first"], T["ask_h"], e_(T["ask_p"]), rows, "h-ask", says)}
+      <div class="wrap split asking calm ws-ask">
+{form(T, lang, T["picks"], T["first"], T["ask_h"], T["ask_p"])}
       </div>
     </section>
 
@@ -308,16 +332,17 @@ def build(lang, T, out, url, og):
         <div class="answers">
 {nl.join(f'          <div><h3>{e_(q)}</h3><p>{e_(say(x))}</p></div>' for q, x in T["qa"])}
         </div>
+        <p class="sp-line" id="investors"><a class="lnk" href="{INV[lang]}">{e_(T["inv_line"])}</a></p>
       </div>
     </section>
 
-{band}'''
+{in_vietnamese(CTA) if vi else CTA}'''
 
     share = f"{SITE}/assets/og/{og}.jpg"; qa = [(q, say(x)) for q, x in T["qa"]]
     def both(p, **more): return [{"@type": "UnitPriceSpecification", "priceCurrency": c, **({"minPrice": v} if more else {"price": v}), **more} for c, v in (("USD", p[-2]), ("VND", p[-1]))]
     offers = [{"@type": "Offer", "@id": f"{U}#{p[0]}-offer", "name": f"{T['packs'][p[0]][0]}, Da Lat Superfights", "description": ". ".join(you(x, True) for x in T["packs"][p[0]][2]) + ".", "url": f"{url}#{p[0]}",
                "price": p[1], "priceCurrency": "USD", "priceSpecification": both(p), "availability": "https://schema.org/InStock", "availabilityEnds": "2027-02-20", "offeredBy": Z} for p in P.PACKAGES]
-    offers += [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": T[k]["h"], "description": T[k]["lede"], "url": f"{url}#{k}", "priceSpecification": both(P.FROM[k], unitText={"show": "episode"}.get(k, "month")), "offeredBy": Z} for k, *_ in WAYS if k != "year" and P.FROM[k]]
+    offers += [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": T[k]["h"], "description": T[k]["lede"], "url": f"{url}#{k}", "priceSpecification": both(P.FROM[k], unitText="episode"), "offeredBy": Z} for k in ("show",)]
     offers += [{"@type": "Offer", "@id": f"{U}#{p[0]}-offer", "name": f"{T['year']['h']}: {T['tiers'][p[0]][0]}", "description": ". ".join(you(x, True) for x in T["tiers"][p[0]][2]) + ".", "url": f"{url}#{p[0]}",
                 "priceSpecification": [{"@type": "UnitPriceSpecification", "priceCurrency": c, "price": v, "unitText": "month"} for c, v in (("USD", p[1]), ("VND", p[2]))], "offeredBy": Z} for p in P.YEAR]
     service = {"@type": "Service", "@id": U + "#service", "name": "Sponsorship with Zac Crush", "serviceType": "Event, athlete and media sponsorship", "provider": Z, "url": url, "inLanguage": lang,
@@ -327,12 +352,48 @@ def build(lang, T, out, url, og):
             "mentions": {"@id": DL + "#event"}, "author": Z, "breadcrumb": {"@id": url + "#breadcrumb"}, "datePublished": BORN[lang], "dateModified": BORN["vi"],
             **({"translationOfWork": {"@id": U + "#page"}} if vi else {"workTranslation": {"@id": UV + "#page"}}), "hasPart": {"@id": url + "#answers"}, "primaryImageOfPage": share}
     trail = [("Zac Crush", SITE + "/"), (T["work"], W), (T["here"], U)] + ([("Tiếng Việt", UV)] if vi else [])
-    render(out, url, T["title"], T["desc"], "website", share, T["ogalt"], [person, website, page, service, *offers, {**faq(url, qa), "inLanguage": lang}, *press, crumbs(trail)], main, writes_js(says) + "\n" + JS, "a-blue")
-    f = ROOT / out; s = f.read_text(); canon = f'<link rel="canonical" href="{url}">'; assert s.count(canon) == 1
-    s = s.replace(canon, canon + "".join(f'\n  <link rel="alternate" hreflang="{h}" href="{x}">' for h, x in (("en", U), ("vi", UV), ("x-default", U))))
-    if vi: s = s.replace('<html lang="en">', '<html lang="vi">', 1).replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="vi_VN">\n  <meta property="og:locale:alternate" content="en_US">', 1)
-    else: s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + SWITCH, 1).replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="en_US">\n  <meta property="og:locale:alternate" content="vi_VN">', 1)
-    f.write_text(s)
+    render(out, url, T["title"], T["desc"], "website", share, T["ogalt"], [person, website, page, service, *offers, {**faq(url, qa), "inLanguage": lang}, *press, crumbs(trail)], main, form_js(T, T["first"]) + "\n" + JS, "a-blue")
+    both_languages(out, url, vi, U, UV)
+
+def investors(lang, T):
+    vi = lang == "vi"; path = INV[lang]; url = SITE + path; out = path[1:] + "index.html"; back = PATH + ("vi/" if vi else "")
+    main = f'''    <section class="half flip t-deep sp-invest" id="{lang}" aria-labelledby="h-inv">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{back}">{T["here"]}</a><span aria-hidden="true">/</span><span aria-current="page">{T["inv_here"]}</span></nav>
+        {langs(T, vi, INV["en"], INV["vi"])}
+        <h1 id="h-inv">{T["inv_h"]}</h1>
+        <p class="lede">{e_(T["inv_p"])}</p>
+        <div class="sp-two">
+{nl.join(f"          <div><h2>{e_(x)}</h2><p>{e_(y)}</p></div>" for x, y in T["inv_ways"])}
+        </div>
+        <div class="btns"><a class="btn primary" href="#ask">{T["inv_call"]}</a><a class="btn" href="{T["inv_work"][1]}">{e_(T["inv_work"][0])}</a></div>
+        <p class="note">{e_(T["inv_small"])}</p>
+      </div>
+      {pic("suit-hand", "(max-width: 800px) 100vw, 47vw", "", "eager", alt=T["pics"]["suit-hand"] if vi else None)}
+    </section>
+
+    <section id="record" aria-labelledby="h-rec">
+      <div class="wrap">
+        <h2 id="h-rec">{e_(T["inv_rec"])}</h2>
+        <dl class="facts">
+{nl.join(f"          <div><dt>{e_(x)}</dt><dd>{rich(y)}</dd></div>" for x, y in T["inv_facts"])}
+        </dl>
+        <p class="sp-line"><a class="lnk" href="{back}">{e_(T["inv_back"])}</a></p>
+      </div>
+    </section>
+
+    <section class="t-red" id="ask" aria-labelledby="h-ask">
+      <div class="wrap split asking calm ws-ask">
+{form(T, lang, T["inv_picks"], T["inv_first"], T["ask_h"], T["inv_ask"])}
+      </div>
+    </section>
+
+{in_vietnamese(CTA) if vi else CTA}'''
+    share = f"{SITE}/assets/og/zac-crush-sponsor{'-vi' if vi else ''}.jpg"
+    page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": T["inv_title"], "description": T["inv_desc"], "inLanguage": lang, "isPartOf": {"@id": website["@id"]}, "about": Z, "author": Z, "breadcrumb": {"@id": url + "#breadcrumb"},
+            "datePublished": BORN["vi"], "dateModified": BORN["vi"], **({"translationOfWork": {"@id": SITE + INV["en"] + "#page"}} if vi else {"workTranslation": {"@id": SITE + INV["vi"] + "#page"}}), "primaryImageOfPage": share}
+    render(out, url, T["inv_title"], T["inv_desc"], "website", share, T["ogalt"], [person, website, page, crumbs([("Zac Crush", SITE + "/"), (T["here"], SITE + back), (T["inv_here"], url)])], main, form_js(T, T["inv_first"]) + "\n" + JS.split("    // Type a business name")[0].rstrip(), "a-blue")
+    both_languages(out, url, vi, SITE + INV["en"], SITE + INV["vi"])
 
 def texts():
     """The same facts for AI assistants: a section in llms-full.txt and a line in llms.txt. Both are rewritten on every build, so a price or a count can't drift from the page."""
@@ -345,11 +406,11 @@ def texts():
 {nl.join(f"- {say(a)} {say(b)}" for a, b in T["kpis"])}
 - The Jungle Grind on YouTube, from YouTube Studio, read {facts["read"]}: {facts["views"]} views from {day(YT["first"])} to {facts["to"]}. Views by age in the 28 days to {facts["to"]}: {", ".join(f"{a} {pct(v)}" for a, v in zip(T["ages"], YT["ages"]))}. Top five countries: {", ".join(f"{a} {pct(v)}" for a, v in zip(T["places"], YT["places"]))}. {" ".join(say(x) for x in T["also"])}
 - Past sponsors: {", ".join(x for x, _ in T["backed"])}. BAM Media has put money behind Zac’s work, and Phòng Khám Evolve sponsors him.
-- Investors ({U}#investors): {T["inv_ways"][0][0]}, or {T["inv_ways"][1][0][0].lower() + T["inv_ways"][1][0][1:]}. {T["inv_small"]}
+- Investors ({SITE}{INV["en"]}): {T["inv_ways"][0][0]}, or {T["inv_ways"][1][0][0].lower() + T["inv_ways"][1][0][1:]}. {T["inv_small"]}
 {nl.join(f"- Q: {q} A: {say(a)}" for q, a in T["qa"])}
 """
     line = (f"- [Sponsor]({U}): sponsor a grappling event, a fighter or a show in Vietnam and Cambodia. Da Lat Superfights packages from {both(P.PACKAGES[0])}, "
-            f"shows and year-round deals, audience numbers, past sponsors and a section for investors. In Vietnamese: {UV}")
+            f"shows and year-round deals, and who has sponsored before. In Vietnamese: {UV}. One page to forward: {SITE}{PDF['en']}. For investors: {SITE}{INV['en']}")
     f = ROOT / "llms-full.txt"; t = old = f.read_text(); m = re.search(rf"^## {re.escape(head)}.*?(?=^## )", t, re.S | re.M); i = t.index("## Bookings")
     t = t[:m.start()] + full + "\n" + t[m.end():] if m else t[:i] + full + "\n" + t[i:]
     if t != old: f.write_text(t)
@@ -358,5 +419,6 @@ def texts():
 
 build("en", EN, "sponsor/index.html", U, "zac-crush-sponsor")
 build("vi", VI, "sponsor/vi/index.html", UV, "zac-crush-sponsor-vi")
+for l, T in (("en", EN), ("vi", VI)): investors(l, T)
 texts()
-print("built the sponsor page in English and Vietnamese")
+print("built the sponsor and investors pages in English and Vietnamese")

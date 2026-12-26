@@ -699,6 +699,11 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor.jpg?v=06c3d94a</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zaccrush.com/sponsor/investors/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor.jpg?v=06c3d94a</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/crush-combat/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-crush-combat.jpg?v=c112c75f</image:loc></image:image>
@@ -1893,11 +1898,16 @@
   </url>
   <url>
     <loc>https://zaccrush.com/schedule/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-schedule.jpg?v=94921b4f</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/sponsor/vi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor-vi.jpg?v=28ac9abc</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/sponsor/vi/investors/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor-vi.jpg?v=28ac9abc</image:loc></image:image>
   </url>
