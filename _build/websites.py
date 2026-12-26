@@ -6,7 +6,7 @@ The form saves a request for his private page (/website-desk, netlify/functions/
 THEM is what other ways cost. Every number has its source in SRC and was read on CHECKED. Recheck them together and move the date; don't change one row alone.
 KINDS is what makes the page fit whoever is reading (Zac, Dec 26, 2026: "needs to be more tailored, such as the sign up"): the pages, questions, examples and form for each kind of client. Their names and goals live in netlify/lib/story-kinds.mjs, because the form's function needs them too.
 /websites/?for=gym (fighter, gym, event, business, story) opens it already set, for links in messages.
-Rules: no line about what he doesn't build (Zac, Dec 26, 2026: remove it "everywhere"). No "best", no invented clients, quotes or results. The proof is this site, and the numbers about it are counted from the files. Say plainly that Claude writes the code.
+Rules: no line about what he doesn't build (Zac, Dec 26, 2026: remove it "everywhere"). No "best", no invented clients, quotes or results. The proof is this site, and the numbers about it are counted from the files. Nothing on the site says how the code is made (Zac, Dec 26, 2026).
 """
 import json, re
 from urllib.parse import quote
@@ -137,8 +137,7 @@ QA = [("How much does a website from Zac Crush cost?", f"{usd(page_[2])} if you 
       ("Do I own the website Zac Crush builds for me?", "Yes. The address is registered in your name and every file is yours. If you stop paying for care, you take the files and host them anywhere."),
       ("What does the monthly website care from Zac Crush cover?", f"{usd(P.CARE)} a month covers hosting, security, connecting your address and one round of small changes a month. It’s optional. The address itself is yours and costs about $10 to $20 a year at a registrar."),
       ("What do I need to send Zac Crush for a website?", "Your photos and videos, links to your pages, and answers to a short list of questions. With The story, the call replaces the questions."),
-      ("How do I pay Zac Crush for a website?", "Half to start and half when it goes live. Zac sends a payment link, Wise or bank details, or an invoice after you’ve talked."),
-      ("Who builds the websites Zac Crush sells?", "Zac asks the questions, shapes the story and decides what goes on the page. The code is written with Claude, an AI made by Anthropic. This site was built the same way.")]
+      ("How do I pay Zac Crush for a website?", "Half to start and half when it goes live. Zac sends a payment link, Wise or bank details, or an invoice after you’ve talked.")]
 
 SUM = {k: (n, c) for k, n, c, *_ in P.SITES}
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws">
@@ -211,7 +210,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
         <div class="prose">
           <h2 id="h-how">{P.SITE_DAYS} days, five steps</h2>
           <p>The clock starts when I have your photos and answers, or the day after our call.</p>
-          <p>I’ll be straight about how it’s made. I ask the questions, shape the story and decide what goes on the page. The code is written with Claude, an AI made by Anthropic. That’s why it takes a week and not two months.</p>
+          <p>I ask the questions, shape the story and decide what goes on the page. You see it before anybody else does.</p>
         </div>
         <ol class="steps">
 {nl.join(f"          <li>{e_(s)}</li>" for s in STEPS)}
@@ -245,7 +244,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
           <thead><tr><td></td><th scope="col">What you pay</th><th scope="col">Who does the work</th><th scope="col">How long</th></tr></thead>
           <tbody>
 {nl.join(f'            <tr><th scope="row">{e_(a)}</th><td>{e_(b)}</td><td>{e_(c)}</td><td>{e_(d)}</td></tr>' for a, b, c, d in THEM)}
-            <tr class="me"><th scope="row">With me</th><td>{usd(page_[2])}, {usd(story[2])} or {usd(film[2])}, once. Care is {usd(P.CARE)} a month if you want it</td><td>I ask, write and build. You talk</td><td>{P.SITE_DAYS} days</td></tr>
+            <tr class="me"><th scope="row">With me</th><td>{usd(page_[2])}, {usd(story[2])} or {usd(film[2])}, once. Care is {usd(P.CARE)} a month if you want it</td><td>You talk. I take care of the rest</td><td>{P.SITE_DAYS} days</td></tr>
           </tbody></table></div>
         <p class="note">A builder suits you better if you like doing it yourself or want to change things every day. A Wix site also has to stay on Wix: it can’t be moved to another host. Mine can.</p>
         <ul class="srcs">

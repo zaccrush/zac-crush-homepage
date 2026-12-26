@@ -36,7 +36,7 @@ ZacCrush.com is the official site and canonical profile of Zac Crush. Facts here
 - [Johnny Tri Nguyen interviews](https://zaccrush.com/johnny-tri-nguyen/): Zac Crush interviews the star of The Rebel and founder of Gods of Martial Arts, at the 2024 semifinals and finals
 - [The Work](https://zaccrush.com/work/): every project Zac Crush has built, with roles, dates and links: GMA, Vietnam Grappling Podcast, Superfights, KF Arena, The Jungle Grind and what's next
 - [About Zac Crush](https://zaccrush.com/about/): biography, quick facts, career timeline, approved short/medium/long bios and headshot
-- [FAQ](https://zaccrush.com/faq/): 860 answers about Zac Crush, KF Arena, The Jungle Grind, training in Cambodia and travel to Ratanakiri
+- [FAQ](https://zaccrush.com/faq/): 854 answers about Zac Crush, KF Arena, The Jungle Grind, training in Cambodia and travel to Ratanakiri
 - [Book Zac Crush](https://zaccrush.com/book/): fight commentary, hosting, matchmaking, seminars and brand partnerships across Southeast Asia. Commentary and hosting from $400 a day, seminars from $300
 - [Websites](https://zaccrush.com/websites/): Zac builds websites that tell a person’s story, with zaccrush.com as the example: $490 if you send the material, $990 with an interview, $1,900 plus travel with a day of filming; live in 7 days; optional care $29 a month; five new websites a month
 - [Sponsor](https://zaccrush.com/sponsor/): sponsor a grappling event, a fighter or a show in Vietnam and Cambodia. Da Lat Superfights packages from $150 (4 million VND), shows and year-round deals, audience numbers, past sponsors and a section for investors. In Vietnamese: https://zaccrush.com/sponsor/vi/
@@ -285,7 +285,6 @@ One page per question, with sources and first-hand detail.
 - [What is the cheapest way to make a website?](https://zaccrush.com/articles/cheapest-way-to-make-a-website/): Free, if you accept the builder’s ads and its address in place of your own. Wix, Webflow and WordPress.com all have free plans. With your own address, the cheapest route is about $200 a year on a builder, or $50 to $300 a year for a simple WordPress blog.
 - [Does my website need an SSL certificate?](https://zaccrush.com/articles/does-a-website-need-ssl/): Yes. Without one, Chrome has marked every page as “Not secure” since July 2018. The certificate scrambles what travels between your visitor and your site. It’s free with most hosting and every major builder, so don’t pay extra unless you know why.
 - [Website builder or custom website: what’s the difference?](https://zaccrush.com/articles/website-builder-vs-custom-website/): A builder like Wix or Squarespace rents you a template and the tools to fill it in yourself, for a monthly fee. A custom website is made for you, around what you have to say, and you own the result. Builders cost less money. Custom costs less of your time.
-- [Can AI build a website for me?](https://zaccrush.com/articles/can-ai-build-a-website/): Yes. This site has more than a hundred pages, and its code was written with Claude, an AI made by Anthropic. I gave the directions. AI can write the code and lay out pages fast. It can’t know your story, pick your photos or tell you what’s true.
 
 ## Match film (https://zaccrush.com/work/#match-film)
 Grappling matches featuring Zac Crush on YouTube:
