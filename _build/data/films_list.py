@@ -3,6 +3,15 @@
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Strong language" next to the length.
 """
 FILMS = [
+ dict(key="grassroots", name="Grassroots", date="2026-12-26", secs=82, pic="film-grassroots", tall=True, place="Saigon", genre=["Documentary"],
+      line="Grappling is under-resourced, and if we’re honest it isn’t the funnest thing to watch. So I started putting on shows, and putting them on camera.",
+      desc="A short film by Zac Crush about why he runs small grappling shows: the first Saigon Superfights in May 2024, four more in Saigon, a night in a bamboo ring in Hội An and the first Phnom Penh Superfights in August 2026. In his own words, from an interview at Saigon Superfights V.",
+      head=["More media.", "More events."],
+      story=["The first Saigon Superfights was in May 2024, in a gym in Saigon. More than a hundred people came, and they all stayed for the photo.",
+             "Then came four more in Saigon, a night in a bamboo ring in Hội An, and the first Phnom Penh Superfights in August 2026.",
+             "The reason is the same every time. More eyes on the sport means more resources, more opportunities and more sponsors for the people who do it. Da Lat is next, on February 20, 2027."],
+      facts=[("Filmed", "Saigon, Hội An and Phnom Penh, 2024 to 2026"), ("His words", "An interview at Saigon Superfights V, November 2025"), ("Photos", "Saigon Superfights II, by the event’s photographer"), ("Next", "Da Lat Superfights, February 20, 2027")],
+      links=[("/saigon-superfights/", "Every Saigon Superfights"), ("/da-lat-superfights/", "Da Lat Superfights")]),
  dict(key="the-coach", name="The Coach", date="2026-12-26", secs=116, pic="film-the-coach", tall=True, place="Kuching", genre=["Documentary"],
       line="At the end of a seminar I line the whole class up. Every one of them has to take me down and submit me. It’s the only way I know they’ve got it.",
       desc="A short film by Zac Crush about how he coaches. At the end of a seminar at SBG Borneo in Kuching, Malaysia, he lines up the class, and every student has to take him down and submit him. Told in his own words.",
