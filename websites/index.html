@@ -231,6 +231,79 @@
       "availability": "https://schema.org/LimitedAvailability"
     },
     {
+      "@type": "Service",
+      "@id": "https://zaccrush.com/websites/#rescue-service",
+      "name": "Domain, Cloudflare and GitHub recovery, by Zac Crush",
+      "serviceType": "Website and domain recovery",
+      "provider": {
+        "@id": "https://zaccrush.com/#zac"
+      },
+      "url": "https://zaccrush.com/websites/#rescue",
+      "description": "Getting a domain, a Cloudflare account’s settings or a GitHub repository back into its owner’s name.",
+      "offers": [
+        {
+          "@id": "https://zaccrush.com/websites/#fix-look"
+        },
+        {
+          "@id": "https://zaccrush.com/websites/#fix-domain"
+        },
+        {
+          "@id": "https://zaccrush.com/websites/#fix-cloudflare"
+        },
+        {
+          "@id": "https://zaccrush.com/websites/#fix-github"
+        },
+        {
+          "@id": "https://zaccrush.com/websites/#fix-all"
+        }
+      ]
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://zaccrush.com/websites/#fix-look",
+      "name": "Getting control back: The first look",
+      "description": "Who controls each part of your website, and what it takes to get it back, in writing. Taken off the price of the job.",
+      "price": 250,
+      "priceCurrency": "USD",
+      "url": "https://zaccrush.com/websites/#rescue"
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://zaccrush.com/websites/#fix-domain",
+      "name": "Getting control back: Your domain",
+      "description": "It expired, you’re locked out, or it sits in somebody else’s account. The price is for one domain.",
+      "price": 1500,
+      "priceCurrency": "USD",
+      "url": "https://zaccrush.com/websites/#rescue"
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://zaccrush.com/websites/#fix-cloudflare",
+      "name": "Getting control back: Cloudflare",
+      "description": "Your domain’s settings move to an account in your name, with the website and the email still working.",
+      "price": 900,
+      "priceCurrency": "USD",
+      "url": "https://zaccrush.com/websites/#rescue"
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://zaccrush.com/websites/#fix-github",
+      "name": "Getting control back: GitHub",
+      "description": "Your code moves to an account you own, connected to your hosting again.",
+      "price": 900,
+      "priceCurrency": "USD",
+      "url": "https://zaccrush.com/websites/#rescue"
+    },
+    {
+      "@type": "Offer",
+      "@id": "https://zaccrush.com/websites/#fix-all",
+      "name": "Getting control back: All of it",
+      "description": "Domain, Cloudflare, code and hosting, in your name, with a written list of what you own and where it is.",
+      "price": 2900,
+      "priceCurrency": "USD",
+      "url": "https://zaccrush.com/websites/#rescue"
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://zaccrush.com/websites/#answers",
       "isPartOf": {
@@ -284,6 +357,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Half to start and half when it goes live. Zac sends a payment link, Wise or bank details, or an invoice after you’ve talked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Zac Crush get my domain back?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, if it’s yours and it hasn’t been sold to somebody else. He starts with a $250 look at who controls it and tells you what can be done. A domain rescue is $1,500, and the look comes off that price. Registrar fees are extra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Zac Crush charge to move Cloudflare or GitHub into my name?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$900 for Cloudflare and $900 for GitHub, or $2,900 for the domain, Cloudflare, the code and the hosting together. Anything else is $250 an hour, 2 hours or more. You have to show that you’re the owner."
           }
         }
       ]
@@ -378,7 +467,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=7b1028b6">
+  <link rel="stylesheet" href="/assets/css/site.css?v=aeb78c52">
 </head>
 <body class="a-blue">
 
@@ -544,6 +633,7 @@
             <a class="btn primary" href="#start" data-pick="story">Start their story</a>
           </div>
         </div>
+        <p class="note">Already have a website, but somebody else holds the keys? <a href="#rescue">I fix that too</a>.</p>
         <noscript><style>.ws-for[hidden] { display: grid; } #who .chips { display: none; }</style></noscript>
       </div>
     </section>
@@ -701,6 +791,44 @@
       </div>
     </section>
 
+    <section class="t-deep" id="rescue" aria-labelledby="h-rescue">
+      <div class="wrap two">
+        <div>
+          <h2 id="h-rescue">Locked out of your own website?</h2>
+          <p class="lede">The developer vanished. The domain expired. The account is under an email nobody can open. I work out who holds what, and what it takes to put it back in your name.</p>
+          <p class="price"><b>$250</b> <span>The first look</span></p>
+          <p class="ws-say">Every rescue starts here. I find out who controls each part, and you get a written answer: what can come back, how, and what it takes. Go ahead and it comes off the price. If it can’t be done, I tell you, and that’s all you pay.</p>
+          <div class="btns"><a class="btn primary" href="#start" data-pick="rescue">Tell me what happened</a></div>
+        </div>
+        <div>
+          <ul class="adds ws-fees">
+            <li><div><b>Your domain</b><span>It expired, you’re locked out, or it sits in somebody else’s account. The price is for one domain.</span></div><b class="fee">$1,500</b></li>
+            <li><div><b>Cloudflare</b><span>Your domain’s settings move to an account in your name, with the website and the email still working.</span></div><b class="fee">$900</b></li>
+            <li><div><b>GitHub</b><span>Your code moves to an account you own, connected to your hosting again.</span></div><b class="fee">$900</b></li>
+            <li><div><b>All of it</b><span>Domain, Cloudflare, code and hosting, in your name, with a written list of what you own and where it is.</span></div><b class="fee">$2,900</b></li>
+            <li><div><b>Something else</b><span>Hosting, email, a site that went down. The minimum is 2 hours.</span></div><b class="fee">$250 <small>an hour</small></b></li>
+            <li><div><b>Put me first</b><span>Your job goes ahead of my other work.</span></div><b class="fee">+50%</b></li>
+          </ul>
+          <p class="note">Half to start, half when the keys are in your hands. Fees from other companies are extra: registrars often charge $80 to $200 to bring back an expired domain.</p>
+        </div>
+      </div>
+      <div class="wrap ws-rules">
+        <h3 class="ws-h3">Before you pay me</h3>
+        <ul class="ws-three">
+          <li><b>Renew it yourself first.</b> If the domain only just expired and you can still log in, renewing is usually a normal payment. You don’t need me for that.</li>
+          <li><b>I work for the owner.</b> I’ll ask for proof that it’s yours: an invoice, the registration, the company papers. I ask the companies involved. I don’t break into accounts.</li>
+          <li><b>Some things don’t come back.</b> GitHub won’t reopen an account that has lost its two-factor codes and its recovery options. If a stranger now owns your domain, that can take a formal case. A single-judge case at WIPO costs $1,500 to file, and you’d want a lawyer.</li>
+        </ul>
+        <ul class="srcs">
+          <li><a href="https://koaditech.com/guides/domain-expired-website-email-down" target="_blank" rel="noopener">What it costs to bring back an expired domain, Koadi</a></li>
+          <li><a href="https://www.icann.org/resources/pages/lost-domain-names" target="_blank" rel="noopener">About lost domain names, ICANN</a></li>
+          <li><a href="https://docs.github.com/en/site-policy/other-site-policies/github-account-recovery-policy" target="_blank" rel="noopener">GitHub’s account recovery policy</a></li>
+          <li><a href="https://developers.cloudflare.com/fundamentals/manage-domains/move-domain/" target="_blank" rel="noopener">Moving a domain between Cloudflare accounts, Cloudflare</a></li>
+          <li><a href="https://www.wipo.int/en/web/amc/domain-name-disputes/fees" target="_blank" rel="noopener">What a domain case costs, WIPO</a></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="t-red" id="start" aria-labelledby="h-start">
       <div class="wrap split asking calm ws-ask">
         <div>
@@ -723,6 +851,7 @@
               <label><input type="radio" name="kind" value="event"><span>An event</span></label>
               <label><input type="radio" name="kind" value="business"><span>A small business</span></label>
               <label><input type="radio" name="kind" value="story"><span>A person or a family</span></label>
+              <label><input type="radio" name="kind" value="rescue"><span>A fix, not a new site</span></label>
             </fieldset>
             <fieldset class="wide" data-only="fighter" hidden disabled><legend>What should it do for you? <span>Tap all that fit</span></legend>
               <label><input type="checkbox" name="goal" value="sponsors"><span>Find sponsors</span></label>
@@ -754,9 +883,16 @@
               <label><input type="checkbox" name="goal" value="trip"><span>A trip</span></label>
               <label><input type="checkbox" name="goal" value="team"><span>A team</span></label>
             </fieldset>
+            <fieldset class="wide" data-only="rescue" hidden disabled><legend>What have you lost? <span>Tap all that fit</span></legend>
+              <label><input type="checkbox" name="goal" value="domain"><span>My domain</span></label>
+              <label><input type="checkbox" name="goal" value="cloudflare"><span>Cloudflare</span></label>
+              <label><input type="checkbox" name="goal" value="github"><span>GitHub</span></label>
+              <label><input type="checkbox" name="goal" value="all"><span>All of it</span></label>
+              <label><input type="checkbox" name="goal" value="other"><span>Something else</span></label>
+            </fieldset>
             <div class="wide"><label for="ws-story">Whose story is it?</label><textarea id="ws-story" name="story" rows="2" maxlength="600" aria-describedby="ws-story-h"></textarea><small id="ws-story-h">A sentence is enough.</small></div>
             <div class="wide"><label for="ws-link">Your Instagram or old site</label><input id="ws-link" name="link" type="text" inputmode="url" maxlength="160" enterkeyhint="next" autocapitalize="none" spellcheck="false" aria-describedby="ws-link-h"><small id="ws-link-h">If you have one, so I can look before I answer.</small></div>
-            <fieldset class="wide"><legend>Which way in</legend>
+            <fieldset class="wide" id="ws-tier"><legend>Which way in</legend>
               <label><input type="radio" name="tier" value="page"><span>The page, $490</span></label>
               <label><input type="radio" name="tier" value="story" checked><span>The story, $990</span></label>
               <label><input type="radio" name="tier" value="film"><span>The film, $1,900</span></label>
@@ -781,6 +917,9 @@
             </fieldset>
             <fieldset class="wide" data-only="story" hidden disabled><legend>Worth adding <span>Only if you want it</span></legend>
               <label><input type="checkbox" name="extra" value="lang"><span>A second language, $190</span></label>
+            </fieldset>
+            <fieldset class="wide" data-only="rescue" hidden disabled><legend>In a hurry?</legend>
+              <label><input type="checkbox" name="extra" value="rush"><span>Put me first, 50% more</span></label>
             </fieldset>
             <div><label for="ws-name">Your name</label><input id="ws-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next" required></div>
             <div><label for="ws-reach">WhatsApp, email or Telegram</label><input id="ws-reach" name="reach" type="text" maxlength="80" enterkeyhint="next" autocapitalize="none" aria-describedby="ws-reach-h" required><small id="ws-reach-h">Where I answer you</small></div>
@@ -808,6 +947,8 @@
           <div><h3>What does the monthly website care from Zac Crush cover?</h3><p>$29 a month covers hosting, security, connecting your address and one round of small changes a month. It’s optional. The address itself is yours and costs about $10 to $20 a year at a registrar.</p></div>
           <div><h3>What do I need to send Zac Crush for a website?</h3><p>Your photos and videos, links to your pages, and answers to a short list of questions. With The story, the call replaces the questions.</p></div>
           <div><h3>How do I pay Zac Crush for a website?</h3><p>Half to start and half when it goes live. Zac sends a payment link, Wise or bank details, or an invoice after you’ve talked.</p></div>
+          <div><h3>Can Zac Crush get my domain back?</h3><p>Often, if it’s yours and it hasn’t been sold to somebody else. He starts with a $250 look at who controls it and tells you what can be done. A domain rescue is $1,500, and the look comes off that price. Registrar fees are extra.</p></div>
+          <div><h3>What does Zac Crush charge to move Cloudflare or GitHub into my name?</h3><p>$900 for Cloudflare and $900 for GitHub, or $2,900 for the domain, Cloudflare, the code and the hosting together. Anything else is $250 an hour, 2 hours or more. You have to show that you’re the owner.</p></div>
         </div>
       </div>
     </section>
@@ -919,7 +1060,7 @@
     // Websites: say who it's for, and the page and the form fit. The form saves a request for Zac, then offers the same words on WhatsApp, Telegram or LinkedIn.
     (function () {
       var f = document.querySelector('.story-form'); if (!f) return;
-      var T = {"page": ["The page", 490], "story": ["The story", 990], "film": ["The film", 1900]}, X = {"lang": ["A second language", 190], "form": ["A sign-up form", 150], "answers": ["Ten answer pages", 290], "day": ["Another day of filming", 400]}, CARE = 29, K = {"fighter": {"start": "Start your fighter site.", "h1": "I’ll build the website that tells your fight story.", "hi": "I’d like a website for me as a fighter or coach.", "q": "Who are you on the mat or in the ring?", "hint": "Your sport, your record and your gym. One line is enough.", "link": "Your Instagram, Tapology or Sherdog", "name": "A fighter or coach", "goals": {"sponsors": "Find sponsors", "fights": "Get booked for fights", "teach": "Sell seminars and privates", "story": "Tell my story"}}, "gym": {"start": "Start your gym’s site.", "h1": "I’ll build the website that tells your gym’s story.", "hi": "I’d like a website for my gym.", "q": "Your gym, in a sentence", "hint": "Its name, the town and what you teach.", "link": "The gym’s Instagram, Facebook or map link", "name": "A gym", "goals": {"members": "Bring in new members", "coaches": "Show the coaches", "kids": "Fill the kids’ classes", "visitors": "Host visitors and camps"}}, "event": {"start": "Start your event’s site.", "h1": "I’ll build the website that tells your event’s story.", "hi": "I’d like a website for my event.", "q": "Your event, in a sentence", "hint": "Its name, the next date and the town.", "link": "The event’s page, or last year’s", "name": "An event", "goals": {"signups": "Sign up fighters", "seats": "Fill the seats", "sponsors": "Win sponsors", "results": "Keep the results"}}, "business": {"start": "Start your business site.", "h1": "I’ll build the website that tells your business’s story.", "hi": "I’d like a website for my business.", "q": "What do you do, and where?", "hint": "Say it the way you’d say it to a customer.", "link": "Your Instagram, map listing or old site", "name": "A small business", "goals": {"bookings": "Take bookings", "prices": "Show my prices", "explain": "Explain what we do", "start": "Tell how it started"}}, "story": {"start": "Start their story.", "h1": "I’ll build the website that tells the whole story.", "hi": "I’d like a website that tells a story.", "q": "Whose story is it?", "hint": "A name and one thing about them is enough.", "link": "A link to photos or a page, if there is one", "name": "A person or a family", "goals": {"gift": "A gift for someone", "life": "A life or a career", "trip": "A trip", "team": "A team"}}}, WAY = {"page": "You send it, I build it", "story": "I interview you first", "film": "I come and film you"}, HI = 'I’d like a website that tells my story.';
+      var T = {"page": ["The page", 490], "story": ["The story", 990], "film": ["The film", 1900]}, X = {"lang": ["A second language", 190], "form": ["A sign-up form", 150], "answers": ["Ten answer pages", 290], "day": ["Another day of filming", 400]}, CARE = 29, K = {"fighter": {"start": "Start your fighter site.", "h1": "I’ll build the website that tells your fight story.", "hi": "I’d like a website for me as a fighter or coach.", "q": "Who are you on the mat or in the ring?", "hint": "Your sport, your record and your gym. One line is enough.", "link": "Your Instagram, Tapology or Sherdog", "name": "A fighter or coach", "goals": {"sponsors": "Find sponsors", "fights": "Get booked for fights", "teach": "Sell seminars and privates", "story": "Tell my story"}}, "gym": {"start": "Start your gym’s site.", "h1": "I’ll build the website that tells your gym’s story.", "hi": "I’d like a website for my gym.", "q": "Your gym, in a sentence", "hint": "Its name, the town and what you teach.", "link": "The gym’s Instagram, Facebook or map link", "name": "A gym", "goals": {"members": "Bring in new members", "coaches": "Show the coaches", "kids": "Fill the kids’ classes", "visitors": "Host visitors and camps"}}, "event": {"start": "Start your event’s site.", "h1": "I’ll build the website that tells your event’s story.", "hi": "I’d like a website for my event.", "q": "Your event, in a sentence", "hint": "Its name, the next date and the town.", "link": "The event’s page, or last year’s", "name": "An event", "goals": {"signups": "Sign up fighters", "seats": "Fill the seats", "sponsors": "Win sponsors", "results": "Keep the results"}}, "business": {"start": "Start your business site.", "h1": "I’ll build the website that tells your business’s story.", "hi": "I’d like a website for my business.", "q": "What do you do, and where?", "hint": "Say it the way you’d say it to a customer.", "link": "Your Instagram, map listing or old site", "name": "A small business", "goals": {"bookings": "Take bookings", "prices": "Show my prices", "explain": "Explain what we do", "start": "Tell how it started"}}, "story": {"start": "Start their story.", "h1": "I’ll build the website that tells the whole story.", "hi": "I’d like a website that tells a story.", "q": "Whose story is it?", "hint": "A name and one thing about them is enough.", "link": "A link to photos or a page, if there is one", "name": "A person or a family", "goals": {"gift": "A gift for someone", "life": "A life or a career", "trip": "A trip", "team": "A team"}}, "rescue": {"start": "Take back control.", "hi": "I’ve lost control of my website and I need it back.", "q": "What happened?", "hint": "Who had the account, and when you last got in. Never send me a password here.", "link": "The website’s address", "name": "A fix, not a new site", "goals": {"domain": "My domain", "cloudflare": "Cloudflare", "github": "GitHub", "all": "All of it", "other": "Something else"}}}, WAY = {"page": "You send it, I build it", "story": "I interview you first", "film": "I come and film you"}, R = {"jobs": {"domain": 1500, "cloudflare": 900, "github": 900, "all": 2900}, "look": 250, "hour": 250, "min": 2, "rush": 50}, HI = 'I’d like a website that tells my story.';
       var kind = '', picked = [], sum = f.querySelector('.sum'), told = f.querySelector('.told'), b = f.querySelector('button[type=submit]'), sent = document.querySelector('.sent'), way = f.querySelector('.ws-way');
       function $(id) { return document.getElementById(id); }
       function all(q, go) { document.querySelectorAll(q).forEach(go); }
@@ -927,10 +1068,17 @@
       function tier() { return f.elements.tier.value; }
       function goals() { return [].slice.call(f.querySelectorAll('[data-only="' + kind + '"] [name=goal]:checked')).map(function (x) { return x.value; }); }
       function hi() { return 'Hi Zac, ' + (kind ? K[kind].hi : HI); }
+      function fix() {   // the rescue: jobs added up, the bundle when that is cheaper, and the first look already inside the price
+        var g = goals(), jobs = g.filter(function (k) { return R.jobs[k]; }), odd = g.indexOf('other') >= 0, up = picked.indexOf('rush') >= 0 ? 1 + R.rush / 100 : 1, hour = usd(R.hour * up) + ' an hour, ' + R.min + ' hours or more', n = 0;
+        jobs.forEach(function (k) { n += R.jobs[k]; }); n = Math.min(jobs.indexOf('all') >= 0 ? R.jobs.all : n, R.jobs.all) * up;
+        if (!g.length) return 'It starts with a first look, ' + usd(R.look) + '.';
+        return (n ? usd(n) + (odd ? ', and the rest at ' + hour : '') : hour) + '. The first look is ' + usd(R.look) + ', and it comes off that.';
+      }
       function build() {
+        if (kind === 'rescue') return fix();
         var t = T[tier()], parts = t ? [t[0] + ' ' + usd(t[1])] : [], n = t ? t[1] : 0;
-        picked.forEach(function (k) { parts.push(X[k][0] + ' ' + usd(X[k][1])); n += X[k][1]; });
-        if (!t) return picked.length ? 'Not sure which one yet, with ' + parts.join(' and ').toLowerCase() + '.' : 'Not sure yet? Send it anyway and I’ll help you pick.';
+        picked.filter(function (k) { return X[k]; }).forEach(function (k) { parts.push(X[k][0] + ' ' + usd(X[k][1])); n += X[k][1]; });
+        if (!t) return parts.length ? 'Not sure which one yet, with ' + parts.join(' and ').toLowerCase() + '.' : 'Not sure yet? Send it anyway and I’ll help you pick.';
         return parts.join(' + ') + (parts.length > 1 ? ' = ' + usd(n) : '') + (tier() === 'film' ? ', plus travel.' : '.') + ' Care is ' + usd(CARE) + ' a month, if you want it.';
       }
       function draw() {
@@ -942,18 +1090,20 @@
       function setKind(k) {
         if (!K[k]) return; kind = k; var d = K[k];
         all('[data-kind]', function (x) { x.setAttribute('aria-pressed', x.dataset.kind === k); });
-        all('[data-for]', function (x) { x.hidden = x.dataset.for !== k; });
+        if (k !== 'rescue') all('[data-for]', function (x) { x.hidden = x.dataset.for !== k; });
+        $('ws-tier').hidden = $('ws-tier').disabled = k === 'rescue';
         f.querySelectorAll('[data-only]').forEach(function (x) { x.hidden = x.disabled = x.dataset.only !== k; });
         f.querySelector('[name=kind][value="' + k + '"]').checked = true; $('ws-kind').removeAttribute('aria-invalid'); told.textContent = '';
         $('h-start').textContent = d.start; f.querySelector('[for=ws-story]').textContent = d.q; $('ws-story-h').textContent = d.hint; f.querySelector('[for=ws-link]').textContent = d.link;
-        document.querySelector('[data-wa]').href = 'https://wa.me/15406180904?text=' + encodeURIComponent(hi());
+        document.querySelector('[data-wa]').href = 'https://wa.me/15406180904?text=' + encodeURIComponent(hi()); draw();
       }
       function words() {
         var e = f.elements, g = goals(), out = [hi(), 'My name: ' + e.name.value.trim()];
-        if (g.length) out.push('What it should do: ' + g.map(function (x) { return K[kind].goals[x].toLowerCase(); }).join(', '));
+        if (g.length) out.push((kind === 'rescue' ? 'What I’ve lost: ' : 'What it should do: ') + g.map(function (x) { var w = K[kind].goals[x]; return kind === 'rescue' ? w : w.toLowerCase(); }).join(', '));
         if (e.story.value.trim()) out.push(K[kind].q.replace(/\?$/, '') + ': ' + e.story.value.trim());
         if (e.link.value.trim()) out.push('Link: ' + e.link.value.trim());
-        out.push('I’d like: ' + (T[tier()] ? T[tier()][0] : 'not sure yet') + picked.map(function (k) { return ', ' + X[k][0].toLowerCase(); }).join(''));
+        if (kind === 'rescue') { if (picked.indexOf('rush') >= 0) out.push('Put me first, please.'); return out.join('\n'); }
+        out.push('I’d like: ' + (T[tier()] ? T[tier()][0] : 'not sure yet') + picked.filter(function (k) { return X[k]; }).map(function (k) { return ', ' + X[k][0].toLowerCase(); }).join(''));
         return out.join('\n');
       }
       all('[data-kind]', function (x) { x.addEventListener('click', function () { setKind(x.dataset.kind); }); });
@@ -968,7 +1118,7 @@
         [e.name, e.reach].forEach(function (x) { var no = x.value.trim().length < (x === e.name ? 2 : 5); x.toggleAttribute('aria-invalid', no); if (no && !bad) bad = x; });
         if (bad) { told.textContent = bad === e.name ? 'Tell me your name.' : 'Give me a WhatsApp number, an email or a Telegram name, so I can answer.'; bad.focus(); return; }
         b.disabled = true; told.textContent = 'Sending';
-        fetch('/api/story/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, goals: goals(), tier: tier(), extras: picked, name: e.name.value, reach: e.reach.value, story: e.story.value, link: e.link.value, website: e.website.value }) })
+        fetch('/api/story/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, goals: goals(), tier: kind === 'rescue' ? 'rescue' : tier(), extras: picked.filter(function (k) { return kind === 'rescue' ? k === 'rush' : X[k]; }), name: e.name.value, reach: e.reach.value, story: e.story.value, link: e.link.value, website: e.website.value }) })
           .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var x = new Error(d.error); x.field = d.field; throw x; } return d; }); })
           .then(function (d) {
             var w = words(), q = encodeURIComponent(w);
@@ -987,7 +1137,7 @@
       });
       draw();
       var from = new URLSearchParams(location.search).get('for');   // links Zac sends: /websites/?for=gym
-      if (Object.prototype.hasOwnProperty.call(K, from || '')) { setKind(from); $('h-ws').textContent = K[from].h1; }
+      if (Object.prototype.hasOwnProperty.call(K, from || '')) { setKind(from); if (K[from].h1) $('h-ws').textContent = K[from].h1; }
     })();
   </script>
 </body>

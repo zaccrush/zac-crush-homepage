@@ -68,6 +68,7 @@
 /web                 /websites/            301
 # Taken down on Dec 26, 2026.
 /articles/can-ai-build-a-website/  /articles/  301
+/website/rescue      /websites/?for=rescue#rescue  302
 /website/fighter     /websites/?for=fighter       302
 /website/gym         /websites/?for=gym           302
 /website/event       /websites/?for=event         302

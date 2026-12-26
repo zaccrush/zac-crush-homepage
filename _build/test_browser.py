@@ -53,6 +53,9 @@ async def main():
                         await tap(pg, pg.locator(f'#who [data-kind="{k}"]'))
                         got = await pg.evaluate("k=>[[...document.querySelectorAll('.ws-for')].filter(x=>!x.hidden).map(x=>x.dataset.for).join(), [...document.querySelectorAll('.story-form [data-only]')].filter(x=>!x.hidden&&!x.disabled&&x.dataset.only===k).length, document.querySelector('.story-form [name=kind]:checked').value, document.documentElement.scrollWidth<=innerWidth]", k)
                         assert got == [k, 2, k, True], (w, path, k, got)
+                    await tap(pg, pg.locator('#rescue [data-pick="rescue"]')); await tap(pg, pg.locator('.story-form label:visible', has_text="My domain")); await tap(pg, pg.locator('.story-form label:visible', has_text="Put me first"))
+                    got = await pg.evaluate("[document.querySelector('.story-form .sum').textContent, document.getElementById('ws-tier').hidden]")
+                    assert got[0].startswith("$2,250. ") and got[1], (w, path, "rescue", got)
                     continue
                 if path == "highlights/":                  # our own film in two cuts (a phone held upright gets the tall one), and the tape of whole matches
                     await tap(pg, pg.locator("#reel .facade")); await pg.wait_for_timeout(900)

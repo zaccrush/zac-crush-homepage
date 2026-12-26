@@ -1,7 +1,7 @@
     // Websites: say who it's for, and the page and the form fit. The form saves a request for Zac, then offers the same words on WhatsApp, Telegram or LinkedIn.
     (function () {
       var f = document.querySelector('.story-form'); if (!f) return;
-      var T = __T__, X = __X__, CARE = __CARE__, K = __K__, WAY = __WAY__, HI = 'I’d like a website that tells my story.';
+      var T = __T__, X = __X__, CARE = __CARE__, K = __K__, WAY = __WAY__, R = __R__, HI = 'I’d like a website that tells my story.';
       var kind = '', picked = [], sum = f.querySelector('.sum'), told = f.querySelector('.told'), b = f.querySelector('button[type=submit]'), sent = document.querySelector('.sent'), way = f.querySelector('.ws-way');
       function $(id) { return document.getElementById(id); }
       function all(q, go) { document.querySelectorAll(q).forEach(go); }
@@ -9,10 +9,17 @@
       function tier() { return f.elements.tier.value; }
       function goals() { return [].slice.call(f.querySelectorAll('[data-only="' + kind + '"] [name=goal]:checked')).map(function (x) { return x.value; }); }
       function hi() { return 'Hi Zac, ' + (kind ? K[kind].hi : HI); }
+      function fix() {   // the rescue: jobs added up, the bundle when that is cheaper, and the first look already inside the price
+        var g = goals(), jobs = g.filter(function (k) { return R.jobs[k]; }), odd = g.indexOf('other') >= 0, up = picked.indexOf('rush') >= 0 ? 1 + R.rush / 100 : 1, hour = usd(R.hour * up) + ' an hour, ' + R.min + ' hours or more', n = 0;
+        jobs.forEach(function (k) { n += R.jobs[k]; }); n = Math.min(jobs.indexOf('all') >= 0 ? R.jobs.all : n, R.jobs.all) * up;
+        if (!g.length) return 'It starts with a first look, ' + usd(R.look) + '.';
+        return (n ? usd(n) + (odd ? ', and the rest at ' + hour : '') : hour) + '. The first look is ' + usd(R.look) + ', and it comes off that.';
+      }
       function build() {
+        if (kind === 'rescue') return fix();
         var t = T[tier()], parts = t ? [t[0] + ' ' + usd(t[1])] : [], n = t ? t[1] : 0;
-        picked.forEach(function (k) { parts.push(X[k][0] + ' ' + usd(X[k][1])); n += X[k][1]; });
-        if (!t) return picked.length ? 'Not sure which one yet, with ' + parts.join(' and ').toLowerCase() + '.' : 'Not sure yet? Send it anyway and I’ll help you pick.';
+        picked.filter(function (k) { return X[k]; }).forEach(function (k) { parts.push(X[k][0] + ' ' + usd(X[k][1])); n += X[k][1]; });
+        if (!t) return parts.length ? 'Not sure which one yet, with ' + parts.join(' and ').toLowerCase() + '.' : 'Not sure yet? Send it anyway and I’ll help you pick.';
         return parts.join(' + ') + (parts.length > 1 ? ' = ' + usd(n) : '') + (tier() === 'film' ? ', plus travel.' : '.') + ' Care is ' + usd(CARE) + ' a month, if you want it.';
       }
       function draw() {
@@ -24,18 +31,20 @@
       function setKind(k) {
         if (!K[k]) return; kind = k; var d = K[k];
         all('[data-kind]', function (x) { x.setAttribute('aria-pressed', x.dataset.kind === k); });
-        all('[data-for]', function (x) { x.hidden = x.dataset.for !== k; });
+        if (k !== 'rescue') all('[data-for]', function (x) { x.hidden = x.dataset.for !== k; });
+        $('ws-tier').hidden = $('ws-tier').disabled = k === 'rescue';
         f.querySelectorAll('[data-only]').forEach(function (x) { x.hidden = x.disabled = x.dataset.only !== k; });
         f.querySelector('[name=kind][value="' + k + '"]').checked = true; $('ws-kind').removeAttribute('aria-invalid'); told.textContent = '';
         $('h-start').textContent = d.start; f.querySelector('[for=ws-story]').textContent = d.q; $('ws-story-h').textContent = d.hint; f.querySelector('[for=ws-link]').textContent = d.link;
-        document.querySelector('[data-wa]').href = '__WA__?text=' + encodeURIComponent(hi());
+        document.querySelector('[data-wa]').href = '__WA__?text=' + encodeURIComponent(hi()); draw();
       }
       function words() {
         var e = f.elements, g = goals(), out = [hi(), 'My name: ' + e.name.value.trim()];
-        if (g.length) out.push('What it should do: ' + g.map(function (x) { return K[kind].goals[x].toLowerCase(); }).join(', '));
+        if (g.length) out.push((kind === 'rescue' ? 'What I’ve lost: ' : 'What it should do: ') + g.map(function (x) { var w = K[kind].goals[x]; return kind === 'rescue' ? w : w.toLowerCase(); }).join(', '));
         if (e.story.value.trim()) out.push(K[kind].q.replace(/\?$/, '') + ': ' + e.story.value.trim());
         if (e.link.value.trim()) out.push('Link: ' + e.link.value.trim());
-        out.push('I’d like: ' + (T[tier()] ? T[tier()][0] : 'not sure yet') + picked.map(function (k) { return ', ' + X[k][0].toLowerCase(); }).join(''));
+        if (kind === 'rescue') { if (picked.indexOf('rush') >= 0) out.push('Put me first, please.'); return out.join('\n'); }
+        out.push('I’d like: ' + (T[tier()] ? T[tier()][0] : 'not sure yet') + picked.filter(function (k) { return X[k]; }).map(function (k) { return ', ' + X[k][0].toLowerCase(); }).join(''));
         return out.join('\n');
       }
       all('[data-kind]', function (x) { x.addEventListener('click', function () { setKind(x.dataset.kind); }); });
@@ -50,7 +59,7 @@
         [e.name, e.reach].forEach(function (x) { var no = x.value.trim().length < (x === e.name ? 2 : 5); x.toggleAttribute('aria-invalid', no); if (no && !bad) bad = x; });
         if (bad) { told.textContent = bad === e.name ? 'Tell me your name.' : 'Give me a WhatsApp number, an email or a Telegram name, so I can answer.'; bad.focus(); return; }
         b.disabled = true; told.textContent = 'Sending';
-        fetch('/api/story/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, goals: goals(), tier: tier(), extras: picked, name: e.name.value, reach: e.reach.value, story: e.story.value, link: e.link.value, website: e.website.value }) })
+        fetch('/api/story/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, goals: goals(), tier: kind === 'rescue' ? 'rescue' : tier(), extras: picked.filter(function (k) { return kind === 'rescue' ? k === 'rush' : X[k]; }), name: e.name.value, reach: e.reach.value, story: e.story.value, link: e.link.value, website: e.website.value }) })
           .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var x = new Error(d.error); x.field = d.field; throw x; } return d; }); })
           .then(function (d) {
             var w = words(), q = encodeURIComponent(w);
@@ -69,5 +78,5 @@
       });
       draw();
       var from = new URLSearchParams(location.search).get('for');   // links Zac sends: /websites/?for=gym
-      if (Object.prototype.hasOwnProperty.call(K, from || '')) { setKind(from); $('h-ws').textContent = K[from].h1; }
+      if (Object.prototype.hasOwnProperty.call(K, from || '')) { setKind(from); if (K[from].h1) $('h-ws').textContent = K[from].h1; }
     })();

@@ -41,3 +41,16 @@ EXTRAS = [
 ]
 SITE_DAYS = 7        # from the day I have your photos and answers, or the day after our call
 SITE_SLOTS = 5       # new websites a month
+
+# Getting control back: domains, Cloudflare, GitHub (/websites/#rescue). Zac, Dec 26, 2026: "specialized rates ... don't make it cheap". He named no numbers: these are Claude's, set above
+# what emergency web support charged that week (agencies $150 to $300 an hour, one published emergency rate of $250) and domain brokers' flat fees (from $1,000). Zac's to change.
+LOOK = 250           # paid first, and taken off the price of the job
+# (key, name, price, line). Keys and short names are also in netlify/lib/story-kinds.mjs. The same numbers are written by hand in llms.txt and llms-full.txt.
+RESCUE = [
+    ("domain", "Your domain", 1500, "It expired, you’re locked out, or it sits in somebody else’s account. The price is for one domain."),
+    ("cloudflare", "Cloudflare", 900, "Your domain’s settings move to an account in your name, with the website and the email still working."),
+    ("github", "GitHub", 900, "Your code moves to an account you own, connected to your hosting again."),
+    ("all", "All of it", 2900, "Domain, Cloudflare, code and hosting, in your name, with a written list of what you own and where it is."),
+]
+HOUR = 250; HOURS_MIN = 2   # anything else
+RUSH = 50            # percent on top, to go ahead of other work

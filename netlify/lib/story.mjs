@@ -7,8 +7,8 @@ import KINDS from "./story-kinds.mjs";
 
 // SHA-256 of the key in Zac's private link. The key itself (192 random bits) is only in his link.
 const ZAC = "c618a5dfbe1969e849733630def5f2315f9e893573abedd34b0bee287aa8fc2f";
-export const TIERS = { page: "The page", story: "The story", film: "The film", unsure: "Not sure yet" };
-export const EXTRAS = { lang: "A second language", form: "A sign-up form", answers: "Ten answer pages", day: "Another day of filming" };
+export const TIERS = { page: "The page", story: "The story", film: "The film", unsure: "Not sure yet", rescue: "Control back" };
+export const EXTRAS = { lang: "A second language", form: "A sign-up form", answers: "Ten answer pages", day: "Another day of filming", rush: "Ahead of other work" };
 export { KINDS };
 const FULL = 600;                                                      // more than this unread, and the form says to message him instead
 

@@ -64,6 +64,12 @@ SRC = [("Wix plan prices for the first year, Gizmodo", "https://gizmodo.com/best
        ("How long an agency takes, Website Builder Expert", "https://www.websitebuilderexpert.com/?p=59138"),
        ("What maintenance costs, GoDaddy", "https://www.godaddy.com/resources/skills/website-maintenance-cost"),
        ("What an address costs, GoDaddy", "https://www.godaddy.com/resources/skills/how-much-domain-name-cost")]
+# Behind the rescue block, read on December 26, 2026
+RSRC = [("What it costs to bring back an expired domain, Koadi", "https://koaditech.com/guides/domain-expired-website-email-down"),
+        ("About lost domain names, ICANN", "https://www.icann.org/resources/pages/lost-domain-names"),
+        ("GitHub’s account recovery policy", "https://docs.github.com/en/site-policy/other-site-policies/github-account-recovery-policy"),
+        ("Moving a domain between Cloudflare accounts, Cloudflare", "https://developers.cloudflare.com/fundamentals/manage-domains/move-domain/"),
+        ("What a domain case costs, WIPO", "https://www.wipo.int/en/web/amc/domain-name-disputes/fees")]
 NAMES = json.loads(re.search(r"^export default (\{.*\});\s*$", (ROOT / "netlify/lib/story-kinds.mjs").read_text(), re.S | re.M)[1])
 # head, line: the block under "Who is it for?". pages: five, because The page has up to five. ask: what he would ask them. see: this site's own pages. add: extras worth offering.
 # start: the form's headline. h1: the page's headline when somebody arrives with ?for=. hi: the first line of the message. q, hint: the text box. link, link_hint: the link box. goals: the question over the buttons.
@@ -100,7 +106,8 @@ KINDS = {
         q="Whose story is it?", hint="A name and one thing about them is enough.", link="A link to photos or a page, if there is one"),
 }
 XN = {k: (n, c) for k, n, c, _ in P.EXTRAS}
-assert set(KINDS) == set(NAMES) and all(len(k["pages"]) == 5 for k in KINDS.values())
+FIX = dict(start="Take back control.", hi="I’ve lost control of my website and I need it back.", q="What happened?", hint="Who had the account, and when you last got in. Never send me a password here.", link="The website’s address")   # the sixth choice on the form: not a new website, so no panel under "Who is it for?"
+assert {*KINDS, "rescue"} == set(NAMES) and all(len(k["pages"]) == 5 for k in KINDS.values())
 
 def who(k, first):
     d = KINDS[k]
@@ -137,7 +144,9 @@ QA = [("How much does a website from Zac Crush cost?", f"{usd(page_[2])} if you 
       ("Do I own the website Zac Crush builds for me?", "Yes. The address is registered in your name and every file is yours. If you stop paying for care, you take the files and host them anywhere."),
       ("What does the monthly website care from Zac Crush cover?", f"{usd(P.CARE)} a month covers hosting, security, connecting your address and one round of small changes a month. It’s optional. The address itself is yours and costs about $10 to $20 a year at a registrar."),
       ("What do I need to send Zac Crush for a website?", "Your photos and videos, links to your pages, and answers to a short list of questions. With The story, the call replaces the questions."),
-      ("How do I pay Zac Crush for a website?", "Half to start and half when it goes live. Zac sends a payment link, Wise or bank details, or an invoice after you’ve talked.")]
+      ("How do I pay Zac Crush for a website?", "Half to start and half when it goes live. Zac sends a payment link, Wise or bank details, or an invoice after you’ve talked."),
+      ("Can Zac Crush get my domain back?", f"Often, if it’s yours and it hasn’t been sold to somebody else. He starts with a {usd(P.LOOK)} look at who controls it and tells you what can be done. A domain rescue is {usd(P.RESCUE[0][2])}, and the look comes off that price. Registrar fees are extra."),
+      ("What does Zac Crush charge to move Cloudflare or GitHub into my name?", f"{usd(P.RESCUE[1][2])} for Cloudflare and {usd(P.RESCUE[2][2])} for GitHub, or {usd(P.RESCUE[3][2])} for the domain, Cloudflare, the code and the hosting together. Anything else is {usd(P.HOUR)} an hour, {P.HOURS_MIN} hours or more. You have to show that you’re the owner.")]
 
 SUM = {k: (n, c) for k, n, c, *_ in P.SITES}
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws">
@@ -156,9 +165,10 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
       <div class="wrap">
         <div class="head-row"><h2 id="h-who">Who is it for?</h2><p>Tap one. The pages, the questions and the form change to fit.</p></div>
         <div class="chips" role="group" aria-labelledby="h-who">
-{nl.join(f'          <button class="chip" type="button" data-kind="{k}" aria-pressed="{str(i == 0).lower()}" aria-controls="for-{k}">{e_(v["name"])}</button>' for i, (k, v) in enumerate(NAMES.items()))}
+{nl.join(f'          <button class="chip" type="button" data-kind="{k}" aria-pressed="{str(i == 0).lower()}" aria-controls="for-{k}">{e_(v["name"])}</button>' for i, (k, v) in enumerate((k, NAMES[k]) for k in KINDS))}
         </div>
 {nl.join(who(k, i == 0) for i, k in enumerate(KINDS))}
+        <p class="note">Already have a website, but somebody else holds the keys? <a href="#rescue">I fix that too</a>.</p>
         <noscript><style>.ws-for[hidden] {{ display: grid; }} #who .chips {{ display: none; }}</style></noscript>
       </div>
     </section>
@@ -253,6 +263,37 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
       </div>
     </section>
 
+    <section class="t-deep" id="rescue" aria-labelledby="h-rescue">
+      <div class="wrap two">
+        <div>
+          <h2 id="h-rescue">Locked out of your own website?</h2>
+          <p class="lede">The developer vanished. The domain expired. The account is under an email nobody can open. I work out who holds what, and what it takes to put it back in your name.</p>
+          <p class="price"><b>{usd(P.LOOK)}</b> <span>The first look</span></p>
+          <p class="ws-say">Every rescue starts here. I find out who controls each part, and you get a written answer: what can come back, how, and what it takes. Go ahead and it comes off the price. If it can’t be done, I tell you, and that’s all you pay.</p>
+          <div class="btns"><a class="btn primary" href="#start" data-pick="rescue">Tell me what happened</a></div>
+        </div>
+        <div>
+          <ul class="adds ws-fees">
+{nl.join(f'            <li><div><b>{e_(n)}</b><span>{e_(line)}</span></div><b class="fee">{usd(c)}</b></li>' for k, n, c, line in P.RESCUE)}
+            <li><div><b>Something else</b><span>Hosting, email, a site that went down. The minimum is {P.HOURS_MIN} hours.</span></div><b class="fee">{usd(P.HOUR)} <small>an hour</small></b></li>
+            <li><div><b>Put me first</b><span>Your job goes ahead of my other work.</span></div><b class="fee">+{P.RUSH}%</b></li>
+          </ul>
+          <p class="note">Half to start, half when the keys are in your hands. Fees from other companies are extra: registrars often charge $80 to $200 to bring back an expired domain.</p>
+        </div>
+      </div>
+      <div class="wrap ws-rules">
+        <h3 class="ws-h3">Before you pay me</h3>
+        <ul class="ws-three">
+          <li><b>Renew it yourself first.</b> If the domain only just expired and you can still log in, renewing is usually a normal payment. You don’t need me for that.</li>
+          <li><b>I work for the owner.</b> I’ll ask for proof that it’s yours: an invoice, the registration, the company papers. I ask the companies involved. I don’t break into accounts.</li>
+          <li><b>Some things don’t come back.</b> GitHub won’t reopen an account that has lost its two-factor codes and its recovery options. If a stranger now owns your domain, that can take a formal case. A single-judge case at WIPO costs $1,500 to file, and you’d want a lawyer.</li>
+        </ul>
+        <ul class="srcs">
+{nl.join(f'          <li><a href="{u}" target="_blank" rel="noopener">{e_(t)}</a></li>' for t, u in RSRC)}
+        </ul>
+      </div>
+    </section>
+
     <section class="t-red" id="start" aria-labelledby="h-start">
       <div class="wrap split asking calm ws-ask">
         <div>
@@ -273,14 +314,20 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
 {nl.join(f'              <label><input type="radio" name="kind" value="{k}"><span>{e_(v["name"])}</span></label>' for k, v in NAMES.items())}
             </fieldset>
 {nl.join(goals(k) for k in KINDS)}
+            <fieldset class="wide" data-only="rescue" hidden disabled><legend>What have you lost? <span>Tap all that fit</span></legend>
+{nl.join(f'              <label><input type="checkbox" name="goal" value="{g}"><span>{e_(w)}</span></label>' for g, w in NAMES["rescue"]["goals"].items())}
+            </fieldset>
             <div class="wide"><label for="ws-story">Whose story is it?</label><textarea id="ws-story" name="story" rows="2" maxlength="600" aria-describedby="ws-story-h"></textarea><small id="ws-story-h">A sentence is enough.</small></div>
             <div class="wide"><label for="ws-link">Your Instagram or old site</label><input id="ws-link" name="link" type="text" inputmode="url" maxlength="160" enterkeyhint="next" autocapitalize="none" spellcheck="false" aria-describedby="ws-link-h"><small id="ws-link-h">If you have one, so I can look before I answer.</small></div>
-            <fieldset class="wide"><legend>Which way in</legend>
+            <fieldset class="wide" id="ws-tier"><legend>Which way in</legend>
 {nl.join(f'              <label><input type="radio" name="tier" value="{k}"{" checked" if k == "story" else ""}><span>{e_(n)}, {usd(c)}</span></label>' for k, n, c, *_ in P.SITES)}
               <label><input type="radio" name="tier" value="unsure"><span>Not sure yet</span></label>
               <small class="ws-way" aria-live="polite"></small>
             </fieldset>
 {nl.join(adds(k) for k in KINDS)}
+            <fieldset class="wide" data-only="rescue" hidden disabled><legend>In a hurry?</legend>
+              <label><input type="checkbox" name="extra" value="rush"><span>Put me first, {P.RUSH}% more</span></label>
+            </fieldset>
             <div><label for="ws-name">Your name</label><input id="ws-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next" required></div>
             <div><label for="ws-reach">WhatsApp, email or Telegram</label><input id="ws-reach" name="reach" type="text" maxlength="80" enterkeyhint="next" autocapitalize="none" aria-describedby="ws-reach-h" required><small id="ws-reach-h">Where I answer you</small></div>
             <div class="trap" aria-hidden="true"><label for="ws-website">Leave this empty</label><input id="ws-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
@@ -309,12 +356,14 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
 {CTA}'''
 
 JS = (ROOT / "_build/templates/websites.js").read_text().rstrip()
-for k, v in {"__T__": SUM, "__X__": XN, "__CARE__": P.CARE, "__K__": {k: {**{x: d[x] for x in ("start", "h1", "hi", "q", "hint", "link")}, **NAMES[k]} for k, d in KINDS.items()}, "__WAY__": {k: w for k, _, _, w, _ in P.SITES}}.items(): JS = JS.replace(k, json.dumps(v, ensure_ascii=False))
+for k, v in {"__T__": SUM, "__X__": XN, "__CARE__": P.CARE, "__R__": {"jobs": {k: c for k, _, c, _ in P.RESCUE}, "look": P.LOOK, "hour": P.HOUR, "min": P.HOURS_MIN, "rush": P.RUSH}, "__K__": {k: {**{x: d[x] for x in ("start", "h1", "hi", "q", "hint", "link")}, **NAMES[k]} for k, d in KINDS.items()} | {"rescue": {**FIX, **NAMES["rescue"]}}, "__WAY__": {k: w for k, _, _, w, _ in P.SITES}}.items(): JS = JS.replace(k, json.dumps(v, ensure_ascii=False))
 JS = JS.replace("__WA__", WA).replace("__TG__", TG).replace("__LI__", LI)
 
 offers = [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": f"{n}: a website that tells your story", "description": ". ".join(g) + ".", "price": c, "priceCurrency": "USD", "url": f"{U}#{k}", "availability": "https://schema.org/LimitedAvailability"} for k, n, c, _, g in P.SITES]
 service = {"@type": "Service", "@id": U + "#service", "name": "Websites that tell your story, by Zac Crush", "serviceType": "Website design and storytelling", "provider": Z, "url": U, "description": DESC, "offers": [{"@id": o["@id"]} for o in offers]}
+fixes = [{"@type": "Offer", "@id": f"{U}#fix-{k}", "name": f"Getting control back: {n}", "description": line, "price": c, "priceCurrency": "USD", "url": U + "#rescue"} for k, n, c, line in [("look", "The first look", P.LOOK, "Who controls each part of your website, and what it takes to get it back, in writing. Taken off the price of the job."), *P.RESCUE]]
+rescue = {"@type": "Service", "@id": U + "#rescue-service", "name": "Domain, Cloudflare and GitHub recovery, by Zac Crush", "serviceType": "Website and domain recovery", "provider": Z, "url": U + "#rescue", "description": "Getting a domain, a Cloudflare account’s settings or a GitHub repository back into its owner’s name.", "offers": [{"@id": o["@id"]} for o in fixes]}
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "I’ll build the website that tells your story", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": {"@id": service["@id"]}, "mainEntity": {"@id": service["@id"]}, "author": Z,
         "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG}
-render("websites/index.html", U, TITLE, DESC, "website", OG, "A website that tells your story, built by Zac Crush: Zac on the set of his interview show", [person, website, page, service, *offers, faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Work", W), ("Websites", U)])], main, JS, "a-blue")
+render("websites/index.html", U, TITLE, DESC, "website", OG, "A website that tells your story, built by Zac Crush: Zac on the set of his interview show", [person, website, page, service, *offers, rescue, *fixes, faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Work", W), ("Websites", U)])], main, JS, "a-blue")
 print("built the websites page")
