@@ -1065,3 +1065,13 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 @media (max-width: 345px) { .site-header { column-gap: 5px; } .brand { gap: 5px; } .brand .hm { width: 30px; } .brand .sig { width: 88px; } .yt-mark { width: 40px; } .yt-mark + .book { padding: 0 10px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .yt-wall .cols > div, .yt-wall .big::before, .yt-wall .big::after, .yt-mark::before, .yt-mark::after { animation: none !important; } }
 @media print { .yt-wall, .yt-mark { display: none; } }
+
+/* ---------- Find the moment (/moments/) ---------- */
+.mo-top .wrap { display: block; } .mo-find { max-width: 760px; } .mo-find input { min-height: 68px; font-size: clamp(20px, 1.6vw, 26px); font-weight: 700; } .mo-find input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.mo-chips { margin-top: 18px; max-width: 860px; } .mo-out { scroll-margin-top: 0; min-height: 60vh; } .mo mark { background: var(--blue); color: #fff; padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.reels.mo b { -webkit-line-clamp: 6; } .reels.mo .line { margin-top: 8px; } .mo-more { padding-block: 0 clamp(40px, 4vw, 72px); }
+@media (max-width: 680px) {
+  .reels.reels.mo { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; gap: 0; padding: 0; overflow: visible; }
+  .mo button { display: grid; grid-template-columns: 34vw minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px; padding: 0 16px 18px 0; } .mo .pic { grid-row: 1 / 4; } .reels.mo b { margin: 0; font-size: 21px; } .reels.mo :is(.line, .when) { margin-inline: 0; padding-inline: 0; }
+  .reels.mo .play { width: 42px; height: 42px; inset: 10px auto auto 10px; } .reels.mo a.whole { margin: -10px 16px 26px calc(34vw + 14px); padding: 0; } .mo-more .btn { width: 100%; }
+}
