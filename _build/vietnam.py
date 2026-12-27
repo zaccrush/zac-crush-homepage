@@ -71,7 +71,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-vn"
     </section>
 
     <section class="more-people" id="people" aria-labelledby="h-faces">
-      <div class="wrap head-row"><h2 id="h-faces">People I met in Saigon</h2><p>Four out of dozens. Tap a face for the interview.</p></div>
+      <div class="wrap head-row"><h2 id="h-faces">People I met in Saigon</h2><p>Four out of dozens. Tap a face for the interview. Out on the coast I met another one: <a class="lnk" href="/afc-ho-tram/">Walt Power, who hosts the Korean promotion AFC</a>.</p></div>
       <ul class="wall four">
 {nl.join(face(f) for f in FACES)}
       </ul>

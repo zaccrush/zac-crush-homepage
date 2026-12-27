@@ -1593,6 +1593,59 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight.jpg?v=5062cd07</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zaccrush.com/afc-ho-tram/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/afc-ho-tram.jpg?v=56978dcb</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/afc-walt-whole.jpg</video:thumbnail_loc>
+      <video:title>Walt Power, CEO of The Grand Ho Tram, interviewed by Zac Crush</video:title>
+      <video:description>The whole interview with Walt Power, CEO of The Grand Ho Tram, filmed by Zac Crush before the Gods of Martial Arts finals on December 7, 2024: AFC, the fighters, and what comes next.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/afc-walt-whole.mp4</video:content_loc>
+      <video:duration>256</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/afc-walt-sons.jpg</video:thumbnail_loc>
+      <video:title>Walt Power: I see the fighters as my sons</video:title>
+      <video:description>Walt Power, CEO of The Grand Ho Tram, tells Zac Crush why he stopped wishing for wild fights once he got to know the fighters.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/afc-walt-sons.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/afc-walt-anxiety.jpg</video:thumbnail_loc>
+      <video:title>Walt Power on what fight fans don’t see</video:title>
+      <video:description>Walt Power tells Zac Crush that the most important part of a fight is the nerves a fighter beats before the walk to the ring.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/afc-walt-anxiety.mp4</video:content_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/afc-walt-contracts.jpg</video:thumbnail_loc>
+      <video:title>Walt Power on Angels Fighting Championship at The Grand Ho Tram</video:title>
+      <video:description>Walt Power tells Zac Crush about Angels Fighting Championship nights in Ho Tram and the contracts he says two fighters got afterwards.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/afc-walt-contracts.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/afc-walt-next.jpg</video:thumbnail_loc>
+      <video:title>Walt Power’s plans for combat sports in Ho Tram</video:title>
+      <video:description>Walt Power tells Zac Crush about a bigger facility at Ho Tram and working with the biggest promotions in the world.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/afc-walt-next.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/afc-walt-why.jpg</video:thumbnail_loc>
+      <video:title>Walt Power on why he hosts fights in Vietnam</video:title>
+      <video:description>Walt Power tells Zac Crush why The Grand Ho Tram hosts fight nights: a chance for Vietnamese athletes to show their skill.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/afc-walt-why.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://zaccrush.com/articles/adcc-rules/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-adcc-rules.jpg?v=6223defb</image:loc></image:image>
@@ -2615,6 +2668,11 @@
       <video:duration>850</video:duration>
       <video:publication_date>2025-01-08T00:00:00+07:00</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/vortex-pro/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/vortex-pro.jpg?v=45ca2f52</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/websites/</loc>

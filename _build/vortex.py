@@ -6,9 +6,12 @@ and everything about Vortex", link Hun ChanReach, Cambodian Top Team and the res
 - The card, weights and order come from the official poster; the fighters' pictures are cut from it. BOUTS is the list.
 - After December 28: nothing on the page gives a result. Add one only when Zac does (`RESULT` prints a line under his bout). The countdown turns itself off.
 - The man beside Bam Bam at the weigh-in isn't named: Zac hasn't said who he is.
-- Accounts linked: only ones the people publish themselves, or that Zac or FightBook link. No fighters' personal accounts.
+- Fighters' accounts (Zac, Dec 27, 2026: "add social profiles of all the fighters of the road to vortex and put them on the page"): WHO. Link one only when it is clearly the fighter's own (tagged or linked by ChanReach, the team, a promotion or a record site).
+  Same-name profiles are not enough. Nobody who may be under 18 gets a personal link: the team page stands in. A fighter with no page gets a "Know the page?" link that opens a WhatsApp message to Zac.
+- /vortex-pro/ (vortexpro.py) borrows the pieces below: btn, who, tube9, SCRIPT.
 """
 import hashlib, json
+from urllib.parse import quote
 from interviews import answers, sources
 from shell import DATA, PLAY, ROOT, SITE, Z, crumbs, e_, faq, iso, person, pic, press, render, website
 import fightweek, nav
@@ -45,11 +48,11 @@ TUBE = [("JSbZ8FUWVfo", 85, "2026-12-14", "Are we crazy for doing this?", "Fourt
         ("2xo4qQam8m4", 84, "2026-12-23", "Thanks, ChanReach", "Zac Crush thanks Hun ChanReach for putting Bam Bam on the Road to Vortex card."), ("XPTmuAVczN4", 32, "2026-12-25", "What it means to the Tampuon", "Why Bam Bam’s pro debut matters to the Tampuon people of Ratanakiri."),
         ("YYQDNzWUKZU", 91, "2026-12-25", "Coconut farmer to pro fighter", "Bam Bam’s road from a coconut farm to Road to Vortex in under two months.")]
 NAMES = [("Koromak Chanreach", "Beat Amir Abdoli in the first round in the co-main event."), ("Athichey Chanreach", "On the first card with Rin Saroth, from ChanReach’s team."), ("Iboyaima", "Came to Phnom Penh to headline against Rin Saroth."),
-         ("Amir Abdoli", "Came from India for the co-main event."), ("Sor Sey", "ChanReach’s fighter. A winner in ONE Championship in 2018."), ("Khon Sichan", "The same year, the same team, another win in ONE.")]
+         ("Amir Abdoli", "Came from Iran for the co-main event."), ("Sor Sey", "ChanReach’s fighter. A winner in ONE Championship in 2018."), ("Khon Sichan", "The same year, the same team, another win in ONE.")]
 FOLLOW = [("big", "Facebook", "Hun ChanReach", FB_CHAN), ("big", "Facebook", "Cambodian Top Team", FB_CTT),
           ("", "Instagram", "Cambodian Top Team", IG_CTT), ("", "Facebook", "The official fight card", POST), ("", "YouTube", "The Jungle Grind", "https://www.youtube.com/@TheJungleGrindWithZac"), ("", "TikTok", "The Jungle Grind", "https://www.tiktok.com/@thejunglegrindwithzac"),
           ("", "Facebook", "The Jungle Grind", "https://www.facebook.com/thejunglegrindwithzac/"), ("", "Instagram", "The Jungle Grind", "https://www.instagram.com/thejunglegrindwithzac/"), ("", "TikTok", "BAM Media", nav.BAM_LINKS[0][1]), ("", "Facebook", "BAM Media", nav.BAM_LINKS[1][1]),
-          ("", "Facebook", "FightBook MMA", "https://www.facebook.com/FightBookMMA"), ("", "YouTube", "Zac Crush", "https://www.youtube.com/@zac_crush"), ("", "Instagram", "Zac Crush", "https://www.instagram.com/zaccrush_/"), ("", "Facebook", "Zac Crush", "https://www.facebook.com/crushza")]
+          ("", "Facebook", "Bokator Club, Siem Reap: three on this card", "https://www.facebook.com/profile.php?id=61551749613867"), ("", "Facebook", "The Battle Ground, Phnom Penh", "https://www.facebook.com/people/The-Battle-Ground/61584184846161/"), ("", "Facebook", "FightBook MMA", "https://www.facebook.com/FightBookMMA"), ("", "YouTube", "Zac Crush", "https://www.youtube.com/@zac_crush"), ("", "Instagram", "Zac Crush", "https://www.instagram.com/zaccrush_/"), ("", "Facebook", "Zac Crush", "https://www.facebook.com/crushza")]
 READ = [("The fight card, and how to be there", FBK + "road-to-vortex-december-28-2026-fight-card/"), ("From Brooklyn to the cage in Phnom Penh: Hun ChanReach", FBK + "hun-chanreach-cambodia-vortex-mma/"), ("How to get a fight in Vortex", FBK + "how-to-fight-cambodia-road-to-vortex/"),
         ("The media team that made Cambodia care about Bam Bam", FBK + "bam-media-bam-bam-cambodia-mma-story/"), ("Our gym at the end of the road", FBK + "jungle-grind-free-mma-training-cambodia/")]
 SRC = [("The official Road to Vortex fight card, posted by Hun ChanReach (Facebook)", POST), ("The Road to Vortex fight card (FightBook MMA)", READ[0][1]), ("Hun ChanReach’s story (FightBook MMA)", READ[1][1]), ("How Road to Vortex leads to Vortex Pro League (FightBook MMA)", READ[2][1]),
@@ -59,7 +62,7 @@ QA = [("Who is fighting at Road to Vortex on December 28, 2026?", "Nine MMA figh
       ("Who is Bam Bam fighting at Road to Vortex?", "Varantak Chanreach, at 53 kg. It is Bam Bam’s first professional MMA fight. He is a coconut farmer from Ratanakiri who trains with Zac Crush at The Jungle Grind.", None),
       ("Do I need a ticket for Road to Vortex?", "No. Entry is free for everyone. The gates open at 6:30 pm and the fights start at 7:30 pm, at MPL Arena on 60 Metre Road in Phnom Penh.", None),
       ("What is the difference between Road to Vortex and Vortex Pro League?", "Road to Vortex is the local card, made to build new Cambodian fighters. Vortex Pro League is the international card. A fighter who does well on the first can earn a place on the second. The next Vortex Pro League card is January 29, 2027.", None),
-      ("Who are the biggest names to fight for Vortex so far?", "Rin Saroth headlined the first card on November 28, 2026, against Iboyaima. He holds the Gods of Martial Arts title at 63 kg and has won in ONE Championship. Koromak Chanreach beat Amir Abdoli in the first round the same night.", None)]
+      ("Who are the biggest names to fight for Vortex so far?", "Rin Saroth headlined the first card on November 28, 2026, against Iboyaima. He won the Gods of Martial Arts title at 63 kg in December 2025, and he has won in ONE Championship. Koromak Chanreach beat Amir Abdoli in the first round the same night.", None)]
 
 def screen(f, label, eager=""):
     vtt = f' data-vtt="{V}{f}.vtt"' if (ROOT / f"assets/video/{f}.vtt").exists() else ""
@@ -71,6 +74,21 @@ def bout(b):
     img = lambda n, k: f'<img class="{k}" src="/assets/img/z/vx-f-{n}.webp" alt="" width="{W[n]}" height="420" loading="lazy" decoding="async">'
     note = f"<small>{e_(RESULT or 'Our fighter. His pro debut')}</small>" if ours else ""
     return f'          <li class="vx-bout{" ours" if ours else ""}"><span class="kg"><span>{kg}</span></span>{img(a, "a")}<span class="vx-name">{e_(x)}</span><span class="vs" aria-label="against">VS</span><span class="vx-name">{e_(y)}{note}</span>{img(c, "b")}</li>'
+CTT = [("Cambodian Top Team", FB_CTT)]
+# whose page is whose: (picture, name, line, [(label, address)]). The ones we're sure of come first
+WHO = [("bam-bam", "Bam Bam", "53 kg. Our fighter", [("His page", "https://thejunglegrind.com/bam-bam"), ("TikTok", "https://www.tiktok.com/@thejunglegrindwithzac"), ("Facebook", "https://www.facebook.com/thejunglegrindwithzac/")]),
+       ("jedi", "Jedi", "56 kg. Saw Jedidiah", [("Facebook", "https://www.facebook.com/jedidiah.lay.5")]),
+       ("heng", "Chan Heng", "65 kg. “The Python”", [("ONE Championship", "https://www.onefc.com/athletes/chan-heng/"), ("His record", "https://www.sherdog.com/fighter/Chan-Heng-140291")]),
+       ("daneth", "Morn Daneth", "56 kg", [("His record", "https://www.tapology.com/fightcenter/fighters/592174-morn-daneth"), *CTT]),
+       ("varantak", "Varantak Chanreach", "53 kg", CTT), ("bhimantak", "Bhimantak Chanreach", "48 kg", CTT), ("vamanak", "Vamanak Chanreach", "48 kg", CTT),
+       *[(k, n, kg, []) for kg, a, b, x, y in BOUTS for n, k in ((a, x), (b, y)) if n in ("Sambath Kimleang", "Deth Srey Yal", "Srun Mesa", "Meas Seyha", "Toun Makara", "Mom Rotha", "Den Nenfung", "Ricky Vannada", "Sarith Bunnin", "Hat Phy", "Nam Morak")]]
+def who(rows, show, faces="vortex_faces.json", pre="vx-f-"):
+    """The fighters with their pages. No page yet: a link that opens a message to Zac."""
+    W = json.loads((DATA / faces).read_text()); ask = lambda n: "https://wa.me/15406180904?text=" + quote(f"Hi Zac, this is the page for {n} from {show}: ")
+    def links(n, ls): return "".join(f'<a href="{u}" target="_blank" rel="noopener"><span class="sr-only">{e_(n)}: </span>{e_(t)}</a>' for t, u in ls) or f'<a class="ask" href="{ask(n)}" target="_blank" rel="noopener">Know the page? Send it<span class="sr-only"> ({e_(n)})</span></a>'
+    return f'''        <ul class="vx-who">
+{nl.join(f'          <li><span class="face"><img src="/assets/img/z/{pre}{k}.webp" alt="" width="{W[k]}" height="420" loading="lazy" decoding="async"></span><span class="vx-name">{e_(n)}</span><p>{e_(p)}</p>{links(n, ls)}</li>' for k, n, p, ls in rows)}
+        </ul>'''
 def btn(u, t, k="", out=False): return f'<a class="btn{" " + k if k else ""}" href="{u}"{" target=" + chr(34) + "_blank" + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) if out else ""}><span>{e_(t)}</span></a>'
 order = [b for b in BOUTS if b[2] == "Bam Bam"] + [b for b in BOUTS if b[2] != "Bam Bam"]
 
@@ -108,6 +126,9 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
         <ul class="vx-card">
 {nl.join(bout(b) for b in order)}
         </ul>
+        <div class="vx-sub" id="follow-the-fighters"><h3>Follow the fighters</h3><p>Every fighter we could find. If one is missing and you know the page, tap it and send it to me.</p>
+{who(WHO, "Road to Vortex")}
+        </div>
         <div class="vx-post">
           <a class="pic" href="{POST}" target="_blank" rel="noopener" aria-label="The official fight card post on Facebook">{pic("vx-poster", "(max-width: 760px) 100vw, 45vw")}</a>
           <div><h2>Send this to a friend</h2><p>The official poster. It’s free to get in, so there’s no good excuse for staying home.</p><div class="btns">{btn(POST, "The post on Facebook", "primary", True)}{btn(FBK + "road-to-vortex-december-28-2026-fight-card/", "The preview on FightBook", "", True)}</div></div>
@@ -148,7 +169,7 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
             <h2 id="h-rs">Rin Saroth</h2>
             <p class="lede">He headlined the very first Vortex card, on November 28, 2026.</p>
             <p>He fights for Cambodian Top Team. He has won in ONE Championship, and on December 27, 2025 he went five rounds with Vietnam’s Nguyen Vu to take the Gods of Martial Arts title at 63 kg. The photo is from GMA 09, a fight earlier: that’s me with the mic, asking him how a win feels.</p>
-            <div class="btns">{btn("https://www.tapology.com/fightcenter/fighters/79040-ren-sarith", "His record", "primary", True)}{btn("/gyms/cambodia/cambodian-top-team/", "His gym")}</div>
+            <div class="btns">{btn("https://www.tapology.com/fightcenter/fighters/79040-ren-sarith", "His record", "primary", True)}{btn("/vortex-pro/", "All of Vortex Pro")}</div>
           </div>
         </div>
         <ul class="vx-names" aria-label="More fighters from Vortex and Cambodian Top Team">
@@ -183,9 +204,9 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
       <div class="wrap">
         <div class="head-row"><h2 id="h-nx">Win here, go there</h2><p>A card every month: local, then international. That’s the road.</p></div>
         <ol class="vx-road">
-          <li><time datetime="2026-11-28">Nov 28</time><h3>Vortex 1, The Beginning</h3><p>The first card. Cambodians against fighters from India, Iran and the Philippines.</p></li>
+          <li><time datetime="2026-11-28">Nov 28</time><h3><a class="lnk" href="/vortex-pro/#card">VPL 1, The Beginning</a></h3><p>The first card. Cambodians against fighters from India, Iran and the Philippines.</p></li>
           <li class="here"><time datetime="2026-12-28">Dec 28</time><h3>Road to Vortex</h3><p>Nine fights for new Cambodian talent, at MPL Arena.</p></li>
-          <li><time datetime="2027-01-29">Jan 29</time><h3>Vortex Pro League</h3><p>The international card. Do well at Road to Vortex and you could be on it.</p></li>
+          <li><time datetime="2027-01-29">Jan 29</time><h3><a class="lnk" href="/vortex-pro/">Vortex Pro League</a></h3><p>The international card. Do well at Road to Vortex and you could be on it.</p></li>
         </ol>
         <div class="vx-post">
           <div><h2>Want to fight?</h2><p>Message ChanReach. Or come and train with us in Ratanakiri: it’s free for locals, and The Jungle Grind is a Vortex partner gym.</p><div class="btns">{btn(FB_CHAN, "Message ChanReach", "primary", True)}{btn("/book/", "Talk to me")}</div></div>
@@ -216,7 +237,7 @@ SCRIPT = '''    // Videos: each loads only when someone presses play. One at a t
         }
       }); });
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData;
-      var v = document.getElementById('vx-loop'); if (!calm && !save) { v.src = v.dataset.src; new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { threshold: .1 }).observe(v); }
+      var v = document.getElementById('vx-loop'); if (v && !calm && !save) { v.src = v.dataset.src; new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { threshold: .1 }).observe(v); }
 
       // the countdown to the first fight, 7:30 pm in Phnom Penh. Gone once it starts.
       var box = document.getElementById('vx-count'), at = Date.parse('2026-12-28T19:30:00+07:00');
@@ -225,7 +246,7 @@ SCRIPT = '''    // Videos: each loads only when someone presses play. One at a t
         var a = [[Math.floor(s / 86400), 'days'], [Math.floor(s / 3600) % 24, 'hours'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 'sec']]; if (!a[0][0]) a.shift();
         box.innerHTML = a.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + (x[0] === 1 ? x[1].replace(/s$/, '') : x[1]) + '</span></li>'; }).join(''); box.hidden = false; setTimeout(tick, 1000);
       }
-      tick();
+      if (box) tick();
 
       // the vortex behind the title: sparks falling into a spiral
       var c = document.getElementById('vx-swirl'), g = c.getContext('2d'), W, H, X, Y, R, P = [], on = true, last = 0;
@@ -251,9 +272,10 @@ yt = lambda x: {"@type": "VideoObject", "@id": f"{U}#yt-{x[0]}", "name": x[3], "
 vids = [own(x) for x in FILMS + STORY] + [yt(x) for x in TUBE]
 CHAN = {"@type": "Person", "@id": U + "#hun-chanreach", "name": "Hun ChanReach", "alternateName": ["Hun Chanreach", "Chan Reach"], "jobTitle": "Founder of Vortex and Cambodian Top Team", "sameAs": [FB_CHAN], "url": SITE + "/gyms/cambodia/cambodian-top-team/"}
 VX = {"@type": "SportsOrganization", "@id": U + "#vortex", "name": "Vortex Pro MMA League", "alternateName": "Vortex", "sport": "Mixed martial arts", "founder": {"@id": CHAN["@id"]}, "foundingDate": "2026"}
+SAME = {n: ls for _, n, _, ls in WHO if ls and ls is not CTT and n != "Bam Bam"}; SAME["Morn Daneth"] = SAME["Morn Daneth"][:1]
 event = {"@type": "SportsEvent", "@id": U + "#event", "name": "Road to Vortex", "description": "Nine MMA fights for new Cambodian talent, with free entry.", "sport": "Mixed martial arts", "startDate": "2026-12-28T19:30:00+07:00", "doorTime": "2026-12-28T18:30:00+07:00", "endDate": "2026-12-28T23:00:00+07:00", "eventStatus": "https://schema.org/EventScheduled",
          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": True, "url": U, "image": f"{SITE}/assets/img/z/vx-poster-1536.webp", "organizer": {"@id": VX["@id"]}, "location": {"@type": "Place", "name": "MPL Arena", "address": {"@type": "PostalAddress", "streetAddress": "60 Metre Road", "addressLocality": "Phnom Penh", "addressCountry": "KH"}},
-         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": U, "validFrom": "2026-12-18T00:00:00+07:00"}, "competitor": [{"@type": "Person", "name": n} for b in BOUTS for n in b[1:3]]}
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": U, "validFrom": "2026-12-18T00:00:00+07:00"}, "competitor": [{"@type": "Person", "name": n, **({"sameAs": [u for _, u in SAME[n]]} if SAME.get(n) else {})} for b in BOUTS for n in b[1:3]]}
 del event["endDate"]
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Road to Vortex", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": [{"@id": event["@id"]}, {"@id": VX["@id"]}], "mainEntity": {"@id": event["@id"]}, "author": Z, "breadcrumb": {"@id": U + "#breadcrumb"},
         "datePublished": UP, "dateModified": UP, "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG, "video": [{"@id": v["@id"]} for v in vids]}

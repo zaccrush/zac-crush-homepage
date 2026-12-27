@@ -1,6 +1,10 @@
 {
  "about/index.html": {
-  "content": "91885817d9e6",
+  "content": "5bee6f1687f3",
+  "updated": "2026-12-27"
+ },
+ "afc-ho-tram/index.html": {
+  "content": "4af6bf033671",
   "updated": "2026-12-27"
  },
  "articles/adcc-rules/index.html": {
@@ -228,7 +232,7 @@
   "updated": "2026-12-27"
  },
  "book/index.html": {
-  "content": "4a3818d9f78a",
+  "content": "256e8fdc9e6d",
   "updated": "2026-12-27"
  },
  "cambodia/index.html": {
@@ -252,7 +256,7 @@
   "updated": "2026-12-27"
  },
  "faq/index.html": {
-  "content": "cf022f9f9846",
+  "content": "a45782b306b6",
   "updated": "2026-12-27"
  },
  "fightbook-mma/index.html": {
@@ -420,7 +424,7 @@
   "updated": "2026-12-27"
  },
  "moments/index.html": {
-  "content": "eb55c4d26c92",
+  "content": "0605f97bce15",
   "updated": "2026-12-27"
  },
  "myanmar/index.html": {
@@ -432,7 +436,7 @@
   "updated": "2026-12-27"
  },
  "road-to-vortex/index.html": {
-  "content": "3a44aedf6826",
+  "content": "4bc436dcc3c4",
   "updated": "2026-12-27"
  },
  "saigon-superfights/i/index.html": {
@@ -584,7 +588,11 @@
   "updated": "2026-12-23"
  },
  "vietnam/index.html": {
-  "content": "c85931b700d9",
+  "content": "50d6cb62720c",
+  "updated": "2026-12-27"
+ },
+ "vortex-pro/index.html": {
+  "content": "3e9b9947acd4",
   "updated": "2026-12-27"
  },
  "websites/index.html": {

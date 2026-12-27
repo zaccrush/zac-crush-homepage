@@ -3780,5 +3780,86 @@
    1080
   ],
   "alt": "Zac Crush laughing and flexing both arms while a friend in a red shirt hangs on from behind, at Ocean Club"
+ },
+ "afc-walt-contracts": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   360,
+   540,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush asks Walt Power about Angels Fighting Championship at The Grand Ho Tram",
+  "pos": "62% 30%"
+ },
+ "afc-walt-sons": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   360,
+   540,
+   720,
+   1080
+  ],
+  "alt": "Walt Power talks to Zac Crush at The Grand Ho Tram",
+  "pos": "62% 30%"
+ },
+ "afc-walt-anxiety": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   360,
+   540,
+   720,
+   1080
+  ],
+  "alt": "Walt Power, hands open, talks into Zac Crush’s microphone",
+  "pos": "62% 30%"
+ },
+ "afc-walt-next": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   360,
+   540,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush holds the microphone for Walt Power",
+  "pos": "62% 30%"
+ },
+ "afc-walt-why": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   360,
+   540,
+   720,
+   1080
+  ],
+  "alt": "Walt Power and Zac Crush under the lights at The Grand Ho Tram",
+  "pos": "62% 30%"
+ },
+ "afc-walt-whole": {
+  "w": 720,
+  "h": 1280,
+  "widths": [
+   360,
+   540,
+   720
+  ],
+  "alt": "Zac Crush interviews Walt Power, CEO of The Grand Ho Tram, in front of the ring",
+  "pos": "62% 30%"
+ },
+ "vp-poster": {
+  "w": 1350,
+  "h": 1800,
+  "widths": [
+   480,
+   900,
+   1350
+  ],
+  "alt": "The official poster of VPL 1, The Beginning: Rin Saroth against Iboyaima, November 28, MPL Cambodia Arena"
  }
 }
