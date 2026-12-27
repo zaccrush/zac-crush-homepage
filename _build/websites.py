@@ -8,7 +8,7 @@ KINDS is what makes the page fit whoever is reading (Zac, Dec 26, 2026: "needs t
 /websites/?for=gym (fighter, gym, event, business, story) opens it already set, for links in messages.
 Rules: no line about what he doesn't build (Zac, Dec 26, 2026: remove it "everywhere"). No "best", no invented clients, quotes or results. The proof is this site, and the numbers about it are counted from the files. Nothing on the site says how the code is made (Zac, Dec 26, 2026).
 """
-import json, re
+import hashlib, json, re
 from urllib.parse import quote
 from offers import WA, P, nl, usd
 from shell import CTA, ROOT, SITE, W, Z, crumbs, e_, faq, person, pic, press, render, website
@@ -165,17 +165,33 @@ DSRC = [("Registrar prices compared, Instant Domain Search, December 2, 2026", "
         ("Why a domain can’t be bought forever, NameSilo", "https://www.namesilo.com/blog/en/domain-name-search/can-you-buy-a-domain-name-forever-maximum-registration-limits-explained"),
         ("Cloudflare Registrar", "https://www.cloudflare.com/products/registrar/")]
 
+# The painted top (Zac, Dec 28, 2026: “much more captivating … brushstroke, try different colors”). Four looks, one photo each. bg, fg and story are the wall, the words and the last word; css is what the text and buttons turn into.
+# pos: where the face is (0 to 1); pos2: the same on a phone. The drawing is assets/js/paint.js; the paint comes from _build/paint/make.py.
+def look(name, src, big, small, pos, bg, fg, story, dark=False, pos2=None):
+    ink = "#0a1f3a"; t = ink if dark else "#ffffff"
+    return {"name": name, "src": "/assets/img/z/" + src, "big": big, "small": small, "pos": pos, "pos2": pos2 or pos, "bg": bg, "fg": fg, "story": story,
+            "css": {"bg": bg, "fg": t, "sub": t, "accent": t, "rule": t, "btn": t, "btn-fg": "#ffffff" if dark else ink}}
+PAINT = [look("Blue", "on-set", 1280, 800, [.54, .24], "#1249c6", "#ffffff", "#ffe14a"),
+         look("Red", "hl-colombia", 1080, 720, [.5, .22], "#d2142c", "#fff1e0", "#8fe0ff"),
+         look("Green", "pp-laugh", 1280, 800, [.6, .3], "#0b5f45", "#ffffff", "#ff9fc0"),
+         look("Yellow", "mm-punch", 720, 720, [.62, .2], "#ffe14a", "#0a1f3a", "#d2142c", dark=True)]
+PV = hashlib.sha1(b"".join(p.read_bytes() for p in sorted((ROOT / "assets/img/paint").glob("*.webp")))).hexdigest()[:8]
 SUM = {k: (n, c) for k, n, c, *_ in P.SITES}
-main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws">
+main = f'''    <section class="page-hero hero-pic t-blue ptop" id="paint" aria-labelledby="h-ws" data-v="{PV}" data-last="{e_((ROOT / "_build/paint/last.json").read_text())}" data-looks="{e_(json.dumps(PAINT))}">
+      <script>document.currentScript.parentNode.classList.add('wait')</script>
+      <canvas aria-hidden="true"></canvas>
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Websites</span></nav>
-          <h1 id="h-ws">I’ll build the website that tells your story.</h1>
+          <h1><span class="sr-only" id="h-ws">I’ll build the website that tells your story.</span><span class="pw" aria-hidden="true"></span></h1>
           <p class="lede">I ask people questions for a living. You talk, I listen, and {P.SITE_DAYS} days later your story is online, on your own address. From {usd(low)}.</p>
           <div class="btns"><a class="btn primary" href="#start">Start yours</a><a class="btn" href="#prices">See the prices</a></div>
+          <div class="dabs" role="group" aria-label="Paint the wall another colour"><span aria-hidden="true">Repaint it</span>{"".join(f'<button class="dab" type="button" aria-label="{e_(q["name"])}" aria-pressed="{str(i == 0).lower()}" style="--c:{q["bg"]}"></button>' for i, q in enumerate(PAINT))}</div>
         </div>
         {pic("on-set", "(max-width: 960px) 100vw, 50vw", "", "eager")}
       </div>
+      <button class="hold" type="button" aria-label="Pause the painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M6 4H10V20H6ZM14 4H18V20H14Z"/><path class="pl" d="M7 3L20 12L7 21Z"/></svg></button>
+      <script defer src="/assets/js/paint.js?v={hashlib.sha1((ROOT / "assets/js/paint.js").read_bytes()).hexdigest()[:8]}"></script>
     </section>
 
     <section class="t-mist" id="who" aria-labelledby="h-who">

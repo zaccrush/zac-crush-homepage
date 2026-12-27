@@ -78,5 +78,5 @@
       });
       draw();
       var from = new URLSearchParams(location.search).get('for');   // links Zac sends: /websites/?for=gym
-      if (Object.prototype.hasOwnProperty.call(K, from || '')) { setKind(from); if (K[from].h1) $('h-ws').textContent = K[from].h1; }
+      if (Object.prototype.hasOwnProperty.call(K, from || '')) { setKind(from); if (K[from].h1) { $('h-ws').textContent = K[from].h1; $('paint').dataset.words = from; } }
     })();
