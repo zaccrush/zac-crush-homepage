@@ -54,14 +54,14 @@ def place_tile(c): return f'''        <li><a class="who" href="/grappling-events
 def pg(u, title, head, desc, og, extra=None): return {"@type": "CollectionPage", "@id": u + "#page", "url": u, "name": title, "headline": head, "description": desc, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "breadcrumb": {"@id": u + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "hasPart": {"@id": u + "#answers"}, "primaryImageOfPage": og, **(extra or {})}
 
 # ---------- the hub ----------
-TITLE = "Southeast Asia Grappling Promotions and Events 2027 | Zac Crush"
+TITLE = "Grappling & BJJ Tournaments in Southeast Asia 2027 | Zac Crush"
 DESC = "Who puts on grappling and jiu-jitsu events in Vietnam, Cambodia, Thailand and Malaysia, with 2027 dates, match videos and the people behind them. Kept by Zac Crush."
 OG = f"{SITE}/assets/og/grappling-events.jpg"
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ge">
       <div class="wrap">
         <div>
-          <h1 id="h-ge">Find your next match.</h1>
-          <p class="lede">I’ve competed at these events, called them on the mic and put on a few myself. Here’s who runs grappling in Southeast Asia, and when they’re on next.</p>
+          <h1 id="h-ge">Grappling events in Southeast Asia</h1>
+          <p class="lede">Find your next match. I’ve competed at these events, called them on the mic and put on a few myself. Here’s who runs grappling in Southeast Asia, and when they’re on next.</p>
           <div class="btns"><a class="btn primary" href="#dates">See the 2027 dates</a><a class="btn" href="#promotions">Pick a country</a></div>
         </div>
         {pic("champion", "(max-width: 960px) 100vw, 50vw", "", "eager")}

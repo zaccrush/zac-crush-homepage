@@ -10,8 +10,8 @@ def g(name, area, line, does, at="", web="", more=(), geo=""): return dict(name=
 
 COUNTRIES = [
  dict(key="vietnam", name="Vietnam", demonym="Vietnamese", wiki="https://en.wikipedia.org/wiki/Vietnam", pic="corner", cls="t-blue", tone="a-blue", back=("/vietnam/", "Zac Crush in Vietnam"),
-  title="Martial Arts Gyms in Vietnam | BJJ, MMA & Muay Thai", desc="Where to train in Vietnam: jiu-jitsu, MMA and Muay Thai gyms in Saigon, Hội An, Đà Nẵng, Hanoi and Lâm Đồng, from Zac Crush, who has put on fights there since 2024.",
-  h1="Where to train in Vietnam", lede="I coached here, competed here and put on five Superfights here. Most of these gyms sent me their fighters. In Saigon you can train at a different one every day and nobody calls you a traitor.",
+  title="BJJ & MMA Gyms in Vietnam: Saigon, Hanoi, Da Nang, Hoi An", desc="Where to train in Vietnam: jiu-jitsu, MMA and Muay Thai gyms in Saigon, Hội An, Đà Nẵng, Hanoi and Lâm Đồng, from Zac Crush, who has put on fights there since 2024.",
+  h1="Where to train BJJ and MMA in Vietnam", lede="I coached here, competed here and put on five Superfights here. Most of these gyms sent me their fighters. In Saigon you can train at a different one every day and nobody calls you a traitor.",
   card="Saigon, Hội An, Đà Nẵng, Hanoi and the highlands.",
   feature=dict(id="lien-phong", pic="lp-team", h="I spent a month at Liên Phong.", p="Johnny Tri Nguyen’s gym in Saigon, with a cage in the corner and a dog on the mat. I taught wrestling. Then I took the mic around the room, and three of the people I talked to were champions ten weeks later.", go=("/gyms/vietnam/lien-phong/", "Watch the 12 interviews"), more=("/gyms/vietnam/lien-phong/#on-the-mat", "See the training")),
   know=[("Saigon", "mic", "The gyms here train with each other. That’s the best thing about the city.", [
@@ -40,8 +40,8 @@ COUNTRIES = [
       ("Where can I compete in Vietnam?", "Da Lat Superfights is on February 20, 2027, and Street Jiu Jitsu is in Saigon on February 27, 2027.")]),
 
  dict(key="cambodia", name="Cambodia", demonym="Cambodian", wiki="https://en.wikipedia.org/wiki/Cambodia", pic="yard", cls="t-deep", tone="a-blue", back=("/cambodia/", "Zac Crush in Cambodia"),
-  title="Martial Arts Gyms in Cambodia | MMA, BJJ & Kun Khmer", desc="Where to train in Cambodia: MMA, jiu-jitsu, grappling and Kun Khmer gyms in Banlung, Phnom Penh, Siem Reap and Koh Rong, from Zac Crush, who runs one of them.",
-  h1="Where to train in Cambodia", lede="Full disclosure: one of these is mine. The others are run by people I’d send you to anyway. Kun Khmer is the national sport, and grappling is growing fast behind it.",
+  title="BJJ, MMA & Kun Khmer Gyms in Phnom Penh and Cambodia", desc="Where to train in Cambodia: MMA, jiu-jitsu, grappling and Kun Khmer gyms in Banlung, Phnom Penh, Siem Reap and Koh Rong, from Zac Crush, who runs one of them.",
+  h1="Where to train BJJ and MMA in Cambodia", lede="Full disclosure: one of these is mine. The others are run by people I’d send you to anyway. Kun Khmer is the national sport, and grappling is growing fast behind it.",
   card="Banlung, Phnom Penh, Siem Reap and an island.",
   know=[("Banlung", "swim", "This is home. The nearest crater lake is part of the warm-up.", [
      g("Jungle Grind MMA", "Banlung, Ratanakiri", "My gym, and I coach it. Local Cambodians train for free, and visitors pay from $15 a day. Bam Bam started here two months before his first pro fight.", "MMA, wrestling, jiu-jitsu and grappling", web="https://thejunglegrind.com/mma", more=[("The Jungle Grind", "/the-jungle-grind/"), ("The story on FightBook", "https://www.fightbookmma.com/jungle-grind-free-mma-training-cambodia/")])]),
@@ -60,8 +60,8 @@ COUNTRIES = [
       ("Is there a free gym for Cambodians?", "Yes. Jungle Grind MMA in Banlung trains local Cambodians for free.")]),
 
  dict(key="malaysia", name="Malaysia", demonym="Malaysian", wiki="https://en.wikipedia.org/wiki/Malaysia", pic="my-coach", cls="t-blue", tone="a-blue", back=("/malaysia/", "Zac Crush in Malaysia"),
-  title="Martial Arts Gyms in Malaysia | BJJ & MMA in KL and Borneo", desc="Where to train in Malaysia: jiu-jitsu and MMA gyms in Kuching, Borneo and Kuala Lumpur, from Zac Crush, who taught at SBG Borneo and won gold at ADCC Malaysia.",
-  h1="Where to train in Malaysia", lede="I flew to Borneo to teach wrestling for a weekend and left with a second family. Then there’s Kuala Lumpur, where I keep turning up for tournaments.",
+  title="BJJ & MMA Gyms in Malaysia: Kuala Lumpur and Kuching", desc="Where to train in Malaysia: jiu-jitsu and MMA gyms in Kuching, Borneo and Kuala Lumpur, from Zac Crush, who taught at SBG Borneo and won gold at ADCC Malaysia.",
+  h1="Where to train BJJ and MMA in Malaysia", lede="I flew to Borneo to teach wrestling for a weekend and left with a second family. Then there’s Kuala Lumpur, where I keep turning up for tournaments.",
   card="Kuching in Borneo, and Kuala Lumpur.",
   know=[("Kuching, Borneo", "my-shake", "Three days, one seminar, and takedowns in a shopping mall.", [
      g("SBG Borneo", "Kuching, Sarawak", "Part of Straight Blast Gym, and built around families. There’s an orangutan painted on the mat. I wore their shirt when I competed in Kuala Lumpur.", "Jiu-jitsu in the gi and no-gi, with kids’ and women’s classes", "The Laksamana Commercial Suites, Jalan Laksamana Cheng Ho", "https://sbgborneo.com/", [("My weekend there", "/malaysia/")]),
@@ -73,8 +73,8 @@ COUNTRIES = [
       ("Has Zac Crush taught in Malaysia?", "Yes. He taught a wrestling seminar at SBG Borneo in Kuching on November 30, 2024.")]),
 
  dict(key="indonesia", name="Indonesia", demonym="Indonesian", wiki="https://en.wikipedia.org/wiki/Indonesia", pic="float", cls="t-deep", tone="a-blue", back=("/indonesia/", "Zac Crush in Indonesia"),
-  title="Martial Arts Gyms in Indonesia | Bali MMA, BJJ & Muay Thai", desc="Where to train in Indonesia: Bali MMA, where Zac Crush has trained, Soma Fight Club, Lions MMA and Woven Jiu-Jitsu around Canggu, plus Alliance Sattva in Jakarta.",
-  h1="Where to train in Indonesia", lede="Start in Canggu. Bali MMA has been there since 2014, and there are more gyms a short scooter ride away. Then there’s Jakarta, with a jiu-jitsu scene of its own.",
+  title="MMA, BJJ & Kickboxing Gyms in Canggu, Bali and Jakarta", desc="Where to train in Indonesia: Bali MMA, where Zac Crush has trained, Soma Fight Club, Lions MMA and Woven Jiu-Jitsu around Canggu, plus Alliance Sattva in Jakarta.",
+  h1="Where to train MMA and BJJ in Bali and Jakarta", lede="Start in Canggu. Bali MMA has been there since 2014, and there are more gyms a short scooter ride away. Then there’s Jakarta, with a jiu-jitsu scene of its own.",
   card="Bali MMA, more of Canggu, and Jakarta.",
   know=[],
   lead=g("Bali MMA", "Canggu, Bali", "I’ve trained here. It’s been open since 2014, with first-timers and pros in the same building. One of the founders, Don Carlo-Clauss, wrestled in NCAA Division I before he fought in Strikeforce and Bellator. A wrestler who moved to Southeast Asia and opened a gym. I can relate.", "MMA, Muay Thai, jiu-jitsu, boxing and fitness", "Jalan Raya Padonan 6", "https://balimma.com/"),
