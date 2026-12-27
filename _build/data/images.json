@@ -4141,5 +4141,27 @@
   ],
   "alt": "Zac Crush with a microphone and the wrestler Ares, both laughing, in front of a red and black VPW wall",
   "pos": "35% 30%"
+ },
+ "vpw-rocky": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush smiling as VPW champion Rocky Huynh laughs into the microphone, his title belt over his shoulder",
+  "pos": "40% 30%"
+ },
+ "vpw-sid": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush smiling at the camera while Sid Nguyen welcomes everybody to Brawl Hallows’ Eve",
+  "pos": "40% 30%"
  }
 }
