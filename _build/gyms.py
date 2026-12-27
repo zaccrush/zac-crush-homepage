@@ -1,9 +1,11 @@
 """Builds /gyms/ (Where to train) and /gyms/vietnam|cambodia|malaysia|indonesia/. Zac asked for them on December 23, 2026. The gyms are in data/gyms.py."""
 import sys
 from urllib.parse import quote_plus
-from shell import CTA, DATA, SITE, Z, crumbs, e_, faq, person, pic, press, render, website
+from shell import CTA, DATA, ROOT, SITE, Z, crumbs, e_, faq, person, pic, press, render, website
 sys.path.insert(0, str(DATA))
 from gyms_data import COUNTRIES
+import gyms_vi as VI
+from dalat_text import BAND
 
 HUB, UP, nl = f"{SITE}/gyms/", "2026-12-23", "\n"
 def link(label, u): return f'<a href="{e_(u)}"' + (' target="_blank" rel="noopener"' if u.startswith("http") else "") + f'>{e_(label)}</a>'
@@ -23,6 +25,16 @@ def node(u, c, x, k):
     n = {"@type": "SportsActivityLocation", "@id": f"{u}#gym-{k}", "name": x["name"], "description": x["does"], "address": {"@type": "PostalAddress", **({"streetAddress": x["at"]} if x["at"] else {}), "addressLocality": x["area"], "addressCountry": c["name"]}}
     if x["web"]: n["url"] = x["web"]
     return n
+
+def LANGS(vi):      # Tiếng Việt / English, on the Vietnam page and its Vietnamese twin
+    on = ' aria-current="true"'
+    return f'<nav class="langs" aria-label="{VI.T["langs"] if vi else "Language"}"><a href="/gyms/vietnam/vi/" lang="vi" hreflang="vi"{on if vi else ""}>Tiếng Việt</a><a href="/gyms/vietnam/" lang="en" hreflang="en"{"" if vi else on}>English</a></nav>'
+def twins(out, vi):      # tells Google the two pages are the same page in two languages
+    f = ROOT / out; s = f.read_text(); en, v = HUB + "vietnam/", HUB + "vietnam/vi/"; canon = f'<link rel="canonical" href="{v if vi else en}">'
+    assert canon in s
+    s = s.replace(canon, canon + "".join(f'\n  <link rel="alternate" hreflang="{h}" href="{x}">' for h, x in (("en", en), ("vi", v), ("x-default", en))))
+    if vi: s = s.replace('<html lang="en">', '<html lang="vi">', 1).replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="vi_VN">\n  <meta property="og:locale:alternate" content="en_US">', 1)
+    f.write_text(s)
 
 for c in COUNTRIES:
     U = HUB + c["key"] + "/"; know = c["know"]; extra = ""
@@ -64,7 +76,7 @@ for c in COUNTRIES:
     main = f'''    <section class="page-hero hero-pic {c['cls']}" aria-labelledby="h-gym">
       <div class="wrap">
         <div>
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="/gyms/">Where to train</a><span aria-hidden="true">/</span><span aria-current="page">{c['name']}</span></nav>
+          {LANGS(False) if c['key'] == 'vietnam' else ''}<nav class="crumbs" aria-label="Breadcrumb"><a href="/gyms/">Where to train</a><span aria-hidden="true">/</span><span aria-current="page">{c['name']}</span></nav>
           <h1 id="h-gym">{e_(c['h1'])}</h1>
           <p class="lede">{e_(c['lede'])}</p>
           <div class="btns"><a class="btn primary" href="#{'gyms-i-know' if know else 'bali-mma'}">See the gyms</a>{f'<a class="btn" href="{c["back"][0]}">{e_(c["back"][1])}</a>' if c["back"] else ''}</div>
@@ -107,6 +119,86 @@ for c in COUNTRIES:
             "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "hasPart": {"@id": U + "#answers"}}
     render(f"gyms/{c['key']}/index.html", U, c["title"], c["desc"], "article", f"{SITE}/assets/og/gyms-{c['key']}.jpg", f"Where to train in {c['name']}, by Zac Crush",
            [person, website, page, place, lst, *gs, faq(U, c["qa"]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", HUB), (c["name"], U)])], main, "", c["tone"])
+
+twins("gyms/vietnam/index.html", False)
+
+def vietnamese():
+    """/gyms/vietnam/vi/: the same gyms in Vietnamese. Words in data/gyms_vi.py."""
+    c = next(x for x in COUNTRIES if x["key"] == "vietnam"); T, UV = VI.T, HUB + "vietnam/vi/"; n = len(all_of(c)); title, desc = T["title"].format(n=n), T["desc"].format(n=n)
+    def one(x, h="h4"):
+        area, line, does, labels = VI.GYMS[x["name"]]; assert len(labels) == len(x["more"]), x["name"]
+        go = [link(l, m[1]) for l, m in zip(labels, x["more"])]
+        if x["web"]: go.append(link(T["fb"] if "facebook" in x["web"] else T["club"] if "smoothcomp" in x["web"] else T["web"], x["web"]))
+        go.append(link(T["map"], "https://www.google.com/maps/search/?api=1&query=" + quote_plus(x["geo"])))
+        at = x["at"].replace(", District 10, and ", ", Quận 10, và ").replace(", and ", ", và ").replace("Alley 274", "Ngõ 274").replace("Block ", "Block ").replace("Rạch Miễu Sports Center", "Trung tâm Thể thao Rạch Miễu").replace("140–142 Street 11", "140–142 Đường số 11")
+        return f'''            <li><{h}>{e_(x["name"])}</{h}><p class="does">{e_(does)}</p><p>{e_(line)}</p><p class="where">{e_(", ".join(p for p in (at, area) if p))}</p><p class="go">{"".join(go)}</p></li>'''
+    def grp(place, photo, note, gyms):
+        h, p = VI.GROUPS[place]
+        return f'''        <div class="fb gy">
+          <div>{pic(photo, "(max-width: 960px) 100vw, 26vw", alt="")}<h3>{e_(h)}</h3><p>{e_(p)}</p></div>
+          <ul>
+{nl.join(one(x) for x in gyms)}
+          </ul>
+        </div>'''
+    band = CTA
+    for a, b in BAND: assert a in band, a; band = band.replace(a, b)
+    f, lp, cp = c["feature"], T["lp"], T["compete"]
+    main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-gym">
+      <div class="wrap">
+        <div>
+          {LANGS(True)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/gyms/">{T["train"]}</a><span aria-hidden="true">/</span><span aria-current="page">{T["vn"]}</span></nav>
+          <h1 id="h-gym">{T["h1"]}</h1>
+          <p class="lede">{T["lede"]}</p>
+          <div class="btns"><a class="btn primary" href="#gyms-i-know">{T["see"]}</a><a class="btn" href="/da-lat-superfights/vi/">{cp[2]}</a></div>
+        </div>
+        {pic(c["pic"], "(max-width: 960px) 100vw, 50vw", "", "eager")}
+      </div>
+    </section>
+
+    <section class="half t-deep" id="lien-phong" aria-labelledby="h-lien-phong">
+      <div class="pic wide">{pic(f["pic"], "(max-width: 800px) 100vw, 47vw")}</div>
+      <div>
+        <h2 id="h-lien-phong">{lp[0]}</h2>
+        <p class="lede">{lp[1]}</p>
+        <div class="btns"><a class="btn primary" href="{f["go"][0]}">{lp[2]}</a><a class="btn" href="{f["more"][0]}">{lp[3]}</a></div>
+      </div>
+    </section>
+
+    <section class="t-mist" id="gyms-i-know" aria-labelledby="h-know">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-know">{T["know"][0]}</h2><p>{T["know"][1]}</p></div>
+{nl.join(grp(*g) for g in c["know"])}
+      </div>
+    </section>
+
+    <section id="more-gyms" aria-labelledby="h-mg">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-mg">{T["more"][0]}</h2><p>{T["more"][1]}</p></div>
+        <ul class="gy-more">
+{nl.join(one(x, "h3") for x in c["more"])}
+        </ul>
+        <p class="note">{T["note"]} {T["run"]} <a href="/book/">{T["tell"]}</a>.</p>
+      </div>
+    </section>
+
+    <section id="answers" aria-labelledby="h-qa">
+      <div class="wrap">
+        <h2 id="h-qa">{T["qa_h"]}</h2>
+        <div class="answers">
+{nl.join(f'          <div><h3>{e_(q)}</h3><p>{e_(a)}</p></div>' for q, a in VI.QA)}
+        </div>
+      </div>
+    </section>
+
+    <section class="t-mist" id="thi-dau" aria-labelledby="h-td">
+      <div class="wrap"><h2 id="h-td">{cp[0]}</h2><p class="lede">{cp[1]}</p><div class="btns"><a class="btn primary" href="/da-lat-superfights/vi/">{cp[2]}</a></div></div>
+    </section>
+
+{band}'''
+    page = {"@type": "CollectionPage", "@id": UV + "#page", "url": UV, "name": title, "headline": T["h1"], "description": desc, "inLanguage": "vi", "isPartOf": {"@id": website["@id"]}, "author": Z, "translationOfWork": {"@id": HUB + "vietnam/#page"}, "breadcrumb": {"@id": UV + "#breadcrumb"}, "datePublished": "2026-12-27", "dateModified": "2026-12-27"}
+    render("gyms/vietnam/vi/index.html", UV, title, desc, "article", f"{SITE}/assets/og/gyms-vietnam.jpg", T["ogalt"], [person, website, page, *press, crumbs([("Zac Crush", SITE + "/"), (T["train"], HUB), (T["vn"], UV)])], main, "", c["tone"])
+    twins("gyms/vietnam/vi/index.html", True)
+vietnamese()
 
 TITLE = "BJJ & MMA Gyms in Southeast Asia: Where to Train | Zac Crush"
 DESC = "Martial arts gyms in Vietnam, Cambodia, Malaysia and Indonesia: jiu-jitsu, MMA, Muay Thai and Kun Khmer, picked by Zac Crush, who has fought, coached and filmed there."
