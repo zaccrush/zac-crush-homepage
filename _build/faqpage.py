@@ -29,6 +29,7 @@ PAGES = [
     ("shows", "GMA Beyond The Fight", "Thirteen long talks with fighters, coaches and promoters, and what they said.", "Watch the episode", [BTF, BTF + "/*"]),
     ("podcast", "Vietnam Grappling Podcast", "54 episodes on the people who build grappling in Vietnam.", "Watch the episode", [VGP, VGP + "/*"]),
     ("face-to-face", "Face to Face", "Short interviews, one question at a time.", "Watch the interview", ["johnny-tri-nguyen", "interviews/*"]),
+    ("jason-cavness", "Jason Cavness", "The host of The Jason Cavness Experience, and a partner.", "See the page", ["jason-cavness"]),
     ("combat-matrix", "Combat Matrix", "How fighters make money between fights.", "See the page", ["combat-matrix"]),
 ]
 # sections that only hold questions from data/faq_more.json: (id, heading, line, goes after)

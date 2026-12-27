@@ -97,8 +97,16 @@
   </url>
   <url>
     <loc>https://zaccrush.com/where-is-zac/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/where-is-zac.jpg?v=eadbdc31</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-27-8c76e0.jpg</video:thumbnail_loc>
+      <video:title>A night bus from the hills to Saigon with Zac Crush</video:title>
+      <video:description>Saturday: a smoothie, somebody on my back and a night bus out of the hills. Sunday, 4:18 in the morning: Saigon, all to myself.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-27-8c76e0.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-25-3d4db6.jpg</video:thumbnail_loc>
       <video:title>Christmas Day in the hills of Vietnam with Zac Crush</video:title>
@@ -140,6 +148,11 @@
     <loc>https://zaccrush.com/combat-matrix/</loc>
     <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/combat-matrix.jpg?v=7488568a</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/jason-cavness/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/jason-cavness.jpg?v=aa9840dc</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/story/</loc>

@@ -24,6 +24,9 @@ def stamp(d):
     """An arrival stamp with the day's own date, in the style of the place stamps. The letters shrink so long names fit."""
     fs = min(.185, .92 / (.60 * len(d["place"])))
     return f'''<p class="arrival" style="--fs:{fs:.3f}"><span>{e_(d['land'])}</span><b>{e_(d['place'])}</b><time datetime="{d['date']}">{day(d['date'], True)}</time></p>'''
+# A real track in a day's film needs its credit wherever the film plays (CC BY 4.0). In days.json: "music": "shadow".
+MUSIC = {"shadow": 'Music: “The Breathing Shadow” by <a href="https://freemusicarchive.org/music/elijah-k/single/the-breathing-shadowmp3/" rel="noopener">Elijah_K</a>, edited to fit, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.'}
+def credit(d): return f'\n        <p class="hl-get">{MUSIC[d["music"]]}</p>' if d.get("music") else ""
 def talk(d, cls="btn"): return f'<button class="{cls}" type="button" data-say="{d["key"]}" data-where="{e_(d["place"])}">Leave a comment</button>'
 def band():
     """The newest video on the homepage: its stamp, its story, three reactions and the comment box."""
@@ -38,7 +41,7 @@ def band():
       <div class="pic"><button class="facade" type="button" {media(d)} data-title="Zac Crush in {e_(where(d))}, {day(d['date'])}" aria-label="Play the video from {e_(d['place'])}, {day(d['date'])}">{pic(d["pic"], f"(max-width: 800px) 100vw, {w}")}{PLAY}</button></div>
       <div class="tale">
         <p class="ago" data-seen="{d['date']}">Last seen here on {day(d['date'])}.</p>
-        <p>{e_(d['line'])}{link}</p>
+        <p>{e_(d['line'])}{link}</p>{credit(d)}
         {say.reacts(d["key"])}
         <div class="btns"><button class="btn primary" type="button" data-plays="today">Play the video</button>{talk(d)}</div>
         <p class="more-talk"><a class="lnk" data-talk="{d["key"]}" href="/where-is-zac/#say" hidden></a></p>
@@ -58,7 +61,7 @@ def big(d):
     return f'''          <li class="bigday">
             <button class="shot" type="button" data-open="{d['key']}"{prev} aria-label="Play the video from {e_(d['place'])}, {day(d['date'])}">{pic(d["pic"], "(max-width: 800px) 100vw, 34vw", alt="")}{PLAY}<span class="len">{tc(d['secs'])}</span></button>
             <h2><time datetime="{d['date']}"><b>{int(n)}</b><span>{months[int(m) - 1]}<br>{y}</span></time><span class="spot">{e_(d['place'])}</span></h2>
-            <p>{e_(d['line'])}{link}</p>
+            <p>{e_(d['line'])}{link}</p>{credit(d)}
             {say.reacts(d["key"], f"How was {months[int(m) - 1]} {int(n)}?")}
             <p class="act">{talk(d)}<a class="lnk" data-talk="{d["key"]}" href="#say" hidden></a></p>
           </li>'''
@@ -87,6 +90,8 @@ tally = {}
 for d in DAYS: tally[d["land"]] = tally.get(d["land"], 0) + 1
 chips = f'<button class="chip" type="button" data-land="" aria-pressed="true">Everywhere {len(DAYS)}</button>' + "".join(f'<button class="chip" type="button" data-land="{e_(k)}" aria-pressed="false">{e_(k)} {n}</button>' for k, n in sorted(tally.items(), key=lambda x: (-x[1], x[0])))
 new = DAYS[0]
+# once a film with a real track has moved down into the archive, its credit stays under the list
+later = "".join(f'{nl}    <p class="wrap hl-get">{day(d["date"])}. {MUSIC[d["music"]]}</p>' for d in DAYS[2:] if d.get("music"))
 main = f'''    <section class="twodays t-mist" id="today" aria-labelledby="h-today">
       <div class="top">
         <h1 id="h-today">Where is Zac today?</h1>
@@ -111,7 +116,7 @@ main = f'''    <section class="twodays t-mist" id="today" aria-labelledby="h-tod
       </div>
     </section>
 
-{(nl * 2).join(parts)}
+{(nl * 2).join(parts)}{later}
 
 {CTA}
     <dialog class="cinema diary" aria-label="Video"><form method="dialog"><button class="btn" type="submit">Close</button></form><div class="frame"></div>
