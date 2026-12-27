@@ -11,7 +11,7 @@ A card: file (our own video in assets/video/) or href (a page). wide=1 for 16:9,
 GYMS = [
  dict(key="cambodian-top-team", name="Cambodian Top Team", look="g-ctt", hero="t-deep", pic="ctt-hero", film="cambodian-top-team-hero", up="2026-12-26", visit="2026-06-08",
   place="ទួលទំពូង ភ្នំពេញ", h1="Cambodian Top Team", ogalt="Zac Crush wrestling a Cambodian Top Team fighter in the team’s cage in Phnom Penh",
-  title="Cambodian Top Team, Phnom Penh | Hun Chanreach’s Fight Team, with Zac Crush",
+  title="Cambodian Top Team: MMA Gym in Phnom Penh | Zac Crush",
   desc="Cambodian Top Team in Phnom Penh, in Khmer and English: Hun Chanreach on building the gym brick by brick, three minutes of wrestling in the cage with Zac Crush, and where to follow the team.",
   pun=("គ្មានថវិកា។ មានពុម្ពឥដ្ឋតែមួយ។ ពួកគេធ្វើឥដ្ឋគ្រប់ដុំដោយដៃខ្លួនឯង រួចសង់ក្លឹបនេះឡើង។", "No budget and one brick mold. They made every brick by hand, and then they built the gym."),
   btns=[("#talk", ("ស្តាប់គាត់និយាយ", "Hear him tell it")), ("#cage", ("ចូលក្នុងទ្រុង", "Step into the cage"))],
@@ -54,7 +54,7 @@ GYMS = [
 
  dict(key="kiri-jiu-jitsu", og="kiri-jiu-jitsu-gym", name="Kiri Jiu Jitsu", look="g-kiri", hero="t-mist", pic="kiri-hero", film="kiri-hero", up="2026-12-26", visit=None,
   place="ភ្នំពេញ កម្ពុជា", h1="Kiri Jiu Jitsu", ogalt="The mats at Kiri Jiu Jitsu in Phnom Penh under a huge painted Khmer face",
-  title="Kiri Jiu Jitsu, Phnom Penh | Jasper Paas’s Gym, with Zac Crush",
+  title="Kiri Jiu Jitsu: BJJ in Phnom Penh, with Jasper Paas",
   desc="Kiri Jiu Jitsu in Phnom Penh, in Khmer and English: the mats under the painted Khmer face, Zac Crush’s clips from the room, his interview with founder Jasper Paas, and where to follow the gym.",
   pun=("គិរី មានន័យថាភ្នំ។ នៅភ្នំមួយនេះ មានមុខខ្មែរដ៏ធំមួយគូរលើជញ្ជាំង មើលអ្នកគ្រប់គ្នាហាត់។", "Kiri means mountain in Khmer. On this one, a huge painted Khmer face watches everybody train."),
   btns=[("#on-the-mat", ("មើលបន្ទប់ហាត់", "See the room")), ("#jasper", ("ជួប Jasper", "Meet Jasper"))],
@@ -92,7 +92,7 @@ GYMS = [
 
  dict(key="mekong-grappling-club", name="Mekong Grappling Club", look="g-mekong", hero="t-blue", pic="mekong-hero", film="mekong-hero", up="2026-12-26", visit="2026-11-13",
   place="ភ្នំពេញ កម្ពុជា", h1="Mekong Grappling Club", ogalt="Zac Crush, the Mekong Grappling Club coach and two of the Jungle Grind team under the club’s wave logo",
-  title="Mekong Grappling Club, Phnom Penh | No-Gi Jiu-Jitsu, with Zac Crush",
+  title="Mekong Grappling Club: No-Gi BJJ in Phnom Penh | Zac Crush",
   desc="Mekong Grappling Club in Phnom Penh, in Khmer and English: the no-gi room Zac Crush took the Jungle Grind team to, the match where their man slammed his, how they teach, and where to follow them.",
   pun=("គ្មានឈុតគី។ គ្មានការទន្ទេញ។ នៅទីនេះគេរៀនចំបាប់ដូចទឹកទន្លេ៖ រកផ្លូវទៅមុខដោយខ្លួនឯង។", "No gi and no memorising. Here you learn to grapple the way a river moves: by finding your own way through."),
   btns=[("#hello", ("មើលថ្ងៃដែលយើងទៅ", "See the day we came")), ("#gifts", ("របៀបដែលគេបង្រៀន", "How they teach"))],

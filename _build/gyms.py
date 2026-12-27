@@ -108,14 +108,14 @@ for c in COUNTRIES:
     render(f"gyms/{c['key']}/index.html", U, c["title"], c["desc"], "article", f"{SITE}/assets/og/gyms-{c['key']}.jpg", f"Where to train in {c['name']}, by Zac Crush",
            [person, website, page, place, lst, *gs, faq(U, c["qa"]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", HUB), (c["name"], U)])], main, "", c["tone"])
 
-TITLE = "Where to Train in Southeast Asia | Gyms Zac Crush Knows"
+TITLE = "BJJ & MMA Gyms in Southeast Asia: Where to Train | Zac Crush"
 DESC = "Martial arts gyms in Vietnam, Cambodia, Malaysia and Indonesia: jiu-jitsu, MMA, Muay Thai and Kun Khmer, picked by Zac Crush, who has fought, coached and filmed there."
 total = sum(len(all_of(c)) for c in COUNTRIES)
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-hub">
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/travels/">Travels</a><span aria-hidden="true">/</span><span aria-current="page">Where to train</span></nav>
-          <h1 id="h-hub">Where to train</h1>
+          <h1 id="h-hub">Where to train in Southeast Asia</h1>
           <p class="lede">Packing a mouthguard? Here are {total} gyms in four countries. Most of them I know because I’ve fought there, taught there or put a microphone in front of the coach.</p>
           <div class="btns"><a class="btn primary" href="#countries">Pick a country</a></div>
         </div>
