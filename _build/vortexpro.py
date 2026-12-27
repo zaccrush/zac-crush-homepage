@@ -9,7 +9,7 @@
 import json
 from interviews import answers, sources
 from shell import DATA, PLAY, SITE, Z, crumbs, e_, faq, iso, person, pic, press, render, website
-from vortex import CHAN as _C, FB_CHAN, FB_CTT, FBK, IG_CTT, SCRIPT, btn, who
+from vortex import CHAN as _C, FB_CHAN, FB_CTT, FBK, IG_CTT, KMBTN, SCRIPT, btn, who
 
 nl = "\n"; U = f"{SITE}/vortex-pro/"; UP = "2026-12-27"; RTV = SITE + "/road-to-vortex/"
 TITLE = "Vortex Pro MMA League: Fighters, First Card & Videos | Zac Crush"
@@ -58,7 +58,7 @@ main = f'''    <section class="vx-hero vp" aria-labelledby="h-vp">
           <h1 id="h-vp"><span>Vortex</span><span>Pro MMA League</span></h1>
           <p class="lede">Cambodia has its own pro MMA league. The first card brought in fighters from India, Iran, Angola and the Philippines.</p>
           <ul class="vx-when"><li><b>Next card: Friday, January 29, 2027</b></li><li>Fighters and venue still to be announced</li></ul>
-          <div class="btns">{btn("#watch", "Watch the first card", "primary")}{btn("#fighters", "Follow the fighters")}</div>
+          <div class="btns">{btn("#watch", "Watch the first card", "primary")}{btn("#fighters", "Follow the fighters")}{KMBTN("vortex-pro")}</div>
         </div>
         <div class="vp-two" aria-hidden="true">{big("iboyaima", "a")}{big("saroth", "b")}</div>
       </div>

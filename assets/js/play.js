@@ -90,8 +90,8 @@
     c.half = !li && pic === cover && cover.parentNode.classList.contains('half') ? cover.parentNode.querySelector(':scope > div:not(.pic, .stage)') : null;
     if (still) { still = still.cloneNode(true); still.classList.add('still'); stage.append(still); }
     c.media = d.id ? tube(d) : own(d); stage.append(c.media);
-    var gone = gym || pic === cover ? cover : pic; gone.classList.add('off'); host.classList.add('playing'); if (pic !== btn && btn !== cover) btn.classList.add('now'); cover.before(stage);
-    c.undo.push(function () { gone.classList.remove('off'); host.classList.remove('playing'); btn.classList.remove('now'); });
+    var gone = gym || pic === cover ? cover : pic; gone.classList.add('v-off'); host.classList.add('playing'); if (pic !== btn && btn !== cover) btn.classList.add('v-now'); cover.before(stage);
+    c.undo.push(function () { gone.classList.remove('v-off'); host.classList.remove('playing'); btn.classList.remove('v-now'); });
     var shape = { wide: 16 / 9, tall: 9 / 16 }[d.shape] || .8, ratio = box.width / box.height;
     if (!li && cover.parentNode.classList.contains('half')) { stage.className += ' pic ' + (cover.className.match(/\bwide\b/) || ''); if (small || innerWidth <= 800) stage.style.aspectRatio = shape; }
     else if (!li) {

@@ -89,6 +89,17 @@ def who(rows, show, faces="vortex_faces.json", pre="vx-f-"):
     return f'''        <ul class="vx-who">
 {nl.join(f'          <li><span class="face"><img src="/assets/img/z/{pre}{k}.webp" alt="" width="{W[k]}" height="420" loading="lazy" decoding="async"></span><span class="vx-name">{e_(n)}</span><p>{e_(p)}</p>{links(n, ls)}</li>' for k, n, p, ls in rows)}
         </ul>'''
+KMBTN = lambda key: f'<a class="btn lang" href="/km/{key}/" lang="km" hreflang="km"><span>អានជាភាសាខ្មែរ</span></a>'
+# "Who wins?" (Zac, Dec 27, 2026). The same game and the same count as thejunglegrind.com/bam-bam: assets/js/predict.js and css/predict.css are copies of that site's files. It closes itself at 7:30 pm on fight night.
+PREDICT = f'''    <section class="vx-pick" id="predict" aria-labelledby="h-pick">
+      <link rel="stylesheet" href="/assets/css/predict.css?v={hashlib.sha1((ROOT / "assets/css/predict.css").read_bytes()).hexdigest()[:8]}">
+      <div class="wrap">
+        <h2 id="h-pick">Who wins?</h2>
+        <p>Bam Bam or Varantak? One tap and you’re in. Just for fun, no money.</p>
+        <div data-predict data-lang="en" data-img="/assets/img/predict/"></div>
+      </div>
+      <script src="/assets/js/predict.js?v={hashlib.sha1((ROOT / "assets/js/predict.js").read_bytes()).hexdigest()[:8]}" defer></script>
+    </section>'''
 def btn(u, t, k="", out=False): return f'<a class="btn{" " + k if k else ""}" href="{u}"{" target=" + chr(34) + "_blank" + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) if out else ""}><span>{e_(t)}</span></a>'
 order = [b for b in BOUTS if b[2] == "Bam Bam"] + [b for b in BOUTS if b[2] != "Bam Bam"]
 
@@ -101,11 +112,13 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
           <p class="lede">Nine MMA fights in Phnom Penh. One of them is Bam Bam’s first as a professional. Two months ago he was picking coconuts.</p>
           <ul class="vx-when"><li><b>Monday, December 28, 2026</b></li><li>Gates 6:30 pm, fights 7:30 pm. Free entry</li><li>MPL Arena, 60 Metre Road, Phnom Penh</li></ul>
           <ul class="vx-count" id="vx-count" hidden aria-label="Time until the first fight"></ul>
-          <div class="btns">{btn("#weigh-in", "Watch the weigh-in", "primary")}{btn("#card", "See the fights")}</div>
+          <div class="btns">{btn("#predict", "Who wins? Predict", "primary")}{btn("#weigh-in", "Watch the weigh-in")}{KMBTN("road-to-vortex")}</div>
         </div>
         <div class="vx-edge"><div class="vx-reel"><video id="vx-loop" muted loop playsinline preload="none" width="720" height="1280" poster="{ver("vortex-hero.jpg")}" data-src="{ver("vortex-hero.mp4")}" aria-label="Bam Bam walks to the scale in traditional dress with a crossbow, then faces his opponent"></video></div></div>
       </div>
     </section>
+
+{PREDICT}
 
     <section id="weigh-in" aria-labelledby="h-wi">
       <div class="wrap">
@@ -145,7 +158,7 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
             <p class="lede">I met him on a coconut farm on the Sesan River. He had never trained a day in his life.</p>
             <p>He’s Tampuon, from Ratanakiri in the far northeast of Cambodia. I offered him a deal: swim to that island with me, wrestle me, and if you’ve got it, you can be a fighter. Then we jumped in the river.</p>
             <p>His first grappling match went badly. He got on the night bus home, and he came back to the mats. Now he walks into a cage at MPL Arena against Varantak Chanreach, at 53 kg.</p>
-            <div class="btns">{btn("https://thejunglegrind.com/bam-bam", "His page", "primary", True)}{btn("/the-jungle-grind/bam/", "BAM Media, his sponsor")}</div>
+            <div class="btns">{btn("/play/", "Play his story", "primary")}{btn("https://thejunglegrind.com/bam-bam", "His page", "", True)}{btn("/the-jungle-grind/bam/", "BAM Media, his sponsor")}</div>
           </div>
         </div>
         <div class="vx-sub"><h3>How he got here</h3><p>Four days from the last two months.</p>

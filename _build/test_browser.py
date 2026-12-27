@@ -88,7 +88,7 @@ async def main():
                     btn = pg.locator("[data-watch]").first; await btn.scroll_into_view_if_needed(); await btn.click(); await pg.wait_for_timeout(600)
                     assert await pg.evaluate("document.querySelector('#tape-screen video').dataset.key") == await btn.get_attribute("data-watch") and await on_screen(pg, "#tape-screen"), (w, path, "watch")
                     assert await pg.evaluate("document.querySelector('#film video').paused"), (w, path, "the film should stop when a tape plays"); plays += 1; continue
-                CARDS = ".reels button:not(.under button), .gym-wall button, a[data-set][href], .quilt a[href*='youtube.com/watch']"      # every video plays in its own card, in one tap (assets/js/play.js); nothing may pop up
+                CARDS = ".reels button:not(.under button, [data-play]), .gym-wall button, a[data-set][href], .quilt a[href*='youtube.com/watch']"      # every video plays in its own card, in one tap (assets/js/play.js); nothing may pop up
                 if await pg.locator(CARDS).count():
                     n = await pg.locator(CARDS).count()
                     for k in (range(n) if w == SIZES[0][0] else range(min(n, 3))):
@@ -98,7 +98,7 @@ async def main():
                         try: await pg.wait_for_function("(()=>{const s=document.querySelector('.stage'),v=s&&s.querySelector('video');return s&&(v?v.readyState>0&&!v.error:s.querySelector('iframe'))})()", timeout=20000)
                         except Exception: raise AssertionError((w, path, k, await a.get_attribute("data-src") or await a.get_attribute("href")))
                         got = await pg.evaluate("[document.querySelectorAll('.stage').length, !!document.querySelector('dialog[open]')]"); assert got == [1, False], (w, path, k, got); plays += 1
-                    await pg.evaluate("zPlay.stop()"); assert await pg.evaluate("document.querySelectorAll('.stage, .off, .playing').length") == 0, (w, path, "the photo should come back")
+                    await pg.evaluate("zPlay.stop()"); assert await pg.evaluate("document.querySelectorAll('.stage, .v-off, .playing').length") == 0, (w, path, "the photo should come back")
                 n = await pg.locator(".chapters a").count()
                 if n:
                     a = pg.locator(".chapters a").nth(min(3, n - 1)); await tap(pg, a)
