@@ -50,7 +50,7 @@ NEWS = '''    <section class="t-blue" id="weekly" aria-labelledby="h-weekly">
       <div class="wrap split asking calm">
         <div>
           <h2 id="h-weekly">One email a week from the jungle.</h2>
-          <p class="lede">The week’s best video, what’s new at the gym and how the fighters are doing. Sign up and you get my free guide to training in Cambodia.</p>
+          <p class="lede">The week’s best video, what’s new at the gym and how the fighters are doing. Sign up and you get two free guides: how to train in Cambodia, and 33 ideas from 11 fighters and coaches I’ve interviewed.</p>
         </div>
         <form class="req news" action="/api/newsletter" method="post" novalidate aria-labelledby="h-weekly">
           <div><label for="nw-name">First name</label><input id="nw-name" name="name" type="text" autocomplete="given-name" maxlength="80" enterkeyhint="next"></div>
@@ -72,8 +72,9 @@ NEWS_JS = '''    // The weekly email. Netlify passes it on to The Jungle Grind's
         fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: f.elements.name.value, email: mail.value, website: f.elements.website.value, page: location.pathname }) })
           .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(); return d; }); })
           .then(function (d) {
-            var a = document.createElement('a'); a.href = d.guide; a.target = '_blank'; a.rel = 'noopener'; a.className = 'lnk'; a.textContent = 'Open your free guide';
-            msg.textContent = d.test ? 'Test copy: this works, and nothing was saved. ' : 'You’re on the list. '; msg.appendChild(a); b.hidden = true;
+            var a = document.createElement('a'); a.href = d.guide; a.target = '_blank'; a.rel = 'noopener'; a.className = 'lnk'; a.textContent = 'Training in Cambodia';
+            var i = a.cloneNode(); i.href = '/assets/pdf/zac-crush-33-ideas.pdf'; i.textContent = '33 ideas from 11 conversations';
+            msg.textContent = d.test ? 'Test copy: this works, and nothing was saved. ' : 'You’re on the list. Your two guides: '; msg.append(a, ' and ', i); b.hidden = true;
           })
           .catch(function () { b.disabled = false; msg.textContent = 'That didn’t go through. Try again in a minute.'; });
       });
