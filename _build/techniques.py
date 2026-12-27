@@ -88,7 +88,7 @@ main = f'''    <section class="t-deep film-top" aria-labelledby="h-tq">
         <div class="answers">
 {nl.join(f"          <div><h3>{e_(q)}</h3><p>{e_(a)}</p></div>" for q, a in QA)}
         </div>
-        <p class="note">Read next: <a href="/articles/wrestling-takedowns-for-bjj/">the five takedowns to learn first for jiu-jitsu</a>. Want this at your gym? <a href="/book/">Book a seminar</a>. The lessons were filmed at <a href="/malaysia/#sbg-borneo">SBG Borneo in Kuching</a>, with thanks to everyone on that mat.</p>
+        <p class="note">Read next: <a href="/articles/wrestling-takedowns-for-bjj/">the five takedowns to learn first for jiu-jitsu</a>. Want this at your gym? <a href="/book/">Book a seminar</a>. The lessons were filmed at <a href="/malaysia/#sbg-borneo">SBG Borneo in Kuching</a>, with thanks to everyone on that mat. Music: “The Complex” and “Killers” by Kevin MacLeod (<a href="https://incompetech.com/" rel="noopener">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>.</p>
       </div>
     </section>
 
