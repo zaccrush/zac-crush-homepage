@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "64bbe5bd5ee9",
+  "content": "a22304746bf2",
   "updated": "2026-12-27"
  },
  "articles/adcc-rules/index.html": {
@@ -228,7 +228,7 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "5499ca2b2079",
+  "content": "3bdf0eee9208",
   "updated": "2026-12-27"
  },
  "cambodia/index.html": {
@@ -252,7 +252,7 @@
   "updated": "2026-12-26"
  },
  "faq/index.html": {
-  "content": "4bd1d395f257",
+  "content": "c4cb2eac278f",
   "updated": "2026-12-27"
  },
  "fightbook-mma/index.html": {
@@ -304,16 +304,16 @@
   "updated": "2026-12-26"
  },
  "gyms/vietnam/arkain-grappling/index.html": {
-  "content": "354e70e09c43",
-  "updated": "2026-12-26"
+  "content": "e640acd52ec8",
+  "updated": "2026-12-27"
  },
  "gyms/vietnam/bjj-hoi-an/index.html": {
   "content": "bd86255ce319",
   "updated": "2026-12-26"
  },
  "gyms/vietnam/dragon-mma/index.html": {
-  "content": "53da668c7456",
-  "updated": "2026-12-26"
+  "content": "27298cfb7e36",
+  "updated": "2026-12-27"
  },
  "gyms/vietnam/gisdio/index.html": {
   "content": "c4138764b2dd",
@@ -396,16 +396,16 @@
   "updated": "2026-12-26"
  },
  "interviews/michael-hillebrand/index.html": {
-  "content": "b58484d7c490",
-  "updated": "2026-12-26"
+  "content": "8289ecbece97",
+  "updated": "2026-12-27"
  },
  "interviews/mirko-horn/index.html": {
   "content": "1eb14d8b5bbc",
   "updated": "2026-12-26"
  },
  "interviews/pato/index.html": {
-  "content": "bc3129e21d1a",
-  "updated": "2026-12-26"
+  "content": "04039d687218",
+  "updated": "2026-12-27"
  },
  "johnny-tri-nguyen/index.html": {
   "content": "1acc80908f24",
@@ -475,8 +475,16 @@
   "content": "ca4f089a6477",
   "updated": "2026-12-25"
  },
+ "techniques/front-headlock-seminar/index.html": {
+  "content": "d877f61de8f2",
+  "updated": "2026-12-27"
+ },
  "techniques/index.html": {
-  "content": "60b17be42038",
+  "content": "08ef6f9b07d1",
+  "updated": "2026-12-27"
+ },
+ "techniques/leg-locks/index.html": {
+  "content": "e3c2b44239a7",
   "updated": "2026-12-27"
  },
  "thailand/index.html": {

@@ -3508,5 +3508,227 @@
   ],
   "alt": "Zac Crush in a front headlock, about to come up underneath his partner’s elbow",
   "pos": "50% 60%"
+ },
+ "dg-stop": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Hiep Nguyen catches Zac Crush’s shot at Dragon MMA in Saigon",
+  "pos": "50% 50%"
+ },
+ "dg-finish": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush in a front headlock on Hiep Nguyen at Dragon MMA in Saigon",
+  "pos": "50% 50%"
+ },
+ "dg-s-thumb": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Hiep Nguyen’s hand stops Zac Crush’s shot",
+  "pos": "50% 60%"
+ },
+ "dg-s-shot": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Hiep Nguyen drops his knee and shoots on Zac Crush",
+  "pos": "50% 60%"
+ },
+ "dg-s-head": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Hiep Nguyen holds Zac Crush in a front headlock and grabs above his elbow",
+  "pos": "50% 60%"
+ },
+ "dg-s-chin": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Hiep Nguyen holds Zac Crush by the chin to show where the hand goes",
+  "pos": "50% 60%"
+ },
+ "dg-s-steps": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Hiep Nguyen locks an anaconda on Zac Crush before he walks the circle",
+  "pos": "50% 60%"
+ },
+ "dg-s-pancake": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush in side control on Hiep Nguyen after a pancake",
+  "pos": "50% 60%"
+ },
+ "dg-s-armpit": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Hiep Nguyen lifts Zac Crush’s arm from the elbow in a front headlock",
+  "pos": "50% 60%"
+ },
+ "dg-s-read": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush feels for Hiep Nguyen’s elbow in a front headlock",
+  "pos": "50% 60%"
+ },
+ "dg-s-behind": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Hiep Nguyen on Zac Crush’s back after a go-behind",
+  "pos": "50% 60%"
+ },
+ "dg-s-grip": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush with a closed grip in a front headlock on Hiep Nguyen",
+  "pos": "50% 60%"
+ },
+ "pl-seminar": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "The poster for Pato’s no-gi leg lock seminar at Dragon MMA, July 20",
+  "pos": "50% 50%"
+ },
+ "pl-straight": {
+  "w": 1120,
+  "h": 630,
+  "widths": [
+   480,
+   800,
+   1120
+  ],
+  "alt": "Pato of Arkain Grappling sets up a straight foot lock while he teaches",
+  "pos": "50% 50%"
+ },
+ "pl-fifty": {
+  "w": 1120,
+  "h": 630,
+  "widths": [
+   480,
+   800,
+   1120
+  ],
+  "alt": "Pato teaching the 50/50 foot lock on a partner",
+  "pos": "50% 50%"
+ },
+ "pl-butterfly": {
+  "w": 1120,
+  "h": 630,
+  "widths": [
+   480,
+   800,
+   1120
+  ],
+  "alt": "Pato looks up at the class with his partner’s foot in a half-butterfly grip",
+  "pos": "50% 50%"
+ },
+ "pl-details": {
+  "w": 1120,
+  "h": 630,
+  "widths": [
+   480,
+   800,
+   1120
+  ],
+  "alt": "Pato shows where his feet go in 50/50",
+  "pos": "50% 50%"
+ },
+ "pl-scramble": {
+  "w": 1120,
+  "h": 630,
+  "widths": [
+   480,
+   800,
+   1120
+  ],
+  "alt": "Pato lifts his partner’s leg to break his base from a foot lock",
+  "pos": "50% 50%"
+ },
+ "pl-guard": {
+  "w": 1120,
+  "h": 630,
+  "widths": [
+   480,
+   800,
+   1120
+  ],
+  "alt": "Pato’s partner is upside down as he attacks from the closed guard",
+  "pos": "50% 50%"
+ },
+ "tq-s-top": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush keeps his hip on his partner’s head to hold him down at SBG Borneo",
+  "pos": "50% 60%"
  }
 }

@@ -69,6 +69,8 @@ def jobs(which):
         yield "where-is-zac", card("mist", "Where is Zac today?", "One video from wherever he is, and every one before it", "dl-tour", 104, "--p:86% 60%")
         yield "highlights", card("deep", "The<br>wrestler", "Zac Crush’s competition highlights: takedowns, submissions and medals", "hl-reel", 118, "--p:76% 30%;--w:560px")
         yield "techniques", card("deep", "Techniques", "Wrestling for jiu-jitsu and no-gi, taught by Zac Crush", "tq-headlock", 84, "--p:46% 60%;--w:620px")
+        yield "front-headlock-seminar", card("deep", "He shot.<br>We took<br>his head.", "Front headlock seminar with Hiep Nguyen, Saigon", "dg-finish", 74, "--p:50% 60%;--w:600px")
+        yield "leg-locks", card("deep", "Leg locks<br>with Pato", "The whole seminar, 46 minutes, at Dragon MMA, Saigon", "pl-butterfly", 96, "--p:8% 40%;--w:600px")
         yield "high-school", card("deep", "High<br>school", "Zac Crush at Alleghany, 2002 to 2003: the family’s tapes and the results", "hs-hand", 132, "--p:34% 40%;--w:560px")
         yield "films", card("deep", "Films", "True stories by Zac Crush, cut from the real tapes", "film-5000-years", 150, "--p:42% 40%;--w:640px")
         yield "bloopers", card("blue", "Bloopers", "I talk to strangers on camera for a living. Sometimes it goes well.", "bl-hero", 128, "--p:45% 30%")

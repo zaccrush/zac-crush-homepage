@@ -134,7 +134,7 @@ main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
 
 {about("Who he is", ["Michael Hillebrand founded 10th Planet Oakland and leads the 10th Planet Savages team. It’s no-gi jiu-jitsu, in the system Eddie Bravo started.",
   "He got his black belt from Denny Prokopos, the first person Bravo ever gave one to. His gym says he has produced world champions at every belt level and coached at the Craig Jones Invitational.",
-  "He taught in Saigon with his student Damon Nguyen. The city got its own 10th Planet gym after that. If you want the long version, he’s also on <a href=\"/vietnam-grappling-podcast/?ep=52\">episode 52 of my podcast</a>, for 80 minutes."],
+  "He taught in Saigon with his student Damon Nguyen. The city got its own 10th Planet gym after that. If you want the long version, he’s also on <a href=\"/vietnam-grappling-podcast/?ep=52\">episode 52 of my podcast</a>, for 80 minutes. More from the mat: <a href=\"/techniques/#seminars\">whole seminars you can watch here</a>."],
   [("Gym", "10th Planet Oakland, California"), ("Rank", "Third-degree black belt"), ("Black belt from", "Denny Prokopos"), ("Team", "10th Planet Savages"), ("Before that", "Fire academy")])}
 
 {answers(QA)}
@@ -329,7 +329,7 @@ main = f'''    <section class="page-hero ep-hero t-blue" aria-labelledby="h-iv">
     </section>
 
 {about("Who he is", ["Patricio Reyes Vergara, but nobody calls him that. He’s from Chile, where he worked the door at a heavy metal bar and fell for jiu-jitsu. He came to Vietnam by way of Hong Kong.",
-  "He started Arkain Grappling in District 7 with Hiep Nguyen, who teaches the wrestling. Pato teaches the part where you tap.",
+  "He started Arkain Grappling in District 7 with Hiep Nguyen, who teaches the wrestling. Pato teaches the part where you tap. You can watch <a href=\"/techniques/leg-locks/\">his whole leg lock seminar</a> here.",
   "He helped me get the first Saigon Superfights off the ground in 2024. Hiep has been on the show too: it’s <a href=\"/vietnam-grappling-podcast/?ep=9\">episode 9 of my podcast</a>."],
   [("Gym", "Arkain Grappling, District 7, Saigon"), ("Role", "Head coach and co-founder"), ("Rank", "Jiu-jitsu black belt"), ("From", "Chile"), ("Watch out for", "Leg locks")])}
 
