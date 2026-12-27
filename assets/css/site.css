@@ -81,7 +81,8 @@ h2 + :is(.press, .crew, .chapters, .answers, .themes, .eps-grid, .srcs, .pn, .ch
 .book { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--red); color: #fff; font-weight: 800; white-space: nowrap; transition: background-color .16s, color .16s; }
 .book:hover { background: var(--ink); }
 /* The header is measured at every width (python3 _build/test_header.py), because the signature lay over “Work” in Zac’s own browser at 1003 px (Dec 28, 2026).
-   One row with the big marks needs 1107 px, with the small ones 955 px; under that the tabs take a row of their own. The name never gives way to the tabs. */
+   One row with the big marks needs 1107 px, with the small ones 955 px; under that the tabs take a row of their own. The name never gives way to the tabs.
+   On phones the first row (name, two marks, Book) needs 438 px with the middle marks and 358 with the small ones: see the two rules beside the YouTube mark. */
 @media (min-width: 980px) { .brand { flex: none; } }
 @media (max-width: 1140px) {
   .site-header { font-size: 16px; gap: 8px 22px; } .tabs { gap: 22px; }
@@ -1104,8 +1105,8 @@ a.ts { display: inline-block; padding: 6px 0; } a.ts:hover { text-decoration: un
 .yt-wall .big::before { animation: yt-ring 2.6s var(--glide) infinite; animation-play-state: paused; } .yt-wall .big::after { animation: yt-ring 2.6s .5s var(--glide) infinite; animation-play-state: paused; } .yt-wall.on .big::before, .yt-wall.on .big::after { animation-play-state: running; }
 @media (max-width: 800px) { .yt-wall { grid-template-columns: minmax(0, 1fr); } .yt-wall .reel { grid-area: 1 / 1; min-height: min(104vw, 480px); clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); } .yt-wall .cols { inset: -14% -14%; gap: 8px; } .yt-wall .say { grid-area: 2 / 1; padding: 0 var(--gutter) 64px; } .yt-wall .big { width: 124px; margin-top: -52px; } .yt-wall h2 { font-size: clamp(38px, 10.6vw, 64px); } }
 @media (max-width: 979px) { .li-mark { margin-left: auto; } .yt-mark + .book { margin-left: 0; } }
-@media (max-width: 430px) { .site-header { column-gap: 8px; } .brand { gap: 7px; } .brand .hm { width: 34px; } .brand .sig { width: clamp(88px, 26vw, 112px); } .yt-mark { width: 44px; margin-right: -2px; } .yt-mark img { width: 33px; } .yt-mark + .book { padding: 0 14px; } .li-mark { width: 36px; margin: 0 -8px 0 -4px; } .li-mark img { width: 24px; } }
-@media (max-width: 345px) { .site-header { column-gap: 5px; } .brand { gap: 5px; } .brand .hm { width: 30px; } .brand .sig { width: 88px; } .yt-mark { width: 40px; } .yt-mark + .book { padding: 0 10px; font-size: 15px; } .li-mark { width: 30px; margin: 0 -6px 0 -3px; } .li-mark img { width: 21px; } }
+@media (max-width: 439px) { .site-header { column-gap: 8px; } .brand { gap: 7px; } .brand .hm { width: 34px; } .brand .sig { width: clamp(88px, 26vw, 112px); } .yt-mark { width: 44px; margin-right: -2px; } .yt-mark img { width: 33px; } .yt-mark + .book { padding: 0 14px; } .li-mark { width: 36px; margin: 0 -8px 0 -4px; } .li-mark img { width: 24px; } }
+@media (max-width: 357px) { .site-header { column-gap: 5px; } .brand { gap: 5px; } .brand .hm { width: 30px; } .brand .sig { width: 88px; } .yt-mark { width: 40px; } .yt-mark + .book { padding: 0 10px; font-size: 15px; } .li-mark { width: 30px; margin: 0 -6px 0 -3px; } .li-mark img { width: 21px; } }
 @media (prefers-reduced-motion: reduce) { .yt-wall .cols > div, .yt-wall .big::before, .yt-wall .big::after, .yt-mark::before, .yt-mark::after { animation: none !important; } }
 @media print { .yt-wall, .yt-mark { display: none; } }
 
