@@ -1255,3 +1255,10 @@ section.vx.bam-corner { padding: clamp(56px, 6vw, 104px) 0; background: radial-g
   .pm-view { order: -1; top: 0; z-index: 4; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; align-items: center; margin: 0 calc(-1 * var(--gutter)); padding: 10px var(--gutter); background: var(--ink); box-shadow: 0 2px 0 rgba(255, 255, 255, .22); }
   .pm-view canvas { max-height: min(30vh, 250px); margin: 0; } .pm-do .btns { margin-top: 0; } .pm-do .btn { min-height: 48px; padding: 6px 14px; font-size: 16px; } .pm-do .note { font-size: 14.5px; line-height: 1.3; margin-top: 8px; } .pm-say { font-size: 15px; margin-top: 8px; }
 }
+
+/* Who wins? on the Vortex pages (assets/css/predict.css, in this page's colours), and the Khmer versions under /km/ (khmer.py) */
+.vx-pick { text-align: center; } .vx-pick .wrap > p { margin: 14px auto 0; max-width: 34em; font-size: 20px; }
+.vx .pk { --pk-a: #ffb92e; --pk-b: #ff4a36; --pk-ink: #fff; --pk-sub: #e9cfc4; --pk-card: #250806; --pk-line: rgba(255,214,130,.26); --pk-ok: #ffd682; --display: var(--sans); }
+.vx .pk .n { font-weight: 900; font-stretch: 88%; text-transform: uppercase; } .vx .pk h3 { font-weight: 850; }
+html:lang(km) body.vx main :is(h1, h2, h3, .vx-name) { line-height: 1.35; letter-spacing: 0; } html:lang(km) .site-header, html:lang(km) header, html:lang(km) footer { line-height: 1.4; }
+html:lang(km) body.vx .vx-name { overflow-wrap: normal; }

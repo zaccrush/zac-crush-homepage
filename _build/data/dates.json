@@ -432,7 +432,7 @@
   "updated": "2026-12-27"
  },
  "index.html": {
-  "content": "4b41341292cf",
+  "content": "3da66bf49057",
   "updated": "2026-12-27"
  },
  "indonesia/index.html": {
@@ -471,6 +471,14 @@
   "content": "1acc80908f24",
   "updated": "2026-12-26"
  },
+ "km/road-to-vortex/index.html": {
+  "content": "d6ff98e0523b",
+  "updated": "2026-12-27"
+ },
+ "km/vortex-pro/index.html": {
+  "content": "b393de3282eb",
+  "updated": "2026-12-27"
+ },
  "malaysia/index.html": {
   "content": "4b2c455bc748",
   "updated": "2026-12-27"
@@ -488,7 +496,7 @@
   "updated": "2026-12-27"
  },
  "road-to-vortex/index.html": {
-  "content": "4bc436dcc3c4",
+  "content": "820c8eeb8c87",
   "updated": "2026-12-27"
  },
  "saigon-superfights/i/index.html": {
@@ -648,7 +656,7 @@
   "updated": "2026-12-27"
  },
  "vortex-pro/index.html": {
-  "content": "9f733fcd11f1",
+  "content": "7fe2dccb20a5",
   "updated": "2026-12-27"
  },
  "website-cost-calculator/index.html": {
