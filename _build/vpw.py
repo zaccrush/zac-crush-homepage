@@ -3,7 +3,7 @@ Zac asked on Dec 27, 2026: Carey, his LinkedIn, his YouTube, every VPW channel, 
 
 CALLS are moments in the event livestreams on the Vietnam Grappling Podcast channel, found in YouTube's own transcripts: (video, start, end). They play in place.
 Names: only people Carey or Zac name on the microphone who are adults for certain. His partner at the desk and several grapplers were very young that day, so they aren't named.
-TALKS are his own backstage interviews from VPW’s Halloween show, October 26, 2024, our own files (he said yes on Dec 28, 2026). Two more from that night are still on his Drive. No results there: the sources disagree. The words were typed from the recording, and a few of VTX’s are left out because nobody could make them out.
+TALKS are his own backstage interviews from VPW’s Halloween show, October 26, 2024, our own files (he said yes on Dec 28, 2026). No results there: the sources disagree. The words were typed from the recording, and a few of VTX’s are left out because nobody could make them out.
 Accounts: only the ones on VPW's own Linktree and website, read on CHECKED. LinkedIn is Carey's own profile. We found no YouTube channel of his own: VPW's is where he is.
 Facts about VPW come from its own site, its film's release news and Beyond The Fight Ep. 12. Founder: Rocky Huynh, with friends.
 """
@@ -24,7 +24,9 @@ CALLS = [("vpw-one-name", "vrNz-ul0RQ8", 1322, 1446, IV, "Madonna. Eminem. Dirki
          ("vpw-armbar", "YI0Xs8Zj_e0", 2862, 2962, III, "The armbar", "The second women’s match we ever put on, and he finds room for Ronda Rousey and a pair of sunglasses."),
          ("vpw-open", "ECje4ouAGU8", 783, 920, III, "Bygones", "First match of the day. Dirkie once stormed the VPW ring, and Carey has decided to forgive him on air."),
          ("vpw-iv", "vrNz-ul0RQ8", 490, 640, IV, "Opening bell", "The X-Pat says hello, and eleven matches begin.")]
-TALKS = [("vpw-ares", 42, "Ares", "The Unstoppable Force has Rocky in the third match, and one chance to take his title back."),
+TALKS = [("vpw-rocky", 62, "Rocky Huynh", "The founder and champion, with the belt on his shoulder. He never had a Halloween party until he threw one himself. This was the third."),
+         ("vpw-ares", 42, "Ares", "The man Rocky has to beat in the main event. One chance to take his title back."),
+         ("vpw-sid", 56, "Sid Nguyen", "Who is he fighting tonight? He won’t tell me. Then he tells me to keep my eyes on everybody."),
          ("vpw-vtx", 67, "VTX, the Vung Tau Experience", "A trick or treat street fight with The Classic Night first. Then a challenge to every tag team in the world.")]
 RING = ("tHj2v3tgonA", 0, 0, "Zac Crush announces Saigon Superfights II at a Vietnam Pro Wrestling show")
 RUMBLE = ("KhltwA9NjYY", 0, 0, "The Rumble 2026, Vietnam Pro Wrestling, with English commentary by Walker Stewart and the X-Pat")
@@ -90,7 +92,7 @@ main = f'''    <section class="half t-deep latest asked vpw-hero" aria-labelledb
     <section id="backstage" aria-labelledby="h-back">
       <div class="wrap">
         <h2 id="h-back">Then I took the mic backstage.</h2>
-        <p class="lede">October 26, 2024. Brawl Hallows’ Eve, VPW’s Halloween show in Saigon. I caught two of the acts before the bell.</p>
+        <p class="lede">October 26, 2024. Brawl Hallows’ Eve, VPW’s Halloween show in Saigon. I caught four of the acts before the bell.</p>
         <ul class="vpw-calls pair">
 {nl.join(talk(*t) for t in TALKS)}
         </ul>

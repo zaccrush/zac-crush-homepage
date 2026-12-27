@@ -2916,11 +2916,27 @@
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-pro-wrestling.jpg?v=c9a5b26d</image:loc></image:image>
     <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/vpw-rocky.jpg</video:thumbnail_loc>
+      <video:title>Rocky Huynh, backstage with Zac Crush at VPW Brawl Hallows’ Eve</video:title>
+      <video:description>The founder and champion, with the belt on his shoulder. He never had a Halloween party until he threw one himself. This was the third.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/vpw-rocky.mp4</video:content_loc>
+      <video:duration>62</video:duration>
+      <video:publication_date>2026-12-28T01:30:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/vpw-ares.jpg</video:thumbnail_loc>
       <video:title>Ares, backstage with Zac Crush at VPW Brawl Hallows’ Eve</video:title>
-      <video:description>The Unstoppable Force has Rocky in the third match, and one chance to take his title back.</video:description>
+      <video:description>The man Rocky has to beat in the main event. One chance to take his title back.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/vpw-ares.mp4</video:content_loc>
       <video:duration>42</video:duration>
+      <video:publication_date>2026-12-28T01:30:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/vpw-sid.jpg</video:thumbnail_loc>
+      <video:title>Sid Nguyen, backstage with Zac Crush at VPW Brawl Hallows’ Eve</video:title>
+      <video:description>Who is he fighting tonight? He won’t tell me. Then he tells me to keep my eyes on everybody.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/vpw-sid.mp4</video:content_loc>
+      <video:duration>56</video:duration>
       <video:publication_date>2026-12-28T01:30:00+07:00</video:publication_date>
     </video:video>
     <video:video>
