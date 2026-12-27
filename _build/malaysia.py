@@ -8,7 +8,7 @@ LESSON, TANK and MALL are Zac's own footage from the weekend, in .talk players. 
 the whole recording names children and gives one child's age, so don't put it up as it is. The mall video is complete and in two files, because GitHub refuses files over 100 MB; ROUNDS switches between them.
 Still to come: the ASJJF/ADCC matches of November 9 and 10, 2024.
 """
-from cinema import BOX, JS
+from cinema import JS
 from interviews import box
 from johnny_player import own_script
 from shell import CTA, PLAY, ROOT, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, website
@@ -204,8 +204,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-my"
       </div>
     </section>
 
-{CTA}
-{BOX}'''
+{CTA}'''
 
 MY = {"@type": "Country", "@id": U + "#malaysia", "name": "Malaysia", "sameAs": "https://en.wikipedia.org/wiki/Malaysia"}
 KCH = {"@type": "City", "@id": U + "#kuching", "name": "Kuching", "sameAs": "https://en.wikipedia.org/wiki/Kuching", "containedInPlace": {"@id": MY["@id"]}}

@@ -113,7 +113,7 @@ dict(slug="do-i-need-a-website-if-i-have-instagram", g="web", up=UP, tone="t-red
      src=[("The Jungle Grind’s numbers", "/sponsor/"), ("BAM Media’s videos, which now open on TikTok", "/the-jungle-grind/bam/"), MINE],
      rel=["does-a-fighter-need-a-website", "what-pages-does-a-personal-website-need", "how-much-does-a-website-cost"]),
 
-dict(slug="how-long-does-it-take-to-build-a-website", g="web", up=UP, tone="t-deep", pic="dusty", cap="On a red dirt track among the rubber trees in Cambodia",
+dict(slug="how-long-does-it-take-to-build-a-website", g="web", up=UP, tone="t-deep", pic="bl-flip-flop-2", cap="On a jungle road in Cambodia, at the end of a long walk",
      q="How long does it take to build a website?", title="How Long Does It Take to Build a Website?",
      desc="Days if you build a simple one yourself, weeks with a freelancer, six weeks or more with an agency. What takes the time, and how I do one in seven days.",
      short="A simple site you build yourself takes one to three days. A professional takes one to two weeks for a simple site and four to eight weeks for a small business site. An agency takes around six weeks. Most of that time is spent waiting for words and photos.",
@@ -136,7 +136,7 @@ dict(slug="how-long-does-it-take-to-build-a-website", g="web", up=UP, tone="t-de
      src=[ELT, WBET, ("How long does it take to build a website? Bill Erickson", "https://www.billerickson.net/?p=5715"), ("How long it takes to create a website, Hostinger", "https://www.hostinger.com/ph/tutorials/how-long-it-takes-to-create-website/"), MINE],
      rel=["build-your-own-website-or-hire-someone", "how-much-does-a-website-cost", "website-builder-vs-custom-website"]),
 
-dict(slug="how-much-does-a-domain-name-cost", g="web", up=UP, tone="t-blue", pic="dock", cap="On a dock at a lake in Banlung, at sunset",
+dict(slug="how-much-does-a-domain-name-cost", g="web", up=UP, tone="t-blue", pic="champion", cap="In a match, outdoors. Hold on to what’s yours",
      q="How much does a domain name cost?", title="How Much Does a Domain Name Cost in 2026?",
      desc="A .com costs $10 to $20 a year. The first-year price is bait: here are real renewal prices at five registrars, and why the address should be in your own name.",
      short="A normal .com costs $10 to $20 a year. The first year is often almost free and the renewal is the real price: one registrar sells a .com for a cent, then charges $22.99 a year. Newer endings like .ai and .io cost $30 to $100 a year.",
@@ -160,7 +160,7 @@ dict(slug="how-much-does-a-domain-name-cost", g="web", up=UP, tone="t-blue", pic
      src=[GDD, NSILO, ("How much does a domain name cost? Elementor", "https://elementor.com/blog/how-much-does-a-domain-name-cost/"), MINE],
      rel=["what-is-web-hosting-and-what-does-it-cost", "does-a-website-need-ssl", "website-maintenance-cost"]),
 
-dict(slug="what-is-web-hosting-and-what-does-it-cost", g="web", up=UP, tone="t-deep", pic="yard", cap="On the mats at The Jungle Grind in Banlung",
+dict(slug="what-is-web-hosting-and-what-does-it-cost", g="web", up=UP, tone="t-deep", pic="jg-team", cap="On the mats at The Jungle Grind in Banlung",
      q="What is web hosting, and what does it cost?", title="What Is Web Hosting and What Does It Cost?",
      desc="Hosting is the computer your website lives on. What it costs in 2026, when it’s already included, and why a site made of plain files needs so little of it.",
      short="Hosting is the computer that keeps your website switched on for visitors. Wix and Squarespace include it in the plan. For WordPress you buy it: shared hosting is $3 to $10 a month, and managed hosting for a business site is about $240 a year.",
@@ -184,7 +184,7 @@ dict(slug="what-is-web-hosting-and-what-does-it-cost", g="web", up=UP, tone="t-d
          ("How much does it cost to host a WordPress site?", "Shared hosting runs $3 to $10 a month. DreamHost estimates about $240 a year for managed WordPress hosting on a typical business site.")],
      src=[WPB, WPD, HOST, B12M, MINE], rel=["how-much-does-a-domain-name-cost", "is-wordpress-free", "website-maintenance-cost"]),
 
-dict(slug="website-maintenance-cost", g="web", up=UP, tone="t-mist", pic="cafe", cap="In the cafe at The Jungle Grind",
+dict(slug="website-maintenance-cost", g="web", up=UP, tone="t-mist", pic="hammock", cap="In a hammock in Ratanakiri, doing my own maintenance",
      q="How much does website maintenance cost per month?", title="Website Maintenance Cost per Month in 2026",
      desc="What it costs to keep a website running in 2026: $5 to $75 a month for a personal site, $50 to $500 for a small business, and what you’re actually paying for.",
      short="A personal site costs $5 to $75 a month to keep up. A small or medium business site costs $50 to $500 a month, and an online store $300 to $1,000. Those are GoDaddy’s 2026 figures. The spread comes from what’s included, mostly how many changes you get.",
@@ -371,7 +371,7 @@ dict(slug="how-many-fields-should-a-contact-form-have", g="web", up=UP, tone="t-
      src=[NPD, ADO, HUB, CXL, ("The Da Lat Superfights sign-up", "/da-lat-superfights/"), ("My booking form", "/book/"), MINE],
      rel=["what-pages-does-a-personal-website-need", "does-a-fighter-need-a-website", "build-your-own-website-or-hire-someone"]),
 
-dict(slug="how-much-does-shopify-cost", g="web", up=UP, tone="t-mist", pic="noodles", cap="Breakfast in Cambodia",
+dict(slug="how-much-does-shopify-cost", g="web", up=UP, tone="t-mist", pic="noodle-plate", cap="Breakfast in Cambodia",
      q="How much does Shopify cost?", title="How Much Does Shopify Cost in 2026?",
      desc="Shopify’s plans in 2026: Basic at $39 a month, Grow at $105, Advanced at $399, less if you pay yearly. When you need it, and when a payment link is enough.",
      short="Shopify Basic is $39 a month, or $29 a month if you pay for the year. Grow is $105 a month and Advanced is $399, or $79 and $299 paid yearly. Plus starts at $2,300 a month. Card fees on each sale come on top of every plan.",

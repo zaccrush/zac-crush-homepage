@@ -174,7 +174,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-hub
           <p class="lede">{len(ALL)} questions people keep typing about fighting, training and traveling out here, and about building a website like this one. The short answer is always at the top. The rest is what I’ve learned on the mat, at ringside and from the people I’ve interviewed.</p>
           <nav class="toc" aria-label="Topics">{"".join(f'<a href="#{g[0]}">{e_(g[1])}</a>' for g in GROUPS)}</nav>
         </div>
-        {pic("palms", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+        {pic("suit-smile", "(max-width: 960px) 100vw, 50vw", "", "eager")}
       </div>
     </section>
 

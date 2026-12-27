@@ -112,18 +112,7 @@ main = f'''    <section class="page-hero hero-pic t-blue oc-hero kc-hero" aria-l
       </div>
     </section>
 {BAND}
-{CTA}
-    <dialog class="oc-box" aria-labelledby="oc-now">
-      <div class="oc-stage">
-        <div class="oc-frame"><video controls playsinline preload="none"></video></div>
-        <div class="oc-side">
-          <h2 id="oc-now" tabindex="-1"></h2>
-          <div class="oc-lines"></div>
-          <div class="oc-nav"><button type="button" class="btn two-line" data-step="-1">{both(("មុន", "Previous"))}</button><button type="button" class="btn two-line" data-step="1">{both(("បន្ទាប់", "Next"))}</button><span class="oc-count"></span></div>
-        </div>
-      </div>
-      <form method="dialog"><button class="btn oc-close" type="submit">{both(("បិទ", "Close"))}</button></form>
-    </dialog>'''
+{CTA}'''
 
 # ---------- structured data ----------
 CHRIS = {"@type": "Person", "@id": SITE + "/interviews/chris-kennedy/#chris-kennedy", "name": "Chris Kennedy", "jobTitle": "Grappling and wrestling coach", "description": "Grappling and wrestling coach in Phnom Penh, Cambodia.", "workLocation": {"@type": "City", "name": "Phnom Penh"}}
@@ -152,36 +141,8 @@ SCRIPT = '''    // The opening loop plays only while it's on screen. With Reduce
       else if (!calm) go();
       window.kickLoop = v;
     })();
-    // One player for every video. The line being spoken lights up in English and Khmer together. Without JavaScript the links open the videos themselves.
-    (function () {
-      var box = document.querySelector('.oc-box'), sets = __SETS__; if (!box || !box.showModal) return;
-      var q = function (s) { return box.querySelector(s); }, v = q('video'), frame = q('.oc-frame'), head = q('h2'), lines = q('.oc-lines'), count = q('.oc-count'), set, at, from, tick;
-      function words(el, first, k, e) { (first === 'km' ? ['km', 'en'] : ['en', 'km']).forEach(function (g) { var s = document.createElement('span'); s.lang = g; s.textContent = g === 'km' ? k : e; el.append(s, ' '); }); return el; }
-      function show(i) {
-        at = (i + set.length) % set.length; var d = set[at];
-        frame.classList.toggle('tall', !!d.tall); head.replaceChildren(); head.className = '';
-        if (d.n) { head.textContent = d.n; head.lang = 'en'; head.className = 'nametape'; } else { head.removeAttribute('lang'); head.className = 'duo'; words(head, 'km', d.t[0], d.t[1]); }
-        lines.className = 'oc-lines' + (d.tall ? ' small' : ''); lines.replaceChildren.apply(lines, d.l.map(function (l) { return words(document.createElement('p'), d.s, l[2], l[3]); }));
-        count.textContent = (at + 1) + ' / ' + set.length; v.setAttribute('aria-label', d.n || d.t.join('. ')); v.src = d.src; var p = v.play(); if (p) p.catch(function () {});
-      }
-      function glow() {
-        var d = set[at], t = v.currentTime, on = -1, live = !v.paused && !v.ended;
-        d.l.forEach(function (l, i) { if (t >= l[0] - 0.12 && t <= l[1] + 1.5) on = i; });
-        [].forEach.call(lines.children, function (p, i) { p.classList.toggle('dim', live && on > -1 && i !== on); });
-        tick = v.paused ? 0 : requestAnimationFrame(glow);
-      }
-      v.addEventListener('play', function () { cancelAnimationFrame(tick); glow(); });
-      v.addEventListener('ended', glow);
-      lines.addEventListener('click', function (e) { var p = e.target.closest('p'); if (!p) return; v.currentTime = set[at].l[[].indexOf.call(lines.children, p)][0]; v.play(); });   // tap a line to hear it
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest('[data-set]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); from = a; set = sets[a.dataset.set]; if (window.kickLoop) window.kickLoop.pause();
-        box.showModal(); show(+a.dataset.at);
-      });
-      box.addEventListener('click', function (e) { var s = e.target.closest('[data-step]'); if (s) show(at + +s.dataset.step); });
-      box.addEventListener('keydown', function (e) { if (e.target === v) return; if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
-      box.addEventListener('close', function () { cancelAnimationFrame(tick); v.pause(); v.removeAttribute('src'); v.load(); if (from) from.focus(); });
-    })();'''.replace("__SETS__", json.dumps(SETS, ensure_ascii=False, separators=(",", ":")))
+    // Every video plays in its own card, with the line being spoken under it in both languages (/assets/js/play.js). Without JavaScript the links open the videos themselves.
+    window.playSets = { lang: 'km', sets: __SETS__ };'''.replace("__SETS__", json.dumps(SETS, ensure_ascii=False, separators=(",", ":")))
 render("gyms/cambodia/kick-center/index.html", U, TITLE, DESC, "article", OG, "Chris Kennedy teaching a guard pass on the mat at The Kick Center in Phnom Penh",
        [person, website, page, GYM, CHRIS, *vids, faq(U, [(q[1], a[1]) for q, a in QA]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", SITE + "/gyms/"), ("Cambodia", SITE + "/gyms/cambodia/"), ("The Kick Center", U)])], main, SCRIPT, "a-blue kh")
 print("built The Kick Center page:", len(COACH) + 2, "videos")

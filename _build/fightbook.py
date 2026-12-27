@@ -43,10 +43,10 @@ STORIES = [
 _who = {"bam-media-bam-bam": "Bam Bam", "cambodia-vietnam": "Rin Saroth", "hun-chanreach": "Hun ChanReach", "lfc-lethwei": "Nick Chapman", "no-bridge": "Dave Leduc", "dave-leduc-kun": "Dave Leduc", "nick-chapman": "Nick Chapman", "martin-avery": "Martin Avery"}
 WHO = {s[2]: n for s in STORIES for k, n in _who.items() if s[2].startswith(k)}; assert len(WHO) == len(_who)
 PHOTOS = {}
-GROUPS = [("new", "Seven in one day", "December 23, 2026: the gym, Bam Bam, Vortex and me.", "yard"),
+GROUPS = [("new", "Seven in one day", "December 23, 2026: the gym, Bam Bam, Vortex and me.", "jg-team"),
           ("talks", "They started with my interviews", "I asked the questions. FightBook wrote the story.", "jtn"),
           ("me", "Roberto interviews me", "Same job, other chair.", "on-set-listen"),
-          ("kf", "KF Arena, fight by fight", "I’m in these as co-founder.", "rooftop")]
+          ("kf", "KF Arena, fight by fight", "I’m in these as co-founder.", "kf-amanda")]
 WORDS = {13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
 N = len(STORIES); assert len({s[2] for s in STORIES}) == N and {s[0] for s in STORIES} == {g[0] for g in GROUPS}
 talks = sum(s[0] == "talks" for s in STORIES); assert talks == 5
@@ -119,7 +119,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-fb"
         <p class="lede">FightBook is the gym’s media partner in the United States too. Read about it there, then come and watch it happen.</p>
         <div class="btns"><a class="btn primary" href="/the-jungle-grind/">Watch The Jungle Grind</a><a class="btn" href="{F}{STORIES[0][2]}" target="_blank" rel="noopener">Read the gym’s story</a></div>
       </div>
-      <div class="pic">{pic("dusty", "(max-width: 800px) 100vw, 53vw")}</div>
+      <div class="pic">{pic("kayak", "(max-width: 800px) 100vw, 53vw")}</div>
     </section>
 
     <section class="t-mist" id="who" aria-labelledby="h-who">

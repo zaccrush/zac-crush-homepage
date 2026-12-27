@@ -1,7 +1,7 @@
 """Builds /gyms/ (Where to train) and /gyms/vietnam|cambodia|malaysia|indonesia/. Zac asked for them on December 23, 2026. The gyms are in data/gyms.py."""
 import sys
 from urllib.parse import quote_plus
-from cinema import BOX, JS
+from cinema import JS
 from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, e_, faq, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
 from gyms_data import COUNTRIES
@@ -19,11 +19,12 @@ def group(place, photo, note, gyms): return f'''        <div class="fb gy">
           </ul>
         </div>'''
 SHAPE = {"wide": " data-wide", "tall": " data-tall", "four": ""}
-def video(x, inside, cls="", title=""):   # a button the pop-up player understands (cinema.py)
+def video(x, inside, cls="", title=""):   # a button play.js understands (see cinema.py)
     cc = f' data-captions-src="/assets/video/{x["src"]}.vtt" data-cc-label="English"' if x["cc"] else ""
     if x["src"]: assert (ROOT / f"assets/video/{x['src']}.mp4").exists() and (not x["cc"] or (ROOT / f"assets/video/{x['src']}.vtt").exists()), x["src"]
     where = f'data-id="{x["id"]}"' if x["id"] else f'data-src="/assets/video/{x["src"]}.mp4"{cc}'
     return f'<button type="button"{f' class="{cls}"' if cls else ""} {where}{SHAPE[x["shape"]]} data-title="{e_(title or x["t"])}">{inside}</button>'
+def own_page(n): return "See The Jungle Grind" if n.startswith("Jungle") else f"See {n}’s page" if n.startswith("Coach") else f"See inside {n}"
 def person_card(x):
     """One gym, led by the person who runs it."""
     go = [link(*m) for m in x["more"]] + ([link("Website", x["web"])] if x["web"] else []) + ([link("Map", "https://www.google.com/maps/search/?api=1&query=" + quote_plus(x["geo"]))] if x["geo"] != "none" else [])
@@ -33,11 +34,12 @@ def person_card(x):
     else: im = ""
     say = f'<b>{e_(p["t"])}{", " + tc(p["secs"]) if p["secs"] else ""}</b>' if p else ""
     top = video(p, f'<span class="pic">{im}{PLAY}</span>{say}', "face", f"{p['t']}, {x['name']}") if p else f'<div class="face none"><span class="pic">{"".join(f"<span class={chr(34)}nametape{chr(34)}>{e_(n)}</span>" for n in x["names"])}<a class="lnk" href="/book/">Is this your gym? Send me a photo.</a></span></div>'
+    if x.get("page") and not p: top = f'<a class="face none" href="{x["page"]}"><span class="pic">{"".join(f"<span class={chr(34)}nametape{chr(34)}>{e_(n)}</span>" for n in x["names"])}</span></a>'
     who = (f'<p class="nametape">{e_(x["boss"])}</p><p class="role">{e_(x["role"])}</p>' if x.get("boss") else "")
     if x.get("seal"): who = f'<img class="crest" src="/assets/img/coach-jackson-eagle.webp" alt="His eagle" width="720" height="720" loading="lazy" decoding="async">' + who
     watch = f'<p class="watch"><span>Watch</span>{"".join(video(w, f"<b>{e_(w["t"])}</b>", "", f"{w["t"]}, {x["name"]}") for w in x["watch"])}</p>' if x.get("watch") else ""
     title = e_(x["name"]) if x["name"] != x.get("boss") else "Train with " + e_(x["name"])
-    return f'''        <li id="{x["name"].lower().replace(" ", "-")}">{top}{who}<h3>{title}</h3><p class="does">{e_(x["does"])}</p><p>{e_(x["line"])}</p><p class="where">{e_(at)}</p>{watch}<p class="go">{"".join(go)}</p></li>'''
+    return f'''        <li id="{x["name"].lower().replace(" ", "-")}">{top}{who}{f'''<a class="open" href="{x["page"]}"><h3>{title}</h3><p class="does">{e_(x["does"])}</p><p>{e_(x["line"])}</p><p class="where">{e_(at)}</p><span class="btn primary">{e_(own_page(x["name"]))}</span></a>''' if x.get("page") else f'''<h3>{title}</h3><p class="does">{e_(x["does"])}</p><p>{e_(x["line"])}</p><p class="where">{e_(at)}</p>'''}{watch}<p class="go">{"".join(go)}</p></li>'''
 def tile(c): return f'''        <li><a class="who" href="/gyms/{c['key']}/"><span class="pic">{pic(c['pic'], "(max-width: 680px) 50vw, 25vw", alt="")}</span><h3>{e_(c['name'])}</h3><p>{e_(c['card'])}</p></a></li>'''
 def all_of(c): return ([c["lead"]] if c.get("lead") else []) + [x for g in c["know"] for x in g[3]] + c["more"]
 def node(u, c, x, k):
@@ -65,7 +67,8 @@ for c in COUNTRIES:
     people = [x for q in know for x in q[3]] + c["more"] if c.get("people") else []
     if people:
         extra = f'''    <section class="gym-people" id="gyms-i-know" aria-labelledby="h-know">
-      <div class="wrap head-row"><h2 id="h-know">Meet the coaches</h2><p>Tap a face. Most of them have sat down with me, or thrown me around.</p></div>
+      <div class="wrap head-row"><h2 id="h-know">Meet the coaches</h2><p>Tap a face to play the video. Tap a name to open their page.</p></div>
+      <div class="wrap"><ul class="gym-index">{"".join(f'<li><a href="{x["page"]}"><b>{e_(x["name"])}</b><span>{e_(x["area"].split(", ")[-1] if x["area"] != "Banlung, Ratanakiri" else "Banlung")}</span></a></li>' for x in people if x.get("page"))}</ul></div>
       <ul class="gym-wall">
 {nl.join(map(person_card, people))}
       </ul>
@@ -133,7 +136,7 @@ for c in COUNTRIES:
       </ul>
     </section>
 
-{CTA}{nl + BOX if people else ""}'''
+{CTA}'''
     place = {"@type": "Country", "@id": U + "#country", "name": c["name"], "sameAs": c["wiki"]}
     gs = [node(U, c, x, k) for k, x in enumerate(all_of(c), 1)]
     lst = {"@type": "ItemList", "@id": U + "#list", "name": f"Martial arts gyms in {c['name']}", "numberOfItems": len(gs), "itemListElement": [{"@type": "ListItem", "position": k, "item": {"@id": n["@id"]}} for k, n in enumerate(gs, 1)]}

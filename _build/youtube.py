@@ -1,7 +1,7 @@
 """Zac's YouTube channel, everywhere it belongs (he asked on Dec 27, 2026: "put a little YouTube logo… throughout the site… make it look really cool").
 
 1. The logo in the header of every page (templates/header.html, `.yt-mark`) and beside the word in the footer.
-2. The logo in the pop-up player (BOX in cinema.py, `.yt-more`).
+2. (The pop-up player had one too. It went with the pop-ups on Dec 27, 2026.)
 3. The wall: a band of his own video covers sliding past, before the booking band on the pages in WALL. nav.py puts it in, so no template mentions it.
 The logo keeps its own red and shape (assets/brand/youtube.svg): never recolour or redraw it. The covers are assets/img/yt/wall-1..4, 400 px wide; no children in them.
 Pages about somebody else's channel (Vietnam Grappling Podcast, Beyond The Fight, The Jungle Grind) and the money pages don't get the wall.

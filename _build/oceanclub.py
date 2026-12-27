@@ -197,18 +197,7 @@ main = f'''    <section class="page-hero hero-pic t-deep oc-hero" aria-labelledb
       </div>
     </section>
 
-{CTA}
-    <dialog class="oc-box" aria-labelledby="oc-now">
-      <div class="oc-stage">
-        <div class="oc-frame"><video controls playsinline preload="none"></video></div>
-        <div class="oc-side">
-          <h2 id="oc-now" tabindex="-1"></h2>
-          <div class="oc-lines"></div>
-          <div class="oc-nav"><button type="button" class="btn two-line" data-step="-1">{both(("Trước", "Previous"))}</button><button type="button" class="btn two-line" data-step="1">{both(("Tiếp theo", "Next"))}</button><span class="oc-count"></span></div>
-        </div>
-      </div>
-      <form method="dialog"><button class="btn oc-close" type="submit">{both(("Đóng", "Close"))}</button></form>
-    </dialog>'''
+{CTA}'''
 
 # ---------- structured data: the gym and the clips, never the children by name ----------
 GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": SITE + "/da-lat-superfights/#ocean-club", "name": "Jiu-Jitsu Ocean Club", "alternateName": ["Ocean Club", "Ocean Jiujitsu Club", "BJJ Ocean Club"], "url": U, "description": "Jiu-jitsu, boxing, wrestling and MMA gym in Tân Hà Lâm Hà, Lâm Đồng, Vietnam, owned and coached by Trần Đình Biển.",
@@ -241,35 +230,8 @@ SCRIPT = '''    // The opening loop plays only while it's on screen. With Reduce
       else if (!calm) go();
       window.oceanLoop = v;
     })();
-    // One player for the people and the clips. The line being spoken lights up in Vietnamese and English together. Without JavaScript the links open the videos themselves.
-    (function () {
-      var box = document.querySelector('.oc-box'), sets = __SETS__; if (!box || !box.showModal) return;
-      var q = function (s) { return box.querySelector(s); }, v = q('video'), frame = q('.oc-frame'), head = q('h2'), lines = q('.oc-lines'), count = q('.oc-count'), set, at, auto, from, tick, wait;
-      function words(el, d, vi, en) { (d.s === 'vi' ? ['vi', 'en'] : ['en', 'vi']).forEach(function (g) { var s = document.createElement('span'); s.lang = g; s.textContent = g === 'vi' ? vi : en; el.append(s, ' '); }); return el; }
-      function show(i) {
-        clearTimeout(wait); at = (i + set.length) % set.length; var d = set[at];
-        frame.classList.toggle('tall', !!d.tall); head.replaceChildren(); head.className = '';
-        if (d.n) { head.textContent = d.n; head.lang = 'vi'; head.className = 'nametape'; } else { head.removeAttribute('lang'); head.className = 'duo'; words(head, { s: 'vi' }, d.t[0], d.t[1]); }
-        lines.className = 'oc-lines' + (d.tall ? ' small' : ''); lines.replaceChildren.apply(lines, d.l.map(function (l) { var p = document.createElement('p'); if (l[0] === null) p.className = 'note'; return words(p, d, l[2], l[3]); }));
-        count.textContent = (at + 1) + ' / ' + set.length; v.setAttribute('aria-label', d.n || d.t.join('. ')); v.src = d.src; var p = v.play(); if (p) p.catch(function () {});
-      }
-      function glow() {
-        var d = set[at], t = v.currentTime, on = -1, live = !v.paused && !v.ended && d.l.length > 1;
-        d.l.forEach(function (l, i) { if (l[0] !== null && t >= l[0] - 0.12 && (!d.tall || t <= l[1])) on = i; });
-        [].forEach.call(lines.children, function (p, i) { p.classList.toggle('dim', live && (d.tall ? on > -1 && i !== on : i !== Math.max(on, 0))); });
-        tick = v.paused ? 0 : requestAnimationFrame(glow);
-      }
-      v.addEventListener('play', function () { cancelAnimationFrame(tick); glow(); });
-      v.addEventListener('ended', function () { glow(); if (auto && at < set.length - 1) wait = setTimeout(function () { show(at + 1); }, 700); });
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest('[data-set]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); from = a; auto = 'auto' in a.dataset; set = sets[a.dataset.set]; if (window.oceanLoop) window.oceanLoop.pause();
-        box.showModal(); show(+a.dataset.at);
-      });
-      box.addEventListener('click', function (e) { var s = e.target.closest('[data-step]'); if (s) show(at + +s.dataset.step); });
-      box.addEventListener('keydown', function (e) { if (e.target === v) return; if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
-      box.addEventListener('close', function () { clearTimeout(wait); cancelAnimationFrame(tick); auto = false; v.pause(); v.removeAttribute('src'); v.load(); if (from) from.focus(); });   // letting go of the video frees the connection for the next one
-    })();'''.replace("__SETS__", json.dumps(SETS, ensure_ascii=False, separators=(",", ":")))
+    // Every video plays in its own card, with the line being spoken under it in both languages (/assets/js/play.js). Without JavaScript the links open the videos themselves.
+    window.playSets = { lang: 'vi', sets: __SETS__ };'''.replace("__SETS__", json.dumps(SETS, ensure_ascii=False, separators=(",", ":")))
 render("gyms/vietnam/ocean-club/index.html", U, TITLE, DESC, "article", OG, "Coach Biển smiling in the evening sun at Jiu-Jitsu Ocean Club",
        [person, website, page, GYM, *vids, faq(U, [(q[1], a[1]) for q, a in QA]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", SITE + "/gyms/"), ("Vietnam", SITE + "/gyms/vietnam/"), ("Ocean Club", U)])], main, SCRIPT, "a-blue")
 print("built the Ocean Club page:", len(KIDS), "children,", len(ADULTS), "grown-ups,", len(PRACTICE) + len(GAMES) + 1 + len(AFTER), "clips,", len(ROWS), "films from the day with Bảo Lộc")

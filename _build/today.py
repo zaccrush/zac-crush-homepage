@@ -119,9 +119,7 @@ main = f'''    <section class="twodays t-mist" id="today" aria-labelledby="h-tod
 {(nl * 2).join(parts)}{later}
 
 {CTA}
-    <dialog class="cinema diary" aria-label="Video"><form method="dialog"><button class="btn" type="submit">Close</button></form><div class="frame"></div>
-      <div class="under"><p></p>{say.reacts(new["key"])}<div class="steps"><button class="btn" type="button" data-step="-1">Newer</button><button class="btn" type="button" data-step="1">Older</button><button class="btn" type="button" data-comment>Comment</button></div></div>
-    </dialog>'''
+    <div class="under" hidden>{say.reacts(new["key"])}<div class="steps"><button class="btn" type="button" data-step="-1">Newer</button><button class="btn" type="button" data-step="1">Older</button><button class="btn" type="button" data-comment>Comment</button></div></div>'''
 def video(d):
     n = {"@type": "VideoObject", "@id": f"{U}#{d['key']}-video", "name": d.get("title") or f"Zac Crush in {where(d)}, {day(d['date'])}", "description": d["line"], "url": f"{U}#{d['key']}", "uploadDate": d["up"] + "T00:00:00+07:00", "dateCreated": d["date"],
          "contentLocation": {"@type": "Place", "name": where(d)}, "author": Z, "actor": Z}

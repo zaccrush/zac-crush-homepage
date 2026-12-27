@@ -13,7 +13,7 @@ VIDEOS = [
     ("7715680908908465426", "2026-12-05", 177900, "bam-team", "Everyone get behind Bam Bam", "Before his first grappling match, at Kiri Super Fights in Phnom Penh."),
     ("7709097214387211538", "2026-11-18", 97200, "bam-host", "A chance to become a champion", "The studio tells Cambodia about wrestling in Ratanakiri."),
     ("7705297504111185159", "2026-11-07", 1697, "bam-river", "Follow him for the adventures", "Zip lines, a lake and a match on a sandbank."),
-    ("7703800689700572423", "2026-11-03", 529200, "bam-coffee", "Follow Zac to see Ratanakiri", "Coffee, red dirt and the first big push. More than half a million views."),
+    ("7703800689700572423", "2026-11-03", 529200, "kayak", "Follow Zac to see Ratanakiri", "Coffee, red dirt and the first big push. More than half a million views."),
 ]
 TITLE = "BAM Media x The Jungle Grind | Zac Crush"
 DESC = "BAM Media, the Khmer-language media company in Phnom Penh, is The Jungle Grind’s media partner. Watch the videos BAM made about Zac Crush, Bam Bam and the gym."
@@ -52,7 +52,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bam
     </section>
 
     <section class="half t-deep" id="kf-arena" aria-labelledby="h-kf">
-      <div class="pic">{pic("rooftop", "(max-width: 800px) 100vw, 47vw")}</div>
+      <div class="pic">{pic("kf-amanda", "(max-width: 800px) 100vw, 47vw")}</div>
       <div>
         <h2 id="h-kf">It started with a fight night.</h2>
         <p class="lede">On June 26, 2026, BAM showed KF Arena 01: Day One live in Cambodia. It was their first live sport. When I moved to Ratanakiri to build a gym, they kept following the story.</p>

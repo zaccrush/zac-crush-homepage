@@ -1,6 +1,6 @@
 """Builds /bloopers/: the takes that went wrong. Everything on the page is in data/funny.py."""
 import sys
-from cinema import BOX, JS
+from cinema import JS
 from interviews import when
 from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, e_, iso, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
@@ -51,8 +51,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bl"
 
 {row("the-rest", "No excuse for these", "We had all day and nobody was asking questions.", REST, "four", FOUR)}
 
-{CTA}
-{BOX}'''
+{CTA}'''
 ALL = MIC + FLIP + REST
 def video(x):
     n = {"@type": "VideoObject", "@id": f"{U}#{x['key']}-video", "name": f"Zac Crush bloopers: {x['b'].strip('“”')}", "description": x["line"], "thumbnailUrl": f"{SITE}/assets/video/{x['file']}.jpg", "contentUrl": f"{SITE}/assets/video/{x['file']}.mp4", "url": f"{U}#{x['key']}",

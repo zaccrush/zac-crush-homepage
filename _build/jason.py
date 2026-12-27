@@ -114,7 +114,7 @@ SCRIPT = '''    // The video loads only when someone presses play.
         var b = box.querySelector('.facade');
         if (b) { frame = document.createElement('iframe'); frame.title = b.dataset.title; frame.allowFullscreen = true; frame.referrerPolicy = 'strict-origin-when-cross-origin';
           frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-          frame.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&playsinline=1&rel=0'; b.replaceWith(frame); }
+          frame.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1'; b.replaceWith(frame); }
         frame.focus({ preventScroll: true });
         var r = box.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 40) box.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }

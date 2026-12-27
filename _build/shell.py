@@ -40,7 +40,7 @@ SCRIPT = '''    (function () {
       var screen = document.getElementById('player'); if (!screen || !screen.dataset.id) return;
       function play(t, scroll) {
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + screen.dataset.id + '?autoplay=1&playsinline=1&rel=0&start=' + t;
+        f.src = 'https://www.youtube-nocookie.com/embed/' + screen.dataset.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start=' + t;
         f.title = screen.dataset.title;
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
         f.allowFullscreen = true;

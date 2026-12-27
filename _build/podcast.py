@@ -260,7 +260,7 @@ JS = '''    (function () {
       }
       function load(title) {
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + deck.dataset.id + '?autoplay=1&playsinline=1&rel=0';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + deck.dataset.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
         f.title = title || now.querySelector('h3').textContent;
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
         f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';

@@ -1,7 +1,7 @@
 """Builds /gyms/vietnam/lien-phong/: Zac's month at Johnny Tri Nguyen's gym. Everything on the page is in data/lien_phong.py. Zac asked for it on December 23, 2026."""
 import sys
 from urllib.parse import quote_plus
-from cinema import BOX, JS
+from cinema import JS
 from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
 from vngyms import same_as, two_blocks
@@ -118,8 +118,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-lp"
       </div>
     </section>
 
-{CTA}
-{BOX}'''
+{CTA}'''
 GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#gym", "name": "Liên Phong MMA", "alternateName": ["Lien Phong", "Liên Phong Dojo", "Võ đường Liên Phong"], "description": "MMA gym in Ho Chi Minh City run by Johnny Tri Nguyen.",
        "address": {"@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressRegion": "District 7", "addressCountry": "VN"}, "hasMap": MAP, "sameAs": same_as("lien-phong")}
 def video(x, name, desc, sec):

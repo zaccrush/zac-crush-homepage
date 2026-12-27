@@ -977,7 +977,8 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=983e83d3">
+  <link rel="stylesheet" href="/assets/css/site.css?v=53fc13ef">
+  <script defer src="/assets/js/play.js?v=bdbcf600"></script>
 </head>
 <body class="a-viet">
 
@@ -1375,7 +1376,7 @@
       }
       function load(title) {
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + deck.dataset.id + '?autoplay=1&playsinline=1&rel=0';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + deck.dataset.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
         f.title = title || now.querySelector('h3').textContent;
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
         f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';

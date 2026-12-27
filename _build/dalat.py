@@ -11,7 +11,7 @@ Words: data/dalat_text.py (the page), netlify/lib/dalat-words.mjs (the form and 
 """
 import json, re, sys
 from urllib.parse import quote
-from cinema import BOX, JS
+from cinema import JS
 from shell import CTA, DATA, HERE, PLAY, ROOT, SITE, Z, crumbs, e_, faq, iso, person, pic, press, render, website
 sys.path.insert(0, str(DATA))
 from dalat_text import BAND, EN, VI
@@ -23,7 +23,7 @@ WA = "https://wa.me/15406180904?text="
 CLIPS = [
     dict(key="tour", src="/assets/video/ocean-club-tour.mp4", vtt="/assets/video/ocean-club-tour.vtt", secs=97, date="2026-12-10", pic="dl-tour", len="1:37",
          name="A tour of Jiu-Jitsu Ocean Club with Zac Crush", desc="Zac Crush shows you around Jiu-Jitsu Ocean Club in Tân Hà, Lâm Đồng, the home of Da Lat Superfights."),
-    dict(key="seminar", id="MMaup1mS_qs", secs=21, date="2026-12-01", pic="dalat", len="0:21",
+    dict(key="seminar", id="MMaup1mS_qs", secs=21, date="2026-12-01", pic="dl-coach", len="0:21",
          name="From The Jungle to Da Lat, Vietnam: 2-Day Youth Grappling Highlights!", desc="Highlights of the two-day wrestling seminar Zac Crush taught at Jiu-Jitsu Ocean Club in November 2026."),
     dict(key="road", id="vz1W6jmA-0Q", secs=21, date="2026-11-30", pic="dl-pond", len="0:21",
          name="Hitting the Road From Ratanakiri to Vietnam (2-Day Wrestling Seminar in Da Lat!)", desc="Zac Crush travels from Ratanakiri, Cambodia, to Đà Lạt, Vietnam, to teach a wrestling seminar."),
@@ -166,8 +166,7 @@ def build(lang, T, out, url, og):
       </div>
     </section>
 
-{band}
-{BOX.replace(">Close<", ">Đóng<") if vi else BOX}'''
+{band}'''
 
     share = f"{SITE}/assets/og/{og}.jpg"
     gym = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#ocean-club", "name": "Jiu-Jitsu Ocean Club", "description": "Jiu-jitsu, boxing, wrestling and MMA gym in Tân Hà Lâm Hà, Lâm Đồng, Vietnam.",

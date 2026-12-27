@@ -3,7 +3,7 @@
 Everything here is already told elsewhere on the site (story, work, travels, Superfights, podcast, Johnny, Da Lat), so change facts there first.
 He lives in Banlung, Cambodia now, and still works in Vietnam. MATCHES play from YouTube in a pop-up.
 """
-from cinema import BOX, JS
+from cinema import JS
 from interviews import at
 from shell import CTA, PLAY, SITE, Z, crumbs, e_, faq, person, pic, press, render, website
 
@@ -132,8 +132,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-vn"
       </div>
     </section>
 
-{CTA}
-{BOX}'''
+{CTA}'''
 VN = {"@type": "Country", "@id": U + "#vietnam", "name": "Vietnam", "sameAs": "https://en.wikipedia.org/wiki/Vietnam"}
 HCM = {"@type": "City", "@id": U + "#ho-chi-minh-city", "name": "Ho Chi Minh City", "alternateName": "Saigon", "sameAs": "https://en.wikipedia.org/wiki/Ho_Chi_Minh_City", "containedInPlace": {"@id": VN["@id"]}}
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Zac Crush in Vietnam", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": [Z, {"@id": VN["@id"]}], "mainEntity": Z, "author": Z,

@@ -355,7 +355,8 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=983e83d3">
+  <link rel="stylesheet" href="/assets/css/site.css?v=53fc13ef">
+  <script defer src="/assets/js/play.js?v=bdbcf600"></script>
 </head>
 <body class="a-blue vg g-dragon">
 
@@ -468,13 +469,6 @@
       </div>
       <div class="land"><picture><source type="image/avif" srcset="/assets/img/z/turbines-sky-900.avif 900w, /assets/img/z/turbines-sky-1600.avif 1600w, /assets/img/z/turbines-sky-2400.avif 2400w" sizes="(max-width: 800px) 215vw, 100vw"><img src="/assets/img/z/turbines-sky-900.webp" srcset="/assets/img/z/turbines-sky-900.webp 900w, /assets/img/z/turbines-sky-1600.webp 1600w, /assets/img/z/turbines-sky-2400.webp 2400w" sizes="(max-width: 800px) 215vw, 100vw" alt="Wind turbines over green fields at Ninh Hải, Vietnam, under a deep blue sky" width="2400" height="1600" loading="lazy" decoding="async"></picture><div class="front" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/img/z/turbines-sky-900.avif 900w, /assets/img/z/turbines-sky-1600.avif 1600w, /assets/img/z/turbines-sky-2400.avif 2400w" sizes="(max-width: 800px) 215vw, 100vw"><img src="/assets/img/z/turbines-sky-900.webp" srcset="/assets/img/z/turbines-sky-900.webp 900w, /assets/img/z/turbines-sky-1600.webp 1600w, /assets/img/z/turbines-sky-2400.webp 2400w" sizes="(max-width: 800px) 215vw, 100vw" alt="Wind turbines over green fields at Ninh Hải, Vietnam, under a deep blue sky" width="2400" height="1600" loading="lazy" decoding="async"></picture></div></div>
     </section>
-    <dialog class="oc-box one" aria-labelledby="oc-now">
-      <div class="oc-stage">
-        <div class="oc-frame wide"><video controls playsinline preload="none"></video></div>
-        <div class="oc-side"><h2 id="oc-now" class="duo" tabindex="-1"></h2><div class="oc-lines"></div></div>
-      </div>
-      <form method="dialog"><button class="btn oc-close" type="submit"><span lang="vi">Đóng</span> <span lang="en">Close</span></button></form>
-    </dialog>
   </main>
 
 <footer class="site-footer">
@@ -592,19 +586,8 @@
       else if (!calm) go();
       window.gymLoop = v;
     })();
-    // One player. Without JavaScript the link opens the video itself.
-    (function () {
-      var box = document.querySelector('.oc-box'), set = [{"t":["Ảnh chung sau buổi tập","The photo after class"],"q":["Ba lần đếm, một đòn đá cao, và rất nhiều cái ôm.","A count to three, a high kick, and a lot of hugs."],"src":"/assets/video/dragon-mma-class-photo.mp4"}], from; if (!box || !box.showModal) return;
-      var v = box.querySelector('video'), head = box.querySelector('h2'), lines = box.querySelector('.oc-lines');
-      function words(el, t) { t.forEach(function (x, i) { var s = document.createElement('span'); s.lang = i ? 'en' : 'vi'; s.textContent = x; el.append(s, ' '); }); return el; }
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest('[data-at]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); from = a; var d = set[+a.dataset.at]; if (window.gymLoop) window.gymLoop.pause();
-        box.classList.add('is-wide'); head.replaceChildren(); words(head, d.t); var p = document.createElement('p'); p.className = 'note'; lines.replaceChildren(words(p, d.q));
-        box.showModal(); v.setAttribute('aria-label', d.t.join('. ')); v.src = d.src; var r = v.play(); if (r) r.catch(function () {});
-      });
-      box.addEventListener('close', function () { v.pause(); v.removeAttribute('src'); v.load(); if (from) from.focus(); });
-    })();
+    // Every video plays in its own card (/assets/js/play.js). Without JavaScript the link opens the video itself.
+    window.playSets = { lang: 'vi', sets: { one: [{"t":["Ảnh chung sau buổi tập","The photo after class"],"q":["Ba lần đếm, một đòn đá cao, và rất nhiều cái ôm.","A count to three, a high kick, and a lot of hugs."],"src":"/assets/video/dragon-mma-class-photo.mp4","s":"vi","wide":1,"l":[]}] } };
   </script>
 </body>
 </html>

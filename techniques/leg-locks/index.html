@@ -665,7 +665,8 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=983e83d3">
+  <link rel="stylesheet" href="/assets/css/site.css?v=53fc13ef">
+  <script defer src="/assets/js/play.js?v=bdbcf600"></script>
 </head>
 <body class="a-blue">
 
@@ -740,7 +741,6 @@
         <li><button type="button" data-id="TsK9glhWnz4" data-wide data-title="Scramble from a foot lock, taught by Pato"><span class="pic"><picture><source type="image/avif" srcset="/assets/img/z/pl-scramble-480.avif 480w, /assets/img/z/pl-scramble-800.avif 800w, /assets/img/z/pl-scramble-1120.avif 1120w" sizes="(max-width: 680px) 78vw, 33vw"><img src="/assets/img/z/pl-scramble-800.webp" srcset="/assets/img/z/pl-scramble-480.webp 480w, /assets/img/z/pl-scramble-800.webp 800w, /assets/img/z/pl-scramble-1120.webp 1120w" sizes="(max-width: 680px) 78vw, 33vw" alt="" width="1120" height="630" loading="lazy" decoding="async" style="object-position:50% 50%"></picture><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span></span><b>Scramble from a foot lock</b><span class="line">No tap? Get on top of him.</span><span class="when">4:20</span></button></li>
         <li><button type="button" data-id="7ytPCKEPQdc" data-wide data-title="Armbar, heel hook, back, taught by Pato"><span class="pic"><picture><source type="image/avif" srcset="/assets/img/z/pl-guard-480.avif 480w, /assets/img/z/pl-guard-800.avif 800w, /assets/img/z/pl-guard-1120.avif 1120w" sizes="(max-width: 680px) 78vw, 33vw"><img src="/assets/img/z/pl-guard-800.webp" srcset="/assets/img/z/pl-guard-480.webp 480w, /assets/img/z/pl-guard-800.webp 800w, /assets/img/z/pl-guard-1120.webp 1120w" sizes="(max-width: 680px) 78vw, 33vw" alt="" width="1120" height="630" loading="lazy" decoding="async" style="object-position:50% 50%"></picture><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span></span><b>Armbar, heel hook, back</b><span class="line">Threaten the arm, then take the leg.</span><span class="when">4:47</span></button></li>
       </ul>
-    <dialog class="cinema" aria-label="Video"><form method="dialog"><a class="yt-more" href="https://www.youtube.com/@zac_crush" target="_blank" rel="noopener"><img src="/assets/brand/youtube.svg" alt="" width="40" height="28" loading="lazy">More on YouTube</a><button class="btn" type="submit" autofocus>Close</button></form><div class="frame"></div><p></p></dialog>
     </section>
 
     <section id="written" aria-labelledby="h-written">
@@ -916,7 +916,7 @@
       var screen = document.getElementById('player'); if (!screen || !screen.dataset.id) return;
       function play(t, scroll) {
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + screen.dataset.id + '?autoplay=1&playsinline=1&rel=0&start=' + t;
+        f.src = 'https://www.youtube-nocookie.com/embed/' + screen.dataset.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start=' + t;
         f.title = screen.dataset.title;
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
         f.allowFullscreen = true;
@@ -936,27 +936,12 @@
       if (t >= 0) play(t, false);
     })();
     (function () {
-      function yt(id, title) {
+      var p = document.getElementById('no-player'); if (!p) return;
+      p.querySelector('.facade').addEventListener('click', function (e) {
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0'; f.title = title; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen'; return f;
-      }
-      function own(src, title, words, on, label) {
-        var v = document.createElement('video'); v.controls = v.playsInline = v.autoplay = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', title); v.src = src;
-        if (words) { var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = label || 'English'; t.src = words; t.default = !!on; v.appendChild(t); }
-        return v;
-      }
-      var p = document.getElementById('no-player');
-      if (p) p.querySelector('.facade').addEventListener('click', function (e) { e.currentTarget.replaceWith(yt(p.dataset.id, p.dataset.title)); });
-      var box = document.querySelector('.cinema'); if (!box) return; var hole = box.querySelector('.frame'), cap = box.querySelector('p'), from;
-      document.querySelectorAll('.reels, .gym-wall').forEach(function (list) { list.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) return; var d = b.dataset, t = d.title; from = b;
-        if (!box.showModal) { location.href = d.id ? 'https://www.youtube.com/watch?v=' + d.id : d.src; return; }
-        cap.textContent = b.querySelector('b').textContent; box.classList.toggle('wide', 'wide' in d); box.classList.toggle('four-five', !('wide' in d) && !('tall' in d));
-        hole.replaceChildren(d.id ? yt(d.id, t) : own(d.src, t, d.captionsSrc, 'cc' in d, d.ccLabel)); box.showModal();
-      }); });
-      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
-      box.addEventListener('close', function () { var v = hole.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } hole.replaceChildren(); if (from) from.focus(); });   // letting go of the video frees the connection for the next one
+        f.src = 'https://www.youtube-nocookie.com/embed/' + p.dataset.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1'; f.title = p.dataset.title; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen'; e.currentTarget.replaceWith(f);
+      });
     })();
   </script>
 </body>

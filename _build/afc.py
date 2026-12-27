@@ -5,7 +5,7 @@
 - Events: Sherdog's list for The Grand Ho Tram, up to AFC 45. AFC 43 was in Korea. Add each new night to NIGHTS.
 - The fight videos are AFC's own, on their YouTube. Zac has no part in AFC: he interviewed the host. Don't say he worked for it unless he does.
 """
-from cinema import BOX, JS
+from cinema import JS
 from interviews import answers, sources
 from shell import CTA, PLAY, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
 
@@ -111,8 +111,7 @@ main = f'''    <section class="half t-blue latest talk afc-top" aria-labelledby=
 
 {sources(SRC)}
 
-{CTA}
-{BOX}'''
+{CTA}'''
 WALT = {"@type": "Person", "@id": U + "#walt-power", "name": "Walt Power", "jobTitle": "CEO, The Grand Ho Tram", "worksFor": {"@type": "Organization", "name": "The Grand Ho Tram"}}
 AFC = {"@type": "SportsOrganization", "@id": U + "#afc", "name": "Angels Fighting Championship", "alternateName": ["AFC", "Angel’s Fighting Championship", "Angel’s Fighting", "엔젤스파이팅 챔피언십"], "sport": "Mixed martial arts", "foundingDate": "2016", "location": {"@type": "Country", "name": "South Korea"}, "sameAs": [YT, IG, FB]}
 def video(x): k, s, _, _, t, d = x; f = "afc-walt-" + k; return {"@type": "VideoObject", "@id": f"{U}#{k}-video", "name": t, "description": d, "thumbnailUrl": f"{SITE}{V}{f}.jpg", "contentUrl": f"{SITE}{V}{f}.mp4", "url": f"{U}#{'walt-power' if k == 'whole' else k}", "uploadDate": UP + "T00:00:00+07:00", "dateCreated": D, "duration": iso(s), "inLanguage": "en", "actor": [Z, {"@id": WALT["@id"]}], "author": Z}

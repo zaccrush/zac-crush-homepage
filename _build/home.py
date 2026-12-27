@@ -116,7 +116,7 @@ __NEWS_JS__
           f.src = d.src; f.addEventListener('play', function () { document.querySelectorAll('.latest video, .today video').forEach(function (o) { if (o !== f) o.pause(); }); });
           b.replaceWith(f); f.focus(); var p = f.play(); if (p) p.catch(function () {}); return;
         }
-        f.src = 'https://www.youtube-nocookie.com/embed/' + (d.list ? 'videoseries?list=' + d.list + '&' : d.id + '?') + (d.start ? 'start=' + d.start + '&' : '') + 'autoplay=1&playsinline=1&rel=0';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + (d.list ? 'videoseries?list=' + d.list + '&' : d.id + '?') + (d.start ? 'start=' + d.start + '&' : '') + 'autoplay=1&playsinline=1&rel=0&enablejsapi=1';
         f.title = d.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
         b.replaceWith(f); f.focus();
       });

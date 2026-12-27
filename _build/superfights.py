@@ -92,7 +92,7 @@ JS = '''    (function () {
       var links = [].slice.call(document.querySelectorAll('[data-play]')), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       function play(id, title) {
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1';
         f.title = title;
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
         f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -315,7 +315,7 @@ hub = f'''    <section class="page-hero hero-pic t-viet" aria-labelledby="h-hub"
             <p>{e_(vgi['line'])}</p>
           </a>
           <a class="epc" href="/cambodia/">
-            <span class="pic">{{{{pic rooftop|(max-width: 960px) 50vw, 33vw}}}}</span>
+            <span class="pic">{{{{pic pp-laugh|(max-width: 960px) 50vw, 33vw}}}}</span>
             <span class="top"><span>Cambodia</span><span>Phnom Penh</span></span>
             <h3>Phnom Penh Superfights</h3>
             <p>Zac took the same idea to Cambodia, where he lives now.</p>

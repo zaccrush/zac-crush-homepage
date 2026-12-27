@@ -5,7 +5,7 @@ assets/moments.json holds the lines; the script loads it only when somebody star
 Left out: videos with children's profiles, films with music only, and Sov Men's (not promoted outside Face to Face, Zac's call).
 """
 import hashlib, json, pathlib, re, struct
-from cinema import BOX, JS
+from cinema import JS
 from shell import CTA, PLAY, ROOT, SITE, TPL, Z, crumbs, e_, person, pic, press, render, tc, website
 
 U, UP, nl = f"{SITE}/moments/", "2026-12-27", "\n"
@@ -96,8 +96,7 @@ main = f'''    <section class="page-hero mo-top t-blue" aria-labelledby="h-mo">
       <div class="wrap mo-more"><button class="btn" type="button" id="mo-more" hidden>Show more</button></div>
     </section>
 
-{CTA}
-{BOX}'''
+{CTA}'''
 page = {"@type": "CollectionPage", "@id": U + "#page", "url": U, "name": TITLE, "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "about": Z, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP}
 render("moments/index.html", U, TITLE, DESC, "website", f"{SITE}/assets/og/face-to-face.jpg", "Zac Crush interviewing a fighter", [person, website, page, *press, crumbs([("Zac Crush", SITE + "/"), ("Find the moment", U)])], main,
        JS + "\n" + (pathlib.Path(__file__).parent / "templates/moments.js").read_text().rstrip(), "a-blue")

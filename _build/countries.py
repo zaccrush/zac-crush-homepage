@@ -6,7 +6,7 @@ Myanmar: Nick Chapman's invitation was filmed in Hồ Tràm, Vietnam, on June 21
 Indonesia: photos and stills from Zac's phone, November 11 to 16, 2023. Still wanted: his matches from that day.
 Leave out politics, and never blur anything. When Face to Face pages exist for Patrick Simon or Nick Chapman, link to them from here.
 """
-from cinema import BOX, JS
+from cinema import JS
 from interviews import at, box, sources, video
 from johnny_player import own_script
 from shell import CTA, PLAY, SITE, Z, crumbs, day, e_, faq, person, pic, press, render, website
@@ -149,8 +149,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-th"
 
 {sources(SRC)}
 
-{CTA}
-{BOX}'''
+{CTA}'''
 vids = [video(U, "patrick-simon", SIMON, {"@id": PATRICK["@id"]}), video(U, "alex", CALL, TH and {"@type": "Person", "name": "Alex", "affiliation": "Ninja Team Thailand"})]
 for v in vids: v["contentLocation"] = {"@id": BKK["@id"]}; v["author"] = Z
 nodes = [TH, BKK, HKT, PATRICK, event(U, "adcc-phuket-open-2024", "ADCC Thailand Phuket Open 2024", "Submission grappling", "2024-03-09", venue("Central Floresta", "Phuket", "TH"), SRC[0][1]),

@@ -11,7 +11,7 @@ sys.path.insert(0, str(DATA))
 from people import PEOPLE
 from latest import LATEST, LESSON
 from talks import GROUPS
-from cinema import BOX, JS as REELS
+from cinema import JS as REELS
 
 HUB = f"{SITE}/interviews/"
 nl = "\n"
@@ -439,8 +439,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff"
       <div class="wrap"><div class="site-cta top"><p>Want your business on these interviews, or on a fight night?</p><div class="btns"><a class="btn primary" href="/sponsor/">Sponsor me</a></div></div></div>
     </section>
 
-{CTA}
-{BOX}'''
+{CTA}'''
 UP = "2026-12-24"
 def talk_video(t):
     n = {"@type": "VideoObject", "@id": f"{HUB}#{t['key']}-video", "name": f"{t['name']}, interviewed by Zac Crush" + (f" in {t['place']}" if t["place"] else ""), "description": t["desc"], "thumbnailUrl": f"{SITE}/assets/video/{t['file']}.jpg", "contentUrl": f"{SITE}/assets/video/{t['file']}.mp4",

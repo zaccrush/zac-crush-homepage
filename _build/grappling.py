@@ -8,7 +8,7 @@ from urllib.parse import quote
 from shell import CTA, DATA, PLAY, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, website
 sys.path.insert(0, str(DATA))
 from grappling_data import ACCOUNTS, CHECKED, COMING, COUNTRIES, FIGHTS, HUB_QA, STREET_QA, STREET_SRC
-from cinema import BOX, JS
+from cinema import JS
 from countries import CARDS as TH_CARDS, card as tube
 from interviews import answers, sources
 from malaysia import CLIPS as MY, card as my_card
@@ -149,8 +149,7 @@ def build(c):
 
 {sources(c['src'])}
 
-{CTA}
-{BOX}'''
+{CTA}'''
     land = {"@type": "Country", "name": c["name"], "sameAs": f"https://en.wikipedia.org/wiki/{c['name']}"}
     render(f"grappling-events/{c['key']}/index.html", u, c["title"], c["desc"], "article", og, f"{c['h1']}: events and dates, by Zac Crush", [person, website, pg(u, c["title"], c["h1"], c["desc"], og, {"about": land}), faq(u, c["qa"]), *press, crumbs([("Zac Crush", SITE + "/"), ("Grappling events", HUB), (c["name"], u)])], m, JS + "\n" + HIDE, "a-blue")
 for c in COUNTRIES: build(c)
@@ -216,8 +215,7 @@ main = f'''    <section class="half t-deep sj-top" aria-labelledby="h-st">
 
 {sources(STREET_SRC)}
 
-{CTA}
-{BOX}'''
+{CTA}'''
 ORG = {"@type": "SportsOrganization", "@id": U + "#org", "name": "Street Jiu-Jitsu", "alternateName": ["Street Jiu Jitsu", "Street Jiu-Jitsu Championship", "스트릿 주짓수"], "sport": "Brazilian jiu-jitsu", "url": "https://www.street-jiujitsu.com/", "logo": SITE + LOGO, "location": {"@type": "Country", "name": "South Korea"}, "sameAs": [u for _, u in ACCOUNTS if "street-jiujitsu.com" not in u], "employee": {"@type": "Person", "name": "Mun Bongjin", "alternateName": "문봉진"}}
 vids = [{"@type": "VideoObject", "@id": f"{U}#{i}", "name": f"{n}, Street Jiu-Jitsu Saigon Open 2023", "description": f"{line} A superfight at the first Street Jiu-Jitsu International Saigon Open, December 2, 2023.", "thumbnailUrl": f"https://i.ytimg.com/vi/{i}/maxresdefault.jpg", "embedUrl": f"https://www.youtube.com/embed/{i}", "url": f"https://www.youtube.com/watch?v={i}", "uploadDate": up, "dateCreated": "2023-12-02", "duration": iso(s), "publisher": {"@id": ORG["@id"]}} for i, n, line, s, up in FIGHTS]
 page = {**pg(U, T2, "Street Jiu Jitsu in Saigon", D2, OG2, {"mainEntity": {"@id": ORG["@id"]}, "about": [{"@id": ORG["@id"]}, {"@id": f"{SITE}/schedule/#street-jiu-jitsu-saigon"}], "video": [{"@id": v["@id"]} for v in vids]}), "@type": "WebPage"}

@@ -227,7 +227,7 @@ SCRIPT = '''    // Videos: each loads only when someone presses play. One at a t
       document.querySelectorAll('.facade').forEach(function (b) { b.addEventListener('click', function () {
         var d = b.dataset, x;
         if (d.id) {
-          x = document.createElement('iframe'); x.src = 'https://www.youtube-nocookie.com/embed/' + d.id + '?autoplay=1&playsinline=1&rel=0'; x.title = d.title; x.allowFullscreen = true;
+          x = document.createElement('iframe'); x.src = 'https://www.youtube-nocookie.com/embed/' + d.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1'; x.title = d.title; x.allowFullscreen = true;
           x.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen'; x.referrerPolicy = 'strict-origin-when-cross-origin'; b.hidden = true; b.style.display = 'none'; hush(x); b.after(x);
           new MutationObserver(function () { if (x.getAttribute('src') === 'about:blank') { x.remove(); b.hidden = false; b.style.display = ''; } }).observe(x, { attributes: true, attributeFilter: ['src'] });
         } else {

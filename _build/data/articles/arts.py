@@ -123,7 +123,7 @@ dict(slug="lethwei-vs-muay-thai", g=G, q="What is the difference between Lethwei
 dict(slug="what-is-bokator", g=G, q="What is Bokator, and is it real?", title="What Is Bokator? Cambodia’s Ancient Martial Art Explained", tone="t-blue",
   desc="Bokator is Cambodia’s old battlefield martial art, with strikes, locks, weapons and animal styles. Is it real, does it work, and how it differs from Kun Khmer.",
   short="Bokator, or Kun Lbokator, is Cambodia’s old battlefield martial art. It’s a complete system: strikes, throws, joint locks, ground fighting, weapons and techniques named after animals. It’s real, it’s old, and UNESCO added it to its heritage list on November 29, 2022.",
-  pic="rooftop", cap="On a rooftop in Phnom Penh", body=[
+  pic="pp-laugh", cap="At Phnom Penh Superfights", body=[
   ("h", "What does Bokator mean?"),
   "“Bok” is to pound and “tor” is a lion. The old story says a warrior killed one with a single knee. You’ll see it spelled Bokator, L’bokator and Kun Lbokator. They’re all the same art.",
   ("h", "What do you learn?"),

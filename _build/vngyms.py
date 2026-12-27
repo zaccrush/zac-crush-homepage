@@ -184,27 +184,8 @@ LOOP = '''    // The opening loop plays only while it's on screen. With Reduce M
       else if (!calm) go();
       window.gymLoop = v;
     })();'''
-BOX = f'''
-    <dialog class="oc-box one" aria-labelledby="oc-now">
-      <div class="oc-stage">
-        <div class="oc-frame wide"><video controls playsinline preload="none"></video></div>
-        <div class="oc-side"><h2 id="oc-now" class="duo" tabindex="-1"></h2><div class="oc-lines"></div></div>
-      </div>
-      <form method="dialog"><button class="btn oc-close" type="submit">{both(("Đóng", "Close"))}</button></form>
-    </dialog>'''
-PLAYER = '''    // One player. Without JavaScript the link opens the video itself.
-    (function () {
-      var box = document.querySelector('.oc-box'), set = __SET__, from; if (!box || !box.showModal) return;
-      var v = box.querySelector('video'), head = box.querySelector('h2'), lines = box.querySelector('.oc-lines');
-      function words(el, t) { t.forEach(function (x, i) { var s = document.createElement('span'); s.lang = i ? 'en' : 'vi'; s.textContent = x; el.append(s, ' '); }); return el; }
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest('[data-at]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); from = a; var d = set[+a.dataset.at]; if (window.gymLoop) window.gymLoop.pause();
-        box.classList.add('is-wide'); head.replaceChildren(); words(head, d.t); var p = document.createElement('p'); p.className = 'note'; lines.replaceChildren(words(p, d.q));
-        box.showModal(); v.setAttribute('aria-label', d.t.join('. ')); v.src = d.src; var r = v.play(); if (r) r.catch(function () {});
-      });
-      box.addEventListener('close', function () { v.pause(); v.removeAttribute('src'); v.load(); if (from) from.focus(); });
-    })();'''
+PLAYER = '''    // Every video plays in its own card (/assets/js/play.js). Without JavaScript the link opens the video itself.
+    window.playSets = { lang: 'vi', sets: { one: __SET__ } };'''
 
 for g in GYMS:
     U = f"{SITE}/gyms/vietnam/{g['key']}/"; OG = f"{SITE}/assets/og/{g['key']}.jpg"; MAP = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(g["geo"])
@@ -246,7 +227,7 @@ for g in GYMS:
       </div>
     </section>
 {band(g['look'])}
-{CTA}{BOX if files else ""}'''
+{CTA}'''
     # ---------- structured data ----------
     GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#gym", "name": g["name"], "url": U, "description": g["does"], "sameAs": [u for n, h, u in g["follow"]],
            "address": {"@type": "PostalAddress", "streetAddress": g["street"], "addressLocality": g["city"], "addressCountry": "VN"}, "hasMap": MAP}
@@ -258,7 +239,7 @@ for g in GYMS:
              "uploadDate": UP + "T00:00:00+07:00", "duration": iso(c["secs"]), "author": Z, "contentLocation": {"@id": GYM["@id"]}} for c in files]
     page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": g["title"], "headline": g["name"], "description": g["desc"], "inLanguage": ["vi", "en"], "isPartOf": {"@id": website["@id"]}, "about": [{"@id": GYM["@id"]}, Z], "mainEntity": {"@id": GYM["@id"]}, "author": Z,
             "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG, **({"video": [{"@id": v["@id"]} for v in vids]} if vids else {})}
-    script = nl.join(filter(None, [LOOP if g.get("film") else "", PLAYER.replace("__SET__", json.dumps([{"t": list(c["t"]), "q": list(c["q"]), "src": f"{V}{c['file']}.mp4"} for c in files], ensure_ascii=False, separators=(",", ":"))) if files else ""]))
+    script = nl.join(filter(None, [LOOP if g.get("film") else "", PLAYER.replace("__SET__", json.dumps([{"t": list(c["t"]), "q": list(c["q"]), "src": f"{V}{c['file']}.mp4", "s": "vi", "wide": 1, "l": []} for c in files], ensure_ascii=False, separators=(",", ":"))) if files else ""]))
     render(f"gyms/vietnam/{g['key']}/index.html", U, g["title"], g["desc"], "article", OG, g["ogalt"],
            [person, website, page, GYM, *vids, faq(U, [(q[1], a[1]) for q, a in g["qa"]]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", SITE + "/gyms/"), ("Vietnam", SITE + "/gyms/vietnam/"), (g["name"], U)])], main, script, f"a-blue vg {g['look']}")
 print("built", len(GYMS), "Vietnamese gym pages")

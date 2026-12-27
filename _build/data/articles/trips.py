@@ -6,7 +6,7 @@ ARTICLES = [
 dict(slug="muay-thai-camp-thailand-cost", g=G, q="How much does a Muay Thai camp in Thailand cost?", title="Muay Thai Camp in Thailand: Cost per Month in 2026", tone="t-blue",
   desc="A month of Muay Thai in Thailand costs about $670 to $1,510 with a room and food. Prices at named camps, what they leave out, visas and how to spend less.",
   short="Plan on about $670 to $1,510 for a month with training, a simple room and food. Training alone runs from about 5,000 to 21,000 baht a month, or $150 to $630. Chiang Mai is the cheapest of the big training cities, and Phuket costs the most. Flights, insurance and visas are extra.",
-  pic="th-selfie", cap="Before my matches in Phuket. The rash guard was included. The nerves were free",
+  pic="hl-colombia", cap="Two golds. What they cost me isn’t in the table below",
   body=[
   ("h", "Training prices at named camps"),
   ("table", ["Camp", "Where", "A month of training"], [["Petchyindee Academy", "Bangkok", "5,000 baht ($150), group classes"], ["Dowden Muay Thai", "Koh Samui", "5,500 baht ($165), 24 classes"], ["Lanna Muay Thai", "Chiang Mai", "8,800 baht ($265), twice a day"], ["Santai Muay Thai", "Chiang Mai", "11,000 baht ($330)"], ["Sinbi Muay Thai", "Phuket", "8,000 or 12,000 baht ($240 or $360)"], ["Tiger Muay Thai", "Phuket", "13,500 baht plus 7% tax ($435)"], ["Fairtex", "Pattaya", "16,500 baht ($495), unlimited"], ["Samart Payakaroon", "Bangkok", "14,000 or 21,000 baht ($420 or $630)"]]),

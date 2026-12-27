@@ -52,7 +52,7 @@
         "@id": "https://zaccrush.com/#zac"
       },
       "inLanguage": "en",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-27",
       "breadcrumb": {
         "@id": "https://zaccrush.com/travels/#breadcrumb"
       },
@@ -472,7 +472,8 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=983e83d3">
+  <link rel="stylesheet" href="/assets/css/site.css?v=53fc13ef">
+  <script defer src="/assets/js/play.js?v=bdbcf600"></script>
 </head>
 <body>
 
@@ -612,7 +613,7 @@
     <section class="tall" aria-label="Life in Ratanakiri">
       <picture><source type="image/avif" srcset="/assets/img/z/hammock-480.avif 480w, /assets/img/z/hammock-720.avif 720w, /assets/img/z/hammock-1080.avif 1080w" sizes="(max-width: 800px) 50vw, 33vw"><img src="/assets/img/z/hammock-720.webp" srcset="/assets/img/z/hammock-480.webp 480w, /assets/img/z/hammock-720.webp 720w, /assets/img/z/hammock-1080.webp 1080w" sizes="(max-width: 800px) 50vw, 33vw" alt="Zac Crush in a striped hammock under the trees" width="1080" height="1920" loading="lazy" decoding="async"></picture>
       <picture><source type="image/avif" srcset="/assets/img/z/waterfall-480.avif 480w, /assets/img/z/waterfall-720.avif 720w, /assets/img/z/waterfall-1080.avif 1080w" sizes="(max-width: 800px) 50vw, 33vw"><img src="/assets/img/z/waterfall-720.webp" srcset="/assets/img/z/waterfall-480.webp 480w, /assets/img/z/waterfall-720.webp 720w, /assets/img/z/waterfall-1080.webp 1080w" sizes="(max-width: 800px) 50vw, 33vw" alt="A waterfall dropping into a green pool in Ratanakiri" width="1080" height="1920" loading="lazy" decoding="async"></picture>
-      <picture><source type="image/avif" srcset="/assets/img/z/dusty-480.avif 480w, /assets/img/z/dusty-720.avif 720w, /assets/img/z/dusty-1080.avif 1080w" sizes="(max-width: 800px) 100vw, 33vw"><img src="/assets/img/z/dusty-720.webp" srcset="/assets/img/z/dusty-480.webp 480w, /assets/img/z/dusty-720.webp 720w, /assets/img/z/dusty-1080.webp 1080w" sizes="(max-width: 800px) 100vw, 33vw" alt="Zac Crush among rubber trees on a red dirt track, sunglasses pushed up" width="1080" height="1920" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="/assets/img/z/bl-flip-flop-2-400.avif 400w, /assets/img/z/bl-flip-flop-2-700.avif 700w, /assets/img/z/bl-flip-flop-2-1080.avif 1080w" sizes="(max-width: 800px) 100vw, 33vw"><img src="/assets/img/z/bl-flip-flop-2-700.webp" srcset="/assets/img/z/bl-flip-flop-2-400.webp 400w, /assets/img/z/bl-flip-flop-2-700.webp 700w, /assets/img/z/bl-flip-flop-2-1080.webp 1080w" sizes="(max-width: 800px) 100vw, 33vw" alt="Zac Crush smiling on a jungle road at the end of a long walk" width="1080" height="1080" loading="lazy" decoding="async"></picture>
     </section>
 
     <section class="half t-mist" id="sesan" aria-labelledby="h-sesan">
@@ -762,7 +763,7 @@
       var screen = document.getElementById('player'); if (!screen || !screen.dataset.id) return;
       function play(t, scroll) {
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + screen.dataset.id + '?autoplay=1&playsinline=1&rel=0&start=' + t;
+        f.src = 'https://www.youtube-nocookie.com/embed/' + screen.dataset.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start=' + t;
         f.title = screen.dataset.title;
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
         f.allowFullscreen = true;

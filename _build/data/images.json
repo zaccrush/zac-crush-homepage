@@ -66,22 +66,6 @@
   ],
   "alt": "Zac Crush and two crew members on blue kayaks on a river in Ratanakiri"
  },
- "dock": {
-  "w": 400,
-  "h": 600,
-  "widths": [
-   400
-  ],
-  "alt": "Zac Crush on a wooden dock at a Banlung lake at sunset"
- },
- "kitten": {
-  "w": 400,
-  "h": 600,
-  "widths": [
-   400
-  ],
-  "alt": "Zac Crush with a coffee and a kitten in the jungle garden"
- },
  "float": {
   "w": 1080,
   "h": 1920,
@@ -91,16 +75,6 @@
    1080
   ],
   "alt": "Zac Crush in sunglasses, lying on the grass on a blue pool float"
- },
- "noodles": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush at a table behind a plate of fried noodles with an egg on top"
  },
  "gong": {
   "w": 1080,
@@ -121,16 +95,6 @@
    1080
   ],
   "alt": "A waterfall dropping into a green pool in Ratanakiri"
- },
- "dusty": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush among rubber trees on a red dirt track, sunglasses pushed up"
  },
  "swim": {
   "w": 1080,
@@ -161,56 +125,6 @@
    1080
   ],
   "alt": "A white stone Buddha among trees"
- },
- "rooftop": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush laughing on a rooftop above Phnom Penh"
- },
- "yard": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush on the blue mats at The Jungle Grind, a motorbike behind him"
- },
- "cafe": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush in pineapple shorts in the cafe at The Jungle Grind"
- },
- "palms": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush telling a story in front of palm leaves, one arm raised"
- },
- "dalat": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush in a purple rashguard, taking a selfie"
  },
  "suit-hand": {
   "w": 1349,
@@ -681,16 +595,6 @@
    1280
   ],
   "alt": "Chris Kennedy down on one knee, both arms around Zac Crush’s waist, showing a takedown"
- },
- "bam-coffee": {
-  "w": 1080,
-  "h": 1680,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush with a morning coffee in Ratanakiri, in a BAM video"
  },
  "bam-team": {
   "w": 1080,
@@ -1943,17 +1847,6 @@
   ],
   "alt": "Zac Crush stands at the edge of the mat at the ADCC Phuket Open with Mirko Horn sitting in his corner",
   "pos": "44% 40%"
- },
- "th-selfie": {
-  "w": 1080,
-  "h": 1350,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush in a purple rash guard with his name on it, before his matches in Phuket",
-  "pos": "55% 30%"
  },
  "th-mic": {
   "w": 2400,
@@ -3945,5 +3838,45 @@
   ],
   "alt": "Zac Crush raising a grappler’s hand after a match on Coach Jackson’s mats, the other grappler beside them",
   "pos": "45% 30%"
+ },
+ "jg-team": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush grinning on the mats at The Jungle Grind, arms around two of the team",
+  "pos": "48% 28%"
+ },
+ "noodle-plate": {
+  "w": 960,
+  "h": 560,
+  "widths": [
+   480,
+   960
+  ],
+  "alt": "A plate of fried noodles with an egg on top, on a wooden table"
+ },
+ "kong-hero": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Dave Leduc and Zac Crush in front of the Kong MMA sign on Koh Rong, with the gym still going up behind them"
+ },
+ "kong-jump": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Dave Leduc in mid-air, jumping up a concrete ledge at Kong MMA while it was being built"
  }
 }

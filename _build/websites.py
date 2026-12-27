@@ -223,7 +223,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
     </section>
 
     <section class="half t-mist" id="care" aria-labelledby="h-care">
-      {pic("rooftop", "(max-width: 800px) 100vw, 47vw", "up")}
+      {pic("suit-smile", "(max-width: 800px) 100vw, 47vw")}
       <div>
         <h2 id="h-care">Then I look after it. Or you take it and go.</h2>
         <p class="lede">Most builders rent you a website. Stop paying and it’s gone. Yours is a set of files in your name.</p>

@@ -14,7 +14,7 @@ LINKS = {"the-mat": [("https://www.fightbookmma.com/zac-crush-saigon-superfights
          "gods-of-martial-arts": [("/beyond-the-fight/", "All 13 episodes of Beyond The Fight"), ("/johnny-tri-nguyen/", "My interviews with Johnny")], "the-episode": [("/beyond-the-fight/sov-men/", "Watch the episode with Sov Men")]}
 # a photo and a colour for each chapter
 LOOK = {"the-mat": ("beach", "t-mist"), "service": (None, "t-deep"), "southeast-asia": ("helmet", "t-blue"), "the-podcast": ("ringside", "t-vn"), "gods-of-martial-arts": ("host", "t-blue"),
-        "the-episode": ("on-set", "t-mist"), "kf-arena": ("rooftop", "t-deep"), "the-jungle-grind": ("dusty", "t-red"), "now": ("float", "t-mist")}
+        "the-episode": ("on-set", "t-mist"), "kf-arena": ("kf-amanda", "t-deep"), "the-jungle-grind": ("jg-team", "t-red"), "now": ("float", "t-mist")}
 EXT = ' target="_blank" rel="noopener"'
 toc, chs = [], []
 for i, (slug, title, when, paras) in enumerate(CHAPTERS, 1):

@@ -49,7 +49,7 @@ def jobs(which):
         yield "zac-crush", wall("Zac Crush", "Combat sports broadcaster and host in Southeast Asia", 128, [("g-lytle", "50% 0"), ("on-set", "54% 20%"), ("g-khunsa", "50% 0"), ("g-resnekov", "50% 0"), ("g-eaton", "50% 0"), ("g-lepont", "50% 0")])
         yield "zac-crush-travels", scene("bay", "Zac Crush’s<br>travels", "Motorbikes, drones and fights<br>in Southeast Asia", 124, extra=SHADE)
         yield "zac-crush-work", card("mist", "Everything Zac Crush has built", "Shows, events, broadcasts and a free gym", "ropes", 88, "--p:36% 50%")
-        yield "zac-crush-about", card("mist", "About<br>Zac Crush", "Broadcaster, promoter, grappler and coach", "dalat", 108)
+        yield "zac-crush-about", card("mist", "About<br>Zac Crush", "Broadcaster, promoter, grappler and coach", "hl-colombia", 108, "--p:50% 12%")
         yield "zac-crush-story", card("blue", "From the mat to the mic", "Zac Crush tells his own story", "helmet", 104)
         yield "zac-crush-book", card("red", "Book<br>Zac Crush", "Commentary, hosting, matchmaking, seminars and partnerships", "host", 112, "--p:78% 50%")
         yield "zac-crush-websites", card("blue", "Your story, online", "I ask the questions, then I build the website. Live in seven days", "on-set", 96, "--p:50% 30%")
@@ -96,10 +96,14 @@ def jobs(which):
         yield "saigon-sports-club", card("blue", "Saigon<br>Sports Club", "Everything under one big roof", "vn-dragon-zac", 94, "--w:560px")
         yield "kiri-jiu-jitsu-gym", card("blue", "Kiri<br>Jiu Jitsu", "Jasper Paas’s gym in Phnom Penh, in Khmer and English", "kiri-rooftop", 132, "--p:40% 40%;--w:560px")
         yield "mekong-grappling-club", card("blue", "Mekong<br>Grappling Club", "No-gi jiu-jitsu in Phnom Penh, in Khmer and English", "mekong-hero", 100, "--p:50% 30%;--w:560px")
+        yield "kong-mma", card("deep", "Kong<br>MMA", "Dave Leduc’s gym on Koh Rong island, in Khmer and English", "kong-hero", 176, "--p:50% 40%;--w:560px")
+        # no photo of our own yet: Khmer lettering instead
+        for key, name, sub_, big, bg in (("kingdom-fight-gym", "Kingdom<br>Fight Gym", "Kun Khmer in Siem Reap and Phnom Penh", "គុន<br>ខ្មែរ", "#d2142c"), ("kun-khmer-club", "Kun Khmer<br>Club", "Eight weapons, no equipment. Siem Reap", "៨", "#1249c6")):
+            yield key, f'''<!doctype html><meta charset=utf-8><style>{CSS} @font-face{{font-family:M;src:url(/assets/fonts/moul-khmer.woff2)}} body{{background:{bg}!important;color:#fff!important}} .k{{position:absolute;right:0;top:0;width:500px;height:630px;background:#0a1f3a;display:grid;place-items:center;text-align:center;font:400 {150 if len(big) > 3 else 420}px/1.5 M}}</style><body><div class="k">{big}</div><div class="t"><div><h1 style="font-size:104px">{name}</h1><p>{sub_}</p></div><div class="u">{URL}</div></div></body>'''
         # Coach Jackson: his own poster, with his eagle
         yield "coach-jackson", f'''<!doctype html><meta charset=utf-8><style>{CSS} @font-face{{font-family:S;src:url(/assets/fonts/schola-bold.woff2)}}@font-face{{font-family:S;font-style:italic;src:url(/assets/fonts/schola-bolditalic.woff2)}} body{{background:radial-gradient(900px 700px at 30% 20%,#4a4b4e,#1c1d1f)!important}} .seal{{left:64px;top:46px;width:184px;height:184px;border-radius:50%;border:4px solid #eba516;outline:9px solid #000;outline-offset:0;box-shadow:0 0 0 12px #eba516}} h1.s{{font-family:S;font-stretch:100%;text-transform:uppercase;letter-spacing:-.01em;-webkit-text-stroke:.11em #0b0b45;paint-order:stroke fill;margin-top:200px;line-height:.94}} p.g{{margin-top:16px;font:italic 700 31px/1.25 S;color:#f6b52b}}</style><body style="--b:#2b2c2e;--f:#fff;--w:470px"><img class="side" src="{src("cj-coach")}" style="width:470px;object-position:62% 40%"><img class="seal" src="/assets/img/coach-jackson-eagle.webp"><div class="t"><div><h1 class="s" style="font-size:92px">Coach<br>Jackson</h1><p class="g">Boxing, MMA and grappling in Phnom Penh</p></div><div class="u">{URL}</div></div>'''
         yield "lien-phong", card("blue", "A month at Liên Phong", "12 interviews and the training, by Zac Crush in Saigon", "lp-hero", 104, "--p:66% 60%;--w:560px")
-        yield "gyms-cambodia", card("deep", "Where to train in Cambodia", "Banlung, Phnom Penh, Siem Reap and Koh Rong", "yard", 88)
+        yield "gyms-cambodia", card("deep", "Where to train in Cambodia", "Banlung, Phnom Penh, Siem Reap and Koh Rong", "jg-team", 88, "--p:50% 20%")
         yield "gyms-malaysia", card("blue", "Where to train in Malaysia", "Kuching in Borneo, and Kuala Lumpur", "my-coach", 92, "--p:50% 30%")
         yield "gyms-indonesia", card("deep", "Where to train in Indonesia", "Bali MMA, more of Canggu, and Jakarta", "float", 88)
         yield "zac-crush-malaysia", card("blue", "Zac Crush in Malaysia", "A seminar in Borneo and matches in Kuala Lumpur", "my-hero", 100, "--p:32% 30%")
@@ -127,9 +131,9 @@ def jobs(which):
         yield "jasper-paas", card("blue", "Jasper<br>Paas", "Face to Face with Zac Crush on a rooftop in Phnom Penh", "sch-jasper", 124, "--p:66% 30%;--w:620px")
         yield "chris-kennedy", card("blue", "Chris<br>Kennedy", "Face to Face with Zac Crush in Phnom Penh", "chris", 112, "--p:50% 30%")
         yield "johnny-tri-nguyen", card("blue", "Johnny Tri Nguyen", "Two interviews with the man behind Gods of Martial Arts, by Zac Crush", "jtn", 104, "--p:50% 34%")
-        yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "dusty", 118)
+        yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "bl-flip-flop-2", 118, "--p:52% 30%")
     if which in ("articles", "all"):
-        yield "articles", card("blue", "You asked Google", "Zac Crush answers the questions people keep asking about fighting in Southeast Asia", "palms", 108, "--p:50% 30%")
+        yield "articles", card("blue", "You asked Google", "Zac Crush answers the questions people keep asking about fighting in Southeast Asia", "suit-smile", 108, "--p:44% 40%")
         for a in ARTICLES: yield f"article-{a['slug']}", card(a["tone"][2:], e(a["q"]), "Answered by Zac Crush", a["pic"], None, f"--p:{a.get('card') or IMAGES[a['pic']].get('pos', '50% 30%')}")
     if which in ("beyond", "all"):
         yield "beyond-the-fight", card("blue", "GMA Beyond The Fight", "13 episodes, hosted by Zac Crush", "on-set", 108, "--p:54% 40%")

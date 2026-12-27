@@ -1,5 +1,5 @@
 """Builds the seminar pages under /techniques/: the front headlock with Hiep Nguyen, and leg locks with Pato. Both were at Dragon MMA in Saigon. Zac asked for them on Dec 27, 2026. Words and numbers are in data/seminars_data.py; the players are the ones from techniques.py and shell.py."""
-from cinema import BOX, JS
+from cinema import JS
 from shell import CTA, PLAY, SCRIPT as YT_SCRIPT, SITE, Z, crumbs, e_, faq, iso, person, pic, press, render, tc, website
 from techniques import SCRIPT as LESSONS, lesson, node, short, written
 from seminars_data import CHAPTERS, CLIPS, DATE, FULL, LONG, MOVES, PMOVES, PQA, QA, SHORTS
@@ -50,7 +50,6 @@ main = f'''    <section class="t-deep film-top" aria-labelledby="h-tq">
       <ul class="reels five">
 {nl.join(short(s) for s in SHORTS)}
       </ul>
-{BOX}
     </section>
 
 {lesson(LONG[1], 1)}
@@ -114,7 +113,6 @@ main = f'''    <section class="page-hero ep-hero t-deep" aria-labelledby="h-ll">
       <ul class="reels three wide">
 {nl.join(clip(c) for c in CLIPS)}
       </ul>
-{BOX}
     </section>
 
 {moves(PMOVES, cls=" two")}

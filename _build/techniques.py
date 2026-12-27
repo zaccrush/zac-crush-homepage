@@ -1,9 +1,9 @@
 """Builds /techniques/: wrestling and grappling lessons from Zac's own seminars, with his matches as the proof (he asked for the page on Dec 27, 2026). Everything on it is in data/techniques_data.py.
 
-Two long lessons with chapters, one-move shorts in the pop-up (cinema.py), the moves written down, and the competition loops from /highlights/. Captions are there but off, because Zac likes a clean picture.
+Two long lessons with chapters, one-move shorts that play in their cards (cinema.py), the moves written down, and the competition loops from /highlights/. Captions are there but off, because Zac likes a clean picture.
 """
 import hashlib, re, sys
-from cinema import BOX, JS
+from cinema import JS
 from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, e_, faq, iso, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
 from techniques_data import DATE, FROM_DRAGON, LONG, MOVES, OTHERS, PROOF, QA, SEMINARS, SHORTS
@@ -57,7 +57,6 @@ main = f'''    <section class="t-deep film-top" aria-labelledby="h-tq">
       <ul class="reels four">
 {nl.join(short(s) for s in SHORTS + MORE)}
       </ul>
-{BOX}
     </section>
 
 {lesson(LONG[1], 1)}

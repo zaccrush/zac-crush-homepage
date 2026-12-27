@@ -88,21 +88,17 @@ async def main():
                     btn = pg.locator("[data-watch]").first; await btn.scroll_into_view_if_needed(); await btn.click(); await pg.wait_for_timeout(600)
                     assert await pg.evaluate("document.querySelector('#tape-screen video').dataset.key") == await btn.get_attribute("data-watch") and await on_screen(pg, "#tape-screen"), (w, path, "watch")
                     assert await pg.evaluate("document.querySelector('#film video').paused"), (w, path, "the film should stop when a tape plays"); plays += 1; continue
-                if path in ("interviews/", "gyms/vietnam/lien-phong/", "bloopers/", "where-is-zac/"):          # every card opens the pop-up player with a video that works
-                    for a in (await pg.locator(".reels button").all() if w == SIZES[0][0] else (await pg.locator(".reels button").all())[:2]):
+                CARDS = ".reels button:not(.under button), .gym-wall button, a[data-set][href], .quilt a[href*='youtube.com/watch']"      # every video plays in its own card, in one tap (assets/js/play.js); nothing may pop up
+                if await pg.locator(CARDS).count():
+                    n = await pg.locator(CARDS).count()
+                    for k in (range(n) if w == SIZES[0][0] else range(min(n, 3))):
+                        a = pg.locator(CARDS).nth(k)
+                        if not await a.is_visible(): continue
                         await a.scroll_into_view_if_needed(); await a.click()
-                        try: await pg.wait_for_function("(()=>{const v=document.querySelector('.cinema video');return v&&v.readyState>0&&!v.error})()", timeout=20000)
-                        except Exception: raise AssertionError((w, path, await a.get_attribute("data-src")))
-                        want, got = await a.get_attribute("data-captions-src"), await pg.evaluate("(()=>{const t=document.querySelector('.cinema track');return t&&t.getAttribute('src')})()")
-                        assert want == got, (w, path, want, got); await pg.locator(".cinema form button").click(); plays += 1
-                    continue
-                if path == "gyms/vietnam/ocean-club/":     # every card opens the two-language player; the arrows move on; Close goes back to the card
-                    for a in (await pg.locator("[data-set]").all() if w == SIZES[0][0] else (await pg.locator("[data-set]").all())[:3]):
-                        await a.scroll_into_view_if_needed(); await a.click(); src = await pg.get_attribute(".oc-box video", "src"); assert src == await a.get_attribute("href") or await a.get_attribute("data-auto") is not None, (w, path, src)
-                        try: await pg.wait_for_function("(()=>{const v=document.querySelector('.oc-box video');return v.readyState>0&&!v.error})()", timeout=20000)
-                        except Exception: raise AssertionError((w, path, src))
-                        await pg.locator("[data-step='1']").click(); assert await pg.get_attribute(".oc-box video", "src") != src, (w, path, "next"); await pg.locator(".oc-close").click(); plays += 1
-                    continue
+                        try: await pg.wait_for_function("(()=>{const s=document.querySelector('.stage'),v=s&&s.querySelector('video');return s&&(v?v.readyState>0&&!v.error:s.querySelector('iframe'))})()", timeout=20000)
+                        except Exception: raise AssertionError((w, path, k, await a.get_attribute("data-src") or await a.get_attribute("href")))
+                        got = await pg.evaluate("[document.querySelectorAll('.stage').length, !!document.querySelector('dialog[open]')]"); assert got == [1, False], (w, path, k, got); plays += 1
+                    await pg.evaluate("zPlay.stop()"); assert await pg.evaluate("document.querySelectorAll('.stage, .off, .playing').length") == 0, (w, path, "the photo should come back")
                 n = await pg.locator(".chapters a").count()
                 if n:
                     a = pg.locator(".chapters a").nth(min(3, n - 1)); await tap(pg, a)
