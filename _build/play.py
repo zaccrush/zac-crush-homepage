@@ -92,11 +92,11 @@ main = f'''    <section class="page-hero t-deep pl-top" aria-labelledby="h-play"
 {BOX}
     <dialog class="pg" id="pg" aria-label="The story"><canvas tabindex="0" role="img" aria-label="The game. Use the arrow keys and the space bar."></canvas>
       <div class="pg-top"><div><p class="pg-ch"></p><div class="pg-dots" aria-hidden="true"></div></div><p class="pg-count" hidden></p><button type="button" class="pg-snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="pg-x">Close</button></div>
-      <p class="pg-say" role="status" hidden></p><div class="pg-ctl"></div><section class="pg-card" hidden></section><div class="pg-film" hidden></div></dialog>'''
+      <p class="pg-load" hidden>One second. He’s getting ready.</p><p class="pg-say" role="status" hidden></p><div class="pg-ctl"></div><section class="pg-card" hidden></section><div class="pg-film" hidden></div></dialog>'''
 SCRIPT = JS + '''
     // The games: nothing is loaded until somebody presses Play. Where they stopped is remembered on their own phone.
     (function () {
-      var dlg = document.getElementById('pg'), oops = document.querySelector('.pl-oops'), snd = dlg.querySelector('.pg-snd'), now = null, busy = false, from = null, mod = null, NAMES = __NAMES__;
+      var dlg = document.getElementById('pg'), oops = document.querySelector('.pl-oops'), snd = dlg.querySelector('.pg-snd'), load = dlg.querySelector('.pg-load'), now = null, busy = false, from = null, mod = null, NAMES = __NAMES__;
       function get() { return mod || (mod = import('__SRC__').catch(function (e) { mod = null; throw e; })); }
       function mem(k, v) { try { if (v === undefined) return +(localStorage.getItem('pl-' + k) || 0); localStorage.setItem('pl-' + k, v); } catch (e) { return 0; } }
       function carry() { document.querySelectorAll('[data-carry]').forEach(function (b) { var n = mem(b.dataset.play); b.hidden = !(n > 0 && NAMES[b.dataset.play][n]); if (!b.hidden) { b.dataset.from = n; b.firstChild.textContent = 'Carry on: ' + NAMES[b.dataset.play][n]; } }); }
@@ -104,14 +104,15 @@ SCRIPT = JS + '''
       function able() { try { var c = document.createElement('canvas'), g = c.getContext('webgl2'); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch (e) { return false; } }
       function open(story, at) {
         if (busy) return; busy = true; oops.hidden = true; var ctx = null; try { ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.resume) ctx.resume(); } catch (e) {}
-        document.documentElement.classList.add('pl-wait');
-        get().then(function (m) {
-          if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('pl-on'); history.pushState({ pl: 1 }, ''); }
+        document.documentElement.classList.add('pl-wait'); load.hidden = false;
+        if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('pl-on'); history.pushState({ pl: 1 }, ''); }
+        get().then(function (m) { return new Promise(function (ok) { requestAnimationFrame(function () { setTimeout(function () { ok(m); }, 30); }); }); }).then(function (m) {
+          if (!dlg.open) { if (ctx) ctx.close(); return; }
           now = m.open(dlg, story, at, { ctx: ctx, onChapter: function (n) { mem(story, n); }, other: function (s) { now = null; if (ctx) ctx.close(); open(s, 0); }, oops: function () { shut(); sorry('Something went wrong with the picture. Press Play to try again, or watch the real videos below.'); } });
-          now.ctx = ctx; now.mute(snd.getAttribute('aria-pressed') !== 'true'); dlg.querySelector('canvas').focus({ preventScroll: true });
-        }).catch(function () { sorry('The game didn’t load. Check your connection and press Play again.'); }).then(function () { busy = false; document.documentElement.classList.remove('pl-wait'); });
+          now.ctx = ctx; now.mute(snd.getAttribute('aria-pressed') !== 'true'); dlg.querySelector('canvas').focus({ preventScroll: true }); requestAnimationFrame(function () { requestAnimationFrame(function () { load.hidden = true; }); });
+        }).catch(function () { shut(); sorry('The game didn’t load. Check your connection and press Play again.'); }).then(function () { busy = false; document.documentElement.classList.remove('pl-wait'); });
       }
-      function shut() { if (now) { var c = now.ctx; now.shut(); if (c) setTimeout(function () { c.close(); }, 700); now = null; } document.documentElement.classList.remove('pl-on'); if (dlg.open) dlg.close(); carry(); if (from) from.focus({ preventScroll: true }); }
+      function shut() { load.hidden = true; if (now) { var c = now.ctx; now.shut(); if (c) setTimeout(function () { c.close(); }, 700); now = null; } document.documentElement.classList.remove('pl-on'); if (dlg.open) dlg.close(); carry(); if (from) from.focus({ preventScroll: true }); }
       document.querySelectorAll('[data-play]').forEach(function (b) {
         b.addEventListener('pointerenter', function () { get().catch(function () {}); }, { once: true });
         b.addEventListener('click', function (e) { e.stopPropagation(); from = b; if (!able()) { sorry('This browser can’t draw the game. The real videos are right here on the page.'); return; } open(b.dataset.play, +b.dataset.from || 0); });
