@@ -6,6 +6,10 @@ from latest import LATEST as N, LESSON as L
 from schedule import HIDE, stops
 import say
 from today import AGO, band
+import fightweek
+
+FIGHT_WEEK = True      # Road to Vortex sits where Where is Zac today was (Zac, Dec 27, 2026). False puts it back.
+TOP = fightweek.window() + "\n\n" + fightweek.corner() if FIGHT_WEEK else band()
 from offers import NEWS, NEWS_JS, PAID, evolve, journey
 
 MATCHES = [("LUoRhPot8Fc", "Zac Crush vs Larry Marsella", "UFC Fight Pass"),
@@ -44,7 +48,7 @@ latest = f'''    <section class="half t-deep latest{' duo' if L else ''}" id="la
     </section>'''
 # One stamp for the opening film and its stills: it changes with the files, so nobody keeps an old cut from a cache.
 FILM = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/video").glob("film-*")))).hexdigest()[:8]
-main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__TODAY__", band()).replace("__LATEST__", latest).replace("__STOPS__", stops()).replace("__JOURNEY__", journey(home=True)).replace("__NEWS__", NEWS).replace("__EVOLVE__", evolve("home")).replace("__PAID__", PAID).replace("__FILM__", FILM).replace("__MATCHES__", "\n".join(match(*m) for m in MATCHES)).rstrip()
+main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__TODAY__", TOP).replace("__LATEST__", latest).replace("__STOPS__", stops()).replace("__JOURNEY__", journey(home=True)).replace("__NEWS__", NEWS).replace("__EVOLVE__", evolve("home")).replace("__PAID__", PAID).replace("__FILM__", FILM).replace("__MATCHES__", "\n".join(match(*m) for m in MATCHES)).rstrip()
 SCRIPT = '''  <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     // The opening film: a still first, then the loop starts by itself, for everyone (Zac's call; the pause button stays on screen).
@@ -127,7 +131,7 @@ __NEWS_JS__
   </script>'''
 p = ROOT / "index.html"; s = p.read_text()
 s = re.sub(r"<main>.*?</main>", lambda m: "<main>\n" + main + "\n  </main>", s, count=1, flags=re.S)
-s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM).replace("__HIDE__", HIDE).replace("__AGO__", AGO).replace("__SAY__", say.JS).replace("__NEWS_JS__", NEWS_JS), s, count=1, flags=re.S)
+s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM).replace("__HIDE__", HIDE).replace("__AGO__", fightweek.WINDOW_JS if FIGHT_WEEK else AGO).replace("__SAY__", fightweek.GAME_JS if FIGHT_WEEK else say.JS).replace("__NEWS_JS__", NEWS_JS), s, count=1, flags=re.S)
 # the latest interview and the lesson, for search engines
 SITE = "https://zaccrush.com"
 def node(v, me):

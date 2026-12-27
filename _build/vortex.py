@@ -11,7 +11,7 @@ and everything about Vortex", link Hun ChanReach, Cambodian Top Team and the res
 import hashlib, json
 from interviews import answers, sources
 from shell import DATA, PLAY, ROOT, SITE, Z, crumbs, e_, faq, iso, person, pic, press, render, website
-import nav
+import fightweek, nav
 
 nl = "\n"; U = f"{SITE}/road-to-vortex/"; UP = "2026-12-27"; V = "/assets/video/"
 TITLE = "Road to Vortex: Fight Card, Weigh-In Videos & Fighters | Zac Crush"
@@ -138,6 +138,8 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
       </div>
     </section>
 
+{fightweek.corner()}
+
     <section class="vx-glow" id="fighters" aria-labelledby="h-rs">
       <div class="wrap">
         <div class="vx-two flip">
@@ -256,5 +258,5 @@ del event["endDate"]
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Road to Vortex", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": [{"@id": event["@id"]}, {"@id": VX["@id"]}], "mainEntity": {"@id": event["@id"]}, "author": Z, "breadcrumb": {"@id": U + "#breadcrumb"},
         "datePublished": UP, "dateModified": UP, "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG, "video": [{"@id": v["@id"]} for v in vids]}
 render("road-to-vortex/index.html", U, TITLE, DESC, "website", OG, "Road to Vortex: Bam Bam in a red headband and white beads, with a man in the same dress behind him",
-       [person, website, page, event, VX, CHAN, *vids, faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Schedule", SITE + "/schedule/"), ("Road to Vortex", U)])], main, SCRIPT, "vx")
+       [person, website, page, event, VX, CHAN, *vids, faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Schedule", SITE + "/schedule/"), ("Road to Vortex", U)])], main, SCRIPT + "\n" + fightweek.GAME_JS, "vx")
 print("built Road to Vortex")
