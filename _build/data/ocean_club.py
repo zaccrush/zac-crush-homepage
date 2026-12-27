@@ -14,7 +14,7 @@ ADULTS = [
         (1.1, 2.4, "Tôi là Biển,", "I’m Biển,"), (2.5, 3.9, "chủ phòng tập ở tại đây.", "the owner of this gym."),
         (4.1, 5.2, "Tôi rất thích Jiu Jitsu", "I really love jiu-jitsu,"), (5.28, 6.8, "và chia sẻ với các bạn.", "and sharing it with all of you.")]),
     dict(key="mirko", who="Mirko Horn", s="en", file="ocean-club-friend", secs=12, pic="oc-friend", title=("Bạn thân của tôi", "My best friend"),
-        more=[(("Cuộc phỏng vấn ngày Giáng Sinh", "Our Christmas interview"), "/interviews/mirko-horn/"), (("Tập podcast của anh ấy", "His podcast episode"), "/vietnam-grappling-podcast/?ep=7")], lines=[
+        more=[(("Cuộc phỏng vấn ngày Giáng Sinh", "Our Christmas interview"), "/interviews/mirko-horn/"), (("Tập podcast của anh ấy", "His podcast episode"), "/vietnam-grappling-podcast/?ep=7"), (("Tôi đấu với Mirko, 2023", "Mirko against me, 2023"), "/malaysia/#matches")], lines=[
         (.4, 2.75, "Tôi thích Jiu Jitsu vì được gặp nhiều người mới…", "I like jiu-jitsu because I meet new people…"), (2.8, 5.6, "những phòng tập tuyệt vời như Ocean Jiu Jitsu Club.", "such awesome gyms, like the Ocean Jiu Jitsu Club."),
         (5.8, 9.0, "Và tất nhiên, một ngày nào đó tôi sẽ mạnh như thần tượng của tôi, Zac.", "And obviously, one day I will be as strong as my idol, Zac."),
         (9.2, 12.4, "Hơn nữa, nó giúp tôi tránh xa rắc rối, chắc bạn hiểu ý tôi.", "And on top of that, it keeps me out of trouble, if you know what I mean.")]),
@@ -48,6 +48,13 @@ MAIN = dict(key="main-event", secs=462, t=("Trận chính", "The main event"), s
     p=("Gần tám phút. Hai lần có thế khóa tay, hai lần buông ra để bạn không bị đau. Ngoài thảm, chúng tôi bảo nhau: ở đây có thầy giỏi.", "Almost eight minutes. Twice he had the armbar, and twice he let go so his teammate wouldn’t get hurt. On the side we said the same thing: they have a good coach."), lines=[
         (361.4, 363.5, "Mà nó có thế khóa tay hai lần rồi đấy.", "But he had the armbar twice."), (363.55, 364.9, "Rồi nó lại buông ra.", "And then he let go."), (365.0, 366.5, "Nó cẩn thận lắm.", "He was very careful."),
         (367.5, 369.2, "Ở đây có thầy giỏi.", "They have a good coach."), (370.8, 372.4, "Không ai được chấn thương.", "No injury allowed.")])
+# after the last match, in the order they happened. They came out of Zac's iCloud on December 27
+AFTER = [
+    dict(key="team-photo", secs=24, tall=0, t=("Đứng sát vào, chụp hình nào!", "Squeeze in for the team photo!"), d="The whole Ocean Club class poses for a team photo with Zac Crush, Mirko Horn and Coach Biển on Christmas Day."),
+    dict(key="handshakes", secs=53, tall=0, t=("Cúi chào, rồi bắt tay từng người", "A bow, and a handshake for everyone"), d="After practice the class lines up at Ocean Club, and everybody shakes hands, starting with Coach Biển."),
+    dict(key="muscles", secs=24, t=("Một, hai, ba, gồng!", "One, two, three, flex!"), d="Mirko Horn and Zac Crush flex with two of the young Ocean Club grapplers."),
+    dict(key="poses", secs=20, t=("Gồng chưa đủ. Gồng nữa!", "Flex. No, more."), d="Zac Crush, Mirko Horn and an Ocean Club grappler flex for the camera."),
+]
 QA = [
     (("Ngày 26 tháng 12, 2026 có gì ở Ocean Club?", "What happened at Ocean Club on December 26, 2026?"), ("Ocean Club gặp Bảo Lộc Sport Club: hai trận đánh đứng xen kẽ, mỗi trận hai hiệp, sáu trận jiu-jitsu và vật có trên trang này, rồi open mat lúc ba giờ chiều. Người đến từ khắp Lâm Đồng.", "Ocean Club met Bảo Lộc Sport Club: two bouts of two rounds each, taking turns, the six grappling matches on this page, and an open mat at three o’clock. People came from all over Lâm Đồng.")),
     (("Jiu-Jitsu Ocean Club ở đâu?", "Where is Jiu-Jitsu Ocean Club?"), ("Ở Tân Hà Lâm Hà, Lâm Đồng, vùng Tây Nguyên. Từ trung tâm Đà Lạt khoảng 53 km, hơn một tiếng đi ô tô.", "In Tân Hà Lâm Hà, Lâm Đồng, in Vietnam’s Central Highlands. From the middle of Đà Lạt it’s about 53 km, a little over an hour by car.")),

@@ -542,7 +542,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/ocean-club/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/ocean-club.jpg?v=81946ed6</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-meet-intro.jpg</video:thumbnail_loc>
@@ -758,6 +758,38 @@
       <video:description>Almost eight minutes of grappling between two Ocean Club teammates on Christmas Day 2026, with Coach Biển as the referee.</video:description>
       <video:content_loc>https://zaccrush.com/assets/video/ocean-club-main-event.mp4</video:content_loc>
       <video:duration>462</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-team-photo.jpg</video:thumbnail_loc>
+      <video:title>Squeeze in for the team photo | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>The whole Ocean Club class poses for a team photo with Zac Crush, Mirko Horn and Coach Biển on Christmas Day.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-team-photo.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-handshakes.jpg</video:thumbnail_loc>
+      <video:title>A bow, and a handshake for everyone | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>After practice the class lines up at Ocean Club, and everybody shakes hands, starting with Coach Biển.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-handshakes.mp4</video:content_loc>
+      <video:duration>53</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-muscles.jpg</video:thumbnail_loc>
+      <video:title>One, two, three, flex | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Mirko Horn and Zac Crush flex with two of the young Ocean Club grapplers.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-muscles.mp4</video:content_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-poses.jpg</video:thumbnail_loc>
+      <video:title>Flex. No, more | Ocean Club, Christmas Day 2026</video:title>
+      <video:description>Zac Crush, Mirko Horn and an Ocean Club grappler flex for the camera.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/ocean-club-poses.mp4</video:content_loc>
+      <video:duration>20</video:duration>
       <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>

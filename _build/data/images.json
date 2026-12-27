@@ -3861,5 +3861,45 @@
    1350
   ],
   "alt": "The official poster of VPL 1, The Beginning: Rin Saroth against Iboyaima, November 28, MPL Cambodia Arena"
+ },
+ "oc-team-photo": {
+  "w": 2160,
+  "h": 2700,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "The whole Ocean Club class in red shirts posing for a team photo, with Zac Crush, Mirko Horn and Coach Biển in the back row"
+ },
+ "oc-handshakes": {
+  "w": 1840,
+  "h": 2300,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "A young grappler shaking Coach Biển’s hand while the rest of the class waits in line"
+ },
+ "oc-muscles": {
+  "w": 1760,
+  "h": 2200,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Mirko Horn and Zac Crush flexing beside two young Ocean Club grapplers with their fists up"
+ },
+ "oc-poses": {
+  "w": 1920,
+  "h": 2400,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush, an Ocean Club grappler and Mirko Horn flexing arm in arm"
  }
 }

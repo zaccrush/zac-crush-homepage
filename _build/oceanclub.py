@@ -10,7 +10,7 @@ from shell import CTA, DATA, PLAY, SITE, Z, crumbs, day, e_, faq, iso, person, p
 from dalat import CID, LAT, LNG, MAP
 from vngyms import same_as, two_blocks
 sys.path.insert(0, str(DATA))
-from ocean_club import ADULTS, D, GAMES, MAIN, PRACTICE, QA
+from ocean_club import ADULTS, AFTER, D, GAMES, MAIN, PRACTICE, QA
 import ocean_club_meet as MEET
 try: from ocean_club_kids import KIDS
 except ImportError: KIDS = []
@@ -163,6 +163,14 @@ main = f'''    <section class="page-hero hero-pic t-deep oc-hero" aria-labelledb
       </div>
     </section>
 
+    <section class="fresh oc-clips" id="tap-xong" aria-labelledby="h-after">
+      <div class="wrap">
+{facing("h-after", ("Tập xong. Giờ thì chụp hình.", "Practice is over. Photo time."),
+        ("Cả lớp chụp hình, cúi chào và bắt tay nhau. Rồi Mirko và tôi gồng cơ cùng các em.", "The class took a photo, bowed and shook hands. Then Mirko and I flexed with them."))}
+      </div>
+{row(AFTER, "after", "Sau buổi tập. After practice")}
+    </section>
+
     <section class="t-mist" id="o-dau" aria-labelledby="h-where">
       <div class="wrap">
 {facing("h-where", ("Có gì khi bạn lên tới nơi?", "What’s waiting when you get there?"),
@@ -212,15 +220,15 @@ def meet_video(c, sec):
     return {"@type": "VideoObject", "@id": f"{U}#{c['key']}-video", "name": f"{c['t'][1].rstrip('.!')} | Ocean Club and Bảo Lộc Sport Club, December 26, 2026", "description": c["d"], "thumbnailUrl": f"{SITE}{V}oc-{c['key']}.jpg", "contentUrl": f"{SITE}{V}oc-{c['key']}.mp4", "url": f"{U}#{sec}",
             "uploadDate": MEET.DAY + "T18:00:00+07:00", "dateCreated": MEET.DAY, "duration": iso(c["secs"]), "author": Z, "contentLocation": {"@id": GYM["@id"]}}
 SEC = {"meet-intro": "giao-luu-phim", "meet-boxing": "quyen-anh", "meet-moments": "khoanh-khac", "meet-openmat": "mo-tham"}
-vids = [meet_video(c, SEC.get(c["key"], "tung-tran")) for c in ROWS] + [video(c, "buoi-tap") for c in PRACTICE] + [video(c, "dau-vat") for c in GAMES] + [video(MAIN, "tran-chinh")]
+vids = [meet_video(c, SEC.get(c["key"], "tung-tran")) for c in ROWS] + [video(c, "buoi-tap") for c in PRACTICE] + [video(c, "dau-vat") for c in GAMES] + [video(MAIN, "tran-chinh")] + [video(c, "tap-xong") for c in AFTER]
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Ocean Club", "description": DESC, "inLanguage": ["vi", "en"], "isPartOf": {"@id": website["@id"]}, "about": [{"@id": GYM["@id"]}, Z], "mainEntity": {"@id": GYM["@id"]}, "author": Z,
         "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": D, "dateModified": MEET.DAY, "video": [{"@id": v["@id"]} for v in vids], "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG}
 
 # ---------- what the player needs ----------
 def entry(p): return {"n": p.get("who", ""), "t": list(p["title"]) if p.get("title") else [], "src": f"{V}{p['file']}.mp4", "s": p["s"], "l": [list(x) for x in p["lines"]] or [[None, None, *p["note"]]]}
-def clip(c): return {"n": "", "t": list(c["t"]), "src": f"{V}ocean-club-{c['key']}.mp4", "s": c.get("s", "vi"), "tall": 1, "l": [list(x) for x in c.get("lines", [])]}
+def clip(c): return {"n": "", "t": list(c["t"]), "src": f"{V}ocean-club-{c['key']}.mp4", "s": c.get("s", "vi"), "tall": c.get("tall", 1), "l": [list(x) for x in c.get("lines", [])]}
 def meet_clip(c): return {"n": "", "t": list(c["t"]), "src": f"{V}oc-{c['key']}.mp4", "s": "vi", "l": [[None, None, *p] for p in c.get("p", [])]}
-SETS = {"meet": [meet_clip(c) for c in ROWS], "people": [entry(p) for p in PEOPLE], "practice": [clip(c) for c in PRACTICE], "games": [clip(c) for c in [*GAMES, MAIN]]}
+SETS = {"meet": [meet_clip(c) for c in ROWS], "people": [entry(p) for p in PEOPLE], "practice": [clip(c) for c in PRACTICE], "games": [clip(c) for c in [*GAMES, MAIN]], "after": [clip(c) for c in AFTER]}
 SCRIPT = '''    // The opening loop plays only while it's on screen. With Reduce Motion or data saver the picture stays still until someone presses play.
     (function () {
       var film = document.querySelector('.oc-film'), v = film.querySelector('video'), b = film.querySelector('.oc-pause');
@@ -264,4 +272,4 @@ SCRIPT = '''    // The opening loop plays only while it's on screen. With Reduce
     })();'''.replace("__SETS__", json.dumps(SETS, ensure_ascii=False, separators=(",", ":")))
 render("gyms/vietnam/ocean-club/index.html", U, TITLE, DESC, "article", OG, "Coach Biển smiling in the evening sun at Jiu-Jitsu Ocean Club",
        [person, website, page, GYM, *vids, faq(U, [(q[1], a[1]) for q, a in QA]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", SITE + "/gyms/"), ("Vietnam", SITE + "/gyms/vietnam/"), ("Ocean Club", U)])], main, SCRIPT, "a-blue")
-print("built the Ocean Club page:", len(KIDS), "children,", len(ADULTS), "grown-ups,", len(PRACTICE) + len(GAMES) + 1, "clips,", len(ROWS), "films from the day with Bảo Lộc")
+print("built the Ocean Club page:", len(KIDS), "children,", len(ADULTS), "grown-ups,", len(PRACTICE) + len(GAMES) + 1 + len(AFTER), "clips,", len(ROWS), "films from the day with Bảo Lộc")
