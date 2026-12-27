@@ -46,6 +46,7 @@ def stops():
         <ol class="nexts">
 {nl.join(one(d) for d in DATES)}
         </ol>
+        <p class="lede" style="margin-top:32px">Coming out here to train or compete? I made lists: <a class="lnk" href="/gyms/vietnam/">BJJ and MMA gyms in Vietnam</a>, <a class="lnk" href="/gyms/cambodia/">Cambodia</a>, <a class="lnk" href="/gyms/malaysia/">Malaysia</a> and <a class="lnk" href="/gyms/indonesia/">Bali</a>, and the <a class="lnk" href="/grappling-events/">grappling events coming up in 2027</a>.</p>
       </div>
     </section>'''
 

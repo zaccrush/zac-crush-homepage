@@ -18,7 +18,7 @@ SG = "Ho Chi Minh City"
 GYMS = [
  # ------------------------------------------------------------------ Arkain
  dict(key="arkain-grappling", name="Arkain Grappling", look="g-arkain", hero="t-deep", pic="vn-arkain-beach", place=("Quận 7, Sài Gòn", "District 7, Saigon"),
-  title="Arkain Grappling, Saigon | Pato, Hiep Nguyen and the Team", ogalt="Zac Crush and Hiep Nguyen of Arkain Grappling wrestling on a beach in Vũng Tàu",
+  title="Arkain Grappling: BJJ and Wrestling in Saigon | Zac Crush", ogalt="Zac Crush and Hiep Nguyen of Arkain Grappling wrestling on a beach in Vũng Tàu",
   desc="Arkain Grappling in District 7, Saigon, in Vietnamese and English: coaches Pato and Hiep Nguyen, their part in Saigon Superfights since the first one, and where to follow them.",
   pun=("Pato dạy bạn siết. Hiệp dạy bạn quật. Còn bạn thì học cách đập tay xin thua.", "Pato teaches the submissions. Hiep teaches the takedowns. You learn to tap."),
   flow=("crew", "own", "watch", "ssf", "follow"),
@@ -48,7 +48,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ Team Shark
  dict(key="team-shark-saigon", name="Team Shark Saigon", look="g-shark", hero="t-blue", pic="vn-shark-tape", place=("An Khánh, Sài Gòn", "An Khánh, Saigon"),
-  title="Team Shark Saigon | Alex Jung’s Jiu-Jitsu Gym, with Zac Crush", ogalt="Alex Jung of Team Shark Saigon taping his fingers before a match",
+  title="Team Shark Saigon: Alex Jung’s BJJ Gym | Zac Crush", ogalt="Alex Jung of Team Shark Saigon taping his fingers before a match",
   desc="Team Shark Saigon, in Vietnamese and English: founder Alex Jung, the coaches, his advice for parents, the team’s matches at Saigon Superfights and where to follow them.",
   pun=("Mở phòng tập ngay trước phong tỏa. Tập một mình nhiều tháng. Giờ thì đầy trẻ con.", "He opened right before lockdown and trained alone for months. Now the place is full of kids."),
   flow=("own", "crew", "ssf", "watch", "follow"),
@@ -109,7 +109,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ Gisdio
  dict(key="gisdio", name="Gisdio", look="g-gisdio", hero="t-mist", pic="vn-gisdio", place=("Ba địa điểm ở Sài Gòn", "Three rooms in Saigon"),
-  title="Gisdio, Saigon | A Jiu-Jitsu Studio for the Gi, with Zac Crush", ogalt="The class at Gisdio in Saigon, all in their gis",
+  title="Gisdio: Gi BJJ Studio in Saigon | Zac Crush", ogalt="The class at Gisdio in Saigon, all in their gis",
   desc="Gisdio, the jiu-jitsu studio in Saigon where everybody wears the gi, in Vietnamese and English: its three rooms, Zac Crush’s film, its match at Saigon Superfights II and its own pages.",
   pun=("Ở đây ai cũng mặc võ phục. Buộc đai lại rồi vào.", "Everybody wears the gi here. Tie your belt and come in."),
   flow=("own", "watch", "ssf", "follow"),
@@ -130,7 +130,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ Dragon MMA
  dict(key="dragon-mma", name="Dragon MMA", look="g-dragon", hero="t-deep", pic="vn-dragon-class", film="dragon-mma-loop", place=("Phú Nhuận, Sài Gòn", "Phú Nhuận, Saigon"),
-  title="Dragon MMA, Saigon | Where Saigon Superfights Was Born", ogalt="A class at Dragon MMA in Saigon under a row of flags",
+  title="Dragon MMA: MMA Gym in Saigon Where Superfights Was Born", ogalt="A class at Dragon MMA in Saigon under a row of flags",
   desc="Dragon MMA in Phú Nhuận, Saigon, in Vietnamese and English: the gym that lent its mats to the first two Saigon Superfights for free, a class photo with Zac Crush and its win at II.",
   pun=("Saigon Superfights ra đời ở đây, dưới một hàng cờ, giữa những bao cát màu vàng.", "Saigon Superfights was born here, under a row of flags, between the yellow bags."),
   flow=("own", "ssf", "watch", "follow"),
@@ -154,7 +154,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ Sói
  dict(key="soi-jiu-jitsu", name="Sói Jiu-Jitsu", look="g-soi", hero="t-blue", pic="vn-soi-hero", place=("Sài Gòn", "Saigon"), h1="Sói Jiu-Jitsu",
-  title="Sói Jiu-Jitsu, Saigon | Vũ Đình Tiến’s Wolf Pack", ogalt="Vũ Đình Tiến of Sói Jiu-Jitsu and Zac Crush on the mat under the flag of Vietnam",
+  title="Sói Jiu-Jitsu: Vũ Đình Tiến’s BJJ Gym in Saigon", ogalt="Vũ Đình Tiến of Sói Jiu-Jitsu and Zac Crush on the mat under the flag of Vietnam",
   desc="Sói Jiu-Jitsu in Saigon, in Vietnamese and English: Vũ Đình Tiến, who started with a video game and his own living room, two Superfights titles and where to follow the pack.",
   pun=("Sói là loài sống theo bầy. Phòng tập này cũng vậy.", "Sói means wolf. Wolves live in packs, and so does this gym."),
   flow=("own", "ssf", "crew", "watch", "follow"),
@@ -185,7 +185,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ Thao Dien
  dict(key="thao-dien-jiu-jitsu", name="Thao Dien Jiu Jitsu", look="g-thaodien", hero="t-mist", pic="vn-tie-66", place=("Thảo Điền, Sài Gòn", "Thảo Điền, Saigon"),
-  title="Thao Dien Jiu Jitsu, Saigon | Pierre Desdevises and the Team", ogalt="Kai Bro of Thao Dien Jiu Jitsu in the 66 kg bracket at Saigon Superfights II",
+  title="Thao Dien Jiu Jitsu: BJJ in Saigon with Pierre Desdevises", ogalt="Kai Bro of Thao Dien Jiu Jitsu in the 66 kg bracket at Saigon Superfights II",
   desc="Thao Dien Jiu Jitsu in Saigon, in Vietnamese and English: Pierre Desdevises, Andrew Buck and Alexis Odiowei, the idea of building a room, and the team’s Superfights record.",
   pun=("Đừng xây thương hiệu. Hãy xây một căn phòng.", "Don’t build a brand. Build a room."),
   flow=("crew", "own", "ssf", "watch", "follow"),
@@ -216,7 +216,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ 10th Planet
  dict(key="10th-planet-saigon", name="10th Planet Saigon", look="g-planet", hero="t-deep", pic="vn-10p-seminar", film="10th-planet-saigon-loop", place=("Thủ Đức, Sài Gòn", "Thủ Đức, Saigon"),
-  title="10th Planet Saigon | No-Gi Jiu-Jitsu, and How It Landed Here", ogalt="Michael Hillebrand’s seminar in Saigon in January 2025, with Zac Crush in blue",
+  title="10th Planet Saigon: No-Gi BJJ in Ho Chi Minh City", ogalt="Michael Hillebrand’s seminar in Saigon in January 2025, with Zac Crush in blue",
   desc="10th Planet Saigon, in Vietnamese and English: how a seminar with Michael Hillebrand and Damon Nguyen led to the city’s own no-gi gym, the interview, and where to follow them.",
   pun=("Không võ phục. Hành tinh thứ mười. Đáp xuống Thủ Đức.", "No gi. The tenth planet. It landed in Thủ Đức."),
   flow=("own", "watch", "crew", "ssf", "follow"),
@@ -241,7 +241,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ BJJ Hoi An
  dict(key="bjj-hoi-an", name="BJJ Hoi An", look="g-hoian", hero="t-deep", pic="vn-hoian-ring", film="bjj-hoi-an-loop", place=("Hội An", "Hội An"),
-  title="BJJ Hoi An | The Bamboo Ring Under the Trees, with Zac Crush", ogalt="A match in the bamboo ring at BJJ Hoi An with a painted tiger on the wall",
+  title="BJJ Hoi An: Brazilian Jiu-Jitsu in Hoi An, Vietnam", ogalt="A match in the bamboo ring at BJJ Hoi An with a painted tiger on the wall",
   desc="BJJ Hoi An, in Vietnamese and English: the bamboo ring, the painted tiger and the gym cat, the first Vietnam Grappling Invitational with Zac Crush, and where to follow the gym.",
   pun=("Dây đài bằng tre. Con hổ trên tường. Con mèo trên thảm.", "The ropes are bamboo. There’s a tiger on the wall and a cat on the mat."),
   flow=("own", "ssf", "follow"),
@@ -260,7 +260,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ Renzo Gracie Da Nang
  dict(key="renzo-gracie-da-nang", name="Renzo Gracie Da Nang", look="g-renzo", hero="t-blue", pic="vn-hoian-team", place=("Đà Nẵng", "Đà Nẵng"),
-  title="Renzo Gracie Da Nang | Lê Duy Thành’s Team, with Zac Crush", ogalt="Competitors from Đà Nẵng, Hội An, Saigon and Las Vegas after the Vietnam Grappling Invitational",
+  title="Renzo Gracie Da Nang: BJJ Gym in Da Nang | Zac Crush", ogalt="Competitors from Đà Nẵng, Hội An, Saigon and Las Vegas after the Vietnam Grappling Invitational",
   desc="Renzo Gracie Da Nang, in Vietnamese and English: instructor Lê Duy Thành, the calf slicer and the sudden death match at the first Invitational, and where to follow the team.",
   pun=("Thành phố của những cây cầu. Đội này đã bắc thêm một cây nữa, vào Hội An.", "A city of bridges. This team built another one, to Hội An."),
   flow=("own", "ssf", "crew", "follow"),
@@ -280,7 +280,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ Ronin
  dict(key="ronin-bjj", name="Ronin BJJ", look="g-ronin", hero="t-mist", pic="g-lepont", place=("Hà Nội", "Hanoi"),
-  title="Ronin BJJ, Hanoi | Founded by Arnaud “TheGame” Lepont", ogalt="Arnaud Lepont, founder of Ronin BJJ, talking with Zac Crush on Beyond The Fight",
+  title="Ronin BJJ Hanoi, Founded by Arnaud “TheGame” Lepont", ogalt="Arnaud Lepont, founder of Ronin BJJ, talking with Zac Crush on Beyond The Fight",
   desc="Ronin BJJ in Hanoi, in Vietnamese and English: Arnaud Lepont, the bank accountant who fought in ONE Championship and founded it, who runs it today and where to follow the club.",
   pun=("Ronin là võ sĩ không có chủ. Arnaud cũng từng bỏ một ông chủ: ngân hàng.", "A ronin is a samurai with no master. Arnaud left his master too. It was a bank."),
   flow=("own", "crew", "follow", "ssf"),
@@ -301,7 +301,7 @@ GYMS = [
 
  # ------------------------------------------------------------------ Vietnam Top Team
  dict(key="vietnam-top-team", name="Vietnam Top Team", look="g-vtt", hero="t-red", pic="vn-vtt-hand", place=("Ba Đình, Hà Nội", "Ba Đình, Hanoi"),
-  title="Vietnam Top Team, Hanoi | The Team That Won the Main Event", ogalt="Phạm Lê Hoàng Linh of Vietnam Top Team has his hand raised at Saigon Superfights II",
+  title="Vietnam Top Team, Hanoi: The Team That Won the Main Event", ogalt="Phạm Lê Hoàng Linh of Vietnam Top Team has his hand raised at Saigon Superfights II",
   desc="Vietnam Top Team in Hanoi, in Vietnamese and English: Phạm Lê Hoàng Linh, who came down to Saigon and won the main event of Superfights II, and where to follow the team.",
   pun=("Họ gửi một người từ Hà Nội vào. Anh mang trận chính về.", "They sent one man down from Hanoi. He took the main event home."),
   flow=("own", "ssf", "crew", "follow"),

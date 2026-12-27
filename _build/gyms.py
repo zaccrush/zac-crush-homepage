@@ -1,7 +1,8 @@
 """Builds /gyms/ (Where to train) and /gyms/vietnam|cambodia|malaysia|indonesia/. Zac asked for them on December 23, 2026. The gyms are in data/gyms.py."""
 import sys
 from urllib.parse import quote_plus
-from shell import CTA, DATA, SITE, Z, crumbs, e_, faq, person, pic, press, render, website
+from cinema import BOX, JS
+from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, e_, faq, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
 from gyms_data import COUNTRIES
 
@@ -17,11 +18,32 @@ def group(place, photo, note, gyms): return f'''        <div class="fb gy">
 {nl.join(row(x) for x in gyms)}
           </ul>
         </div>'''
+SHAPE = {"wide": " data-wide", "tall": " data-tall", "four": ""}
+def video(x, inside, cls="", title=""):   # a button the pop-up player understands (cinema.py)
+    cc = f' data-captions-src="/assets/video/{x["src"]}.vtt" data-cc-label="English"' if x["cc"] else ""
+    if x["src"]: assert (ROOT / f"assets/video/{x['src']}.mp4").exists() and (not x["cc"] or (ROOT / f"assets/video/{x['src']}.vtt").exists()), x["src"]
+    where = f'data-id="{x["id"]}"' if x["id"] else f'data-src="/assets/video/{x["src"]}.mp4"{cc}'
+    return f'<button type="button"{f' class="{cls}"' if cls else ""} {where}{SHAPE[x["shape"]]} data-title="{e_(title or x["t"])}">{inside}</button>'
+def person_card(x):
+    """One gym, led by the person who runs it."""
+    go = [link(*m) for m in x["more"]] + ([link("Website", x["web"])] if x["web"] else []) + ([link("Map", "https://www.google.com/maps/search/?api=1&query=" + quote_plus(x["geo"]))] if x["geo"] != "none" else [])
+    at, p = ", ".join(q for q in (x["at"], x["area"]) if q), x.get("play")
+    if x.get("pic"): im = pic(x["pic"], "(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw").replace("<img ", f'<img style="object-position:{x["pos"]}" ', 1)
+    elif x.get("thumb"): im = f'<img src="https://i.ytimg.com/vi/{x["thumb"]}/maxresdefault.jpg" alt="Training at {e_(x["name"])}, from the gym’s own video" width="1280" height="720" loading="lazy" decoding="async">'
+    else: im = ""
+    say = f'<b>{e_(p["t"])}{", " + tc(p["secs"]) if p["secs"] else ""}</b>' if p else ""
+    top = video(p, f'<span class="pic">{im}{PLAY}</span>{say}', "face", f"{p['t']}, {x['name']}") if p else f'<div class="face none"><span class="pic">{"".join(f"<span class={chr(34)}nametape{chr(34)}>{e_(n)}</span>" for n in x["names"])}<a class="lnk" href="/book/">Is this your gym? Send me a photo.</a></span></div>'
+    who = (f'<p class="nametape">{e_(x["boss"])}</p><p class="role">{e_(x["role"])}</p>' if x.get("boss") else "")
+    if x.get("seal"): who = f'<img class="crest" src="/assets/img/coach-jackson-eagle.webp" alt="His eagle" width="720" height="720" loading="lazy" decoding="async">' + who
+    watch = f'<p class="watch"><span>Watch</span>{"".join(video(w, f"<b>{e_(w["t"])}</b>", "", f"{w["t"]}, {x["name"]}") for w in x["watch"])}</p>' if x.get("watch") else ""
+    title = e_(x["name"]) if x["name"] != x.get("boss") else "Train with " + e_(x["name"])
+    return f'''        <li id="{x["name"].lower().replace(" ", "-")}">{top}{who}<h3>{title}</h3><p class="does">{e_(x["does"])}</p><p>{e_(x["line"])}</p><p class="where">{e_(at)}</p>{watch}<p class="go">{"".join(go)}</p></li>'''
 def tile(c): return f'''        <li><a class="who" href="/gyms/{c['key']}/"><span class="pic">{pic(c['pic'], "(max-width: 680px) 50vw, 25vw", alt="")}</span><h3>{e_(c['name'])}</h3><p>{e_(c['card'])}</p></a></li>'''
 def all_of(c): return ([c["lead"]] if c.get("lead") else []) + [x for g in c["know"] for x in g[3]] + c["more"]
 def node(u, c, x, k):
     n = {"@type": "SportsActivityLocation", "@id": f"{u}#gym-{k}", "name": x["name"], "description": x["does"], "address": {"@type": "PostalAddress", **({"streetAddress": x["at"]} if x["at"] else {}), "addressLocality": x["area"], "addressCountry": c["name"]}}
     if x["web"]: n["url"] = x["web"]
+    if x.get("boss"): n["employee"] = Z if x["boss"] == "Zac Crush" else {"@type": "Person", "name": x["boss"], "jobTitle": x["role"]}
     return n
 
 for c in COUNTRIES:
@@ -40,7 +62,18 @@ for c in COUNTRIES:
     </section>
 
 '''
-    if know:
+    people = [x for q in know for x in q[3]] + c["more"] if c.get("people") else []
+    if people:
+        extra = f'''    <section class="gym-people" id="gyms-i-know" aria-labelledby="h-know">
+      <div class="wrap head-row"><h2 id="h-know">Meet the coaches</h2><p>Tap a face. Most of them have sat down with me, or thrown me around.</p></div>
+      <ul class="gym-wall">
+{nl.join(map(person_card, people))}
+      </ul>
+      <div class="wrap"><p class="note">Gyms move and timetables change, so send a message before you turn up. Run a gym here? <a href="/book/">Tell me about it</a>.</p></div>
+    </section>
+
+'''
+    elif know:
         extra = f'''    <section class="t-mist" id="gyms-i-know" aria-labelledby="h-know">
       <div class="wrap">
         <div class="head-row"><h2 id="h-know">Gyms I know</h2><p>Every one of these has a story on this site. Tap through and meet the people.</p></div>
@@ -61,6 +94,17 @@ for c in COUNTRIES:
     </section>
 
 ''' + extra
+    more = "" if people else f'''    <section id="more-gyms" aria-labelledby="h-mg">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-mg">{"More places to train" if know else "More of Bali, and Jakarta"}</h2><p>{"I don’t have a story from these yet. Maybe you’ll bring me one." if know else "Gyms move and timetables change. Send them a message before you turn up."}</p></div>
+        <ul class="gy-more">
+{nl.join(row(x, "h3") for x in c["more"])}
+        </ul>
+        <p class="note">{"Gyms move and timetables change, so send a message before you turn up. " if know else ""}Run a gym here? <a href="/book/">Tell me about it</a>.</p>
+      </div>
+    </section>
+
+'''
     main = f'''    <section class="page-hero hero-pic {c['cls']}" aria-labelledby="h-gym">
       <div class="wrap">
         <div>
@@ -73,17 +117,7 @@ for c in COUNTRIES:
       </div>
     </section>
 
-{extra}    <section id="more-gyms" aria-labelledby="h-mg">
-      <div class="wrap">
-        <div class="head-row"><h2 id="h-mg">{"More places to train" if know else "More of Bali, and Jakarta"}</h2><p>{"I don’t have a story from these yet. Maybe you’ll bring me one." if know else "Gyms move and timetables change. Send them a message before you turn up."}</p></div>
-        <ul class="gy-more">
-{nl.join(row(x, "h3") for x in c["more"])}
-        </ul>
-        <p class="note">{"Gyms move and timetables change, so send a message before you turn up. " if know else ""}Run a gym here? <a href="/book/">Tell me about it</a>.</p>
-      </div>
-    </section>
-
-    <section id="answers" aria-labelledby="h-qa">
+{extra}{more}    <section id="answers" aria-labelledby="h-qa">
       <div class="wrap">
         <h2 id="h-qa">Quick answers</h2>
         <div class="answers">
@@ -99,23 +133,23 @@ for c in COUNTRIES:
       </ul>
     </section>
 
-{CTA}'''
+{CTA}{nl + BOX if people else ""}'''
     place = {"@type": "Country", "@id": U + "#country", "name": c["name"], "sameAs": c["wiki"]}
     gs = [node(U, c, x, k) for k, x in enumerate(all_of(c), 1)]
     lst = {"@type": "ItemList", "@id": U + "#list", "name": f"Martial arts gyms in {c['name']}", "numberOfItems": len(gs), "itemListElement": [{"@type": "ListItem", "position": k, "item": {"@id": n["@id"]}} for k, n in enumerate(gs, 1)]}
     page = {"@type": "CollectionPage", "@id": U + "#page", "url": U, "name": c["title"], "headline": c["h1"], "description": c["desc"], "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": {"@id": place["@id"]}, "author": Z, "mainEntity": {"@id": lst["@id"]},
             "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "hasPart": {"@id": U + "#answers"}}
     render(f"gyms/{c['key']}/index.html", U, c["title"], c["desc"], "article", f"{SITE}/assets/og/gyms-{c['key']}.jpg", f"Where to train in {c['name']}, by Zac Crush",
-           [person, website, page, place, lst, *gs, faq(U, c["qa"]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", HUB), (c["name"], U)])], main, "", c["tone"])
+           [person, website, page, place, lst, *gs, faq(U, c["qa"]), *press, crumbs([("Zac Crush", SITE + "/"), ("Where to train", HUB), (c["name"], U)])], main, JS if people else "", c["tone"])
 
-TITLE = "Where to Train in Southeast Asia | Gyms Zac Crush Knows"
+TITLE = "BJJ & MMA Gyms in Southeast Asia: Where to Train | Zac Crush"
 DESC = "Martial arts gyms in Vietnam, Cambodia, Malaysia and Indonesia: jiu-jitsu, MMA, Muay Thai and Kun Khmer, picked by Zac Crush, who has fought, coached and filmed there."
 total = sum(len(all_of(c)) for c in COUNTRIES)
 main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-hub">
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/travels/">Travels</a><span aria-hidden="true">/</span><span aria-current="page">Where to train</span></nav>
-          <h1 id="h-hub">Where to train</h1>
+          <h1 id="h-hub">Where to train in Southeast Asia</h1>
           <p class="lede">Packing a mouthguard? Here are {total} gyms in four countries. Most of them I know because I’ve fought there, taught there or put a microphone in front of the coach.</p>
           <div class="btns"><a class="btn primary" href="#countries">Pick a country</a></div>
         </div>

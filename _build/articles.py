@@ -25,7 +25,7 @@ ALL = arts.ARTICLES + mat.ARTICLES + biz.ARTICLES + trips.ARTICLES + web.ARTICLE
 BY = {a["slug"]: a for a in ALL}
 # Who's answering, under every article. The website ones rest on this site, not on his wrestling.
 WHO = {"": "I’m Zac Crush. I wrestled at NCAA Division I level, I’ve had 250+ matches, and I call fights, host shows and coach in Southeast Asia.",
-       "web": "I’m Zac Crush. I host shows and interview people for a living. This site is my example: more than a hundred pages, and I’ve checked every one."}
+       "web": "I’m Zac Crush. I host shows and interview people for a living. This site is my example: more than a hundred pages, and I checked every one."}
 def url(a): return f"{HUB}{a['slug']}/"
 def og(a): return f"{SITE}/assets/og/article-{a['slug']}.jpg"
 norm = lambda q: re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFD", q.lower())).strip()

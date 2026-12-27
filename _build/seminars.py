@@ -30,14 +30,14 @@ DRAGON = {"@type": "SportsActivityLocation", "name": "Dragon MMA", "url": f"{SIT
 
 # ---------------------------------------------------------------- the front headlock, with Hiep
 U = HUB + "front-headlock-seminar/"; OG = f"{SITE}/assets/og/front-headlock-seminar.jpg"
-TITLE = "Front Headlock Seminar: Stop the Shot, Finish | Zac Crush"
+TITLE = "Front Headlock for BJJ and Wrestling: Full Seminar | Zac Crush"
 DESC = "Two films and ten short lessons on the front headlock by Zac Crush and Hiep Nguyen at Dragon MMA, Saigon: stop the shot, then anaconda, pancake or back take."
 HIEP = {"@type": "Person", "@id": U + "#hiep-nguyen", "name": "Hiep Nguyen", "jobTitle": "Wrestling coach and co-founder, Arkain Grappling", "worksFor": ARKAIN}
 main = f'''    <section class="t-deep film-top" aria-labelledby="h-tq">
       <div class="wrap">
         {nav("Front headlock seminar")}
         <div class="head-row">
-          <h1 id="h-tq" class="long">He shot. We took his head.</h1>
+          <h1 id="h-tq" class="long">The front headlock: he shot, we took his head.</h1>
           <p>Hiep Nguyen and I taught this together at Dragon MMA in Saigon. The room was loud, so there’s no talking here. Just music, and every step written on the picture.</p>
         </div>
       </div>
@@ -86,7 +86,7 @@ main = f'''    <section class="page-hero ep-hero t-deep" aria-labelledby="h-ll">
       <div class="wrap">
         <div>
           {nav("Leg locks")}
-          <h1 id="h-ll">Forty-six minutes of Pato wanting your foot.</h1>
+          <h1 id="h-ll">Leg locks: 46 minutes of Pato wanting your foot.</h1>
           <p class="lede">He’s head coach of Arkain Grappling and he had an idea: teach leg locks for a morning, and give the money to the fighters. We put a mic on him and pressed record.</p>
           <div class="meta"><span>Dragon MMA, Saigon</span><time datetime="2024-07-20">July 20, 2024</time><span>46 min</span></div>
           <div class="btns"><a class="btn" href="https://www.youtube.com/watch?v={FULL["id"]}" target="_blank" rel="noopener">Watch on YouTube</a><a class="btn" href="#clips">The short ones</a></div>

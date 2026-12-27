@@ -295,12 +295,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms.jpg?v=ee81dcc8</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-vietnam.jpg?v=9110da39</image:loc></image:image>
   </url>
   <url>
@@ -800,12 +800,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/malaysia/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-malaysia.jpg?v=e664ed34</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/indonesia/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-indonesia.jpg?v=7d42de3d</image:loc></image:image>
   </url>
   <url>
@@ -2217,6 +2217,35 @@
       <video:content_loc>https://zaccrush.com/assets/video/cambodian-top-team-round.mp4</video:content_loc>
       <video:duration>190</video:duration>
       <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/gyms/cambodia/coach-jackson/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/coach-jackson.jpg?v=40cd7493</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/coach-jackson-round.jpg</video:thumbnail_loc>
+      <video:title>One round with Bam Bam | Coach Jackson, Phnom Penh</video:title>
+      <video:description>Coach Jackson grapples a round with Bam Bam of The Jungle Grind in Phnom Penh while Zac Crush referees and tells Bam Bam to tap early.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/coach-jackson-round.mp4</video:content_loc>
+      <video:duration>94</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/coach-jackson-lesson.jpg</video:thumbnail_loc>
+      <video:title>A quick lesson | Coach Jackson, Phnom Penh</video:title>
+      <video:description>Coach Jackson shows Bam Bam of The Jungle Grind a kick and then a punch to the body, on the mats in Phnom Penh.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/coach-jackson-lesson.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/coach-jackson-matches.jpg</video:thumbnail_loc>
+      <video:title>Matches on his mats | Coach Jackson, Phnom Penh</video:title>
+      <video:description>The last seconds of a grappling match on Coach Jackson’s mats in Phnom Penh, and Zac Crush raising a hand.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/coach-jackson-matches.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>

@@ -7,11 +7,14 @@ The Khmer was written by Claude and still wants a read by a native speaker. Fix 
 LINKS: only accounts the gym itself publishes (its website, its own pages) or that Zac tagged in his own posts. Never guess a handle, and no personal accounts of students or of anyone under 18.
 Facts about each gym come from its own site, from Zac's interviews on this site and from the FightBook stories linked on the page.
 A card: file (our own video in assets/video/) or href (a page). wide=1 for 16:9, tall=1 for 9:16. lines: (start, end, Khmer, English).
+Coach Jackson (Zac asked, December 27, 2026: "add Coach Jackson as a gym and make a page for him", "add a link to message him too", "create graphics around Coach Jackson, like his just what you see on the Instagram stuff"):
+the eagle and the look come from his own posters. Don't name the gym whose mats he uses, here or anywhere else (Zac, the same day). What he teaches comes from his public Instagram. No prices or class times: people message him.
+Extra keys he uses: seal (his eagle), posters (title, gold line, Khmer), message (ways to write to him, in place of follow).
 """
 GYMS = [
  dict(key="cambodian-top-team", name="Cambodian Top Team", look="g-ctt", hero="t-deep", pic="ctt-hero", film="cambodian-top-team-hero", up="2026-12-26", visit="2026-06-08",
   place="ទួលទំពូង ភ្នំពេញ", h1="Cambodian Top Team", ogalt="Zac Crush wrestling a Cambodian Top Team fighter in the team’s cage in Phnom Penh",
-  title="Cambodian Top Team, Phnom Penh | Hun Chanreach’s Fight Team, with Zac Crush",
+  title="Cambodian Top Team: MMA Gym in Phnom Penh | Zac Crush",
   desc="Cambodian Top Team in Phnom Penh, in Khmer and English: Hun Chanreach on building the gym brick by brick, three minutes of wrestling in the cage with Zac Crush, and where to follow the team.",
   pun=("គ្មានថវិកា។ មានពុម្ពឥដ្ឋតែមួយ។ ពួកគេធ្វើឥដ្ឋគ្រប់ដុំដោយដៃខ្លួនឯង រួចសង់ក្លឹបនេះឡើង។", "No budget and one brick mold. They made every brick by hand, and then they built the gym."),
   btns=[("#talk", ("ស្តាប់គាត់និយាយ", "Hear him tell it")), ("#cage", ("ចូលក្នុងទ្រុង", "Step into the cage"))],
@@ -54,7 +57,7 @@ GYMS = [
 
  dict(key="kiri-jiu-jitsu", og="kiri-jiu-jitsu-gym", name="Kiri Jiu Jitsu", look="g-kiri", hero="t-mist", pic="kiri-hero", film="kiri-hero", up="2026-12-26", visit=None,
   place="ភ្នំពេញ កម្ពុជា", h1="Kiri Jiu Jitsu", ogalt="The mats at Kiri Jiu Jitsu in Phnom Penh under a huge painted Khmer face",
-  title="Kiri Jiu Jitsu, Phnom Penh | Jasper Paas’s Gym, with Zac Crush",
+  title="Kiri Jiu Jitsu: BJJ in Phnom Penh, with Jasper Paas",
   desc="Kiri Jiu Jitsu in Phnom Penh, in Khmer and English: the mats under the painted Khmer face, Zac Crush’s clips from the room, his interview with founder Jasper Paas, and where to follow the gym.",
   pun=("គិរី មានន័យថាភ្នំ។ នៅភ្នំមួយនេះ មានមុខខ្មែរដ៏ធំមួយគូរលើជញ្ជាំង មើលអ្នកគ្រប់គ្នាហាត់។", "Kiri means mountain in Khmer. On this one, a huge painted Khmer face watches everybody train."),
   btns=[("#on-the-mat", ("មើលបន្ទប់ហាត់", "See the room")), ("#jasper", ("ជួប Jasper", "Meet Jasper"))],
@@ -92,7 +95,7 @@ GYMS = [
 
  dict(key="mekong-grappling-club", name="Mekong Grappling Club", look="g-mekong", hero="t-blue", pic="mekong-hero", film="mekong-hero", up="2026-12-26", visit="2026-11-13",
   place="ភ្នំពេញ កម្ពុជា", h1="Mekong Grappling Club", ogalt="Zac Crush, the Mekong Grappling Club coach and two of the Jungle Grind team under the club’s wave logo",
-  title="Mekong Grappling Club, Phnom Penh | No-Gi Jiu-Jitsu, with Zac Crush",
+  title="Mekong Grappling Club: No-Gi BJJ in Phnom Penh | Zac Crush",
   desc="Mekong Grappling Club in Phnom Penh, in Khmer and English: the no-gi room Zac Crush took the Jungle Grind team to, the match where their man slammed his, how they teach, and where to follow them.",
   pun=("គ្មានឈុតគី។ គ្មានការទន្ទេញ។ នៅទីនេះគេរៀនចំបាប់ដូចទឹកទន្លេ៖ រកផ្លូវទៅមុខដោយខ្លួនឯង។", "No gi and no memorising. Here you learn to grapple the way a river moves: by finding your own way through."),
   btns=[("#hello", ("មើលថ្ងៃដែលយើងទៅ", "See the day we came")), ("#gifts", ("របៀបដែលគេបង្រៀន", "How they teach"))],
@@ -122,4 +125,55 @@ GYMS = [
       (("Mekong Grappling Club បង្រៀនអ្វី?", "What does Mekong Grappling Club teach?"), ("យូយិតស៊ូគ្មានឈុតគី សម្រាប់អ្នកចាប់ផ្តើមរហូតដល់អ្នកមានបទពិសោធន៍ និងថ្នាក់សម្រាប់កុមារ។", "No-gi jiu-jitsu, for beginners through experienced grapplers, plus a class for children.")),
       (("ខ្ញុំត្រូវមានឈុតគីដើម្បីហាត់នៅ Mekong Grappling Club ឬទេ?", "Do I need a gi to train at Mekong Grappling Club?"), ("មិនត្រូវទេ។ ក្លឹបនិយាយថាអាវ rash guard និងខោខ្លីគឺគ្រប់គ្រាន់។", "No. The club says a rash guard and shorts are enough.")),
       (("Zac Crush ស្គាល់ Mekong Grappling Club ដោយរបៀបណា?", "How does Zac Crush know Mekong Grappling Club?"), ("គាត់នាំក្រុម Jungle Grind ទៅទីនោះនៅខែវិច្ឆិកា ឆ្នាំ២០២៦ ហើយ Meng របស់ក្លឹបនេះបានឈ្នះ Bam Bam នៅ Kiri Super Fights។", "He took the Jungle Grind team there in November 2026, and the club’s Meng beat Bam Bam at Kiri Super Fights."))]),
+
+ dict(key="coach-jackson", name="Coach Jackson", look="g-jackson", hero="t-deep", pic="cj-hero", film="coach-jackson-hero", up="2026-12-27", visit="2026-11-14", seal=1,
+  place="ភ្នំពេញ កម្ពុជា", h1="Coach Jackson", ogalt="Coach Jackson’s eagle in two gold rings beside a photo of him showing Bam Bam a kick",
+  title="Coach Jackson, Phnom Penh | Boxing, MMA and Grappling, with Zac Crush",
+  desc="Coach Jackson of Team Jackson in Phnom Penh, in Khmer and English: boxing, MMA and grappling classes, the round he gave Bam Bam, and how to message him.",
+  pun=("ប្រដាល់ MMA និងចំបាប់ ពីគ្រូតែម្នាក់។ គាត់ផ្ញើសារមកខ្ញុំជារឿយៗ។ អ្នកក៏អាចផ្ញើសារទៅគាត់បានដែរ។", "Boxing, MMA and grappling, from one coach. He messages me all the time. You can message him too."),
+  btns=[("https://t.me/jacksonnicho", ("ផ្ញើសារទៅគាត់", "Message him")), ("#round", ("មើលគាត់ចំបាប់", "Watch him roll"))],
+  head=("គាត់ហាត់ជាមួយសិស្សខ្ញុំមួយទឹក", "He gave my guy a round"),
+  intro=[("ថ្ងៃទី១៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦ ខ្ញុំនាំក្រុម Jungle Grind ទៅហាត់ជាមួយ Coach Jackson នៅភ្នំពេញ។ ដំបូងគាត់បង្ហាញ Bam Bam ពីរបៀបទាត់ និងវាយចំពោះ។ ក្រោយមកគាត់ចុះមកលើពូក ហើយចំបាប់ជាមួយគាត់មួយទឹក។",
+          "On November 14, 2026, I took the Jungle Grind team to train with Coach Jackson in Phnom Penh. First he walked Bam Bam through a kick and a shot to the body. Later he got down on the mat and gave him a round."),
+         ("គាត់ញញឹម។ អ្នកដែលស្រែកថា “ចុះចាញ់ឲ្យឆាប់” គឺខ្ញុំ។", "He was grinning. The one shouting “tap early” is me.")],
+  cards=[
+   dict(key="round", s="en", file="coach-jackson-round", pic="cj-grin", tall=1, secs=94, new=1, title=("មួយទឹកជាមួយ Bam Bam", "One round with Bam Bam"),
+        d="Coach Jackson grapples a round with Bam Bam of The Jungle Grind in Phnom Penh while Zac Crush referees and tells Bam Bam to tap early.",
+        q=("ចុះចាញ់ឲ្យឆាប់! ចុះចាញ់ឲ្យឆាប់!", "Tap early! Tap early!"), lines=[
+        (0.4, 3.0, "គាត់ទើបរៀនថ្មី តែគាត់ខ្លាំង។", "He’s new, but he’s tough, though."),
+        (9.3, 10.0, "ចាប់ផ្តើម!", "Fight!"),
+        (55.6, 57.9, "ចុះចាញ់ឲ្យឆាប់! ចុះចាញ់ឲ្យឆាប់!", "Tap early! Tap early!"),
+        (80.5, 83.0, "ឈប់! ឈប់! ឈប់!", "Stop! Stop! Stop!"),
+        (92.9, 93.4, "ធ្វើបានល្អ។", "Good job.")]),
+   dict(key="lesson", s="km", file="coach-jackson-lesson", pic="cj-hero", tall=1, secs=11, new=1, title=("មេរៀនខ្លីមួយ", "A quick lesson"), ours=1,
+        d="Coach Jackson shows Bam Bam of The Jungle Grind a kick and then a punch to the body, on the mats in Phnom Penh.",
+        q=("ទាត់មួយ រួចវាយចំពោះមួយ។ Bam Bam ស្តាប់គ្រប់ពាក្យ។", "A kick, then one to the body. Bam Bam took in every word."), lines=[]),
+   dict(key="matches", s="en", file="coach-jackson-matches", pic="cj-hands", tall=1, secs=35, new=1, title=("ការប្រកួតលើពូករបស់គាត់", "Matches on his mats"),
+        d="The last seconds of a grappling match on Coach Jackson’s mats in Phnom Penh, and Zac Crush raising a hand.",
+        q=("អស់ម៉ោង! ធ្វើបានល្អណាស់ គ្រប់គ្នា។", "Time! Great job, guys."), lines=[
+        (0.5, 4.8, "ដប់ ប្រាំបួន ប្រាំបី ប្រាំពីរ ប្រាំមួយ…", "Ten, nine, eight, seven, six…"),
+        (12.8, 13.6, "អស់ម៉ោង!", "Time!"),
+        (21.8, 23.2, "ធ្វើបានល្អណាស់ គ្រប់គ្នា។", "Great job, guys.")])],
+  posters=dict(head=("សប្តាហ៍របស់គាត់", "His week"), p=("ម៉ោងអាចផ្លាស់ប្តូរ ដូច្នេះសូមផ្ញើសារសួរគាត់ជាមុនសិន។", "Times change, so message him before you come."), all=[
+        ("Private<br>training", "Boxing and MMA", "Monday to Friday, mornings", ("ហាត់ឯកជន", "ប្រដាល់ និង MMA។ ច័ន្ទ ដល់ សុក្រ ពេលព្រឹក")),
+        ("Grappling<br>class", "Group class", "In the morning", ("ថ្នាក់ចំបាប់", "ហាត់ជាក្រុម ពេលព្រឹក")),
+        ("Sparring<br>day", "Boxing, all levels", "Saturday afternoon", ("ថ្ងៃស្ពារ", "ប្រដាល់ គ្រប់កម្រិត។ រសៀលថ្ងៃសៅរ៍"))]),
+  gifts_head=("អ្វីដែលអ្នកនឹងទទួលបាន", "What you get"), gifts_cls="t-deep",
+  gifts=[("១", ("ជំនាញមុនគេ", "Skill first"), ("គាត់និយាយថាក្បាច់គុន និងជំនាញប្រយុទ្ធមិនដូចគ្នាទេ។ ក្រុមរបស់គាត់ហាត់អ្វីដែលប្រើបានពិតប្រាកដ។", "He says martial arts and fighting skills are two different things. His team trains the part that works.")),
+         ("២", ("ទឹកស្ពារដែលរាក់ទាក់", "Friendly sparring"), ("ថ្ងៃសៅរ៍ គាត់បើកឲ្យគ្រប់កម្រិត។ គាត់និយាយថាអ្នកប្រដាល់ជម្រើសជាតិក៏មកចែករំលែកបទពិសោធន៍ដែរ។", "Saturdays are open to every level. He says national team boxers come and share what they know.")),
+         ("៣", ("ក្រុមដែលចេញទៅប្រកួត", "A team that travels"), ("ខែសីហា ឆ្នាំ២០២៦ ក្រុមរបស់គាត់ទៅប្រកួតលើកទម្ងន់នៅវៀតណាម ហើយយកមេដាយបីមកផ្ទះ។", "In August 2026 his team went to a weightlifting competition in Vietnam and came home with three medals.")),
+         ("៤", ("គ្រូដែលហាត់ជាមួយអ្នក", "A coach who gets on the mat"), ("គាត់មិនឈរមើលពីចំហៀងទេ។ សួរ Bam Bam ទៅ។", "He doesn’t only watch from the side. Ask Bam Bam."))],
+  com_head=None, com=[], said=None, com_btns=[],
+  message=dict(head=("ផ្ញើសារទៅ Coach Jackson", "Message Coach Jackson"), p=("ជ្រើសរើសកម្មវិធីដែលអ្នកប្រើ។ វាបើកការសន្ទនាជាមួយគាត់ភ្លាម។", "Pick the app you use. It opens a chat with him."), ways=[
+        ("Telegram", "@jacksonnicho", "https://t.me/jacksonnicho", ("ចុះឈ្មោះហាត់", "To sign up for a class")),
+        ("Instagram", "@team_jackson1625", "https://ig.me/m/team_jackson1625", ("សួរអ្វីក៏បាន", "Ask him anything")),
+        ("Messenger", "Jackson Nicho", "https://m.me/jackson.nicho.5", ("នៅលើ Facebook", "On Facebook"))]),
+  follow=[("Instagram", "@team_jackson1625", "https://www.instagram.com/team_jackson1625/"), ("Facebook", "Jackson Nicho", "https://www.facebook.com/jackson.nicho.5")],
+  where_head=("រកគាត់នៅឯណា?", "Where do you find him?"),
+  where=("នៅភ្នំពេញ។ ផ្ញើសារទៅគាត់មុននឹងមក គាត់នឹងប្រាប់អ្នកថាហាត់នៅកន្លែងណា និងម៉ោងប៉ុន្មាន។", "In Phnom Penh. Message him before you come and he’ll tell you where the class is and what time."),
+  geo=None, street=None, does="Boxing, MMA, kickboxing and grappling training with Coach Jackson and Team Jackson in Phnom Penh, Cambodia.", boss=("Coach Jackson", "Head coach, Team Jackson"),
+  qa=[(("Coach Jackson ជានរណា?", "Who is Coach Jackson?"), ("គាត់ជាគ្រូបង្វឹកនៅភ្នំពេញ ដែលដឹកនាំ Team Jackson។ គាត់បង្រៀនប្រដាល់ MMA គីកបុកស៊ីង និងចំបាប់។", "He’s a coach in Phnom Penh who runs Team Jackson. He teaches boxing, MMA, kickboxing and grappling.")),
+      (("ខ្ញុំអាចផ្ញើសារទៅ Coach Jackson ដោយរបៀបណា?", "How do I message Coach Jackson?"), ("តាម Telegram @jacksonnicho តាម Instagram @team_jackson1625 ឬតាម Messenger។", "On Telegram at @jacksonnicho, on Instagram at @team_jackson1625, or on Messenger.")),
+      (("អ្នកចាប់ផ្តើមថ្មីអាចហាត់ជាមួយ Coach Jackson បានទេ?", "Can beginners train with Coach Jackson?"), ("បាន។ ថ្ងៃស្ពាររបស់គាត់នៅថ្ងៃសៅរ៍បើកសម្រាប់គ្រប់កម្រិត ហើយគាត់មានថ្នាក់ឯកជន។", "Yes. His Saturday sparring is open to all levels, and he gives private lessons.")),
+      (("Coach Jackson ស្គាល់ Zac Crush ដោយរបៀបណា?", "How does Coach Jackson know Zac Crush?"), ("Zac នាំក្រុម Jungle Grind ទៅហាត់ជាមួយគាត់នៅថ្ងៃទី១៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦។ គាត់បានបង្រៀន និងចំបាប់ជាមួយ Bam Bam។", "Zac took the Jungle Grind team to train with him on November 14, 2026. He taught Bam Bam and gave him a round."))]),
 ]

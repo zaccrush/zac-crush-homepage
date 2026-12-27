@@ -44,8 +44,8 @@ def loop(p):
 main = f'''    <section class="t-deep film-top" aria-labelledby="h-tq">
       <div class="wrap">
         <div class="head-row">
-          <h1 id="h-tq">Techniques</h1>
-          <p>Wrestling for jiu-jitsu and no-gi. A few simple things that work, taught on a real mat and then used in real matches. Got more time? There are <a href="#seminars">whole seminars</a>, too.</p>
+          <h1 id="h-tq">Wrestling for BJJ</h1>
+          <p>A few simple things that work, taught on a real mat and then used in real matches. Got more time? There are <a href="#seminars">whole seminars</a>, too.</p>
         </div>
       </div>
     </section>
