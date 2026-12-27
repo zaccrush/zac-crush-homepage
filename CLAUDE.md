@@ -40,6 +40,8 @@ White ground, ink-blue words, full-width photos and flat blocks of colour. **Fiv
 - **iPhones:** the photo at the top of a page (`.hero-pic`) needs a width and a shape of its own on phones, or Safari shows nothing there (25 pages, fixed Dec 25, 2026). Chrome’s phone view hides this, so look in Playwright’s WebKit too.
 - Zac should be on nearly every screen, preferably somewhere: on a bike, in the water, on the mat, at the mic.
 
+- **Class names are shared by every page** (one stylesheet). `pk…` and `pw…` belong to the prediction game (`predict.css`): on Dec 28, 2026 the websites page used `.pw` too, and its painted headline landed behind the picks wall, white on white. A new block gets a prefix nobody else has (`wz-`, `ptop-`, `mk-`); search the stylesheets for it first.
+
 ## What's here
 - `index.html` — homepage (`_build/templates/home.html`, `_build/home.py`): the opening film (a moving collage of his own footage) with a red tile, the latest interview with Chris Kennedy and the lesson he gave Zac beside it (one file: `_build/data/latest.py`, which also writes their VideoObjects), the people wall (11 Beyond The Fight guests, each linking to an episode page, plus an empty chair that links to /book/), the showcase episode (Ep. 6, Liam Resnekov), Johnny Tri Nguyen (links to his page), the road so far, short videos, drone band, suit + credentials, Press play, what I’ve built, press, booking band.
   **Next stops** (`#next-stops`): the dates from `_build/data/next_dates.py`, right after the road so far.

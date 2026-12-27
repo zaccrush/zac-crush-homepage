@@ -211,7 +211,7 @@ main = f'''    <section class="page-hero hero-pic t-blue ptop" id="paint" aria-l
       <div class="wrap">
         <div>
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/work/">Work</a><span aria-hidden="true">/</span><span aria-current="page">Websites</span></nav>
-          <h1><span class="sr-only" id="h-ws">I’ll build the website that tells your story.</span><span class="pw" aria-hidden="true"></span></h1>
+          <h1><span class="sr-only" id="h-ws">I’ll build the website that tells your story.</span><span class="ptop-words" aria-hidden="true"></span></h1>
           <p class="lede">I ask people questions for a living. You talk, I listen, and {P.SITE_DAYS} days later your story is online, on your own address. From {usd(low)}.</p>
           <div class="btns"><a class="btn primary" href="#start">Start yours</a><a class="btn" href="#prices">See the prices</a></div>
           <div class="dabs" role="group" aria-label="Paint the wall another colour"><span aria-hidden="true">Repaint it</span>{"".join(f'<button class="dab" type="button" aria-label="{e_(q["name"])}" aria-pressed="{str(i == 0).lower()}" style="--c:{q["bg"]}"></button>' for i, q in enumerate(PAINT))}</div>
@@ -388,7 +388,7 @@ main = f'''    <section class="page-hero hero-pic t-blue ptop" id="paint" aria-l
         <div class="wz-form">
           <form class="req story-form" action="/api/story/new" method="post" novalidate aria-labelledby="h-start">
             <fieldset class="wide picks" id="ws-kind"><legend>Who is it for?</legend>
-{nl.join(f'              <label class="pk"><input type="radio" name="kind" value="{k}"><span class="pk-pic">{shot(*PICKPIC[k], "(max-width: 560px) 46vw, 260px") if k in PICKPIC else ""}</span><span class="pk-say">{e_(v["name"])}</span></label>' for k, v in NAMES.items())}
+{nl.join(f'              <label class="wz-pk"><input type="radio" name="kind" value="{k}"><span class="wz-pk-pic">{shot(*PICKPIC[k], "(max-width: 560px) 46vw, 260px") if k in PICKPIC else ""}</span><span class="wz-pk-say">{e_(v["name"])}</span></label>' for k, v in NAMES.items())}
             </fieldset>
 {nl.join(goals(k) for k in KINDS)}
             <fieldset class="wide" data-only="rescue" hidden disabled><legend>What have you lost? <span>Tap all that fit</span></legend>
@@ -397,7 +397,7 @@ main = f'''    <section class="page-hero hero-pic t-blue ptop" id="paint" aria-l
             <div class="wide"><label for="ws-story">Whose story is it?</label><textarea id="ws-story" name="story" rows="2" maxlength="600" aria-describedby="ws-story-h"></textarea><small id="ws-story-h">A sentence is enough.</small></div>
             <div class="wide"><label for="ws-link">Your Instagram or old site</label><input id="ws-link" name="link" type="text" inputmode="url" maxlength="160" enterkeyhint="next" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="ws-link-h"><small id="ws-link-h">If you have one, so I can look before I answer.</small></div>
             <fieldset class="wide picks ways3" id="ws-tier"><legend>Which way in?</legend>
-{nl.join(f'              <label class="pk"><input type="radio" name="tier" value="{k}"{" checked" if k == "story" else ""}><span class="pk-pic">{shot(*WAYPIC[k], "(max-width: 560px) 40vw, 260px")}</span><span class="pk-say"><b>{e_(n)}</b><strong>{usd(c)}</strong><small>{e_(w)}</small></span></label>' for k, n, c, w, *_ in P.SITES)}
+{nl.join(f'              <label class="wz-pk"><input type="radio" name="tier" value="{k}"{" checked" if k == "story" else ""}><span class="wz-pk-pic">{shot(*WAYPIC[k], "(max-width: 560px) 40vw, 260px")}</span><span class="wz-pk-say"><b>{e_(n)}</b><strong>{usd(c)}</strong><small>{e_(w)}</small></span></label>' for k, n, c, w, *_ in P.SITES)}
               <label class="tap"><input type="radio" name="tier" value="unsure"><span>Not sure yet, help me pick</span></label>
             </fieldset>
 {nl.join(adds(k) for k in KINDS)}

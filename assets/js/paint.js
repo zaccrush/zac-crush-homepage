@@ -2,7 +2,7 @@
    The paint is in /assets/img/paint/ (drawn by _build/paint/). The words and the photo’s edges are three grey pictures on top of each other: where the paint is, when it lands, and how thick it is. The words are flat paint, so their third picture is the time again, sixteen times finer: up, down, up, down. */
 (function () {
   var box = document.getElementById('paint'); if (!box) return;
-  var cv = box.querySelector('canvas'), pw = box.querySelector('.pw'), pic = box.querySelector('picture'), hold = box.querySelector('.hold'), dabs = [].slice.call(box.querySelectorAll('.dab'));
+  var cv = box.querySelector('canvas'), pw = box.querySelector('.ptop-words'), pic = box.querySelector('picture'), hold = box.querySelector('.hold'), dabs = [].slice.call(box.querySelectorAll('.dab'));
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 960px)'), save = navigator.connection && navigator.connection.saveData;
   var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: matchMedia('(prefers-reduced-motion: reduce)').matches }), D = '/assets/img/paint/', V = '?v=' + box.dataset.v, Q = JSON.parse(box.dataset.looks);
   function give() { box.classList.remove('wait', 'wet'); }                       // no drawing here: the finished words are a picture
