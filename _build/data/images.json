@@ -3730,5 +3730,45 @@
   ],
   "alt": "Zac Crush keeps his hip on his partner’s head to hold him down at SBG Borneo",
   "pos": "50% 60%"
+ },
+ "vx-poster": {
+  "w": 1536,
+  "h": 2048,
+  "widths": [
+   480,
+   900,
+   1536
+  ],
+  "alt": "The official Road to Vortex poster: nine fights, December 28, MPL Arena"
+ },
+ "vx-scale": {
+  "w": 645,
+  "h": 1280,
+  "widths": [
+   400,
+   645
+  ],
+  "alt": "Bam Bam on the scale in traditional dress with a crossbow on his shoulder, in front of the Road to Vortex wall",
+  "pos": "60% 40%"
+ },
+ "vx-faceoff": {
+  "w": 801,
+  "h": 1280,
+  "widths": [
+   480,
+   801
+  ],
+  "alt": "Varantak Chanreach and Bam Bam face to face under the lights at the Road to Vortex weigh-in",
+  "pos": "60% 62%"
+ },
+ "vx-portrait": {
+  "w": 960,
+  "h": 1280,
+  "widths": [
+   480,
+   960
+  ],
+  "alt": "Bam Bam at the press table in a red headband and white beads, with a man in the same dress standing behind him",
+  "pos": "50% 72%"
  }
 }

@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "a22304746bf2",
+  "content": "974733339f6c",
   "updated": "2026-12-27"
  },
  "articles/adcc-rules/index.html": {
@@ -228,20 +228,20 @@
   "updated": "2026-12-27"
  },
  "book/index.html": {
-  "content": "3bdf0eee9208",
+  "content": "e18f3a4f0c39",
   "updated": "2026-12-27"
  },
  "cambodia/index.html": {
-  "content": "6e29f4670986",
-  "updated": "2026-12-25"
+  "content": "567b4c81fc42",
+  "updated": "2026-12-27"
  },
  "combat-matrix/index.html": {
   "content": "1394aad567b0",
   "updated": "2026-12-23"
  },
  "crush-combat/index.html": {
-  "content": "dc43b4b86c0b",
-  "updated": "2026-12-26"
+  "content": "6cfae04d614a",
+  "updated": "2026-12-27"
  },
  "da-lat-superfights/index.html": {
   "content": "815e4f513d65",
@@ -252,7 +252,7 @@
   "updated": "2026-12-27"
  },
  "faq/index.html": {
-  "content": "c4cb2eac278f",
+  "content": "d6251ed3c99f",
   "updated": "2026-12-27"
  },
  "fightbook-mma/index.html": {
@@ -268,12 +268,12 @@
   "updated": "2026-12-27"
  },
  "gyms/cambodia/cambodian-top-team/index.html": {
-  "content": "f3ce353c117d",
-  "updated": "2026-12-26"
+  "content": "0ef0d1939ded",
+  "updated": "2026-12-27"
  },
  "gyms/cambodia/index.html": {
-  "content": "22c5cb57faf4",
-  "updated": "2026-12-26"
+  "content": "e444e04ae483",
+  "updated": "2026-12-27"
  },
  "gyms/cambodia/kick-center/index.html": {
   "content": "5de831249911",
@@ -416,7 +416,7 @@
   "updated": "2026-12-27"
  },
  "moments/index.html": {
-  "content": "dffdf6e0ad57",
+  "content": "eb55c4d26c92",
   "updated": "2026-12-27"
  },
  "myanmar/index.html": {
@@ -425,6 +425,10 @@
  },
  "pay/index.html": {
   "content": "36c9d02f62f9",
+  "updated": "2026-12-27"
+ },
+ "road-to-vortex/index.html": {
+  "content": "a9c514ae3264",
   "updated": "2026-12-27"
  },
  "saigon-superfights/i/index.html": {
@@ -456,8 +460,8 @@
   "updated": "2026-12-26"
  },
  "schedule/index.html": {
-  "content": "764b61a4a679",
-  "updated": "2026-12-26"
+  "content": "0b39b60461c4",
+  "updated": "2026-12-27"
  },
  "sponsor/index.html": {
   "content": "e1e7ba86d030",
@@ -588,7 +592,7 @@
   "updated": "2026-12-25"
  },
  "work/index.html": {
-  "content": "f984e9734d02",
-  "updated": "2026-12-26"
+  "content": "091448a99b5b",
+  "updated": "2026-12-27"
  }
 }

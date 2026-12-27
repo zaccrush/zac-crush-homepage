@@ -1,0 +1,260 @@
+"""Builds /road-to-vortex/ (Zac, Dec 27, 2026: "put all the videos on the website under a new page called Vortex, the Road to Vortex. Make this page the same colors and scheme
+and everything about Vortex", link Hun ChanReach, Cambodian Top Team and the rest, "pull all the major fighters from that promotion", "make it look awesome").
+
+- The one page in Vortex's own black, red and gold (`body.vx` in site.css), taken from the official poster. Header and footer turn black with it. No blue booking band here.
+- Films have no words on the picture (Zac, Dec 27). The phone clips are small Telegram copies: swap in the originals under the same names if he sends them.
+- The card, weights and order come from the official poster; the fighters' pictures are cut from it. BOUTS is the list.
+- After December 28: nothing on the page gives a result. Add one only when Zac does (`RESULT` prints a line under his bout). The countdown turns itself off.
+- The man beside Bam Bam at the weigh-in isn't named: Zac hasn't said who he is.
+- Accounts linked: only ones the people publish themselves, or that Zac or FightBook link. No fighters' personal accounts.
+"""
+import hashlib, json
+from interviews import answers, sources
+from shell import DATA, PLAY, ROOT, SITE, Z, crumbs, e_, faq, iso, person, pic, press, render, website
+import nav
+
+nl = "\n"; U = f"{SITE}/road-to-vortex/"; UP = "2026-12-27"; V = "/assets/video/"
+TITLE = "Road to Vortex: Fight Card, Weigh-In Videos & Fighters | Zac Crush"
+DESC = "Road to Vortex, December 28, 2026, MPL Arena, Phnom Penh: the nine MMA fights, the weigh-in videos, Bam Bam’s pro debut, and the people behind Vortex. Entry is free."
+OG = f"{SITE}/assets/og/road-to-vortex.jpg"
+RESULT = ""      # e.g. "Bam Bam won by decision". Only when Zac says.
+FB_CHAN = "https://www.facebook.com/HunChanReachOfficial/"; FB_CTT = "https://www.facebook.com/CambodianTopTeam/"; IG_CTT = "https://www.instagram.com/cambodiantopteam/"
+POST = "https://www.facebook.com/kun.khmer.3/posts/the-official-road-to-vortex-fight-card-rtv-dont-forget-to-come-and-join-our-even/29531036316553947/"
+FBK = "https://www.fightbookmma.com/"
+def ver(n): return f"{V}{n}?v={hashlib.sha1((ROOT / 'assets/video' / n).read_bytes()).hexdigest()[:8]}"
+
+# (weight, left, right, pictures), in the poster's order
+BOUTS = [("45 kg", "Sambath Kimleang", "Deth Srey Yal", "kimleang", "srey-yal"), ("56 kg", "Srun Mesa", "Meas Seyha", "mesa", "seyha"),
+         ("48 kg", "Bhimantak Chanreach", "Toun Makara", "bhimantak", "makara"), ("48 kg", "Vamanak Chanreach", "Mom Rotha", "vamanak", "rotha"),
+         ("53 kg", "Varantak Chanreach", "Bam Bam", "varantak", "bam-bam"), ("51 kg", "Den Nenfung", "Ricky Vannada", "nenfung", "vannada"),
+         ("65 kg", "Chan Heng", "Sarith Bunnin", "heng", "bunnin"), ("70 kg", "Hat Phy", "Nam Morak", "phy", "morak"), ("56 kg", "Morn Daneth", "Jedi", "daneth", "jedi")]
+# our films: (file, seconds, heading, line, structured-data name and description)
+FILMS = [("vortex-weigh-in", 42, "The weigh-in", "Fighters on the scale, ChanReach in the middle of it, and Bam Bam dressed for home.", "Road to Vortex weigh-in in Phnom Penh, December 27, 2026", "The Road to Vortex weigh-in at MPL Arena in Phnom Penh on December 27, 2026: the fighters on the scale, Hun ChanReach, and Bam Bam’s face-off with Varantak Chanreach."),
+         ("vortex-bam-bam-walks-in", 23, "Bam Bam walks in", "Red headband, white beads, crossbow. Then he steps on the scale.", "Bam Bam walks into the Road to Vortex weigh-in", "Bam Bam walks into the Road to Vortex weigh-in in traditional dress with a crossbow, steps on the scale and faces Varantak Chanreach."),
+         ("vortex-raw-face-off", 53, "The whole face-off", "Straight off the phone, no cuts, the way the room saw it.", "Bam Bam and Varantak Chanreach face off, uncut", "The uncut phone video of Bam Bam’s walk-in, weigh-in and face-off with Varantak Chanreach before Road to Vortex, December 27, 2026.")]
+RAW = [("vortex-raw-bam-bam-scale", 24, "On the scale", "Early in the day, in the event shirt."), ("vortex-raw-chanreach", 13, "Hun ChanReach", "The man who started it all, in Khmer."), ("vortex-raw-press-table", 82, "The press table", "All the fighters in one line."),
+       ("vortex-raw-briefing", 18, "The briefing", "The fighters line up and listen."), ("vortex-raw-gathered", 7, "Shoulder to shoulder", "Look at the backs of those shirts."), ("vortex-raw-scale-1", 19, "Next up", "Fists up for the camera."),
+       ("vortex-raw-scale-2", 6, "Checking the number", "Three people with one list."), ("vortex-raw-scale-3", 7, "Made it", "Still as a statue."), ("vortex-raw-scale-4", 11, "Shirt off", "Every gram counts."), ("vortex-raw-crowd", 12, "The room", "Fighters, coaches and a lot of phones.")]
+STORY = [("bam-bam-the-deal", 49, "The deal", "The day we met. Swim to that island, wrestle me, and you can be a fighter.", "The day Zac Crush met Bam Bam, a coconut farmer in Ratanakiri", "At a coconut farm on the Sesan River in Ratanakiri, Cambodia, Zac Crush offers Bam Bam a deal: swim to the island, wrestle, and he can become a fighter."),
+         ("bam-bam-swim", 31, "Seven weeks later", "He struggled to swim 300 meters. Now it’s 800 across the lake and 800 back.", "Bam Bam’s morning swim across Yeak Laom", "Just after daybreak at Yeak Laom lake in Ratanakiri, Zac Crush explains how far Bam Bam has come in the water in seven weeks."),
+         ("bam-bam-coconut", 32, "His old job", "No rope. One coconut in his teeth.", "Bam Bam climbs down a palm with a coconut in his teeth", "Bam Bam climbs down a palm tree in Ratanakiri with a coconut in his mouth, and Zac Crush drinks it in a hammock."),
+         ("bam-bam-mushroom", 15, "He saves my life", "I found a beautiful mushroom. He had an opinion.", "Bam Bam stops Zac Crush from eating a mushroom", "In the forest in Ratanakiri, Zac Crush finds a mushroom and Bam Bam tells him no.")]
+# on The Jungle Grind's YouTube: (id, seconds, date, short title, description), oldest first
+TUBE = [("JSbZ8FUWVfo", 85, "2026-12-14", "Are we crazy for doing this?", "Fourteen days before Road to Vortex, Zac Crush asks if Bam Bam is ready for his pro MMA debut."), ("CcElYtIz4PA", 32, "2026-12-16", "Twelve days out", "Bam Bam trains takedowns, the heavy bag and the lake, twelve days before his pro MMA debut."),
+        ("BRkm3U8KRhk", 49, "2026-12-17", "By kayak to a fight on an island", "Zac Crush and Bam Bam kayak down the Sesan River for a fight on Koh Rai Island."), ("2KcOKHHd9bA", 23, "2026-12-21", "All of Ratanakiri is behind him", "The team in Banlung sends Bam Bam off to Road to Vortex."),
+        ("2xo4qQam8m4", 84, "2026-12-23", "Thanks, ChanReach", "Zac Crush thanks Hun ChanReach for putting Bam Bam on the Road to Vortex card."), ("XPTmuAVczN4", 32, "2026-12-25", "What it means to the Tampuon", "Why Bam Bam’s pro debut matters to the Tampuon people of Ratanakiri."),
+        ("YYQDNzWUKZU", 91, "2026-12-25", "Coconut farmer to pro fighter", "Bam Bam’s road from a coconut farm to Road to Vortex in under two months.")]
+NAMES = [("Koromak Chanreach", "Beat Amir Abdoli in the first round in the co-main event."), ("Athichey Chanreach", "On the first card with Rin Saroth, from ChanReach’s team."), ("Iboyaima", "Came to Phnom Penh to headline against Rin Saroth."),
+         ("Amir Abdoli", "Came from India for the co-main event."), ("Sor Sey", "ChanReach’s fighter. A winner in ONE Championship in 2018."), ("Khon Sichan", "The same year, the same team, another win in ONE.")]
+FOLLOW = [("big", "Facebook", "Hun ChanReach", FB_CHAN), ("big", "Facebook", "Cambodian Top Team", FB_CTT),
+          ("", "Instagram", "Cambodian Top Team", IG_CTT), ("", "Facebook", "The official fight card", POST), ("", "YouTube", "The Jungle Grind", "https://www.youtube.com/@TheJungleGrindWithZac"), ("", "TikTok", "The Jungle Grind", "https://www.tiktok.com/@thejunglegrindwithzac"),
+          ("", "Facebook", "The Jungle Grind", "https://www.facebook.com/thejunglegrindwithzac/"), ("", "Instagram", "The Jungle Grind", "https://www.instagram.com/thejunglegrindwithzac/"), ("", "TikTok", "BAM Media", nav.BAM_LINKS[0][1]), ("", "Facebook", "BAM Media", nav.BAM_LINKS[1][1]),
+          ("", "Facebook", "FightBook MMA", "https://www.facebook.com/FightBookMMA"), ("", "YouTube", "Zac Crush", "https://www.youtube.com/@zac_crush"), ("", "Instagram", "Zac Crush", "https://www.instagram.com/zaccrush_/"), ("", "Facebook", "Zac Crush", "https://www.facebook.com/crushza")]
+READ = [("The fight card, and how to be there", FBK + "road-to-vortex-december-28-2026-fight-card/"), ("From Brooklyn to the cage in Phnom Penh: Hun ChanReach", FBK + "hun-chanreach-cambodia-vortex-mma/"), ("How to get a fight in Vortex", FBK + "how-to-fight-cambodia-road-to-vortex/"),
+        ("The media team that made Cambodia care about Bam Bam", FBK + "bam-media-bam-bam-cambodia-mma-story/"), ("Our gym at the end of the road", FBK + "jungle-grind-free-mma-training-cambodia/")]
+SRC = [("The official Road to Vortex fight card, posted by Hun ChanReach (Facebook)", POST), ("The Road to Vortex fight card (FightBook MMA)", READ[0][1]), ("Hun ChanReach’s story (FightBook MMA)", READ[1][1]), ("How Road to Vortex leads to Vortex Pro League (FightBook MMA)", READ[2][1]),
+       ("Before the first Vortex card (Kampuchea Thmey, in Khmer)", "https://www.kampucheathmey.com/sports/1220368"), ("Koromak Chanreach’s first-round win (Kampuchea Thmey, in Khmer)", "https://www.kampucheathmey.com/sports/1221596"),
+       ("The second gym in Sen Sok (Kampuchea Thmey, in Khmer)", "https://www.kampucheathmey.com/sports/1228701"), ("Rin Saroth’s record (Tapology)", "https://www.tapology.com/fightcenter/fighters/79040-ren-sarith"), ("Rin Saroth’s GMA title (My Kun Khmer)", "https://mykunkhmer.com/rin-saroth/")]
+QA = [("Who is fighting at Road to Vortex on December 28, 2026?", "Nine MMA fights: " + "; ".join(f"{a} against {b} at {kg}" for kg, a, b, *_ in BOUTS) + ".", None),
+      ("Who is Bam Bam fighting at Road to Vortex?", "Varantak Chanreach, at 53 kg. It is Bam Bam’s first professional MMA fight. He is a coconut farmer from Ratanakiri who trains with Zac Crush at The Jungle Grind.", None),
+      ("Do I need a ticket for Road to Vortex?", "No. Entry is free for everyone. The gates open at 6:30 pm and the fights start at 7:30 pm, at MPL Arena on 60 Metre Road in Phnom Penh.", None),
+      ("What is the difference between Road to Vortex and Vortex Pro League?", "Road to Vortex is the local card, made to build new Cambodian fighters. Vortex Pro League is the international card. A fighter who does well on the first can earn a place on the second. The next Vortex Pro League card is January 29, 2027.", None),
+      ("Who are the biggest names to fight for Vortex so far?", "Rin Saroth headlined the first card on November 28, 2026, against Iboyaima. He holds the Gods of Martial Arts title at 63 kg and has won in ONE Championship. Koromak Chanreach beat Amir Abdoli in the first round the same night.", None)]
+
+def screen(f, label, eager=""):
+    vtt = f' data-vtt="{V}{f}.vtt"' if (ROOT / f"assets/video/{f}.vtt").exists() else ""
+    return f'<div class="screen9"><button class="facade" type="button" data-src="{ver(f + ".mp4")}"{vtt} data-title="{e_(label)}" aria-label="Play: {e_(label)}"><img src="{ver(f + ".jpg")}" alt="" width="540" height="960" loading="lazy" decoding="async">{PLAY}</button></div>'
+def film(x): f, s, h, p, *_ = x; return f'          <li id="{f}">{screen(f, h)}<h3>{e_(h)}</h3><p>{e_(p)} <span class="len">{s} seconds</span></p></li>'
+def tube(x): i, s, d, h, _ = x; return f'          <li><div class="screen9"><button class="facade" type="button" data-id="{i}" data-title="{e_(h)}" aria-label="Play: {e_(h)}"><img src="https://i.ytimg.com/vi/{i}/oar2.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">{PLAY}</button></div><h3>{e_(h)}</h3></li>'
+def bout(b):
+    kg, x, y, a, c = b; ours = y == "Bam Bam"; W = json.loads((DATA / "vortex_faces.json").read_text())
+    img = lambda n, k: f'<img class="{k}" src="/assets/img/z/vx-f-{n}.webp" alt="" width="{W[n]}" height="420" loading="lazy" decoding="async">'
+    note = f"<small>{e_(RESULT or 'Our fighter. His pro debut')}</small>" if ours else ""
+    return f'          <li class="vx-bout{" ours" if ours else ""}"><span class="kg"><span>{kg}</span></span>{img(a, "a")}<span class="vx-name">{e_(x)}</span><span class="vs" aria-label="against">VS</span><span class="vx-name">{e_(y)}{note}</span>{img(c, "b")}</li>'
+def btn(u, t, k="", out=False): return f'<a class="btn{" " + k if k else ""}" href="{u}"{" target=" + chr(34) + "_blank" + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) if out else ""}><span>{e_(t)}</span></a>'
+order = [b for b in BOUTS if b[2] == "Bam Bam"] + [b for b in BOUTS if b[2] != "Bam Bam"]
+
+main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
+      <canvas id="vx-swirl" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/schedule/">Schedule</a><span aria-hidden="true">/</span><span aria-current="page">Road to Vortex</span></nav>
+          <h1 id="h-vx"><span>Road to </span><span>Vortex</span></h1>
+          <p class="lede">Nine MMA fights in Phnom Penh. One of them is Bam Bam’s first as a professional. Two months ago he was picking coconuts.</p>
+          <ul class="vx-when"><li><b>Monday, December 28, 2026</b></li><li>Gates 6:30 pm, fights 7:30 pm. Free entry</li><li>MPL Arena, 60 Metre Road, Phnom Penh</li></ul>
+          <ul class="vx-count" id="vx-count" hidden aria-label="Time until the first fight"></ul>
+          <div class="btns">{btn("#weigh-in", "Watch the weigh-in", "primary")}{btn("#card", "See the fights")}</div>
+        </div>
+        <div class="vx-edge"><div class="vx-reel"><video id="vx-loop" muted loop playsinline preload="none" width="720" height="1280" poster="{ver("vortex-hero.jpg")}" data-src="{ver("vortex-hero.mp4")}" aria-label="Bam Bam walks to the scale in traditional dress with a crossbow, then faces his opponent"></video></div></div>
+      </div>
+    </section>
+
+    <section id="weigh-in" aria-labelledby="h-wi">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-wi">The weigh-in</h2><p>December 27, 2026. Most people bring a towel. Bam Bam brought a crossbow.</p></div>
+        <ul class="vx-films">
+{nl.join(film(x) for x in FILMS)}
+        </ul>
+        <div class="vx-sub"><h3>Straight off the phone</h3><p>Ten more clips from the same day, uncut.</p>
+        <ul class="vx-rail" tabindex="0" aria-label="Phone clips from the weigh-in">
+{nl.join(film(x) for x in RAW)}
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="vx-glow" id="card" aria-labelledby="h-card">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-card">The fight card</h2><p>Every weight is a catchweight. Every name is on the way up.</p></div>
+        <ul class="vx-card">
+{nl.join(bout(b) for b in order)}
+        </ul>
+        <div class="vx-post">
+          <a class="pic" href="{POST}" target="_blank" rel="noopener" aria-label="The official fight card post on Facebook">{pic("vx-poster", "(max-width: 760px) 100vw, 45vw")}</a>
+          <div><h2>Send this to a friend</h2><p>The official poster. It’s free to get in, so there’s no good excuse for staying home.</p><div class="btns">{btn(POST, "The post on Facebook", "primary", True)}{btn(FBK + "road-to-vortex-december-28-2026-fight-card/", "The preview on FightBook", "", True)}</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bam-bam" aria-labelledby="h-bb">
+      <div class="wrap">
+        <div class="vx-two">
+          <div class="vx-pic p45">{pic("vx-portrait", "(max-width: 760px) 100vw, 47vw")}</div>
+          <div>
+            <h2 id="h-bb">Bam Bam</h2>
+            <p class="lede">I met him on a coconut farm on the Sesan River. He had never trained a day in his life.</p>
+            <p>He’s Tampuon, from Ratanakiri in the far northeast of Cambodia. I offered him a deal: swim to that island with me, wrestle me, and if you’ve got it, you can be a fighter. Then we jumped in the river.</p>
+            <p>His first grappling match went badly. He got on the night bus home, and he came back to the mats. Now he walks into a cage at MPL Arena against Varantak Chanreach, at 53 kg.</p>
+            <div class="btns">{btn("https://thejunglegrind.com/bam-bam", "His page", "primary", True)}{btn("/the-jungle-grind/bam/", "BAM Media, his sponsor")}</div>
+          </div>
+        </div>
+        <div class="vx-sub"><h3>How he got here</h3><p>Four days from the last two months.</p>
+        <ul class="vx-rail" tabindex="0" aria-label="Bam Bam’s story in four videos">
+{nl.join(film(x) for x in STORY)}
+        </ul></div>
+        <div class="vx-sub"><h3>The last two weeks</h3><p>From The Jungle Grind’s YouTube, in order. <a class="lnk" href="https://www.youtube.com/playlist?list=PLIDKPaYuivR0" target="_blank" rel="noopener">Play them all</a>.</p>
+        <ul class="vx-rail" tabindex="0" aria-label="The road to the fight, on YouTube">
+{nl.join(tube(x) for x in TUBE)}
+        </ul></div>
+      </div>
+    </section>
+
+    <section class="vx-glow" id="fighters" aria-labelledby="h-rs">
+      <div class="wrap">
+        <div class="vx-two flip">
+          <div class="vx-pic">{pic("gma-stage", "(max-width: 760px) 100vw, 50vw")}</div>
+          <div>
+            <h2 id="h-rs">Rin Saroth</h2>
+            <p class="lede">He headlined the very first Vortex card, on November 28, 2026.</p>
+            <p>He fights for Cambodian Top Team. He has won in ONE Championship, and on December 27, 2025 he went five rounds with Vietnam’s Nguyen Vu to take the Gods of Martial Arts title at 63 kg. The photo is from GMA 09, a fight earlier: that’s me with the mic, asking him how a win feels.</p>
+            <div class="btns">{btn("https://www.tapology.com/fightcenter/fighters/79040-ren-sarith", "His record", "primary", True)}{btn("/gyms/cambodia/cambodian-top-team/", "His gym")}</div>
+          </div>
+        </div>
+        <ul class="vx-names" aria-label="More fighters from Vortex and Cambodian Top Team">
+{nl.join(f'          <li><span class="vx-name">{e_(n)}</span><p>{e_(p)}</p></li>' for n, p in NAMES)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="chanreach" aria-labelledby="h-hc">
+      <div class="wrap vx-two">
+        <div class="vx-pic p11" id="talk"><button class="facade" type="button" data-src="{V}talk-hun-chanreach.mp4" data-vtt="{V}talk-hun-chanreach.vtt" data-title="Hun ChanReach, Face to Face with Zac Crush" aria-label="Play: Hun ChanReach, Face to Face with Zac Crush">{pic("talk-hun-chanreach", "(max-width: 760px) 100vw, 47vw")}{PLAY}</button></div>
+        <div>
+          <h2 id="h-hc">Hun ChanReach</h2>
+          <p class="lede">Born in Brooklyn to Khmer parents. Moved to Cambodia in 2011, when there was almost no MMA here. So he built it.</p>
+          <p>First the gym, Cambodian Top Team. Then the league, Vortex. Next is a second gym of more than a hectare in Phnom Penh’s Sen Sok district, planned for the end of 2027.</p>
+          <p>He gave Bam Bam his shot. Press play and meet him. There’s a cat.</p>
+          <div class="btns">{btn(FB_CHAN, "ChanReach on Facebook", "primary", True)}{btn("/gyms/cambodia/cambodian-top-team/", "Inside his gym")}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vx-glow" id="follow" aria-labelledby="h-fo">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-fo">Follow everybody</h2><p>The people who put on the fights, and the people who tell you about them.</p></div>
+        <ul class="vx-follow">
+{nl.join(f'          <li{" class=" + chr(34) + c + chr(34) if c else ""}><a href="{u}" target="_blank" rel="noopener"><span class="net">{n}</span><b>{e_(w)}</b></a></li>' for c, n, w, u in FOLLOW)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="h-nx">
+      <div class="wrap">
+        <div class="head-row"><h2 id="h-nx">Win here, go there</h2><p>A card every month: local, then international. That’s the road.</p></div>
+        <ol class="vx-road">
+          <li><time datetime="2026-11-28">Nov 28</time><h3>Vortex 1, The Beginning</h3><p>The first card. Cambodians against fighters from India, Iran and the Philippines.</p></li>
+          <li class="here"><time datetime="2026-12-28">Dec 28</time><h3>Road to Vortex</h3><p>Nine fights for new Cambodian talent, at MPL Arena.</p></li>
+          <li><time datetime="2027-01-29">Jan 29</time><h3>Vortex Pro League</h3><p>The international card. Do well at Road to Vortex and you could be on it.</p></li>
+        </ol>
+        <div class="vx-post">
+          <div><h2>Want to fight?</h2><p>Message ChanReach. Or come and train with us in Ratanakiri: it’s free for locals, and The Jungle Grind is a Vortex partner gym.</p><div class="btns">{btn(FB_CHAN, "Message ChanReach", "primary", True)}{btn("/book/", "Talk to me")}</div></div>
+          <div><h3>Read more on FightBook MMA</h3><ul class="srcs">
+{nl.join(f'            <li><a href="{u}" target="_blank" rel="noopener">{e_(t)}</a></li>' for t, u in READ)}
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+{answers(QA)}
+
+{sources(SRC)}'''
+
+SCRIPT = '''    // Videos: each loads only when someone presses play. One at a time.
+    (function () {
+      function hush(me) { document.querySelectorAll('main video[controls]').forEach(function (o) { if (o !== me) o.pause(); }); document.querySelectorAll('main iframe').forEach(function (f) { if (f !== me) f.src = 'about:blank'; }); }
+      document.querySelectorAll('.facade').forEach(function (b) { b.addEventListener('click', function () {
+        var d = b.dataset, x;
+        if (d.id) {
+          x = document.createElement('iframe'); x.src = 'https://www.youtube-nocookie.com/embed/' + d.id + '?autoplay=1&playsinline=1&rel=0'; x.title = d.title; x.allowFullscreen = true;
+          x.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen'; x.referrerPolicy = 'strict-origin-when-cross-origin'; b.hidden = true; b.style.display = 'none'; hush(x); b.after(x);
+          new MutationObserver(function () { if (x.getAttribute('src') === 'about:blank') { x.remove(); b.hidden = false; b.style.display = ''; } }).observe(x, { attributes: true, attributeFilter: ['src'] });
+        } else {
+          x = document.createElement('video'); x.controls = x.playsInline = true; x.setAttribute('playsinline', ''); x.setAttribute('aria-label', d.title);
+          if (d.vtt) { var k = document.createElement('track'); k.kind = 'captions'; k.srclang = 'en'; k.label = 'English'; k.src = d.vtt; x.appendChild(k); }
+          x.addEventListener('play', function () { hush(x); }); x.src = d.src; b.replaceWith(x); x.focus({ preventScroll: true }); var p = x.play(); if (p) p.catch(function () {});
+        }
+      }); });
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData;
+      var v = document.getElementById('vx-loop'); if (!calm && !save) { v.src = v.dataset.src; new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { threshold: .1 }).observe(v); }
+
+      // the countdown to the first fight, 7:30 pm in Phnom Penh. Gone once it starts.
+      var box = document.getElementById('vx-count'), at = Date.parse('2026-12-28T19:30:00+07:00');
+      function tick() {
+        var s = Math.floor((at - Date.now()) / 1000); if (s <= 0) { box.hidden = true; return; }
+        var a = [[Math.floor(s / 86400), 'days'], [Math.floor(s / 3600) % 24, 'hours'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 'sec']]; if (!a[0][0]) a.shift();
+        box.innerHTML = a.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + (x[0] === 1 ? x[1].replace(/s$/, '') : x[1]) + '</span></li>'; }).join(''); box.hidden = false; setTimeout(tick, 1000);
+      }
+      tick();
+
+      // the vortex behind the title: sparks falling into a spiral
+      var c = document.getElementById('vx-swirl'), g = c.getContext('2d'), W, H, X, Y, R, P = [], on = true, last = 0;
+      function size() { var r = Math.min(devicePixelRatio || 1, 1.5); W = c.clientWidth; H = c.clientHeight; c.width = W * r; c.height = H * r; g.setTransform(r, 0, 0, r, 0, 0); X = W * (W > 760 ? .6 : .5); Y = H * (W > 760 ? .46 : .3); R = Math.max(W, H) * .78; g.fillStyle = '#0b0304'; g.clearRect(0, 0, W, H); }
+      function spark(p, far) { p.r = far ? R * (.5 + Math.random() * .6) : R * Math.random() * 1.05; p.a = Math.random() * 6.283; p.w = .6 + Math.random() * 2.2; p.h = Math.random(); p.v = .5 + Math.random(); return p; }
+      function draw(dt) {
+        g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.045)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+        for (var i = 0; i < P.length; i++) {
+          var p = P[i], a0 = p.a, r0 = p.r, k = R / (p.r + R * .1); p.a += dt * .00016 * k * p.v; p.r -= dt * .000055 * R * (.35 + p.v * .4); if (p.r < R * .04) { spark(p, true); continue; }
+          var f = Math.min(1, (R * 1.1 - p.r) / (R * .3)); g.strokeStyle = p.h > .86 ? 'rgba(255,214,130,' + .8 * f + ')' : 'rgba(255,' + (46 + 60 * p.h | 0) + ',28,' + .6 * f + ')'; g.lineWidth = p.w;
+          g.beginPath(); g.moveTo(X + Math.cos(a0) * r0, Y + Math.sin(a0) * r0 * .62); g.lineTo(X + Math.cos(p.a) * p.r, Y + Math.sin(p.a) * p.r * .62); g.stroke();
+        }
+      }
+      size(); addEventListener('resize', size); for (var i = 0, n = innerWidth > 760 ? 760 : 320; i < n; i++) P.push(spark({}));
+      for (i = 0; i < 110; i++) draw(24);
+      if (calm) return;
+      new IntersectionObserver(function (e) { on = e[0].isIntersecting; if (on) { last = 0; requestAnimationFrame(loop); } }).observe(c);
+      function loop(t) { if (!on) return; draw(last ? Math.min(40, t - last) : 16); last = t; requestAnimationFrame(loop); }
+    })();'''
+
+own = lambda x: {"@type": "VideoObject", "@id": f"{U}#{x[0]}-video", "name": x[4], "description": x[5], "thumbnailUrl": f"{SITE}{V}{x[0]}.jpg", "contentUrl": f"{SITE}{V}{x[0]}.mp4", "url": f"{U}#{x[0]}", "uploadDate": UP + "T00:00:00+07:00", "duration": iso(x[1]), "inLanguage": "en", "isFamilyFriendly": True, "creator": Z, "publisher": Z}
+yt = lambda x: {"@type": "VideoObject", "@id": f"{U}#yt-{x[0]}", "name": x[3], "description": x[4], "thumbnailUrl": f"https://i.ytimg.com/vi/{x[0]}/maxresdefault.jpg", "embedUrl": f"https://www.youtube.com/embed/{x[0]}", "uploadDate": x[2] + "T00:00:00+07:00", "duration": iso(x[1]), "inLanguage": "en", "creator": Z}
+vids = [own(x) for x in FILMS + STORY] + [yt(x) for x in TUBE]
+CHAN = {"@type": "Person", "@id": U + "#hun-chanreach", "name": "Hun ChanReach", "alternateName": ["Hun Chanreach", "Chan Reach"], "jobTitle": "Founder of Vortex and Cambodian Top Team", "sameAs": [FB_CHAN], "url": SITE + "/gyms/cambodia/cambodian-top-team/"}
+VX = {"@type": "SportsOrganization", "@id": U + "#vortex", "name": "Vortex Pro MMA League", "alternateName": "Vortex", "sport": "Mixed martial arts", "founder": {"@id": CHAN["@id"]}, "foundingDate": "2026"}
+event = {"@type": "SportsEvent", "@id": U + "#event", "name": "Road to Vortex", "description": "Nine MMA fights for new Cambodian talent, with free entry.", "sport": "Mixed martial arts", "startDate": "2026-12-28T19:30:00+07:00", "doorTime": "2026-12-28T18:30:00+07:00", "endDate": "2026-12-28T23:00:00+07:00", "eventStatus": "https://schema.org/EventScheduled",
+         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "isAccessibleForFree": True, "url": U, "image": f"{SITE}/assets/img/z/vx-poster-1536.webp", "organizer": {"@id": VX["@id"]}, "location": {"@type": "Place", "name": "MPL Arena", "address": {"@type": "PostalAddress", "streetAddress": "60 Metre Road", "addressLocality": "Phnom Penh", "addressCountry": "KH"}},
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": U, "validFrom": "2026-12-18T00:00:00+07:00"}, "competitor": [{"@type": "Person", "name": n} for b in BOUTS for n in b[1:3]]}
+del event["endDate"]
+page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Road to Vortex", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": [{"@id": event["@id"]}, {"@id": VX["@id"]}], "mainEntity": {"@id": event["@id"]}, "author": Z, "breadcrumb": {"@id": U + "#breadcrumb"},
+        "datePublished": UP, "dateModified": UP, "hasPart": {"@id": U + "#answers"}, "primaryImageOfPage": OG, "video": [{"@id": v["@id"]} for v in vids]}
+render("road-to-vortex/index.html", U, TITLE, DESC, "website", OG, "Road to Vortex: Bam Bam in a red headband and white beads, with a man in the same dress behind him",
+       [person, website, page, event, VX, CHAN, *vids, faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Schedule", SITE + "/schedule/"), ("Road to Vortex", U)])], main, SCRIPT, "vx")
+print("built Road to Vortex")

@@ -40,7 +40,7 @@ GYMS = [
        ("គុនខ្មែរមកមុនគេនៅទីនេះ។ គាត់ថាពួកគេប្រើគ្រប់សង្វៀន មិនថា MMA គីកបុកស៊ីង ឬគុនខ្មែរ ដើម្បីផ្សព្វផ្សាយវប្បធម៌ខ្មែរ។",
         "Kun Khmer comes first here. He says they use every stage, whether it’s MMA, kickboxing or Kun Khmer, to promote Cambodian culture.")],
   said=("សមិទ្ធផលធំបំផុតរបស់ខ្ញុំ គឺការចិញ្ចឹមបីបាច់អ្នកប្រដាល់ទាំងនេះ។", "My biggest accomplishment is raising these fighters.", "Hun Chanreach"),
-  com_btns=[("/interviews/#hun-chanreach", ("ការសន្ទនានៅ Face to Face", "The talk on Face to Face")), ("/schedule/", ("Road to Vortex", "Road to Vortex, December 28"))],
+  com_btns=[("/interviews/#hun-chanreach", ("ការសន្ទនានៅ Face to Face", "The talk on Face to Face")), ("/road-to-vortex/", ("Road to Vortex", "Road to Vortex, December 28"))],
   follow=[("Instagram", "@cambodiantopteam", "https://www.instagram.com/cambodiantopteam/"), ("Facebook", "Cambodian Top Team", "https://www.facebook.com/CambodianTopTeam/"),
           ("Facebook", "Hun ChanReach", "https://www.facebook.com/HunChanReachOfficial/"), ("FightBook MMA", "From Brooklyn to the cage in Phnom Penh", "https://www.fightbookmma.com/hun-chanreach-cambodia-vortex-mma/")],
   where_head=("រកក្លឹបនេះនៅឯណា?", "How do you find it?"),

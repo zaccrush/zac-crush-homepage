@@ -61,7 +61,7 @@ EVENTS = [("Saigon Superfights I", "May 4, 2024", "/saigon-superfights/i/"), ("S
           ("Saigon Superfights IV", "June 15, 2025", "/saigon-superfights/iv/"), ("Saigon Superfights V", "November 9, 2025", "/saigon-superfights/v/"), ("Da Lat Superfights", "February 20, 2027. The next one", "/da-lat-superfights/"),
           ("Fights by Request", "When somebody asks", "/fights-by-request/")]
 WITH = [('<a class="lnk" href="/the-jungle-grind/bam/">BAM Media</a>', "Media partner in Cambodia. Bam Bam’s sponsor"), ('<a class="lnk" href="/fightbook-mma/">FightBook MMA</a>', "Media partner in the United States"),
-        ('<a class="lnk" href="/combat-matrix/">Combat Matrix</a>', "Tommy Hayden’s platform. Puts money in fighters’ pockets"), ("Vortex", "MMA promotion in Cambodia. The Jungle Grind is a partner gym"),
+        ('<a class="lnk" href="/combat-matrix/">Combat Matrix</a>', "Tommy Hayden’s platform. Puts money in fighters’ pockets"), ('<a class="lnk" href="/road-to-vortex/">Vortex</a>', "MMA promotion in Cambodia. The Jungle Grind is a partner gym"),
         ("Shade Protocol", "Main sponsor, Saigon Superfights II. Back again for III"), ("Euclid Protocol", "Saigon Superfights III, IV and V. Main sponsor of V"), ("RAM Muay Thai", "Sponsor of Saigon Superfights II, home of III, IV and V")]
 QA = [("What is Crush Combat?", "Crush Combat is Zac Crush’s combat sports agency in Southeast Asia. It puts fighters on cards, films their stories and brings sponsors to them."),
       ("What does Crush Combat do for a fighter?", "Four things: a match on a real card, a camera on their story, a sponsor, and a gym to train in. Bam Bam, a fighter from The Jungle Grind in Cambodia, has all four."),
