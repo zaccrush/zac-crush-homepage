@@ -5,6 +5,7 @@ All styling is in /assets/css/site.css. Then run the build.
 """
 import hashlib, json, pathlib, re, sys
 from photos import refresh
+from youtube import put as youtube_wall
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TABS = [("/work/", "Work"), ("/travels/", "Travels"), ("/schedule/", "Schedule"), ("/the-jungle-grind/", '<span class="the">The&nbsp;</span>Jungle Grind'), ("/about/", "About")]
@@ -100,7 +101,7 @@ def footer_html(path):
     return FOOTER.replace(f'<li><a href="{path}">', f'<li><a href="{path}" aria-current="page">') if path != "/" else FOOTER
 
 def renav(html, path):
-    html = refresh(html)
+    html = youtube_wall(refresh(html), path)
     html = re.sub(r' *<header class="site-header">.*?</header>', lambda m: header_html(path), html, count=1, flags=re.S)
     html = re.sub(r' *<footer class="site-footer.*?</footer>', lambda m: footer_html(path), html, count=1, flags=re.S)
     html = re.sub(r'(?: *<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\n)+', lambda m: ICONS + "\n", html, count=1)

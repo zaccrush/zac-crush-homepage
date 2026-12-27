@@ -6,6 +6,7 @@ Fingerprints live in data/dates.json.
 import datetime, hashlib, html, json, re
 from nav import site_pages
 from shell import DATA, ROOT, SITE
+from youtube import strip
 
 FIRST = ["index.html", "work/index.html", "travels/index.html", "where-is-zac/index.html", "about/index.html", "the-jungle-grind/index.html", "the-jungle-grind/bam/index.html", "fightbook-mma/index.html", "combat-matrix/index.html", "story/index.html", "cambodia/index.html", "vietnam/index.html", "thailand/index.html", "malaysia/index.html", "indonesia/index.html", "myanmar/index.html", "gyms/index.html", "gyms/vietnam/index.html", "gyms/vietnam/lien-phong/index.html", "gyms/vietnam/ocean-club/index.html", "gyms/cambodia/index.html", "gyms/malaysia/index.html", "gyms/indonesia/index.html", "faq/index.html", "book/index.html", "sponsor/index.html", "sponsor/investors/index.html", "crush-combat/index.html",
          "interviews/index.html", "films/index.html", "techniques/index.html", "techniques/front-headlock-seminar/index.html", "techniques/leg-locks/index.html", "bloopers/index.html", "interviews/mirko-horn/index.html", "interviews/michael-hillebrand/index.html", "interviews/jasper-paas/index.html", "interviews/chris-kennedy/index.html", "interviews/pato/index.html", "johnny-tri-nguyen/index.html", "saigon-superfights/index.html", "vietnam-grappling-invitational/index.html", "vietnam-grappling-podcast/index.html", "beyond-the-fight/index.html"]
@@ -28,7 +29,7 @@ def card(m):
     f = ROOT / m[2]; return m[1] + m[2] + (f"?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}" if f.exists() else "")
 for rel in site_pages():
     p = ROOT / rel; s = p.read_text()
-    main = re.search(r"<main.*?</main>", s, re.S).group(0)
+    main = strip(re.search(r"<main.*?</main>", s, re.S).group(0))   # the YouTube wall is the same everywhere, so it doesn't count as new
     h = hashlib.sha1(main.encode()).hexdigest()[:12]
     if dates.get(rel, {}).get("content") != h:
         dates[rel] = {"content": h, "updated": today if rel in dates else dates.get(rel, {}).get("updated", today)}

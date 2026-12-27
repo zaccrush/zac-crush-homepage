@@ -3,7 +3,7 @@
 A card is a <button> with data-title and either data-id (YouTube) or data-src (our own file, plus data-captions-src; add data-cc to start with the captions on, and data-cc-label to name them).
 data-wide: 16:9. data-tall: 9:16. Neither: 4:5.
 """
-BOX = '''    <dialog class="cinema" aria-label="Video"><form method="dialog"><button class="btn" type="submit">Close</button></form><div class="frame"></div><p></p></dialog>'''
+BOX = '''    <dialog class="cinema" aria-label="Video"><form method="dialog"><a class="yt-more" href="https://www.youtube.com/@zac_crush" target="_blank" rel="noopener"><img src="/assets/brand/youtube.svg" alt="" width="40" height="28" loading="lazy">More on YouTube</a><button class="btn" type="submit" autofocus>Close</button></form><div class="frame"></div><p></p></dialog>'''
 JS = '''    (function () {
       function yt(id, title) {
         var f = document.createElement('iframe');
