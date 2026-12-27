@@ -97,15 +97,23 @@
   </url>
   <url>
     <loc>https://zaccrush.com/where-is-zac/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/where-is-zac.jpg?v=a1606f73</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-27-8c76e0.jpg</video:thumbnail_loc>
-      <video:title>A night bus from the hills to Saigon with Zac Crush</video:title>
-      <video:description>Saturday: a smoothie, somebody on my back and a night bus out of the hills. Sunday, 4:18 in the morning: Saigon, all to myself.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-27-8c76e0.mp4</video:content_loc>
-      <video:duration>26</video:duration>
-      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-27-54512a.jpg</video:thumbnail_loc>
+      <video:title>Saigon at 4:18 in the morning by motorbike with Zac Crush</video:title>
+      <video:description>4:18 in the morning, off the night bus and onto a motorbike. Saigon, all to myself.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-27-54512a.mp4</video:content_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-28T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-26-b53ce2.jpg</video:thumbnail_loc>
+      <video:title>The day after Christmas in the hills of Vietnam with Zac Crush</video:title>
+      <video:description>Off the mat: a smoothie, somebody on my back, a hug goodbye and the night bus out of the hills.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-26-b53ce2.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+      <video:publication_date>2026-12-28T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-25-3d4db6.jpg</video:thumbnail_loc>
@@ -2511,7 +2519,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/moments/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/face-to-face.jpg?v=2f3045c2</image:loc></image:image>
   </url>
   <url>
@@ -2905,8 +2913,24 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-pro-wrestling/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-pro-wrestling.jpg?v=c9a5b26d</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/vpw-ares.jpg</video:thumbnail_loc>
+      <video:title>Ares, backstage with Zac Crush at VPW Brawl Hallows’ Eve</video:title>
+      <video:description>The Unstoppable Force has Rocky in the third match, and one chance to take his title back.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/vpw-ares.mp4</video:content_loc>
+      <video:duration>42</video:duration>
+      <video:publication_date>2026-12-28T01:30:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/vpw-vtx.jpg</video:thumbnail_loc>
+      <video:title>VTX, the Vung Tau Experience, backstage with Zac Crush at VPW Brawl Hallows’ Eve</video:title>
+      <video:description>A trick or treat street fight with The Classic Night first. Then a challenge to every tag team in the world.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/vpw-vtx.mp4</video:content_loc>
+      <video:duration>67</video:duration>
+      <video:publication_date>2026-12-28T01:30:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/vortex-pro/</loc>

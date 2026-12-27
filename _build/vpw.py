@@ -3,6 +3,7 @@ Zac asked on Dec 27, 2026: Carey, his LinkedIn, his YouTube, every VPW channel, 
 
 CALLS are moments in the event livestreams on the Vietnam Grappling Podcast channel, found in YouTube's own transcripts: (video, start, end). They play in place.
 Names: only people Carey or Zac name on the microphone who are adults for certain. His partner at the desk and several grapplers were very young that day, so they aren't named.
+TALKS are his own backstage interviews from VPW’s Halloween show, October 26, 2024, our own files (he said yes on Dec 28, 2026). Two more from that night are still on his Drive. No results there: the sources disagree. The words were typed from the recording, and a few of VTX’s are left out because nobody could make them out.
 Accounts: only the ones on VPW's own Linktree and website, read on CHECKED. LinkedIn is Carey's own profile. We found no YouTube channel of his own: VPW's is where he is.
 Facts about VPW come from its own site, its film's release news and Beyond The Fight Ep. 12. Founder: Rocky Huynh, with friends.
 """
@@ -23,6 +24,8 @@ CALLS = [("vpw-one-name", "vrNz-ul0RQ8", 1322, 1446, IV, "Madonna. Eminem. Dirki
          ("vpw-armbar", "YI0Xs8Zj_e0", 2862, 2962, III, "The armbar", "The second women’s match we ever put on, and he finds room for Ronda Rousey and a pair of sunglasses."),
          ("vpw-open", "ECje4ouAGU8", 783, 920, III, "Bygones", "First match of the day. Dirkie once stormed the VPW ring, and Carey has decided to forgive him on air."),
          ("vpw-iv", "vrNz-ul0RQ8", 490, 640, IV, "Opening bell", "The X-Pat says hello, and eleven matches begin.")]
+TALKS = [("vpw-ares", 42, "Ares", "The Unstoppable Force has Rocky in the third match, and one chance to take his title back."),
+         ("vpw-vtx", 67, "VTX, the Vung Tau Experience", "A trick or treat street fight with The Classic Night first. Then a challenge to every tag team in the world.")]
 RING = ("tHj2v3tgonA", 0, 0, "Zac Crush announces Saigon Superfights II at a Vietnam Pro Wrestling show")
 RUMBLE = ("KhltwA9NjYY", 0, 0, "The Rumble 2026, Vietnam Pro Wrestling, with English commentary by Walker Stewart and the X-Pat")
 FOLLOW = [("LinkedIn", "Carey Wass", LI), ("YouTube", "Vietnam Pro Wrestling", YT), ("Instagram", "@vietnam_prowrestling", "https://www.instagram.com/vietnam_prowrestling/"),
@@ -43,6 +46,9 @@ def box(v, picture, cls="", more=""):
     """One player. The photo is the button; the film takes its place, right there."""
     i, a, b, t = v
     return f'<div class="vpw-box{" " + cls if cls else ""}"{more}><button class="facade" type="button" data-id="{i}" data-a="{a}" data-b="{b}" data-title="{e_(t)}" aria-label="Play: {e_(t)}">{picture}{PLAY}</button></div>'
+def talk(k, secs, h, line):
+    return f'''          <li><div class="vpw-box"><button class="facade" type="button" data-src="/assets/video/{k}.mp4" data-cc="/assets/video/{k}.vtt" data-title="{e_(h)}, backstage with Zac Crush" aria-label="Play: {e_(h)}, backstage with Zac Crush">{pic(k, "(max-width: 700px) 100vw, 46vw", alt="")}{PLAY}</button></div>
+            <h3>{e_(h)}</h3><p>{e_(line)}</p></li>'''
 def call(p, i, a, b, ev, h, line):
     n = "iii" if ev == III else "iv"
     return f'''          <li>{box((i, a, b, f"{h}, Carey Wass at {ev}"), pic(p, "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw", alt=""))}
@@ -81,7 +87,17 @@ main = f'''    <section class="half t-deep latest asked vpw-hero" aria-labelledb
       </div>
     </section>
 
-    <section id="carey" aria-labelledby="h-carey">
+    <section id="backstage" aria-labelledby="h-back">
+      <div class="wrap">
+        <h2 id="h-back">Then I took the mic backstage.</h2>
+        <p class="lede">October 26, 2024. Brawl Hallows’ Eve, VPW’s Halloween show in Saigon. I caught two of the acts before the bell.</p>
+        <ul class="vpw-calls pair">
+{nl.join(talk(*t) for t in TALKS)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="t-mist" id="carey" aria-labelledby="h-carey">
       <div class="wrap two vpw-two flip">
         <div class="prose">
           <h2 id="h-carey">Who is the X-Pat?</h2>
@@ -103,7 +119,7 @@ main = f'''    <section class="half t-deep latest asked vpw-hero" aria-labelledb
       </div>
     </section>
 
-    <section class="t-mist" id="watch" aria-labelledby="h-watch">
+    <section id="watch" aria-labelledby="h-watch">
       <div class="wrap">
         <h2 id="h-watch">Now hear him at home.</h2>
         <p class="lede">The Rumble 2026, on VPW’s own channel. Carey explains the rules, then joins Walker Stewart on English commentary. At one point he climbs in himself.</p>
@@ -136,8 +152,10 @@ def vid(i, name, desc, up, secs, clips):
 of = lambda i: [(c[5], c[2], c[3]) for c in CALLS if c[1] == i]
 videos = [vid("vrNz-ul0RQ8", "Carey Wass calls Saigon Superfights IV", "The livestream of Saigon Superfights IV at RAM Muay Thai, June 15, 2025, with Carey Wass of Vietnam Pro Wrestling on commentary.", "2025-06-15T14:03:14-07:00", 3132, of("vrNz-ul0RQ8") + [("Zac Crush introduces Carey Wass", HERO[1], HERO[2])]),
           vid("YI0Xs8Zj_e0", "Carey Wass calls Saigon Superfights III", "Part two of the Saigon Superfights III livestream at RAM Muay Thai, March 16, 2025, with Carey Wass of Vietnam Pro Wrestling on commentary.", "2025-03-16T03:02:56-07:00", 9714, of("YI0Xs8Zj_e0"))]
+videos += [{"@type": "VideoObject", "@id": f"{U}#{k}", "name": f"{h}, backstage with Zac Crush at VPW Brawl Hallows’ Eve", "description": line, "thumbnailUrl": f"{SITE}/assets/video/{k}.jpg", "contentUrl": f"{SITE}/assets/video/{k}.mp4", "url": U + "#backstage",
+            "uploadDate": "2026-12-28T01:30:00+07:00", "dateCreated": "2024-10-26", "duration": iso(secs), "inLanguage": "en", "author": Z, "about": {"@id": vpw["@id"]}} for k, secs, h, line in TALKS]
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Vietnam Pro Wrestling lent us its voice.", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]},
-        "about": [{"@id": vpw["@id"]}, {"@id": carey["@id"]}, Z], "mainEntity": {"@id": vpw["@id"]}, "author": Z, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": CHECKED, "dateModified": CHECKED, "hasPart": [{"@id": U + "#answers"}] + [{"@id": v["@id"]} for v in videos]}
+        "about": [{"@id": vpw["@id"]}, {"@id": carey["@id"]}, Z], "mainEntity": {"@id": vpw["@id"]}, "author": Z, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": CHECKED, "dateModified": "2026-12-28", "hasPart": [{"@id": U + "#answers"}] + [{"@id": v["@id"]} for v in videos]}
 nodes = [person, website, page, vpw, carey, *videos, faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Work", W), ("Vietnam Pro Wrestling", U)])]
 SCRIPT = '''    // Each photo turns into its film right where it is. Only one plays at a time.
     (function () {
@@ -145,9 +163,13 @@ SCRIPT = '''    // Each photo turns into its film right where it is. Only one pl
       function stop() { if (on) { on.frame.replaceWith(on.btn); on = null; } }
       function open(b) {
         stop();
-        var f = document.createElement('iframe'), d = b.dataset; f.title = d.title; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        var d = b.dataset, f = document.createElement(d.src ? 'video' : 'iframe'); f.title = d.title;
+        if (d.src) {                                                  // our own file
+          f.controls = f.playsInline = true; f.src = d.src; var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = d.cc; f.append(t);
+          b.replaceWith(f); on = { btn: b, frame: f }; f.addEventListener('ended', function () { if (on && on.frame === f) stop(); }); var p = f.play(); if (p) p.catch(function () {}); f.focus({ preventScroll: true }); return;
+        } f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
         f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
-        f.src = 'https://www.youtube-nocookie.com/embed/' + d.id + '?autoplay=1&playsinline=1&rel=0' + (+d.a ? '&start=' + d.a : '') + (+d.b ? '&end=' + d.b : '');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + d.id + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1' + (+d.a ? '&start=' + d.a : '') + (+d.b ? '&end=' + d.b : '');
         b.replaceWith(f); on = { btn: b, frame: f }; f.focus({ preventScroll: true });
       }
       document.querySelectorAll('.vpw-box .facade').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });

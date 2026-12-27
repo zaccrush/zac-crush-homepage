@@ -3664,16 +3664,6 @@
   "alt": "Bam Bam at the press table in a red headband and white beads, with a man in the same dress standing behind him",
   "pos": "50% 72%"
  },
- "day-2026-12-27-8c76e0": {
-  "w": 1080,
-  "h": 1920,
-  "widths": [
-   480,
-   720,
-   1080
-  ],
-  "alt": "Zac Crush laughing and flexing both arms while a friend in a red shirt hangs on from behind, at Ocean Club"
- },
  "afc-walt-contracts": {
   "w": 1080,
   "h": 1920,
@@ -4108,5 +4098,48 @@
    1080
   ],
   "alt": "Dave Leduc in mid-air, jumping up a concrete ledge at Kong MMA while it was being built"
+ },
+ "day-2026-12-26-b53ce2": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush in a black GMA polo hugging a friend goodbye in the gym in Tân Hà Lâm Hà",
+  "pos": "50% 20%"
+ },
+ "day-2026-12-27-54512a": {
+  "w": 1080,
+  "h": 1920,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "An empty street in Saigon before dawn, seen from a moving motorbike"
+ },
+ "vpw-vtx": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush laughing as he holds the microphone out to VTX, the Vung Tau Experience, backstage at Vietnam Pro Wrestling",
+  "pos": "22% 30%"
+ },
+ "vpw-ares": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Zac Crush with a microphone and the wrestler Ares, both laughing, in front of a red and black VPW wall",
+  "pos": "35% 30%"
  }
 }
