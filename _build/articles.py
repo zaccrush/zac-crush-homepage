@@ -3,13 +3,14 @@
 The words are in data/articles/: arts.py, mat.py, biz.py, trips.py, web.py and alts.py (the “what can you use instead of …” lists). To add one, copy an entry and build.
   slug, g (group), q (the question, which is the page's H1), title (for Google, under 60 characters), desc (under 160 or so), short (the answer in 40 to 60 words, shown first), pic and cap,
   body: plain strings are paragraphs. ("h", heading), ("ul", [..]), ("table", [head], [rows]), ("pic", name, caption), ("quote", words, note). [text](/link/) and **bold** work everywhere.
+  ("vid", file, seconds, caption, name, description, (width, height)): one of our films in the page, with its poster and captions. It gets a VideoObject by itself.
   In the lists: [Name](go:key) links to a product through data/partners.py, and is marked “paid link” once that program pays Zac. ("pay",) is the line that says how the page makes money: any page with a go: link must have it.
   ("mine", heading, words, button, link) is Zac’s own offer in a box of its own, never ranked among the others. who: a line of its own under “Who says?”.
   qa: related questions, worded so they make sense alone, because they also appear on /faq/. src: where the facts come from. rel: three other articles.
 Rules: check every fact and list the source. First person only for things Zac has said or done. Prices and pay need a month and a year in the text. No page without something of Zac's own in it: a match, a guest, a photo, a number.
 """
 import json, re, sys, unicodedata
-from shell import CTA, DATA, IMAGES, ROOT, SITE, Z, crumbs, day, e_, faq, person, pic, plain, press, render, website
+from shell import CTA, DATA, IMAGES, ROOT, SITE, Z, crumbs, day, e_, faq, iso, person, pic, plain, press, render, website
 sys.path.insert(0, str(DATA / "articles"))
 import alts, arts, mat, biz, trips, web
 import partners
@@ -48,6 +49,10 @@ def block(b):
     if k == "pic":
         m = IMAGES[b[1]]; tall = " up" if m["h"] > m["w"] * 1.05 else ""
         return f'          <figure class="shot-in{tall}">{pic(b[1], "(max-width: 960px) 100vw, 760px")}<figcaption>{e_(b[2])}</figcaption></figure>'
+    if k == "vid":   # ("vid", file in assets/video, seconds, caption, name, description): one of our own films, playing in the page
+        import hashlib; ver = lambda n: f"/assets/video/{n}?v={hashlib.sha1((ROOT / 'assets/video' / n).read_bytes()).hexdigest()[:8]}"; w, h = b[6]
+        cc = f'<track kind="captions" srclang="en" label="English" src="{ver(b[1] + ".vtt")}">' if (ROOT / f"assets/video/{b[1]}.vtt").exists() else ""
+        return f'          <figure class="shot-in{" up" if h > w else ""}" id="{b[1]}"><video controls playsinline preload="none" width="{w}" height="{h}" poster="{ver(b[1] + ".jpg")}" src="{ver(b[1] + ".mp4")}" aria-label="{e_(b[4])}">{cc}</video><figcaption>{e_(b[3])}</figcaption></figure>'
     if k == "pay": return f'          <p class="pays">{e_(partners.money(a_keys))}</p>'
     if k == "mine": return f'          <aside class="mine t-deep" aria-label="Zac’s own offer"><h2 id="{slug(b[1])}">{e_(b[1])}</h2><p>{rich(b[2])}</p><p><a class="btn primary" href="{b[4]}">{e_(b[3])}</a></p></aside>'
     if k == "quote": return f'          <figure class="say-it"><blockquote><p>{rich(b[1])}</p></blockquote><figcaption>{e_(b[2])}</figcaption></figure>'
@@ -153,8 +158,10 @@ for a in ALL:
            "citation": [{"@type": "CreativeWork", "name": t, "url": u if u.startswith("http") else SITE + u} for t, u in a["src"]]}
     page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": a["title"], "description": a["desc"], "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "primaryImageOfPage": {"@type": "ImageObject", "url": art["image"][1], "width": m["w"], "height": m["h"]},
             "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": d, "dateModified": d, "mainEntity": {"@id": U + "#article"}, "hasPart": {"@id": U + "#answers"}}
+    films = [{"@type": "VideoObject", "@id": f"{U}#{b[1]}-video", "name": b[4], "description": b[5], "thumbnailUrl": f"{SITE}/assets/video/{b[1]}.jpg", "contentUrl": f"{SITE}/assets/video/{b[1]}.mp4", "url": f"{U}#{b[1]}", "uploadDate": d + "T00:00:00+07:00", "duration": iso(b[2]), "inLanguage": "en", "isFamilyFriendly": True, "creator": Z, "publisher": Z} for b in a["body"] if not isinstance(b, str) and b[0] == "vid"]
+    if films: page["video"] = [{"@id": f["@id"]} for f in films]
     render(f"articles/{a['slug']}/index.html", U, a["title"], a["desc"], "article", og(a), f"{a['q']} Answered by Zac Crush",
-           [person, website, page, art, faq(U, qas), *press, crumbs([("Zac Crush", SITE + "/"), ("Articles", HUB), (a["q"], U)])], main, "", {"t-red": "a-red"}.get(a["tone"], "a-blue"))
+           [person, website, page, art, *films, faq(U, qas), *press, crumbs([("Zac Crush", SITE + "/"), ("Articles", HUB), (a["q"], U)])], main, "", {"t-red": "a-red"}.get(a["tone"], "a-blue"))
 
 TITLE = "Articles: Fight Questions Answered by Zac Crush"
 DESC = f"{len(ALL)} straight answers about Kun Khmer, Lethwei, wrestling, jiu-jitsu, fighter pay, training in Southeast Asia and building a website, from a wrestler who works there."

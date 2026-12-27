@@ -109,7 +109,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-fb"
       <div>
         <h2 id="h-start">It started with a podcast.</h2>
         <p class="lede">Roberto found KF Arena through my show, GMA Beyond The Fight. He wrote about it in May 2026, we got talking, and by June FightBook was KF Arena’s official streaming partner in the United States.</p>
-        <div class="btns"><a class="btn" href="/beyond-the-fight/">GMA Beyond The Fight</a><a class="btn" href="/work/#kf-arena">KF Arena</a></div>
+        <div class="btns"><a class="btn" href="/articles/how-to-get-media-coverage-as-a-fighter/">How to get your own story told</a><a class="btn" href="/beyond-the-fight/">GMA Beyond The Fight</a><a class="btn" href="/work/#kf-arena">KF Arena</a></div>
       </div>
     </section>
 
