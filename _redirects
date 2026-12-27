@@ -63,6 +63,8 @@
 /crushcombat         /crush-combat/        301
 /crush               /crush-combat/        301
 /agency              /crush-combat/        301
+/payment             /pay/                 301
+/payments            /pay/                 301
 /website             /websites/            301
 /your-website        /websites/            301
 /story-website       /websites/            301

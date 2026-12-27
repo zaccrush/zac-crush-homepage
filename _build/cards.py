@@ -53,6 +53,7 @@ def jobs(which):
         yield "zac-crush-story", card("blue", "From the mat to the mic", "Zac Crush tells his own story", "helmet", 104)
         yield "zac-crush-book", card("red", "Book<br>Zac Crush", "Commentary, hosting, matchmaking, seminars and partnerships", "host", 112, "--p:78% 50%")
         yield "zac-crush-websites", card("blue", "Your story, online", "I ask the questions, then I build the website. Live in seven days", "on-set", 96, "--p:50% 30%")
+        yield "zac-crush-pay", card("blue", "Pay<br>Zac Crush", "Wise in most countries. Cash App from the United States", "on-set-smile", 112, "--p:50% 30%")
         yield "zac-crush-sponsor", card("blue", "Sponsor a fight. See what you get back.", "Da Lat Superfights, February 20, 2027. From $150 (4 million VND)", "suit-smile", 84, "--p:44% 40%")
         yield "zac-crush-sponsor-vi", card("blue", "Tài trợ một trận đấu. Biết rõ mình nhận lại gì.", "Da Lat Superfights, 20/2/2027. Từ 4 triệu đồng (150 USD)", "suit-smile", 72, "--p:44% 40%;--lh:1.12")   # Vietnamese marks need more room between the lines
         yield "zac-crush-crush-combat", card("red", "We open doors for fighters", "Crush Combat: fights, film and sponsors in Southeast Asia", "cc-hand", 96, "--p:50% 30%")

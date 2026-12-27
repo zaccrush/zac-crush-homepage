@@ -218,7 +218,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
         <div class="svcs">
 {nl.join(pack(p) for p in P.SITES)}
         </div>
-        <p class="note">Half to start, half when it goes live. You see the first draft before the second half is due.</p>
+        <p class="note">Half to start, half when it goes live. You see the first draft before the second half is due. <a class="lnk" href="/pay/">Ways to pay</a></p>
       </div>
     </section>
 

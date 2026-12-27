@@ -2059,6 +2059,11 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/pay/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-pay.jpg?v=bd15fb4c</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/saigon-superfights/i/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-i.jpg?v=152e9b2e</image:loc></image:image>
@@ -2316,7 +2321,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/websites/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-websites.jpg?v=8f09093a</image:loc></image:image>
   </url>
 </urlset>
