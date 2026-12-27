@@ -158,7 +158,7 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
             <p class="lede">I met him on a coconut farm on the Sesan River. He had never trained a day in his life.</p>
             <p>He’s Tampuon, from Ratanakiri in the far northeast of Cambodia. I offered him a deal: swim to that island with me, wrestle me, and if you’ve got it, you can be a fighter. Then we jumped in the river.</p>
             <p>His first grappling match went badly. He got on the night bus home, and he came back to the mats. Now he walks into a cage at MPL Arena against Varantak Chanreach, at 53 kg.</p>
-            <div class="btns">{btn("https://thejunglegrind.com/bam-bam", "His page", "primary", True)}{btn("/the-jungle-grind/bam/", "BAM Media, his sponsor")}</div>
+            <div class="btns">{btn("/play/", "Play his story", "primary")}{btn("https://thejunglegrind.com/bam-bam", "His page", "", True)}{btn("/the-jungle-grind/bam/", "BAM Media, his sponsor")}</div>
           </div>
         </div>
         <div class="vx-sub"><h3>How he got here</h3><p>Four days from the last two months.</p>

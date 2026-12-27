@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "242265509c25",
+  "content": "b5465d57171e",
   "updated": "2026-12-27"
  },
  "afc-ho-tram/index.html": {
@@ -256,7 +256,7 @@
   "updated": "2026-12-27"
  },
  "book/index.html": {
-  "content": "c8acd25f7917",
+  "content": "26d624f569c4",
   "updated": "2026-12-27"
  },
  "cambodia/index.html": {
@@ -280,7 +280,7 @@
   "updated": "2026-12-27"
  },
  "faq/index.html": {
-  "content": "dc51739d67b5",
+  "content": "f508cb551bc4",
   "updated": "2026-12-27"
  },
  "fight-poster-maker/index.html": {
@@ -436,7 +436,7 @@
   "updated": "2026-12-27"
  },
  "index.html": {
-  "content": "3da66bf49057",
+  "content": "d9025b3a0fd7",
   "updated": "2026-12-27"
  },
  "indonesia/index.html": {
@@ -476,7 +476,7 @@
   "updated": "2026-12-26"
  },
  "km/road-to-vortex/index.html": {
-  "content": "d6ff98e0523b",
+  "content": "93886f63a4c6",
   "updated": "2026-12-27"
  },
  "km/vortex-pro/index.html": {
@@ -499,8 +499,12 @@
   "content": "36c9d02f62f9",
   "updated": "2026-12-27"
  },
+ "play/index.html": {
+  "content": "d938563a1651",
+  "updated": "2026-12-27"
+ },
  "road-to-vortex/index.html": {
-  "content": "820c8eeb8c87",
+  "content": "998b75a374c2",
   "updated": "2026-12-27"
  },
  "saigon-superfights/i/index.html": {
@@ -680,7 +684,7 @@
   "updated": "2026-12-27"
  },
  "work/index.html": {
-  "content": "77bb2499586a",
+  "content": "1543cb9398f7",
   "updated": "2026-12-27"
  }
 }

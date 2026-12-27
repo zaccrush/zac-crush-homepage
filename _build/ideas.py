@@ -32,7 +32,7 @@ def entry(e):
     return f'<div class="e"><div class="n">{n}</div><div><h2>{e_(name)}</h2><p class="j">{e_(job)}</p><ol>{"".join(f"<li>{e_(i)}</li>" for i in ideas)}</ol><p class="w">Hear it: zaccrush.com/beyond-the-fight/{slug}/</p></div></div>'
 def sheet(k, es): return f'<div class="p">{"".join(map(entry, es))}<div class="f"><span>{N} ideas from {len(EPS)} conversations</span><span>zaccrush.com</span><span>{k}</span></div></div>'
 html = f'''<!doctype html><meta charset="utf-8"><title>{N} ideas from {len(EPS)} conversations, by Zac Crush</title><style>{CSS.replace("FONTS", (ROOT / "assets/fonts").as_uri())}</style>
-<div class="p c"><img src="{(ROOT / "assets/brand/helmet.svg").as_uri()}" alt=""><div><h1>{N} ideas from {len(EPS)} conversations.</h1><p>Fighters, coaches and promoters sat down with me on GMA Beyond The Fight. These are the three things I took from each of them.</p></div><small>Zac Crush, zaccrush.com. The words are my summary of what each guest said; the full episodes are on the site.</small></div>
+<div class="p c"><img src="{(ROOT / "assets/brand/helmet-raised.svg").as_uri()}" alt=""><div><h1>{N} ideas from {len(EPS)} conversations.</h1><p>Fighters, coaches and promoters sat down with me on GMA Beyond The Fight. These are the three things I took from each of them.</p></div><small>Zac Crush, zaccrush.com. The words are my summary of what each guest said; the full episodes are on the site.</small></div>
 {sheet(2, EPS[:4])}{sheet(3, EPS[4:8])}{sheet(4, EPS[8:])}
 <div class="p l"><h2>Want your story told like this?</h2><p>I host, commentate and interview across Southeast Asia. Every episode is at <b>zaccrush.com/beyond-the-fight</b>, and you can book me at <b>zaccrush.com/book</b>.</p></div>'''
 with sync_playwright() as p:

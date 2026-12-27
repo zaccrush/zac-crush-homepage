@@ -13,7 +13,7 @@ KM = {
  # shared
  "Breadcrumb": "ទីតាំងទំព័រ", "Schedule": "ប្រតិទិន", "Follow the fighters": "តាមដានអ្នកប្រយុទ្ធ", "against": "ទល់នឹង", "Know the page? Send it": "ស្គាល់ទំព័រទេ? ផ្ញើមក",
  "Every fighter we could find. If one is missing and you know the page, tap it and send it to me.": "អ្នកប្រយុទ្ធទាំងអស់ដែលយើងរកឃើញ។ បើខ្វះនរណាម្នាក់ ហើយអ្នកស្គាល់ទំព័ររបស់គាត់ សូមចុចផ្ញើមកខ្ញុំ។",
- "His record": "ប្រវត្តិប្រកួត", "Her record": "ប្រវត្តិប្រកួត", "His page": "ទំព័ររបស់គាត់", "Quick answers": "ចម្លើយខ្លីៗ", "Sources": "ប្រភព", "Read in Khmer": "Read in English", "អានជាភាសាខ្មែរ": "Read in English",
+ "His record": "ប្រវត្តិប្រកួត", "Her record": "ប្រវត្តិប្រកួត", "His page": "ទំព័ររបស់គាត់", "Play his story": "លេងរឿងរបស់គាត់", "Quick answers": "ចម្លើយខ្លីៗ", "Sources": "ប្រភព", "Read in Khmer": "Read in English", "អានជាភាសាខ្មែរ": "Read in English",
  "Nov 28": "២៨ វិច្ឆិកា", "Dec 28": "២៨ ធ្នូ", "Jan 29": "២៩ មករា", "What’s next": "បន្ទាប់ទៀត", "Hun ChanReach, the founder": "Hun ChanReach ស្ថាបនិក",
  # who wins?
  "Who wins?": "អ្នកណាឈ្នះ?", "Bam Bam or Varantak? One tap and you’re in. Just for fun, no money.": "Bam Bam ឬ Varantak? ចុចតែម្តងគឺរួចហើយ! លេងសប្បាយប៉ុណ្ណោះ គ្មានលុយកាក់ទេ។", "Who wins? Predict": "អ្នកណាឈ្នះ? ចុចទាយ",
