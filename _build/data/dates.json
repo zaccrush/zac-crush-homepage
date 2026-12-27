@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "974733339f6c",
+  "content": "91885817d9e6",
   "updated": "2026-12-27"
  },
  "articles/adcc-rules/index.html": {
@@ -228,7 +228,7 @@
   "updated": "2026-12-27"
  },
  "book/index.html": {
-  "content": "e18f3a4f0c39",
+  "content": "4a3818d9f78a",
   "updated": "2026-12-27"
  },
  "cambodia/index.html": {
@@ -252,7 +252,7 @@
   "updated": "2026-12-27"
  },
  "faq/index.html": {
-  "content": "d6251ed3c99f",
+  "content": "cf022f9f9846",
   "updated": "2026-12-27"
  },
  "fightbook-mma/index.html": {
@@ -405,6 +405,10 @@
  },
  "interviews/pato/index.html": {
   "content": "04039d687218",
+  "updated": "2026-12-27"
+ },
+ "jason-cavness/index.html": {
+  "content": "f254f53af747",
   "updated": "2026-12-27"
  },
  "johnny-tri-nguyen/index.html": {
@@ -584,7 +588,7 @@
   "updated": "2026-12-27"
  },
  "websites/index.html": {
-  "content": "7c33ff81d032",
+  "content": "ca3b6bba637c",
   "updated": "2026-12-27"
  },
  "where-is-zac/index.html": {
@@ -592,7 +596,7 @@
   "updated": "2026-12-27"
  },
  "work/index.html": {
-  "content": "2b4c9b8f5732",
+  "content": "e2d1feb47765",
   "updated": "2026-12-27"
  }
 }
