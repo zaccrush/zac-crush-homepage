@@ -1,5 +1,5 @@
 /* The top of /websites/: the headline is painted on, then the wall changes colour and photo with one sweep of the brush.
-   The paint is in /assets/img/paint/ (drawn by _build/paint/). The words and the photo’s edges are three grey pictures on top of each other: where the paint is, when it lands, how thick it is. */
+   The paint is in /assets/img/paint/ (drawn by _build/paint/). The words and the photo’s edges are three grey pictures on top of each other: where the paint is, when it lands, and how thick it is. The words are flat paint, so their third picture is the time again, sixteen times finer: up, down, up, down. */
 (function () {
   var box = document.getElementById('paint'); if (!box) return;
   var cv = box.querySelector('canvas'), pw = box.querySelector('.pw'), pic = box.querySelector('picture'), hold = box.querySelector('.hold'), dabs = [].slice.call(box.querySelectorAll('.dab'));
@@ -14,7 +14,7 @@
     'vec3 c=mix(g0,g1,s)*(.93+.14*w.r)+wet*.10*(w.r-.2);' +
     'vec2 u=(p-bp.xy)/bp.zw;if(u.x>0.&&u.y>0.&&u.x<1.&&u.y<1.){vec4 e=pk(E,u);float m=clamp((e.a-.06)/.88,0.,1.)*smoothstep(0.,.03,P-e.g*.96);float x=mix(smoothstep(0.,.03,S*1.25-.22-e.g*.96),S,flat_);' +
     'vec3 h=x<.003?cov(A,u,c0).rgb:x>.997?cov(B,u,c1).rgb:mix(cov(A,u,c0).rgb,cov(B,u,c1).rgb,x);c=mix(c,h,m);}' +
-    'vec2 q=(p-bw.xy)/bw.zw;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.){vec4 l=pk(L,q);float m=clamp((l.a-.06)/.88,0.,1.)*smoothstep(0.,.012,T-l.g*.985);vec3 k=mix(mix(f0,f1,s),mix(s0,s1,s),step(Z,l.g));c=mix(c,min(k*(.80+.30*l.r),1.),m);}' +
+    'vec2 q=(p-bw.xy)/bw.zw;if(q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.){vec4 l=pk(L,q);float n=min(floor(l.g*16.),15.),g=(n+mix(l.r,1.-l.r,mod(n,2.)))/16.,m=clamp((l.a-.06)/.88,0.,1.)*smoothstep(0.,.006,T-g*.985);c=mix(c,mix(mix(f0,f1,s),mix(s0,s1,s),step(Z,g)),m);}' +
     'gl_FragColor=vec4(c,1.);}';
   function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
   var G = gl.createProgram(); gl.attachShader(G, sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 p;uniform vec2 R;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5)*R;gl_Position=vec4(a,0.,1.);}')); gl.attachShader(G, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(G);

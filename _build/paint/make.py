@@ -1,12 +1,11 @@
-"""Paints everything the top of /websites/ needs. Run by hand: gcc -O3 -ffast-math brush.c -o brush -lm && python3 make.py OUTDIR"""
+"""Paints everything the top of /websites/ needs. Run by hand: gcc -O3 -ffast-math brush.c -o brush -lm && python3 make.py OUTDIR [words | rest]"""
 import sys,json,os,numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as gf, gaussian_filter1d as g1
 from run import letter,paint
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True); INFO={}
-T3=[("I’LL BUILD THE",.98),("WEBSITE THAT",.98)]; E=("STORY.",.84)
-WORDS={"":(T3+[("TELLS YOUR",.78),E],7),"fighter":(T3+[("TELLS YOUR FIGHT",1.05),E],21),"gym":(T3+[("TELLS YOUR GYM’S",1.05),E],11),
- "event":(T3+[("TELLS YOUR EVENT’S",1.12),E],5),"business":(T3+[("TELLS YOUR",.78),("BUSINESS’S",.86),E],9),"story":(T3+[("TELLS THE WHOLE",1.05),E],14)}
+T3=["I’LL BUILD THE","WEBSITE THAT"]; E="STORY."
+WORDS={"":(T3+["TELLS YOUR",E],7),"fighter":(T3+["TELLS YOUR FIGHT",E],21),"gym":(T3+["TELLS YOUR GYM’S",E],11),"event":(T3+["TELLS YOUR EVENT’S",E],5),"business":(T3+["TELLS YOUR","BUSINESS’S",E],9),"story":(T3+["TELLS THE WHOLE",E],14)}
 def fill(a,c,s=6):
     w=(c>.45)*1.0; o=a*w
     for k in (s,s*4,s*16): 
@@ -19,13 +18,15 @@ def pack(p,c,t,z,width,q=62):
     f=width/c.shape[1]; sz=(width,round(c.shape[0]*f)); im=Image.new('L',(sz[0],sz[1]*3))
     for i,x in enumerate((c,t,z)): im.paste(Image.fromarray((np.clip(x,0,1)*255).round().astype('uint8')).resize(sz,Image.LANCZOS),(0,sz[1]*i))
     im.save(p,quality=q,method=6); print(p,sz,os.path.getsize(p)//1024,'KB'); return sz
-for k,(w,seed) in WORDS.items() if len(sys.argv)<3 else ():      # any second word: leave the letters alone
+for k,(w,seed) in WORDS.items() if 'rest' not in sys.argv else ():
     c,t,z,f=letter(w,seed); ys=np.where((c>.5).sum(1)>14)[0]; y0,y1=max(0,ys[0]-14),ys[-1]+18; c,t,z,f=(q[y0:y1] for q in (c,t,z,f)); m=t[t<8].max(); t=np.where(t<8,t/m,0); c=np.where(t>0,c,np.minimum(c,.44))
-    n='words'+('-'+k if k else ''); tt=gf(fill(t,c),1.0); pack(f'{OUT}/{n}.webp',c,tt,gf(z,1),1360); pack(f'{OUT}/{n}-s.webp',c,tt,gf(z,1),820)
+    n='words'+('-'+k if k else ''); tt=gf(fill(t,c),1.0); fine=1-np.abs(tt*16%2-1); pack(f'{OUT}/{n}.webp',c,tt,fine,1360,72); pack(f'{OUT}/{n}-s.webp',c,tt,fine,820,72)
     on=(f>.5)&(c>.6); INFO[k]=round(float((t[on].min()+t[(f<.5)&(c>.6)].max())/2),3); print(k,INFO[k],t[on].min()-t[(f<.5)&(c>.6)].max())
     # the finished words in the first colours, for a browser that can't draw them
     col=np.array([255,255,255.])*(1-f[...,None])+np.array([255,225,74.])*f[...,None]; im=np.concatenate([np.clip(col*(.80+.30*z)[...,None],0,255),c[...,None]*255],-1).astype('uint8')
     if not k: Image.fromarray(im,'RGBA').resize((1200,round(1200*im.shape[0]/1700)),Image.LANCZOS).save(f'{OUT}/words-still.webp',quality=80,method=6)
+if INFO: json.dump(INFO,open('last.json','w'))      # when the last word starts: _build/websites.py reads it
+if 'words' in sys.argv: sys.exit()
 # the wall: six wide passes, each picks up where the last one ended
 r=np.random.default_rng(3); W,H=1280,800; y,x=np.mgrid[0:H,0:W].astype('f4'); N=6; t=np.full((H,W),9.,'f4'); h=np.full((H,W),.5,'f4')
 for i in range(N):
@@ -51,4 +52,3 @@ w,hh=900,1000; c,t,z=swathe(w,hh,[(.15,w*.30,w+240),(.19,-240,w*.74),(.29,-260,w
 Y=np.arange(hh)/hh; c=np.maximum(c,np.clip((Y-.19)/.10,0,1)[:,None]); t=np.where(t<8,t,0); pack(f'{OUT}/edge-tall.webp',c,gf(fill(t,c),1),z,720,55)
 # one dab of paint, for the buttons
 c,t,z=paint(220,150,["92 0 1 .35 1.35 3 26 88 .95 110 70 1.05 196 62 .95"],2); save(f'{OUT}/dab.webp',c,z,z,z,q=80)
-if INFO: json.dump(INFO,open('last.json','w'))      # when the last word starts: _build/websites.py reads it
