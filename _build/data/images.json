@@ -3945,5 +3945,155 @@
   ],
   "alt": "Zac Crush raising a grappler’s hand after a match on Coach Jackson’s mats, the other grappler beside them",
   "pos": "45% 30%"
+ },
+ "play-bam": {
+  "w": 1200,
+  "h": 1500,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Bam Bam as a 3D figure on the scale, in a red headband and white beads, with a crossbow over his shoulder"
+ },
+ "play-zac": {
+  "w": 1200,
+  "h": 1500,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Zac Crush as a 3D figure on a red motorbike in a blue helmet, waving in the mountains"
+ },
+ "play-b1": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Bam Bam with a coconut in his teeth, flexing beside Zac Crush under a palm"
+ },
+ "play-b2": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Two swimmers crossing a green river between floating logs"
+ },
+ "play-b3": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Bam Bam and Zac Crush face each other in a wrestling stance on a river island"
+ },
+ "play-b4": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Bam Bam and an opponent on blue mats in front of a crowd"
+ },
+ "play-b5": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Bam Bam asleep in the lit window of a night bus"
+ },
+ "play-b6": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Bam Bam with both red gloves in the air on a sandy island"
+ },
+ "play-b7": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Bam Bam on a wooden dock at daybreak, looking across the lake"
+ },
+ "play-b8": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Bam Bam from behind, standing at the steps of a lit cage"
+ },
+ "play-z1": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Zac Crush in red wrestles an opponent in blue in a school gym"
+ },
+ "play-z2": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Zac Crush marching in a row of soldiers"
+ },
+ "play-z3": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Zac Crush riding up a coast road past palms and a fruit cart"
+ },
+ "play-z4": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Zac Crush in a black suit with a microphone between two fighters in a ring"
+ },
+ "play-z5": {
+  "w": 1200,
+  "h": 900,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Zac Crush riding a red dirt road between rubber trees"
  }
 }
