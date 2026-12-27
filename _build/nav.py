@@ -39,9 +39,9 @@ def css_tag():
 
 # The icon links. Google wants an address that never changes, so these file names stay as they are and carry no ?v=.
 # If the drawing ever changes, give the files a new name here and in logo.py: Cloudflare and Google both hold on to old ones.
-ICONS = '''  <link rel="icon" href="/zac-crush-helmet-192.png" type="image/png" sizes="192x192">
-  <link rel="icon" href="/zac-crush-helmet.svg" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="/zac-crush-helmet-180.png">
+ICONS = '''  <link rel="icon" href="/zac-crush-raised-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/zac-crush-raised.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/zac-crush-raised-180.png">
   <link rel="manifest" href="/zac-crush.webmanifest">'''
 
 PRESS = [

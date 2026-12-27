@@ -2,7 +2,7 @@
 import { body, isId, json, sameSite } from "../lib/dalat.mjs";
 import { EXTRAS, KINDS, TIERS, WANTS, act, alerts, findChat, isZac, read, setToken, shownAlerts, stopAlerts } from "../lib/story.mjs";
 
-const PAGE = String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><title>Requests</title><link rel="icon" href="/zac-crush-helmet.svg">
+const PAGE = String.raw`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><title>Requests</title><link rel="icon" href="/zac-crush-raised.svg">
 <style nonce="@@N@@">@font-face{font-family:Archivo;src:url(/assets/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0 auto;padding:24px 16px 80px;max-width:680px;font:400 17px/1.45 Archivo,system-ui,sans-serif;color:#0a1f3a;background:#fff}
 h1,h2{font-weight:900;line-height:.98;letter-spacing:-.03em}h1{font-size:40px;margin:0 0 10px}h2{font-size:29px;margin:44px 0 14px}p{margin:0 0 14px}ul,ol{margin:0 0 14px;padding:0}ul{list-style:none}ol{padding-left:22px}

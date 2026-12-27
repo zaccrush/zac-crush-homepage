@@ -18,7 +18,7 @@ CSS = """@font-face{font-family:A;src:url(/assets/fonts/archivo.woff2);font-weig
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;font-family:A,sans-serif;position:relative;background:var(--b);color:var(--f)}
 img{position:absolute;object-fit:cover}.side{right:0;top:0;width:var(--w,500px);height:630px;object-position:var(--p,50% 30%)}.full{inset:0;width:1200px;height:630px;object-position:var(--p,50% 50%)}.cut{bottom:0;right:var(--r,20px);height:600px}
 .t{position:absolute;left:56px;top:52px;bottom:48px;width:calc(1200px - var(--w,500px) - 100px);display:flex;flex-direction:column;justify-content:space-between}
-h1{font-weight:900;font-stretch:92%;letter-spacing:-.03em;word-spacing:.04em;line-height:var(--lh,.9);text-wrap:balance}p{margin-top:22px;font-size:29px;line-height:1.25;font-weight:600;text-wrap:balance}.u{display:flex;align-items:center;gap:14px;font-weight:800;font-size:26px}.u img{position:static;width:54px;height:54px}.wall{position:absolute;right:0;top:0;width:690px;height:630px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:#fff;border-left:6px solid #fff}.wall img{position:static;width:100%;height:100%;object-position:50% 18%}
+h1{font-weight:900;font-stretch:92%;letter-spacing:-.03em;word-spacing:.04em;line-height:var(--lh,.9);text-wrap:balance}p{margin-top:22px;font-size:29px;line-height:1.25;font-weight:600;text-wrap:balance}.u{display:flex;align-items:center;gap:14px;font-weight:800;font-size:26px}.u img{position:static;width:66px;height:75px;margin:-10px -2px -12px -6px}.wall{position:absolute;right:0;top:0;width:690px;height:630px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:#fff;border-left:6px solid #fff}.wall img{position:static;width:100%;height:100%;object-position:50% 18%}
 .no{position:absolute;left:0;bottom:0}"""
 I = "#0a1f3a"
 COL = {"viet": ("#d2142c", "#fff000"), "red": ("#d2142c", "#fff"), "blue": ("#1249c6", "#fff"), "deep": (I, "#fff"), "mist": ("#f1f4f8", I)}
@@ -28,7 +28,7 @@ BTF_SUB = {1: "The first episode", 2: "How grappling grew up in Vietnam", 3: "Fr
 SSF_SUB = {"i": "Built in three weeks", "ii": "Three champions, seven superfights", "iii": "Submission only, in the ring", "iv": "Omoplata or nothing", "v": "Grappling meets kickboxing", "thursday-night": "Midweek matches in the ring", "vietnam-grappling-invitational": "Six matches in a bamboo ring"}
 
 
-URL = '<img src="/assets/logo/zac-crush-icon.svg">zaccrush.com'
+URL = '<img src="/assets/logo/zac-crush-helmet.svg">zaccrush.com'
 def src(name): return f"/assets/img/z/{name}-{IMAGES[name]['widths'][-1]}.webp"
 def card(colour, title, sub, photo, size=None, style=""):
     b, f = COL[colour]; size = size or fit(title)
