@@ -22,6 +22,7 @@ SSF, VGP, BTF = "saigon-superfights", "vietnam-grappling-podcast", "beyond-the-f
 PAGES = [
     ("big-questions", "The big questions", "What people type into Google about fighting and training out here. Every group has a full article behind it.", "Read the article", [f"articles/{a['slug']}" for a in ARTICLES if a["g"] != "web"]),
     ("websites", "Building a website", "What a website costs, how long it takes, and how Zac builds one that tells your story.", "Read more", ["websites", *(f"articles/{a['slug']}" for a in ARTICLES if a["g"] == "web")]),
+    ("play", "The story games", "Bam Bam’s story and Zac’s own, played in the browser.", "Play them", ["play"]),
     ("tools", "Free tools", "The fight poster maker and the website cost calculator.", "Open the tool", ["fight-poster-maker", "website-cost-calculator"]),
     ("events", "Events and dates", "The fight nights Zac has put on, and where to find him next.", "See the page", ["schedule", "road-to-vortex", "vortex-pro", "afc-ho-tram", "da-lat-superfights", "sponsor", "crush-combat", "fights-by-request", SSF, f"{SSF}/i", f"{SSF}/ii", f"{SSF}/iii", f"{SSF}/iv", f"{SSF}/v", f"{SSF}/thursday-night", "vietnam-grappling-invitational"]),
     ("grappling-events", "Grappling events in Southeast Asia", "Who runs them, where they are and when the next one is.", "See the page", ["grappling-events", "grappling-events/street-jiu-jitsu", "grappling-events/vietnam", "grappling-events/cambodia", "grappling-events/thailand", "grappling-events/malaysia"]),

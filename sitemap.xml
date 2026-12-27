@@ -2497,6 +2497,11 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-pay.jpg?v=bd15fb4c</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zaccrush.com/play/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/play.jpg?v=33adbae4</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/road-to-vortex/</loc>
     <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/road-to-vortex.jpg?v=29881d9b</image:loc></image:image>
