@@ -113,7 +113,6 @@ SCRIPT = JS + '''
           var b = room.querySelector('.facade'), d = b.dataset, k = document.createElement('track'); v = document.createElement('video');
           v.controls = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.title); v.src = d.src + (at ? '#t=' + at : '');
           k.kind = 'captions'; k.srclang = 'en'; k.label = 'English'; k.src = d.captionsSrc; v.appendChild(k);
-          v.addEventListener('play', function () { document.querySelectorAll('.film-room video').forEach(function (o) { if (o !== v) o.pause(); }); });
           v.addEventListener('timeupdate', function () { var on; room.querySelectorAll('[data-at]').forEach(function (a) { if (+a.dataset.at <= v.currentTime + .2) on = a; a.removeAttribute('aria-current'); }); if (on) on.setAttribute('aria-current', 'true'); });
           b.replaceWith(v); v.focus({ preventScroll: true });
         } else v.currentTime = at || 0;
@@ -126,6 +125,7 @@ SCRIPT = JS + '''
           room.querySelector('.screen').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
         }); });
       });
+      document.addEventListener('play', function (e) { if (!e.target.muted) document.querySelectorAll('.film-room video').forEach(function (o) { if (o !== e.target) o.pause(); }); }, true);   // a Short in the pop-up stops the lesson
       var q = new URLSearchParams(location.search), r = q.get('lesson') && /^[a-z-]+$/.test(q.get('lesson')) && document.getElementById(q.get('lesson'));
       if (r && r.classList.contains('tq-lesson')) { r.scrollIntoView(); start(r, parseInt(q.get('t'), 10) || 0); }
     })();
