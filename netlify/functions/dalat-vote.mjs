@@ -11,4 +11,4 @@ export default async (req, context) => {
     return json({ id: b.id, votes: await vote(context, b.id, b.voter, b.yes === true) });
   } catch (e) { console.error(e); return json({ code: "again" }, 502); }
 };
-export const config = { path: "/api/dalat/vote", method: "POST", rateLimit: { windowLimit: 40, windowSize: 60, aggregateBy: ["ip", "domain"] } };
+export const config = { path: "/api/dalat/vote", method: "POST", rateLimit: { windowLimit: 400, windowSize: 60, aggregateBy: ["ip", "domain"] } };
