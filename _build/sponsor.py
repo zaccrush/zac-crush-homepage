@@ -68,6 +68,8 @@ JS = '''    // The language somebody picks is remembered, here and on Da Lat Sup
     // Type a business name into the line Zac says and it goes wherever the page says “your name”, and into the form. Nothing is sent or saved.
     (function () {
       var box = document.getElementById('you'); if (!box) return;
+      // A link Zac sends can carry the name: /sponsor/?you=Pure+Bowls. Letters, numbers and plain punctuation, 40 at most, and it is only ever put on the page as text.
+      try { var sent = new URLSearchParams(location.search).get('you'); if (sent) box.value = sent.replace(new RegExp("[^\\\\p{L}\\\\p{N} .,&'’\\\\-]", "gu"), '').replace(/\\s+/g, ' ').trim().slice(0, 40); } catch (e) {}
       var spots = document.querySelectorAll('[data-you]'), biz = document.getElementById('sp-biz');
       function fill() {
         var v = box.value.replace(/\\s+/g, ' ').trim();

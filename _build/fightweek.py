@@ -21,7 +21,7 @@ def window():
           <p class="lede">Bam Bam used to pick coconuts. Now he walks into a cage in Phnom Penh for his first fight as a professional.</p>
           <ul class="vx-when"><li><b>Monday, December 28, 2026</b></li><li>Gates 6:30 pm, fights 7:30 pm. Free entry</li><li>MPL Arena, 60 Metre Road, Phnom Penh</li></ul>
           <p class="vx-say" id="vx-say" hidden></p>
-          <ul class="vx-count" id="vx-count" hidden role="timer" aria-label="Time until the first fight"></ul>
+          <ul class="vx-count" id="vx-count" hidden aria-label="Time until the first fight"></ul>
           <div class="btns">{btn("/road-to-vortex/#predict", "Who wins? Predict", "primary")}{btn("/road-to-vortex/", "Everything about the fights")}{btn("/play/", "Play his story")}{btn("/km/road-to-vortex/", "អានជាភាសាខ្មែរ", "lang")}</div>
           <p class="vx-else">Looking for me? <a class="lnk" href="/where-is-zac/">Where is Zac today?</a></p>
         </div>

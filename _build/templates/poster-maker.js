@@ -163,11 +163,20 @@
 
       // ----- start: draw at once with what's there, then again when the typefaces and the paint have arrived -----
       draw();
-      var all = 'HAMBURGEFONSTIV ' + ['title', 'a', 'b', 'when', 'where'].map(txt).join(' ');
-      Promise.all([document.fonts.load('900 100px Archivo', all), document.fonts.load('900 100px "Archivo Tight"', all), document.fonts.load('100px Brush', all)]).catch(function () {}).then(function () {
+      function all() { return 'HAMBURGEFONSTIV ' + ['title', 'a', 'b', 'when', 'where'].map(txt).join(' '); }
+      Promise.all([document.fonts.load('900 100px Archivo', all()), document.fonts.load('900 100px "Archivo Tight"', all())]).catch(function () {}).then(function () {
         x.font = '900 100px Archivo, sans-serif'; var n = x.measureText('HAMBURGEFONSTIV').width; x.font = '900 100px "Archivo Tight", Archivo, sans-serif'; tight = x.measureText('HAMBURGEFONSTIV').width < n * .93; draw();
       });
-      image('/assets/img/dalat/paint-ink.webp').then(function (i) { paint.ink = i; later(); }).catch(function () {});
-      image('/assets/img/dalat/paint-red.webp').then(function (i) { paint.red = i; later(); }).catch(function () {});
+      // The brush lettering and its paint (about 250 KB) belong to the Brush look only. They wait until the page has loaded, or until somebody picks Brush,
+      // so on a slow phone they don't hold up the photo at the top (Google's phone test, Dec 28, 2026: that photo came 1.7 s late).
+      var brushed = false;
+      function brushUp() {
+        if (brushed) return; brushed = true;
+        document.fonts.load('100px Brush', all()).catch(function () {}).then(later);
+        image('/assets/img/dalat/paint-ink.webp').then(function (i) { paint.ink = i; later(); }).catch(function () {});
+        image('/assets/img/dalat/paint-red.webp').then(function (i) { paint.red = i; later(); }).catch(function () {});
+      }
+      if (val('look') === 'paper' || document.readyState === 'complete') brushUp(); else addEventListener('load', brushUp);
+      form.addEventListener('change', function () { if (val('look') === 'paper') brushUp(); });
       if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', later);
     })();
