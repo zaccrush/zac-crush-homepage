@@ -3770,5 +3770,143 @@
   ],
   "alt": "Bam Bam at the press table in a red headband and white beads, with a man in the same dress standing behind him",
   "pos": "50% 72%"
+ },
+ "iv-swee": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Swee and Zac Crush shake hands on the mats at Aeon Mall in Kuching, both smiling",
+  "pos": "70% 25%"
+ },
+ "iv-doreen": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Doreen Wong, hand on her hip, smiling beside Zac Crush at Aeon Mall in Kuching",
+  "pos": "60% 25%"
+ },
+ "sw-shrug": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Swee explains himself into the microphone while Zac Crush points at him",
+  "pos": "55% 25%"
+ },
+ "bo-lorna": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush interviews Lorna at SBG Borneo in Kuching",
+  "pos": "70% 30%"
+ },
+ "bo-fatima": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush interviews Fatima Zira at SBG Borneo in Kuching",
+  "pos": "70% 30%"
+ },
+ "bo-ken": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush interviews Ken, president of Hornbill Grappling, at SBG Borneo in Kuching",
+  "pos": "70% 30%"
+ },
+ "sw-round": {
+  "w": 4800,
+  "h": 3000,
+  "widths": [
+   560,
+   900,
+   1400,
+   2000
+  ],
+  "alt": "Swee, in black, holds Zac Crush in a front headlock at SBG Borneo while the gym watches",
+  "pos": "50% 50%"
+ },
+ "dw-laugh": {
+  "w": 5000,
+  "h": 2812,
+  "widths": [
+   560,
+   900,
+   1400,
+   2000
+  ],
+  "alt": "Doreen Wong laughs with her arms around Zac Crush on the mat at SBG Borneo",
+  "pos": "30% 50%"
+ },
+ "dw-clap": {
+  "w": 4600,
+  "h": 3100,
+  "widths": [
+   560,
+   900,
+   1400,
+   2000
+  ],
+  "alt": "Doreen Wong and Zac Crush clap hands and laugh after their round at SBG Borneo",
+  "pos": "50% 35%"
+ },
+ "dw-corner": {
+  "w": 4100,
+  "h": 2800,
+  "widths": [
+   560,
+   900,
+   1400,
+   2000
+  ],
+  "alt": "Doreen Wong smiles from the mat at SBG Borneo, beside Coach Eric, with Zac Crush behind them",
+  "pos": "72% 40%"
+ },
+ "bo-eric": {
+  "w": 3900,
+  "h": 3512,
+  "widths": [
+   480,
+   800,
+   1200,
+   1800
+  ],
+  "alt": "Coach Eric and Zac Crush, both smiling, start a round at SBG Borneo",
+  "pos": "50% 20%"
+ },
+ "bo-group": {
+  "w": 6240,
+  "h": 3150,
+  "widths": [
+   800,
+   1200,
+   1800,
+   2400
+  ],
+  "alt": "Everybody at Zac Crush’s seminar at SBG Borneo, under the gym’s orangutan, with the podcast’s flag",
+  "pos": "50% 60%"
  }
 }

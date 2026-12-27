@@ -9,7 +9,7 @@ Pages about somebody else's channel (Vietnam Grappling Podcast, Beyond The Fight
 import re
 URL = "https://www.youtube.com/@zac_crush"
 LOGO = '<img src="/assets/brand/youtube.svg" alt="" width="40" height="28">'
-WALL = {"/", "/work/", "/films/", "/highlights/", "/bloopers/", "/techniques/", "/techniques/front-headlock-seminar/", "/techniques/leg-locks/", "/interviews/", "/interviews/mirko-horn/", "/interviews/michael-hillebrand/",
+WALL = {"/", "/work/", "/films/", "/highlights/", "/bloopers/", "/techniques/", "/techniques/front-headlock-seminar/", "/techniques/leg-locks/", "/interviews/", "/interviews/mirko-horn/", "/interviews/swee/", "/interviews/doreen-wong/", "/interviews/michael-hillebrand/",
         "/interviews/chris-kennedy/", "/interviews/jasper-paas/", "/interviews/pato/", "/johnny-tri-nguyen/", "/high-school/", "/fights-by-request/", "/where-is-zac/", "/travels/", "/story/", "/about/", "/faq/", "/vietnam/", "/cambodia/", "/thailand/",
         "/malaysia/", "/indonesia/", "/myanmar/", "/gyms/vietnam/lien-phong/"}
 SIZE = {1: 2895, 2: 3207, 3: 2976, 4: 3166}
