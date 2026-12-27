@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "5268cae7fc7c",
+  "content": "242265509c25",
   "updated": "2026-12-27"
  },
  "afc-ho-tram/index.html": {
@@ -208,8 +208,8 @@
   "updated": "2026-12-23"
  },
  "beyond-the-fight/carey-wass/index.html": {
-  "content": "0213a2c753de",
-  "updated": "2026-12-23"
+  "content": "66c3fe2dadc6",
+  "updated": "2026-12-27"
  },
  "beyond-the-fight/index.html": {
   "content": "b50bc4059550",
@@ -256,7 +256,7 @@
   "updated": "2026-12-27"
  },
  "book/index.html": {
-  "content": "195410df4a9a",
+  "content": "c8acd25f7917",
   "updated": "2026-12-27"
  },
  "cambodia/index.html": {
@@ -280,7 +280,7 @@
   "updated": "2026-12-27"
  },
  "faq/index.html": {
-  "content": "3b208f5c6d8a",
+  "content": "dc51739d67b5",
   "updated": "2026-12-27"
  },
  "fight-poster-maker/index.html": {
@@ -420,8 +420,8 @@
   "updated": "2026-12-27"
  },
  "gyms/vietnam/thao-dien-jiu-jitsu/index.html": {
-  "content": "cf18e2874438",
-  "updated": "2026-12-26"
+  "content": "4fbce2429050",
+  "updated": "2026-12-27"
  },
  "gyms/vietnam/vietnam-top-team/index.html": {
   "content": "e196b3d9837d",
@@ -508,20 +508,20 @@
   "updated": "2026-12-26"
  },
  "saigon-superfights/ii/index.html": {
-  "content": "f9a1a1b4b289",
-  "updated": "2026-12-26"
+  "content": "d755f9d23b66",
+  "updated": "2026-12-27"
  },
  "saigon-superfights/iii/index.html": {
-  "content": "3ca16941a35c",
-  "updated": "2026-12-26"
+  "content": "e57cb8417a86",
+  "updated": "2026-12-27"
  },
  "saigon-superfights/index.html": {
   "content": "6be3f8802352",
   "updated": "2026-12-25"
  },
  "saigon-superfights/iv/index.html": {
-  "content": "e12b38e57dcd",
-  "updated": "2026-12-26"
+  "content": "5dc55d88b4ea",
+  "updated": "2026-12-27"
  },
  "saigon-superfights/thursday-night/index.html": {
   "content": "ae0e24ef8ecc",
@@ -655,6 +655,10 @@
   "content": "2e6b9e6fa351",
   "updated": "2026-12-23"
  },
+ "vietnam-pro-wrestling/index.html": {
+  "content": "61a6cd01d906",
+  "updated": "2026-12-27"
+ },
  "vietnam/index.html": {
   "content": "dc1006281d76",
   "updated": "2026-12-27"
@@ -676,7 +680,7 @@
   "updated": "2026-12-27"
  },
  "work/index.html": {
-  "content": "8116ed98eebd",
+  "content": "77bb2499586a",
   "updated": "2026-12-27"
  }
 }

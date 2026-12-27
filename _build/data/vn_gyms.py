@@ -205,7 +205,7 @@ GYMS = [
          dict(href="/interviews/#alexis", pic="talk-alexis", t=("Alexis, bên võ đài", "Alexis, ringside"), q=("Võ sĩ của anh vừa hụt chiếc đai. “Cậu ấy sẽ trở lại.”", "His fighter had just come up short for a belt. “He’ll be back.”"))],
   ssf_pic="vn-kai-bracket", ssf_p=("Người Thảo Điền luôn chọn trận khó.", "Thảo Điền’s people always take the hard match."),
   ssf=[("ii", ("Kai Bro thắng nhà vô địch lần đầu, Trần Triệu Vĩ, rồi thua chung kết 66 ký đúng một điểm.", "Kai Bro knocked out the first champion, Trần Triệu Vĩ, then lost the 66 kg final by one point.")),
-       ("iii", ("Michael White đánh hết sáu phút với Turkey, thua theo quyết định của trọng tài.", "Michael White went the full six minutes with Turkey and lost the decision.")),
+       ("iii", ("Michael White đánh hết sáu phút với Dirkie, thua theo quyết định của trọng tài.", "Michael White went the full six minutes with Dirkie and lost the decision.")),
        ("iv", ("Andrew gặp Chris Gil đến từ Las Vegas và thua. The Anh Nguyen cũng có tên.", "Andrew met Chris Gil from Las Vegas and lost. The Anh Nguyen was on the card too."))],
   follow=[(WEB, "bjjthaodien.com", "https://bjjthaodien.com/"), ig("thaodienbjj"), (FB, "Thao Dien Jiu Jitsu", "https://www.facebook.com/ThaoDienJiuJitsu")],
   where=("40 Quốc Hương, Thảo Điền, bên trong K1 Fight Factory. Có lớp trẻ em và lớp cho người mới.", "40 Quốc Hương, Thảo Điền, inside K1 Fight Factory. Classes for kids and beginners."),
