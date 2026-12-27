@@ -125,6 +125,7 @@ def jobs(which):
         yield "bam-media", card("blue", "BAM ×<br>The Jungle Grind", "Our media partner in Phnom Penh", "bam-zip", 104)
         yield "fightbook-mma", card("blue", "FightBook ×<br>Zac Crush", "Our media partner in the United States", "gma-stage", 104, "--p:74% 40%")
         yield "jason-cavness", card("blue", "Jason Cavness ×<br>Zac Crush", "The Jason Cavness Experience, our podcast partner in Seattle", "on-set-listen", 100)
+        yield "vietnam-pro-wrestling", card("blue", "Vietnam Pro Wrestling ×<br>Zac Crush", "Carey Wass, the X-Pat, on the call at Saigon Superfights", "vpw-desk", 84, "--p:44% 40%;--w:600px")
         yield "combat-matrix", card("deep", "Money in fighters’ pockets", "Combat Matrix, a partner of Zac Crush", "e-10", 100, "--p:44% 30%")
         yield "face-to-face", card("blue", "Face<br>to Face", "Interviews by Zac Crush in Vietnam and Cambodia", "jtn-final", 124, "--p:50% 34%")
         yield "mirko-horn", card("blue", "Mirko<br>Horn", "Face to Face with Zac Crush on Christmas Day at Ocean Club", "iv-mirko", 124, "--p:50% 26%")

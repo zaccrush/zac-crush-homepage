@@ -3989,6 +3989,86 @@
   ],
   "alt": "Zac Crush riding a red dirt road between rubber trees"
  },
+ "vpw-desk": {
+  "w": 1456,
+  "h": 818,
+  "widths": [
+   600,
+   1000,
+   1456
+  ],
+  "alt": "Zac Crush leaning in beside Carey Wass, who sits at the commentary microphone in a VPW cap at Saigon Superfights IV",
+  "pos": "44% 30%"
+ },
+ "vpw-ring": {
+  "w": 1080,
+  "h": 1080,
+  "widths": [
+   540,
+   1080
+  ],
+  "alt": "Zac Crush on the microphone in Vietnam Pro Wrestling’s ring, with Carey Wass in a blue suit and Chelsey Cashwell holding her championship belt",
+  "pos": "40% 40%"
+ },
+ "vpw-open": {
+  "w": 1200,
+  "h": 674,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "The opening match of Saigon Superfights III in the ring at RAM Muay Thai"
+ },
+ "vpw-armbar": {
+  "w": 1200,
+  "h": 674,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "The referee ends the women’s match at Saigon Superfights III"
+ },
+ "vpw-choke": {
+  "w": 800,
+  "h": 449,
+  "widths": [
+   480,
+   800
+  ],
+  "alt": "A choke on the mat at Saigon Superfights III, the referee watching from the corner"
+ },
+ "vpw-camera": {
+  "w": 1200,
+  "h": 674,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "The ring at RAM Muay Thai between matches at Saigon Superfights III"
+ },
+ "vpw-iv": {
+  "w": 1200,
+  "h": 674,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "The first match of Saigon Superfights IV starting with a takedown attempt"
+ },
+ "vpw-one-name": {
+  "w": 1200,
+  "h": 674,
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "alt": "Dirkie in the ring at Saigon Superfights IV as the match is introduced"
+ },
  "jg-team": {
   "w": 1080,
   "h": 1350,

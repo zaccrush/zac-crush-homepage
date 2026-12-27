@@ -1,7 +1,7 @@
 EP = dict(
  n=12, slug="carey-wass", id="EakU9F1GJ8A", secs=3158, date="2025-08-10",
  official="Carey Wass: The Art of the Show",
- guests=[dict(name="Carey Wass", alt="Xavier Patrick, the X-Pat", job="President, CMO and ring announcer of Vietnam Pro Wrestling at the time of recording", same=["https://vn.linkedin.com/in/carey-wass"])],
+ guests=[dict(name="Carey Wass", alt="Xavier Patrick, the X-Pat", job="President, CMO and ring announcer of Vietnam Pro Wrestling at the time of recording", same=["https://www.linkedin.com/in/carey-wass/"])],
  h1="Carey Wass: <em>how to put on a show people remember</em>",
  title="Carey Wass of Vietnam Pro Wrestling | Beyond The Fight Ep. 12",
  desc="Carey Wass helped build Vietnam Pro Wrestling from a judo mat to sold-out shows. He tells host Zac Crush how to win a crowd and why rivals should work together.",
@@ -53,5 +53,5 @@ EP = dict(
   ("Vietnam Pro Wrestling: Vietnam’s Fastest Growing Sports Organization, Vietcetera","https://vietcetera.com/en/vietnamese-pro-wrestling-vietnams-fastest-growing-sports-organization"),
   ("Vietnam Pro Wrestling","https://www.vietnamprowrestling.com/"),
  ],
- more=[("/saigon-superfights/iii/","Carey on the mic at Saigon Superfights III"),("/beyond-the-fight/adam-kayoom/","Next: Ep. 13 with Adam Kayoom")],
+ more=[("/vietnam-pro-wrestling/","Carey calling Saigon Superfights, and every VPW channel"),("/saigon-superfights/iii/","Carey on the mic at Saigon Superfights III"),("/beyond-the-fight/adam-kayoom/","Next: Ep. 13 with Adam Kayoom")],
 )
