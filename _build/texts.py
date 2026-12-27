@@ -8,6 +8,7 @@ from interviews import TALKS
 from lien_phong import QA as LP_QA, TALKS as LP
 from articles import ALL as ARTS, HUB as ART_URL, url as art_url
 from superfights import BASE as SSF, EVENTS, QA as SSF_QA, url as ssf_url, yt as ssf_yt
+import prices as PR, tools_data as TD
 
 def qa(e): return "\n".join(f"- Q: {q[0]} A: {q[1]}" for q in e["qa"])
 def section(text, head, new, before):
@@ -36,6 +37,14 @@ TALK_H, LP_H = "Short talks: people Zac Crush met with a microphone", "Liên Pho
 def talks(): return (f"## {TALK_H} ({SITE}/interviews/)\nThey all play on that page. Newest first.\n" + "\n".join(f"- {t['name']} ({t['role']}){', ' + t['place'] if t['place'] else ''}{', ' + t['date'] if t['date'] else ''}, {mins(t['secs']) or 1} min: {t['desc']} {SITE}/interviews/#{t['key']}" for t in TALKS))
 def lien(full): return (f"## {LP_H} ({SITE}/gyms/vietnam/lien-phong/)\nZac Crush taught wrestling at Johnny Tri Nguyen's gym in Ho Chi Minh City in September 2024. The page has 12 interviews filmed on September 27, 2024, training clips and five matches.\n"
   + "\n".join(f"- {t.get('who') or t['b'].strip('“”')}{', later ' + t['belt'] if t.get('belt') else ''}: {t['desc']}" for t in LP) + ("\n" + "\n".join(f"- Q: {q} A: {a}" for q, a in LP_QA) if full else ""))
+TOOLS_H = "Free tools by Zac Crush"
+def tools(full):
+    """The fight poster maker and the website cost calculator (tools.py). The five lists are articles, so they are in the Articles section."""
+    return (f"## {TOOLS_H} ({SITE}/tools/)\nFree to use, with no account. Each tool has one sponsor spot, a line under the headline, at ${PR.TOOL_SPOT[0]} ({PR.TOOL_SPOT[1] / 1e6:g} million VND) a month.\n"
+      + f"- [Fight poster maker]({SITE}/fight-poster-maker/): two names, a date, a place and photos make a fight poster in three looks, 1080 by 1920 for a story and 1080 by 1350 for a post. It is drawn on the visitor’s own phone or computer, so photos are never uploaded.\n"
+      + f"- [Website cost calculator]({SITE}/website-cost-calculator/): adds up one to five years of a website on {', '.join(r['name'] for r in TD.COST[:4])}, on WordPress with your own hosting, with a freelancer, or built by Zac Crush, and can count the visitor’s own hours. Prices read on {TD.CHECKED}.\n"
+      + f"- Five lists of what to use instead of Riverside, StreamYard, Smoothcomp, Tiger Muay Thai and Wix: {SITE}/tools/#lists"
+      + ("\n" + "\n".join(f"- Q: {q} A: {a}" for k in ("poster", "cost") for q, a in TD.QA[k]) if full else ""))
 BTF_H, VGP_H, SSF_H = "GMA Beyond The Fight, all 13 episodes", "Vietnam Grappling Podcast, all 54 episodes", "Saigon Superfights, every event"
 short = [
  (ART_H, articles(False)),
@@ -46,6 +55,7 @@ short = [
   + "\n".join(f"- [Ep. {n}: {ALL[n][0]}]({vgp_url(PAGE[n]) if n in PAGE else vgp_yt(YT[n]['id'])}) ({mins(YT[n]['secs'])} min): {ALL[n][1]}" for n in range(1, 55))),
  (SSF_H, f"## {SSF_H} ({SSF})\nGrassroots grappling events in Ho Chi Minh City, created by Zac Crush in 2024. Five numbered events, a Thursday-night series and a sister event in Hội An, the Vietnam Grappling Invitational. Each page has the card or results, video and answers.\n"
   + "\n".join(f"- [{e['name']}]({ssf_url(e)}) ({e['when']}, {e['venue']['name']}): {e['desc']}" for e in EVENTS)),
+ (TOOLS_H, tools(False)),
 ]
 full = [
  (ART_H, articles(True)),
@@ -55,6 +65,7 @@ full = [
  (VGP_H, None),
  (SSF_H, f"## {SSF_H} ({SSF})\nGrassroots grappling events in Ho Chi Minh City, created by Zac Crush in 2024.\n{qa(dict(qa=SSF_QA))}\n\n"
   + "\n\n".join(f"### {e['name']} ({ssf_url(e)})\n{e['when']}, {e['venue']['name']}, {e['venue']['area']}. Video: {ssf_yt(e['video'])}\n{e['dek']}\n{bouts(e)}\n{e['note']}\n{qa(e)}" for e in EVENTS)),
+ (TOOLS_H, tools(True)),
 ]
 t = (ROOT / "llms-full.txt").read_text()
 m = re.search(rf"^## {re.escape(VGP_H)}[^\n]*\n(.*?)\n\n### ", t, re.S | re.M)

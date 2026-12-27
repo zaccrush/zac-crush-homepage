@@ -18,7 +18,7 @@ U = f"{SITE}/websites/"
 TITLE = "A Website That Tells Your Story, Built in 7 Days | Zac Crush"
 low = P.SITES[0][2]
 DESC = f"I interview people for a living. Tell me your story and I’ll build the website that tells it: from {usd(low)}, live in {P.SITE_DAYS} days, on your own address, and yours to keep."
-UP = "2026-12-26"; CHECKED = "December 26, 2026"; OG = f"{SITE}/assets/og/zac-crush-websites.jpg"
+UP = "2026-12-26"; CHECKED = "December 27, 2026"; OG = f"{SITE}/assets/og/zac-crush-websites.jpg"
 TG = "https://t.me/zaccrush"; LI = "https://www.linkedin.com/in/zac-crush/"
 page_, story, film = P.SITES
 
@@ -48,14 +48,14 @@ FREE = ["Your colours and your typeface", "Which pages you want, and what they�
 
 # What the other ways cost. (who, what you pay, who does the work, how long)
 THEM = [
-    ("Wix", "$204 to $432 for the first year on the Light, Core and Business plans, paid up front", "You", "Your own evenings"),
+    ("Wix", "$204 to $468 for the first year on the Light, Core and Business plans, paid up front", "You", "Your own evenings"),
     ("Squarespace", "$19 to $99 a month, billed yearly", "You", "Your own evenings"),
     ("Webflow", "$15 or $25 a month for one site, billed yearly", "You, and it takes learning", "Your own evenings"),
     ("WordPress", "About $415 for the first year of a typical business site", "You, plus updates", "Your own evenings"),
     ("A freelancer", "$500 to $5,000 and up for the project", "They build. Ask who writes", "1 to 2 weeks for a simple site, 4 to 8 for a small business"),
     ("An agency", "$3,000 to $30,000 and up", "A team", "Around six weeks"),
 ]
-SRC = [("Wix plan prices for the first year, Gizmodo", "https://gizmodo.com/best-website-builder/wix/pricing"),
+SRC = [("Wix Premium plans, Wix, December 2026", "https://www.wix.com/blog/wix-premium-plans"),
        ("Wix: why a Wix site can’t be hosted anywhere else", "https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere"),
        ("Squarespace pricing, Website Builder Expert, updated August 28, 2026", "https://www.websitebuilderexpert.com/website-builders/squarespace/squarespace-pricing/"),
        ("Webflow plan prices, Carly", "https://www.usecarly.com/blog/webflow-pricing/"),
@@ -287,7 +287,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ws"
 
     <section class="t-mist" id="compare" aria-labelledby="h-cmp">
       <div class="wrap">
-        <div class="head-row"><h2 id="h-cmp">What the other ways cost</h2><p>List prices, read on {CHECKED}. With a builder you do the writing and the building yourself.</p></div>
+        <div class="head-row"><h2 id="h-cmp">What the other ways cost</h2><p>List prices, read on {CHECKED}. With a builder you do the writing and the building yourself. <a class="lnk" href="/website-cost-calculator/">Add up three years of each</a>.</p></div>
         <div class="tbl" tabindex="0" role="region" aria-label="Table: ways to get a website, what each costs, who does the work and how long it takes"><table class="c4">
           <thead><tr><td></td><th scope="col">What you pay</th><th scope="col">Who does the work</th><th scope="col">How long</th></tr></thead>
           <tbody>

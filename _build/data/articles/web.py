@@ -2,11 +2,14 @@
 
 Twenty articles, each with four more questions under it: a hundred answers. The other eighty get an article of their own in weekly batches, the ones people actually search first (Search Console will say which).
 Every price was read from the source listed under the article on December 26, 2026. Builders change prices often: recheck a whole article at once and set `up`.
+Rechecked on December 27, 2026, from Wix's own pages: Business is $39 a month paid yearly ($468, not $432), and Wix does sell monthly billing ($24, $36, $46). The three articles that said otherwise carry that date; their other prices were read again the same day.
 What's Zac's own in these: this site. How it's built, what's on it and what Google did with it are facts from the repo and from Search Console, so keep them true when the site changes.
 """
 UP = "2026-12-26"
 WIX = ("Wix plan prices for the first year, Gizmodo", "https://gizmodo.com/best-website-builder/wix/pricing")
 WIXT = ("Wix pricing and the free plan, Tech.co, updated September 3, 2026", "https://tech.co/website-builders/wix-free")
+WIXP = ("Wix Premium plans (Wix, December 2026)", "https://www.wix.com/blog/wix-premium-plans")
+WIXF = ("Is Wix free? Yearly and monthly prices (Wix, December 2026)", "https://www.wix.com/blog/is-wix-free")
 WIXX = ("Wix: exporting or embedding your Wix site elsewhere", "https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere")
 SQ = ("Squarespace pricing, Website Builder Expert, updated August 28, 2026", "https://www.websitebuilderexpert.com/website-builders/squarespace/squarespace-pricing/")
 SQM = ("Squarespace monthly prices, Style Factory", "https://www.stylefactoryproductions.com/squarespace-pricing")
@@ -41,14 +44,14 @@ B12A = ("Five questions to ask when building a website, B12", "https://www.b12.i
 MINE = ("How I build websites that tell a story", "/websites/")
 
 ARTICLES = [
-dict(slug="how-much-does-a-website-cost", g="web", up=UP, tone="t-blue", pic="suit-hand", cap="Me beside the cage, making a point",
+dict(slug="how-much-does-a-website-cost", g="web", up="2026-12-27", tone="t-blue", pic="suit-hand", cap="Me beside the cage, making a point",
      q="How much does a website cost in 2026?", title="How Much Does a Website Cost in 2026? Real Prices",
      desc="What a website costs in 2026 if you build it yourself, hire a freelancer or hire an agency, with the yearly bills nobody mentions and the source for every price.",
-     short="Building it yourself on Wix, Squarespace or WordPress costs about $200 to $450 for the first year. A freelancer charges $500 to $5,000 for a small site. An agency starts around $3,000. On top of that come the address, about $10 to $20 a year, and upkeep.",
-     body=["It’s like asking what a fight pays: it depends who’s doing the work. So here are the three ways to get a website, with prices read on December 26, 2026.",
+     short="Building it yourself on Wix, Squarespace or WordPress costs about $200 to $470 for the first year. A freelancer charges $500 to $5,000 for a small site. An agency starts around $3,000. On top of that come the address, about $10 to $20 a year, and upkeep.",
+     body=["It’s like asking what a fight pays: it depends who’s doing the work. So here are the three ways to get a website, with prices read on December 27, 2026.",
            ("h", "Three ways to get a website"),
            ("table", ["", "What you pay", "Who does the work"], [
-               ["Build it yourself", "Wix: $204 to $432 for the first year. Squarespace: $19 to $99 a month, billed yearly. WordPress: about $415 for the first year of a typical business site", "You"],
+               ["Build it yourself", "Wix: $204 to $468 for the first year. Squarespace: $19 to $99 a month, billed yearly. WordPress: about $415 for the first year of a typical business site", "You"],
                ["A freelancer", "$500 to $5,000 and up. Most small business projects land between $1,000 and $5,000", "They build. Ask who writes"],
                ["An agency", "$3,000 to $30,000 and up", "A team"]]),
            "The builders look cheap because the price is per month and the work is yours. You pick the template, write every word, find the photos and fix it when it breaks on a phone.",
@@ -57,24 +60,25 @@ dict(slug="how-much-does-a-website-cost", g="web", up=UP, tone="t-blue", pic="su
            ("h", "What mine costs"),
            "This site is plain files. There’s no builder under it and no builder’s monthly plan keeping it alive. It has more than a hundred pages. I said what I wanted, sent my photos and videos, and checked every page.",
            "I now build them for other people the same way. [The prices are here](/websites/): $490 if you send me everything, $990 if I interview you first.",
+           "Want the three-year bill for each way, with your own hours counted? [Run the numbers](/website-cost-calculator/).",
            ("pic", "site-home", "The front page of this site, December 2026")],
-     qa=[("How much does a small business website cost?", "Hiring it out, most small business sites cost $1,000 to $5,000 from a freelancer and $3,000 and up from an agency. Building it yourself on a website builder is about $200 to $450 for the first year, plus your time."),
-         ("How much does a website cost per month?", "On a builder, $17 to $36 a month covers most personal and small business plans at Wix, billed yearly. A site somebody built for you has no monthly builder fee, only hosting and whatever care you pay for."),
+     qa=[("How much does a small business website cost?", "Hiring it out, most small business sites cost $1,000 to $5,000 from a freelancer and $3,000 and up from an agency. Building it yourself on a website builder is about $200 to $470 for the first year, plus your time."),
+         ("How much does a website cost per month?", "On a builder, $17 to $39 a month covers most personal and small business plans at Wix, billed yearly. A site somebody built for you has no monthly builder fee, only hosting and whatever care you pay for."),
          ("Why are websites so expensive?", "Because the price is mostly somebody’s time: planning, writing, design, building and testing on phones. An agency puts a team on it, which is why agency sites start in the thousands."),
          ("Is $500 a fair price for a website?", "It’s the bottom of what freelancers charge. Fiverr’s own guide puts freelance web design at $500 to $5,000 and up per project, so at $500 expect a few pages built on a template.")],
-     src=[WIX, SQ, WPD, FIV, UENI, WEBFX, GDD, GDM, MINE], rel=["build-your-own-website-or-hire-someone", "how-much-does-a-web-designer-charge", "website-maintenance-cost"]),
+     src=[WIXP, SQ, WPD, FIV, UENI, WEBFX, GDD, GDM, MINE], rel=["build-your-own-website-or-hire-someone", "how-much-does-a-web-designer-charge", "website-maintenance-cost"]),
 
-dict(slug="wix-vs-squarespace-cost", g="web", up=UP, tone="t-mist", pic="on-set-listen", cap="On the set of GMA Beyond The Fight",
+dict(slug="wix-vs-squarespace-cost", g="web", up="2026-12-27", tone="t-mist", pic="on-set-listen", cap="On the set of GMA Beyond The Fight",
      q="Wix or Squarespace: which one costs less?", title="Wix vs Squarespace: What Each Really Costs in 2026",
      desc="Wix and Squarespace plan prices side by side in December 2026: the cheapest plan, the yearly bill, what paying monthly adds, and what neither price includes.",
-     short="They cost about the same. Wix starts at $17 a month and Squarespace at $19 a month, both billed for the whole year up front. That’s $204 against $228 for the first year. Squarespace also lets you pay month by month, for more. Neither price includes your time.",
+     short="They cost about the same. Wix starts at $17 a month and Squarespace at $19 a month, both billed for the whole year up front. That’s $204 against $228 for the first year. Both also let you pay month by month, for more. Neither price includes your time.",
      body=["I don’t use either one, so I’ve got no horse in this race. I just read the price lists.",
            ("h", "The prices, side by side"),
            ("table", ["", "Wix", "Squarespace"], [
                ["Cheapest paid plan", "Light, $17 a month", "Basic, $19 a month"],
                ["Billed", "The year up front: $204", "The year up front: $228"],
                ["Top self-serve plan", "Business Elite, $159 a month", "Advanced, $99 a month"],
-               ["If you pay monthly", "Its listed prices are for a year, paid up front", "Basic is $25"],
+               ["If you pay monthly", "Light is $24", "Basic is $25"],
                ["Free plan", "Yes, with Wix ads and a wixsite.com address", "No, a 14-day trial"]]),
            ("h", "What changed in 2026"),
            "Squarespace raised its three cheaper yearly plans in July 2026, by 19 to 26 percent according to Pixpa’s comparison. Wix has raised prices steadily too, and every Wix plan except Light now includes online payments.",
@@ -83,9 +87,9 @@ dict(slug="wix-vs-squarespace-cost", g="web", up=UP, tone="t-mist", pic="on-set-
            "If you enjoy that kind of work, either one will do the job. If you don’t, the cheap plan is the expensive one, because the site never gets finished. That’s why [I build them for people](/websites/)."],
      qa=[("Is Wix free?", "Wix has a free plan, but it shows Wix ads and uses a Wix address instead of your own. To use your own address you need a paid plan, which starts at $17 a month billed yearly."),
          ("Does Squarespace have a free plan?", "No. Squarespace has a 14-day free trial and four paid plans, from $19 to $99 a month billed yearly."),
-         ("How much is Wix per year?", "For the first year: $204 on Light, $348 on Core, $432 on Business and $1,908 on Business Elite. Wix charges the whole year up front."),
+         ("How much is Wix per year?", "For the first year: $204 on Light, $348 on Core, $468 on Business and $1,908 on Business Elite, paid up front. Paying month by month costs more: Light is $24 a month."),
          ("Is Squarespace cheaper if you pay yearly?", "Yes. Basic is $19 a month billed yearly and $25 if you pay month by month. One review puts the yearly saving at up to 36 percent.")],
-     src=[WIX, WIXT, ("Wix review and its free plan, TechRadar, updated October 8, 2026", "https://www.techradar.com/reviews/yahoo-website-builder"), ("Wix pricing: costs and hidden fees, Expert Market", "https://www.expertmarket.com/website-sales/wix-pricing"), SQ, SQM, ("Squarespace pricing after the July 2026 rise, Pixpa", "https://www.pixpa.com/blog/squarespace-pricing"), ("Squarespace pricing: what you actually pay, Emergent", "https://emergent.sh/learn/squarespace-pricing"), WIXX],
+     src=[WIXP, WIXF, WIXT, ("Wix review and its free plan, TechRadar, updated October 8, 2026", "https://www.techradar.com/reviews/yahoo-website-builder"), ("Wix pricing: costs and hidden fees, Expert Market", "https://www.expertmarket.com/website-sales/wix-pricing"), SQ, SQM, ("Squarespace pricing after the July 2026 rise, Pixpa", "https://www.pixpa.com/blog/squarespace-pricing"), ("Squarespace pricing: what you actually pay, Emergent", "https://emergent.sh/learn/squarespace-pricing"), WIXX],
      rel=["cheapest-way-to-make-a-website", "can-you-move-a-wix-website", "website-builder-vs-custom-website"]),
 
 dict(slug="do-i-need-a-website-if-i-have-instagram", g="web", up=UP, tone="t-red", pic="mic", cap="Recording the Vietnam Grappling Podcast",
@@ -205,7 +209,7 @@ dict(slug="website-maintenance-cost", g="web", up=UP, tone="t-mist", pic="cafe",
      src=[GDM, NSM, ("Website maintenance costs, WebsiteSetup", "https://websitesetup.org/website-maintenance-costs"), ("UK website care plan prices, Whito, read November 27, 2026", "https://whito.co.uk/?p=36318"), FRESH, MINE],
      rel=["what-is-web-hosting-and-what-does-it-cost", "is-wordpress-free", "how-much-does-a-website-cost"]),
 
-dict(slug="build-your-own-website-or-hire-someone", g="web", up=UP, tone="t-blue", pic="host", cap="On the set of GMA Beyond The Fight",
+dict(slug="build-your-own-website-or-hire-someone", g="web", up="2026-12-27", tone="t-blue", pic="host", cap="On the set of GMA Beyond The Fight",
      q="Should I build my own website or hire someone?", title="Build Your Own Website or Hire Someone?",
      desc="Build it yourself if you have the time and like the work. Hire if the site has a job to do and you keep not finishing it. An honest way to decide.",
      short="Build it yourself if you have free evenings, enjoy this kind of work and the site is simple. Hire somebody if it has a job to do, like bringing in bookings, and you’ve been meaning to do it for months. The money you save building it yourself is paid in time.",
@@ -217,7 +221,7 @@ dict(slug="build-your-own-website-or-hire-someone", g="web", up=UP, tone="t-blue
            ("ul", ["The site has a job: bookings, sponsors, sign-ups.", "You’ve had a half-built Wix site for six months.", "You can’t see your own story. Nobody can, that’s normal.", "Your time is worth more than the bill."]),
            ("h", "What each costs"),
            ("table", ["", "Money", "Your time"], [
-               ["Do it yourself", "About $200 to $450 for the first year", "All of it"],
+               ["Do it yourself", "About $200 to $470 for the first year", "All of it"],
                ["A freelancer", "$500 to $5,000 and up", "The writing, the photos and the feedback"],
                ["An agency", "$3,000 to $30,000 and up", "Meetings and feedback"]]),
            ("h", "The part people forget"),

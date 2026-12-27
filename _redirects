@@ -77,6 +77,17 @@
 /crushcombat         /crush-combat/        301
 /crush               /crush-combat/        301
 /agency              /crush-combat/        301
+/poster              /fight-poster-maker/        301
+/posters             /fight-poster-maker/        301
+/fight-poster        /fight-poster-maker/        301
+/poster-maker        /fight-poster-maker/        301
+/calculator          /website-cost-calculator/   301
+/website-cost        /website-cost-calculator/   301
+/website-calculator  /website-cost-calculator/   301
+/cost                /website-cost-calculator/   301
+/tool                /tools/                     301
+/free-tools          /tools/                     301
+/alternatives        /tools/#lists               301
 /payment             /pay/                 301
 /payments            /pay/                 301
 /website             /websites/            301

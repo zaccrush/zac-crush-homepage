@@ -30,6 +30,15 @@ async def main():
             for rel in [r for r in site_pages() if not sys.argv[1:] or any(r.startswith(x) for x in sys.argv[1:])]:
                 path = rel.replace("index.html", ""); await pg.goto(HOST + path, wait_until="load")
                 assert not await pg.evaluate("document.documentElement.scrollWidth>innerWidth"), (w, path, "page is wider than the screen")
+                if path == "fight-poster-maker/":          # the poster is there at once, follows the boxes and changes shape
+                    await pg.wait_for_timeout(600); first = await pg.evaluate("document.getElementById('pm-canvas').toDataURL().length")
+                    await pg.fill("#pm-a", "Test name"); await pg.check("input[name=shape][value=post]", force=True); await pg.wait_for_timeout(450)
+                    got = await pg.evaluate("(()=>{const c=document.getElementById('pm-canvas');return [c.width,c.height,c.getAttribute('aria-label').includes('TEST NAME'),c.toDataURL().length]})()")
+                    assert got[:3] == [1080, 1350, True] and got[3] != first and first > 20000, (w, path, got, first)
+                if path == "website-cost-calculator/":     # the sums follow the taps: five years, 40 hours at $25
+                    for name, value in (("years", 5), ("rate", 25), ("hours", 40)): await pg.check(f"input[name={name}][value='{value}']", force=True)
+                    await pg.wait_for_timeout(200); got = await pg.evaluate("[...document.querySelectorAll('#cc-rows [data-total]')].map(b=>b.textContent)")
+                    assert got[2] == "$2,020" and got[-1] == "$2,230" and "wa.me" in await pg.get_attribute("#cc-send", "href"), (w, path, got)
                 if await pg.locator("#player .facade").count() and await pg.get_attribute("#player", "data-id"):
                     vid = await pg.get_attribute("#player", "data-id"); await tap(pg, pg.locator("#player .facade"))
                     assert vid in await pg.get_attribute("#player iframe", "src"), (w, path, "main player"); plays += 1

@@ -1,15 +1,18 @@
 """Articles: one page for each question people type into Google, and the hub at /articles/ (Zac, December 25, 2026).
 
-The words are in data/articles/: arts.py, mat.py, biz.py and trips.py. To add one, copy an entry and build.
+The words are in data/articles/: arts.py, mat.py, biz.py, trips.py, web.py and alts.py (the “what can you use instead of …” lists). To add one, copy an entry and build.
   slug, g (group), q (the question, which is the page's H1), title (for Google, under 60 characters), desc (under 160 or so), short (the answer in 40 to 60 words, shown first), pic and cap,
   body: plain strings are paragraphs. ("h", heading), ("ul", [..]), ("table", [head], [rows]), ("pic", name, caption), ("quote", words, note). [text](/link/) and **bold** work everywhere.
+  In the lists: [Name](go:key) links to a product through data/partners.py, and is marked “paid link” once that program pays Zac. ("pay",) is the line that says how the page makes money: any page with a go: link must have it.
+  ("mine", heading, words, button, link) is Zac’s own offer in a box of its own, never ranked among the others. who: a line of its own under “Who says?”.
   qa: related questions, worded so they make sense alone, because they also appear on /faq/. src: where the facts come from. rel: three other articles.
 Rules: check every fact and list the source. First person only for things Zac has said or done. Prices and pay need a month and a year in the text. No page without something of Zac's own in it: a match, a guest, a photo, a number.
 """
 import json, re, sys, unicodedata
 from shell import CTA, DATA, IMAGES, ROOT, SITE, Z, crumbs, day, e_, faq, person, pic, plain, press, render, website
 sys.path.insert(0, str(DATA / "articles"))
-import arts, mat, biz, trips, web
+import alts, arts, mat, biz, trips, web
+import partners
 nl = "\n"
 HUB = SITE + "/articles/"
 UP = "2026-12-25"
@@ -18,16 +21,17 @@ GROUPS = [("arts", "Southeast Asia’s fighting arts", "Kun Khmer, Lethwei, Boka
           ("biz", "The fight business", "Getting in the cage, getting on the mic and getting paid."),
           ("trips", "Going on a trip?", "Camps, gyms and one very bendy road."),
           ("web", "Building a website", "What it costs, how long it takes and who should build it.")]
-ALL = arts.ARTICLES + mat.ARTICLES + biz.ARTICLES + trips.ARTICLES + web.ARTICLES
+ALL = arts.ARTICLES + mat.ARTICLES + biz.ARTICLES + trips.ARTICLES + web.ARTICLES + alts.ARTICLES
 BY = {a["slug"]: a for a in ALL}
 # Who's answering, under every article. The website ones rest on this site, not on his wrestling.
 WHO = {"": "I’m Zac Crush. I wrestled at NCAA Division I level, I’ve had 250+ matches, and I call fights, host shows and coach in Southeast Asia.",
-       "web": "I’m Zac Crush. I host shows and interview people for a living. This site is my example: more than a hundred pages, built by telling an AI what I wanted and checking every one."}
+       "web": "I’m Zac Crush. I host shows and interview people for a living. This site is my example: more than a hundred pages, and I’ve checked every one."}
 def url(a): return f"{HUB}{a['slug']}/"
 def og(a): return f"{SITE}/assets/og/article-{a['slug']}.jpg"
 norm = lambda q: re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFD", q.lower())).strip()
 def rich(t):
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", e_(t))
+    t = re.sub(r"\[([^\]]+)\]\(go:([a-z0-9-]+)\)", lambda m: partners.link(m[2], m[1].replace("&amp;", "&").replace("&#x27;", "'")), t)
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{m[2]}"' + (' target="_blank" rel="noopener"' if m[2].startswith("http") else "") + f">{m[1]}</a>", t)
 def ask(q): return e_(q).replace("no-gi", '<span class="nobr">no-gi</span>')
 def slug(h): return re.sub(r"[^a-z0-9]+", "-", re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFD", h.lower().replace("đ", "d").replace("’", "")))).strip("-")
@@ -38,11 +42,14 @@ def block(b):
     if k == "ul": return "          <ul>\n" + nl.join(f"            <li>{rich(x)}</li>" for x in b[1]) + "\n          </ul>"
     if k == "table":
         head = "".join(f'<th scope="col">{rich(x)}</th>' if x else "<td></td>" for x in b[1])
-        rows = nl.join("              <tr>" + f'<th scope="row">{rich(r[0])}</th>' + "".join(f"<td>{rich(x)}</td>" for x in r[1:]) + "</tr>" for r in b[2])
-        return f'          <div class="tbl" tabindex="0" role="region" aria-label="Table: {e_(", ".join(x for x in b[1] if x))}"><table class="c{len(b[1])}">\n              <thead><tr>{head}</tr></thead>\n              <tbody>\n{rows}\n              </tbody></table></div>'
+        wide = len(b[1]) > 3   # four columns stack on a phone, so each cell carries the name of its column
+        rows = nl.join("              <tr>" + f'<th scope="row">{rich(r[0])}</th>' + "".join(f'<td data-l="{e_(h)}">{rich(x)}</td>' if wide else f"<td>{rich(x)}</td>" for h, x in zip(b[1][1:], r[1:])) + "</tr>" for r in b[2])
+        return f'          <div class="tbl" tabindex="0" role="region" aria-label="Table: {e_(", ".join(x for x in b[1] if x))}"><table class="{'pile' if len(b[1]) > 3 else f'c{len(b[1])}'}">\n              <thead><tr>{head}</tr></thead>\n              <tbody>\n{rows}\n              </tbody></table></div>'
     if k == "pic":
         m = IMAGES[b[1]]; tall = " up" if m["h"] > m["w"] * 1.05 else ""
         return f'          <figure class="shot-in{tall}">{pic(b[1], "(max-width: 960px) 100vw, 760px")}<figcaption>{e_(b[2])}</figcaption></figure>'
+    if k == "pay": return f'          <p class="pays">{e_(partners.money(a_keys))}</p>'
+    if k == "mine": return f'          <aside class="mine t-deep" aria-label="Zac’s own offer"><h2 id="{slug(b[1])}">{e_(b[1])}</h2><p>{rich(b[2])}</p><p><a class="btn primary" href="{b[4]}">{e_(b[3])}</a></p></aside>'
     if k == "quote": return f'          <figure class="say-it"><blockquote><p>{rich(b[1])}</p></blockquote><figcaption>{e_(b[2])}</figcaption></figure>'
     raise SystemExit(f"articles.py: what is {k}?")
 def words(a):
@@ -50,6 +57,7 @@ def words(a):
     for b in a["body"]:
         if isinstance(b, str): out.append(b)
         elif b[0] in ("h", "quote"): out.append(b[1])
+        elif b[0] == "mine": out += [b[1], b[2]]
         elif b[0] == "ul": out += b[1]
         elif b[0] == "table": out += [x for r in [b[1], *b[2]] for x in r]
     out += [x for q in a["qa"] for x in q]
@@ -61,9 +69,17 @@ def card(a, h="h3"):
 s = (ROOT / "faq/index.html").read_text(); d = json.loads(re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', s, re.S)[1])
 TAKEN = {norm(q["name"].replace("'", "’")) for n in d["@graph"] if n.get("@type") == "FAQPage" for q in n["mainEntity"]}
 
+def keys(a):
+    """The products an article links to through partners.py."""
+    flat = lambda x: [x] if isinstance(x, str) else [y for z in x for y in flat(z)] if isinstance(x, (list, tuple)) else []
+    return sorted(set(re.findall(r"\]\(go:([a-z0-9-]+)\)", " ".join(flat(a["body"]) + flat(a["qa"])))))
+a_keys = []
 for a in ALL:
+    a_keys = keys(a)
+    if a_keys and not any(not isinstance(b, str) and b[0] == "pay" for b in a["body"]): raise SystemExit(f"articles.py: {a['slug']} links to products but doesn’t say how the page makes money: add (\"pay\",)")
+    if bad := [k for k in a_keys if k not in partners.PARTNERS]: raise SystemExit(f"articles.py: {a['slug']} links to {bad}, which isn’t in data/partners.py")
     U = url(a); n = words(a); mins = max(2, round(n / 220)); m = IMAGES[a["pic"]]; d = a.get("up", UP)
-    heads = [b[1] for b in a["body"] if not isinstance(b, str) and b[0] == "h"]
+    heads = [b[1] for b in a["body"] if not isinstance(b, str) and b[0] in ("h", "mine")]
     toc = nl.join(f'            <li><a href="#{slug(h)}">{e_(h)}</a></li>' for h in heads)
     srcs = nl.join(f'          <li><a href="{u}"' + (' target="_blank" rel="noopener"' if u.startswith("http") else "") + f">{e_(t)}</a></li>" for t, u in a["src"])
     main = f'''    <article>
@@ -108,7 +124,7 @@ for a in ALL:
         {pic("on-set-smile", "(max-width: 800px) 40vw, 240px")}
         <div>
           <h2 id="h-who">Who says?</h2>
-          <p>{WHO.get(a['g'], WHO[''])} <a href="/about/">More about me</a></p>
+          <p>{a.get('who') or WHO.get(a['g'], WHO[''])} <a href="/about/">More about me</a></p>
           <p>Where the facts come from:</p>
           <ul class="srcs">
 {srcs}

@@ -23,6 +23,9 @@ YEAR = [("partner", 1000, 25_000_000), ("presenting", 2500, 62_500_000)]
 FROM = {"jungle": None, "show": (250, 6_500_000), "year": (1000, 25_000_000)}      # $1,000 is 25 million dong here, as it is for the whole event
 # dict(words="…", name="…", role="…, …", when="…")
 QUOTES = []
+# The sponsor spot on a free tool (/fight-poster-maker/, /website-cost-calculator/): one line under the headline, "Presented by" and a name with a link. A month, in US dollars and in dong; MIN_MONTHS applies.
+# Claude's number, shown to Zac in the plan he approved on December 27, 2026. His to change.
+TOOL_SPOT = (50, 1_300_000)
 
 # Websites that tell a story (/websites/, Dec 26, 2026). Zac asked for prices "set from research": these are Claude's, checked against what builders, freelancers and agencies published that week. Zac's to change.
 # (key, name, price, who it's for, what they get). "film" is plus travel. The same numbers are written by hand in llms.txt and llms-full.txt.
