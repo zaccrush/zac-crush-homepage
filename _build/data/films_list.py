@@ -3,7 +3,7 @@
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Cuss words beeped" next to the length; beep them in the sound and the .vtt first.
 """
 FILMS = [
- dict(key="on-the-mic", name="On the Mic", date="2026-12-26", secs=74, pic="film-on-the-mic", tall=True, place="Saigon", genre=["Documentary"],
+ dict(key="on-the-mic", shadow=True, name="On the Mic", date="2026-12-26", secs=74, pic="film-on-the-mic", tall=True, place="Saigon", genre=["Documentary"],
       line="Being a part of this event is an opportunity to further promote jiu-jitsu and martial arts throughout the country, and have a big impact on people of all ages.",
       desc="A short film about how Zac Crush went from competing to holding the microphone: his first time as MC at the C88 Championship in a Saigon mall in August 2023, the commentary desk for the ADCC Thailand Superfights on UFC Fight Pass in March 2024, and the ring at Gods of Martial Arts 09 in October 2025.",
       head=["Thank you,", "and good night."],
@@ -12,7 +12,7 @@ FILMS = [
              "By October 2025 he is in a suit in the ring at Gods of Martial Arts 09, at The Grand Ho Tram, asking Rin Saroth of Cambodian Top Team how his win feels. Every word in the film is one he said on the night."],
       facts=[("Filmed", "Saigon, Phuket and Hồ Tràm, 2023 to 2025"), ("Events", "C88 Championship, ADCC Thailand Superfights, Gods of Martial Arts 09"), ("Voices", "Zac Crush, at the microphone")],
       links=[("/work/#on-the-mic", "On the mic"), ("/book/#hosting", "Book Zac to host")]),
- dict(key="grassroots", name="Grassroots", date="2026-12-26", secs=82, pic="film-grassroots", tall=True, place="Saigon", genre=["Documentary"],
+ dict(key="grassroots", shadow=True, name="Grassroots", date="2026-12-26", secs=82, pic="film-grassroots", tall=True, place="Saigon", genre=["Documentary"],
       line="Grappling is under-resourced, and if we’re honest it isn’t the funnest thing to watch. So I started putting on shows, and putting them on camera.",
       desc="A short film by Zac Crush about why he runs small grappling shows: the first Saigon Superfights in May 2024, four more in Saigon, a night in a bamboo ring in Hội An and the first Phnom Penh Superfights in August 2026. In his own words, from an interview at Saigon Superfights V.",
       head=["More media.", "More events."],
@@ -21,7 +21,7 @@ FILMS = [
              "The reason is the same every time. More eyes on the sport means more resources, more opportunities and more sponsors for the people who do it. Da Lat is next, on February 20, 2027."],
       facts=[("Filmed", "Saigon, Hội An and Phnom Penh, 2024 to 2026"), ("His words", "An interview at Saigon Superfights V, November 2025"), ("Photos", "Saigon Superfights II, by the event’s photographer"), ("Next", "Da Lat Superfights, February 20, 2027")],
       links=[("/saigon-superfights/", "Every Saigon Superfights"), ("/da-lat-superfights/", "Da Lat Superfights")]),
- dict(key="the-coach", name="The Coach", date="2026-12-26", secs=116, pic="film-the-coach", tall=True, place="Kuching", genre=["Documentary"],
+ dict(key="the-coach", shadow=True, name="The Coach", date="2026-12-26", secs=116, pic="film-the-coach", tall=True, place="Kuching", genre=["Documentary"],
       line="At the end of a seminar I line the whole class up. Every one of them has to take me down and submit me. It’s the only way I know they’ve got it.",
       desc="A short film by Zac Crush about how he coaches. At the end of a seminar at SBG Borneo in Kuching, Malaysia, he lines up the class, and every student has to take him down and submit him. Told in his own words.",
       head=["I have to feel it.", "Then I know."],

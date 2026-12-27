@@ -11,6 +11,9 @@ U, nl = f"{SITE}/films/", "\n"
 TITLE = "Films | Short True Stories by Zac Crush"
 DESC = "Short films by Zac Crush, cut from real tapes: how the first Saigon Superfights nearly had no fighters, and a one-minute video that took twenty days."
 OG = f"{SITE}/assets/og/films.jpg"
+# the music credit is part of the license (CC BY 4.0): keep the name, the artist, both links and "edited"
+SHADOW = 'The Breathing Shadow by <a href="https://freemusicarchive.org/music/elijah-k/single/the-breathing-shadowmp3/" rel="noopener">Elijah_K</a>, edited to fit, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>'
+def music(f): return nl + f"          <div><dt>Music</dt><dd>{SHADOW}</dd></div>" if f.get("shadow") else ""
 def links(f):
     L = f.get("links"); return "" if not L else nl + '          <p class="btns">' + "".join(f'<a class="btn" href="{h}">{e_(t)}</a>' for h, t in L) + "</p>"
 def fresh(path):   # a new cut gets a new address, so nobody is shown yesterday's copy (files under /assets/ are kept for a day)
@@ -45,7 +48,7 @@ def film(f, k):
 {nl.join(f"          <p>{e_(p)}</p>" for p in f["story"])}{links(f)}
         </div>
         <dl class="facts">
-{nl.join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in f["facts"])}
+{nl.join(f"          <div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in f["facts"])}{music(f)}
         </dl>
       </div>
     </section>'''
