@@ -19,10 +19,10 @@ REEL = dict(
 MOVES = [
     dict(key="hl-body-lock", name="Body lock", where="Roll Pro 1, Dominican Republic", alt="Zac Crush locks his arms around a bigger opponent and throws him to the mat at Roll Pro 1"),
     dict(key="hl-double-leg", name="Double leg", where="ADCC Asian Open, Bangkok 2024", alt="Zac Crush drives through a double leg takedown in the final of the ADCC Asian Open"),
-    dict(key="hl-blast-double", name="Blast double", where="ADCC Phuket Open 2024", alt="Zac Crush runs through his opponent with a blast double at the ADCC Phuket Open"),
-    dict(key="hl-sprawl", name="Sprawl", where="UFC Fight Pass, Phuket 2024", alt="Zac Crush sprawls on a takedown attempt and spins behind his opponent at the ADCC Thailand Superfights"),
+    dict(key="hl-sprawl-phuket", name="Sprawl", where="ADCC Phuket Open 2024", alt="An opponent in orange shoots a double leg and Zac Crush stops it with a sprawl and lands on top at the ADCC Phuket Open"),
     dict(key="hl-front-headlock", name="Front headlock", where="ADCC Asian Open, Bangkok 2024", alt="Zac Crush holds a front headlock and walks his opponent down to the mat"),
-    dict(key="hl-guard-pass", name="Guard pass", where="C88 Championship, Saigon 2023", alt="Zac Crush steps over his opponent’s legs and passes the guard in the C88 final"),
+    dict(key="hl-sprawl", name="Sprawl, take the back", where="UFC Fight Pass, Phuket 2024", alt="Zac Crush sprawls on his opponent’s shot and takes his back at the ADCC Thailand Superfights"),
+    dict(key="hl-guard-pass", name="Top pressure", where="C88 Championship, Saigon 2023", alt="Zac Crush walks a seated opponent onto his back and stays on top in the C88 final"),
     dict(key="hl-submission", name="Submission", where="UFC Fight Pass, Phuket 2024", alt="Zac Crush finishes a submission from the top at the ADCC Thailand Superfights, and the referee steps in to stop it"),
     dict(key="hl-rear-naked-choke", name="Rear naked choke", where="Roll Pro 1, overtime", alt="Zac Crush finishes a rear naked choke in overtime at Roll Pro 1"),
 ]
