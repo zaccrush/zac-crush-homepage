@@ -180,7 +180,7 @@
         "@id": "https://zaccrush.com/road-to-vortex/#breadcrumb"
       },
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "hasPart": {
         "@id": "https://zaccrush.com/road-to-vortex/#answers"
       },
@@ -745,7 +745,7 @@
 }
   </script>
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css?v=bb150377">
+  <link rel="stylesheet" href="/assets/css/site.css?v=fc206055">
   <script defer src="/assets/js/play.js?v=5759339f"></script>
 </head>
 <body class="vx">
@@ -776,20 +776,30 @@
           <p class="lede">Nine MMA fights in Phnom Penh. One of them is Bam Bam’s first as a professional. Two months ago he was picking coconuts.</p>
           <ul class="vx-when"><li><b>Monday, December 28, 2026</b></li><li>Gates 6:30 pm, fights 7:30 pm. Free entry</li><li>MPL Arena, 60 Metre Road, Phnom Penh</li></ul>
           <ul class="vx-count" id="vx-count" hidden aria-label="Time until the first fight"></ul>
-          <div class="btns"><a class="btn primary" href="#predict"><span>Who wins? Predict</span></a><a class="btn" href="#weigh-in"><span>Watch the weigh-in</span></a><a class="btn lang" href="/km/road-to-vortex/" lang="km" hreflang="km"><span>អានជាភាសាខ្មែរ</span></a></div>
+          <div class="btns"><a class="btn primary" href="#predict"><span>Who wins? Predict</span></a><a class="btn" href="#picks"><span>Everybody’s picks</span></a><a class="btn" href="#weigh-in"><span>Watch the weigh-in</span></a><a class="btn lang" href="/km/road-to-vortex/" lang="km" hreflang="km"><span>អានជាភាសាខ្មែរ</span></a></div>
         </div>
         <div class="vx-edge"><div class="vx-reel"><video id="vx-loop" muted loop playsinline preload="none" width="720" height="1280" poster="/assets/video/vortex-hero.jpg?v=338f0578" data-src="/assets/video/vortex-hero.mp4?v=7f256a51" aria-label="Bam Bam walks to the scale in traditional dress with a crossbow, then faces his opponent"></video></div></div>
       </div>
     </section>
 
     <section class="vx-pick" id="predict" aria-labelledby="h-pick">
-      <link rel="stylesheet" href="/assets/css/predict.css?v=7c2ce6c7">
+      <link rel="stylesheet" href="/assets/css/predict.css?v=3efd51cd">
       <div class="wrap">
         <h2 id="h-pick">Who wins?</h2>
+        <p class="km-h" lang="km">អ្នកណាឈ្នះ?</p>
         <p>Bam Bam or Varantak? One tap and you’re in. Just for fun, no money.</p>
-        <div data-predict data-lang="en" data-img="/assets/img/predict/"></div>
+        <p class="km-p" lang="km">Bam Bam ឬ Varantak? ចុចតែម្តងគឺរួចហើយ! លេងសប្បាយប៉ុណ្ណោះ គ្មានលុយកាក់ទេ។</p>
+        <div data-predict data-wall data-lang="both" data-img="/assets/img/predict/" data-poster-a="/assets/img/z/vx-portrait-960.webp" data-poster-b="/assets/img/z/vx-faceoff-801.webp"></div>
       </div>
-      <script src="/assets/js/predict.js?v=158807db" defer></script>
+    </section>
+
+    <section class="vx-pick vx-picks" id="picks" aria-labelledby="h-picks">
+      <div class="wrap">
+        <h2 id="h-picks">Everybody’s picks</h2>
+        <p class="km-h" lang="km">ជម្រើសរបស់អ្នកទាំងអស់គ្នា</p>
+        <div data-picks></div>
+      </div>
+      <script src="/assets/js/predict.js?v=7866d8a6" defer></script>
     </section>
 
     <section id="weigh-in" aria-labelledby="h-wi">

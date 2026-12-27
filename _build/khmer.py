@@ -16,7 +16,7 @@ KM = {
  "His record": "ប្រវត្តិប្រកួត", "Her record": "ប្រវត្តិប្រកួត", "His page": "ទំព័ររបស់គាត់", "Play his story": "លេងរឿងរបស់គាត់", "Quick answers": "ចម្លើយខ្លីៗ", "Sources": "ប្រភព", "Read in Khmer": "Read in English", "អានជាភាសាខ្មែរ": "Read in English",
  "Nov 28": "២៨ វិច្ឆិកា", "Dec 28": "២៨ ធ្នូ", "Jan 29": "២៩ មករា", "What’s next": "បន្ទាប់ទៀត", "Hun ChanReach, the founder": "Hun ChanReach ស្ថាបនិក",
  # who wins?
- "Who wins?": "អ្នកណាឈ្នះ?", "Bam Bam or Varantak? One tap and you’re in. Just for fun, no money.": "Bam Bam ឬ Varantak? ចុចតែម្តងគឺរួចហើយ! លេងសប្បាយប៉ុណ្ណោះ គ្មានលុយកាក់ទេ។", "Who wins? Predict": "អ្នកណាឈ្នះ? ចុចទាយ",
+ "Who wins?": "អ្នកណាឈ្នះ?", "Bam Bam or Varantak? One tap and you’re in. Just for fun, no money.": "Bam Bam ឬ Varantak? ចុចតែម្តងគឺរួចហើយ! លេងសប្បាយប៉ុណ្ណោះ គ្មានលុយកាក់ទេ។", "Who wins? Predict": "អ្នកណាឈ្នះ? ចុចទាយ", "Everybody’s picks": "ជម្រើសរបស់អ្នកទាំងអស់គ្នា",
  # Road to Vortex
  "Nine MMA fights in Phnom Penh. One of them is Bam Bam’s first as a professional. Two months ago he was picking coconuts.": "MMA ៩ គូនៅភ្នំពេញ។ មួយក្នុងនោះ ជាការប្រកួតអាជីពលើកដំបូងរបស់ Bam Bam។ ពីរខែមុន គាត់នៅបេះដូង។",
  "Monday, December 28, 2026": "ថ្ងៃចន្ទ ទី ២៨ ខែធ្នូ ឆ្នាំ ២០២៦", "Gates 6:30 pm, fights 7:30 pm. Free entry": "បើកទ្វារ ម៉ោង ៦:៣០ ល្ងាច ប្រកួត ម៉ោង ៧:៣០ យប់។ ចូលមើលឥតគិតថ្លៃ", "MPL Arena, 60 Metre Road, Phnom Penh": "MPL Arena ផ្លូវ ៦០ ម៉ែត្រ ភ្នំពេញ",
@@ -117,7 +117,7 @@ def translate(h):
     return "".join(out)
 def links(h, me):   # the Khmer pages lead to each other, and back to English
     h = h.replace(f'href="/km/{me}/"', 'href="@@"').replace('href="/road-to-vortex/', 'href="/km/road-to-vortex/').replace('href="/vortex-pro/', 'href="/km/vortex-pro/').replace("https://thejunglegrind.com/bam-bam", "https://thejunglegrind.com/km/bam-bam")
-    return h.replace('href="@@"', f'href="/{me}/"').replace('lang="km" hreflang="km"', 'lang="en" hreflang="en"').replace('data-lang="en"', 'data-lang="km"')
+    return h.replace('href="@@"', f'href="/{me}/"').replace('lang="km" hreflang="km"', 'lang="en" hreflang="en"').replace('data-lang="both"', 'data-lang="km"')
 JS = {"'days'": "'ថ្ងៃ'", "'hours'": "'ម៉ោង'", "'min'": "'នាទី'", "'sec'": "'វិនាទី'", "'Time. '": "'អស់ម៉ោង! '", "'Play again'": "'លេងម្តងទៀត'", "'Send it'": "'ផ្ញើ'", "'Sending'": "'កំពុងផ្ញើ'", "'Someone'": "'អ្នកគាំទ្រម្នាក់'", "'Write your message first.'": "'សូមសរសេរសារសិន។'",
       "'That’s your best so far.'": "'ពិន្ទុល្អបំផុតរបស់អ្នក!'", "'Your best is '": "'ពិន្ទុល្អបំផុតរបស់អ្នកគឺ '", "'That didn’t send. Check your connection and try again. Your words are still here.'": "'ផ្ញើមិនទាន់បានទេ។ ពិនិត្យអ៊ីនធឺណិត ហើយសាកម្តងទៀត។ សាររបស់អ្នកនៅទីនេះដដែល។'",
       "'You could work on the farm.'": "'អ្នកអាចធ្វើការនៅចម្ការដូងបានហើយ។'", "'Not bad. He’d still make you do it again.'": "'មិនអន់ទេ។ ប៉ុន្តែគាត់នឹងឱ្យអ្នកធ្វើម្តងទៀត។'", "'Bam Bam is being very polite about it.'": "'Bam Bam មិនហ៊ាននិយាយអ្វីទេ។'"}
@@ -136,7 +136,7 @@ def alternates(rel):
 for key, mod, title, desc, js in PAGES:
     U = f"{SITE}/km/{key}/"
     page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": title, "description": desc, "inLanguage": "km", "isPartOf": {"@id": website["@id"]}, "translationOfWork": {"@id": f"{SITE}/{key}/#page"}, "author": {"@id": SITE + "/#zac"}, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": "2026-12-27", "dateModified": "2026-12-27", "primaryImageOfPage": mod.OG}
-    main = links(translate(mod.main), key)
+    main = links(translate(re.sub(r'\n *<p class="km-[hp]" lang="km">[^<]*</p>', '', mod.main)), key)   # the Khmer under the English is for the English page
     if missing: raise SystemExit("khmer.py needs a Khmer line for:\n  " + "\n  ".join(dict.fromkeys(missing)))
     render(f"km/{key}/index.html", U, title, desc, "website", mod.OG, KM["Who wins?"] if False else title, [person, website, page, *press, crumbs([("Zac Crush", SITE + "/"), (title.split("៖")[0], U)])], main, script(js), "vx")
     alternates(f"{key}/index.html"); alternates(f"km/{key}/index.html")

@@ -1271,8 +1271,8 @@ section.vx.bam-corner { padding: clamp(56px, 6vw, 104px) 0; background: radial-g
 .kh-limbs.kh-limbs { padding-block: clamp(48px, 6vw, 104px); background: #e00025; color: #fff; --fg: #fff; --sub: #fff; } .kh-limbs h2 { font-size: clamp(38px, 4.6vw, 76px); } .kh-limbs ol { list-style: none; margin: clamp(26px, 3vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .kh-limbs li { padding: clamp(18px, 2vw, 34px); background: #0a1f3a; } .kh-limbs li b { display: block; font: 400 clamp(72px, 9vw, 160px)/1.25 Moul, serif; } .kh-limbs h3 { font-size: clamp(24px, 2.2vw, 38px); }
 @media (max-width: 800px) { .kh-limbs ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kh-eight { min-height: 78vw; } }
 /* Who wins? on the Vortex pages (assets/css/predict.css, in this page's colours), and the Khmer versions under /km/ (khmer.py) */
-.vx-pick { text-align: center; } .vx-pick .wrap > p { margin: 14px auto 0; max-width: 34em; font-size: 20px; }
-.vx .pk { --pk-a: #ffb92e; --pk-b: #ff4a36; --pk-ink: #fff; --pk-sub: #e9cfc4; --pk-card: #250806; --pk-line: rgba(255,214,130,.26); --pk-ok: #ffd682; --display: var(--sans); }
+.vx-pick { text-align: center; } .vx-pick .wrap > p { margin: 14px auto 0; max-width: 34em; font-size: 20px; } .vx .vx-pick h2 { padding-right: .06em; } .vx-pick .wrap > .km-h { margin-top: 2px; font-weight: 700; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.4; color: #f6dc93; } .vx-pick .wrap > .km-p { margin-top: 6px; font-size: 18px; color: var(--sub); } .vx main section.vx-picks { padding-top: 0; } #picks { scroll-margin-top: 90px; }
+.vx :is(.pk, .pw) { --pk-a: #ffb92e; --pk-b: #ff4a36; --pk-ink: #fff; --pk-sub: #e9cfc4; --pk-card: #250806; --pk-line: rgba(255,214,130,.26); --pk-ok: #ffd682; --display: var(--sans); }
 .vx .pk .n { font-weight: 900; font-stretch: 88%; text-transform: uppercase; } .vx .pk h3 { font-weight: 850; }
 html:lang(km) body.vx main :is(h1, h2, h3, .vx-name) { line-height: 1.35; letter-spacing: 0; } html:lang(km) .site-header, html:lang(km) header, html:lang(km) footer { line-height: 1.4; }
 html:lang(km) body.vx .vx-name { overflow-wrap: normal; }

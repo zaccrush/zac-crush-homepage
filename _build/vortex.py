@@ -91,12 +91,25 @@ def who(rows, show, faces="vortex_faces.json", pre="vx-f-"):
         </ul>'''
 KMBTN = lambda key: f'<a class="btn lang" href="/km/{key}/" lang="km" hreflang="km"><span>អានជាភាសាខ្មែរ</span></a>'
 # "Who wins?" (Zac, Dec 27, 2026). The same game and the same count as thejunglegrind.com/bam-bam: assets/js/predict.js and css/predict.css are copies of that site's files. It closes itself at 7:30 pm on fight night.
+# Everybody's picks (Zac, Dec 28, 2026: "allow share picks on the site for all to see, kinda like the da lat superfights", "khmer and english, khmer under"). Only people who press "Put me on the wall" are shown.
+# UNDER is the Khmer line under an English one, on the English page only: khmer.py takes it out.
+UNDER = lambda k, t: f'        <p class="km-{k}" lang="km">{t}</p>'
 PREDICT = f'''    <section class="vx-pick" id="predict" aria-labelledby="h-pick">
       <link rel="stylesheet" href="/assets/css/predict.css?v={hashlib.sha1((ROOT / "assets/css/predict.css").read_bytes()).hexdigest()[:8]}">
       <div class="wrap">
         <h2 id="h-pick">Who wins?</h2>
+{UNDER("h", "អ្នកណាឈ្នះ?")}
         <p>Bam Bam or Varantak? One tap and you’re in. Just for fun, no money.</p>
-        <div data-predict data-lang="en" data-img="/assets/img/predict/"></div>
+{UNDER("p", "Bam Bam ឬ Varantak? ចុចតែម្តងគឺរួចហើយ! លេងសប្បាយប៉ុណ្ណោះ គ្មានលុយកាក់ទេ។")}
+        <div data-predict data-wall data-lang="both" data-img="/assets/img/predict/" data-poster-a="/assets/img/z/vx-portrait-960.webp" data-poster-b="/assets/img/z/vx-faceoff-801.webp"></div>
+      </div>
+    </section>
+
+    <section class="vx-pick vx-picks" id="picks" aria-labelledby="h-picks">
+      <div class="wrap">
+        <h2 id="h-picks">Everybody’s picks</h2>
+{UNDER("h", "ជម្រើសរបស់អ្នកទាំងអស់គ្នា")}
+        <div data-picks></div>
       </div>
       <script src="/assets/js/predict.js?v={hashlib.sha1((ROOT / "assets/js/predict.js").read_bytes()).hexdigest()[:8]}" defer></script>
     </section>'''
@@ -112,7 +125,7 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
           <p class="lede">Nine MMA fights in Phnom Penh. One of them is Bam Bam’s first as a professional. Two months ago he was picking coconuts.</p>
           <ul class="vx-when"><li><b>Monday, December 28, 2026</b></li><li>Gates 6:30 pm, fights 7:30 pm. Free entry</li><li>MPL Arena, 60 Metre Road, Phnom Penh</li></ul>
           <ul class="vx-count" id="vx-count" hidden aria-label="Time until the first fight"></ul>
-          <div class="btns">{btn("#predict", "Who wins? Predict", "primary")}{btn("#weigh-in", "Watch the weigh-in")}{KMBTN("road-to-vortex")}</div>
+          <div class="btns">{btn("#predict", "Who wins? Predict", "primary")}{btn("#picks", "Everybody’s picks")}{btn("#weigh-in", "Watch the weigh-in")}{KMBTN("road-to-vortex")}</div>
         </div>
         <div class="vx-edge"><div class="vx-reel"><video id="vx-loop" muted loop playsinline preload="none" width="720" height="1280" poster="{ver("vortex-hero.jpg")}" data-src="{ver("vortex-hero.mp4")}" aria-label="Bam Bam walks to the scale in traditional dress with a crossbow, then faces his opponent"></video></div></div>
       </div>
