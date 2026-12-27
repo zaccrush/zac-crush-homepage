@@ -111,6 +111,34 @@ XN = {k: (n, c) for k, n, c, _ in P.EXTRAS}
 FIX = dict(start="Take back control.", hi="I’ve lost control of my website and I need it back.", q="What happened?", hint="Who had the account, and when you last got in. Never send me a password here.", link="The website’s address")   # the sixth choice on the form: not a new website, so no panel under "Who is it for?"
 assert {*KINDS, "rescue"} == set(NAMES) and all(len(k["pages"]) == 5 for k in KINDS.values())
 
+# The form (Zac, Dec 28, 2026: “upgrade the graphics”): a browser window beside it draws the visitor's site while they fill the form in. DEMO: the photo, the headline until they write one,
+# and for each goal the word in the menu and the words on the button. The looks are .mk[data-look] in site.css. Client colours are allowed inside the window only, like in the five samples.
+PICKPIC = {"fighter": ("hl-colombia", "50% 16%"), "gym": ("jg-team", "50% 22%"), "event": ("ssf2-hand", "50% 30%"), "business": ("helmet", "50% 34%"), "story": ("family", "60% 40%")}
+WAYPIC = {"page": ("look-business-a", "50% 40%"), "story": ("iv-mirko", "50% 12%"), "film": ("sunfield", "50% 60%")}
+DEMO = {
+    "": dict(pic="turbines-sky", head="Your story goes here.", go={"a": ["Story", "Start here"], "b": ["Photos", "Look"], "c": ["Contact", "Write to me"]}),
+    "fighter": dict(pic="zac", head="Your name. Your fights.", go={"sponsors": ["Sponsors", "Back me"], "fights": ["Fights", "Book me to fight"], "teach": ["Seminars", "Book a seminar"], "story": ["Story", "Read my story"]}),
+    "gym": dict(pic="bam-river", head="Come and train with us.", go={"members": ["Join", "Try a class"], "coaches": ["Coaches", "Meet the coaches"], "kids": ["Kids", "See kids’ classes"], "visitors": ["Visitors", "Train while you’re here"]}),
+    "event": dict(pic="ssf2-banners", head="The night, the card, the sign-up.", go={"signups": ["Sign up", "Sign up to fight"], "seats": ["Tickets", "Get a seat"], "sponsors": ["Sponsors", "Sponsor it"], "results": ["Results", "See the results"]}),
+    "business": dict(pic="headland", head="What you do, in one line.", go={"bookings": ["Book", "Book now"], "prices": ["Prices", "See prices"], "explain": ["What we do", "How it works"], "start": ["Our story", "How it started"]}),
+    "story": dict(pic="parents", head="The story they always tell.", go={"gift": ["For you", "Open it"], "life": ["The life", "Start at the beginning"], "trip": ["The trip", "See the photos"], "team": ["The team", "Meet everybody"]}),
+}
+assert all(set(DEMO[k]["go"]) == set(NAMES[k]["goals"]) for k in KINDS)
+def shot(name, pos, sizes): return re.sub(r' style="[^"]*"', "", pic(name, sizes, "", "", "")).replace("<img ", f'<img style="object-position:{pos}" ')
+MOCK = f'''<figure class="mk" data-look="">
+            <div class="mk-win" aria-hidden="true">
+              <div class="mk-bar"><i></i><i></i><i></i><span>yourname.com</span></div>
+              <div class="mk-site">
+                <div class="mk-pics">{"".join(f'<span data-pic="{k}">{shot(d["pic"], {"fighter": "50% 100%", "gym": "50% 74%", "event": "50% 20%", "business": "50% 40%", "story": "50% 20%"}.get(k, "50% 60%"), "(max-width: 960px) 92vw, 600px")}</span>' for k, d in DEMO.items())}</div>
+                <div class="mk-top"><b data-m="name">Your name</b><span data-m="nav"></span></div>
+                <div class="mk-say"><p data-m="head"></p><span class="mk-go" data-m="go"></span></div>
+                <div class="mk-play" hidden><svg viewBox="0 0 24 24"><path d="M7 3L20 12L7 21Z"/></svg><span data-m="play"></span></div>
+                <ul class="mk-keys"><li data-key="domain">Domain</li><li data-key="cloudflare">Cloudflare</li><li data-key="github">GitHub</li></ul>
+              </div>
+            </div>
+            <figcaption>A rough idea, drawn from your answers. Yours gets designed for you, from scratch.</figcaption>
+          </figure>'''
+
 def who(k, first):
     d = KINDS[k]
     return f'''        <div class="ws-for" id="for-{k}" data-for="{k}"{"" if first else " hidden"}>
@@ -135,11 +163,11 @@ def who(k, first):
 
 def goals(k):
     return f'''            <fieldset class="wide" data-only="{k}" hidden disabled><legend>{e_(KINDS[k]["goals"])} <span>Tap all that fit</span></legend>
-{nl.join(f'              <label><input type="checkbox" name="goal" value="{g}"><span>{e_(w)}</span></label>' for g, w in NAMES[k]["goals"].items())}
+{nl.join(f'              <label class="tap"><input type="checkbox" name="goal" value="{g}"><span>{e_(w)}</span></label>' for g, w in NAMES[k]["goals"].items())}
             </fieldset>'''
 def adds(k):
     return f'''            <fieldset class="wide" data-only="{k}" hidden disabled><legend>Worth adding <span>Only if you want it</span></legend>
-{nl.join(f'              <label><input type="checkbox" name="extra" value="{x}"><span>{e_(XN[x][0])}, {usd(XN[x][1])}</span></label>' for x in KINDS[k]["add"])}
+{nl.join(f'              <label class="tap"><input type="checkbox" name="extra" value="{x}"><span>{e_(XN[x][0])}, {usd(XN[x][1])}</span></label>' for x in KINDS[k]["add"])}
             </fieldset>'''
 QA = [("How much does a website from Zac Crush cost?", f"{usd(page_[2])} if you send the photos and words, {usd(story[2])} if Zac interviews you first, and {usd(film[2])} plus travel if he comes and films you. Those are one-time prices in US dollars."),
       ("How long does Zac Crush take to build a website?", f"Seven days. The first draft comes on day three. The clock starts when he has your photos and answers, or the day after your call."),
@@ -349,43 +377,38 @@ main = f'''    <section class="page-hero hero-pic t-blue ptop" id="paint" aria-l
     </section>
 
     <section class="t-red" id="start" aria-labelledby="h-start">
-      <div class="wrap split asking calm ws-ask">
-        <div>
+      <div class="wrap split asking calm wz">
+        <div class="wz-head">
           <h2 id="h-start">Start yours.</h2>
-          <p class="lede">{P.REPLY} Tell me who you are and I’ll tell you if I can do it justice.</p>
+          <p class="lede">Fill it in and watch your site take shape. {P.REPLY}</p>
         </div>
-        <div class="ws-or">
-          <p>Or just message me</p>
-          <div class="channels">
-            <a class="btn" data-wa href="{WA}?text={quote("Hi Zac, I’d like a website that tells my story.")}" target="_blank" rel="noopener"><span>WhatsApp</span><span>+1 540 618 0904</span></a>
-            <a class="btn" href="{TG}" target="_blank" rel="noopener"><span>Telegram</span><span>@zaccrush</span></a>
-            <a class="btn" href="{LI}" target="_blank" rel="noopener"><span>LinkedIn</span><span>Zac Crush</span></a>
-          </div>
+        <div class="wz-mock">
+          {MOCK}
         </div>
-        <div class="ws-form">
+        <div class="wz-form">
           <form class="req story-form" action="/api/story/new" method="post" novalidate aria-labelledby="h-start">
-            <fieldset class="wide" id="ws-kind"><legend>Who is it for?</legend>
-{nl.join(f'              <label><input type="radio" name="kind" value="{k}"><span>{e_(v["name"])}</span></label>' for k, v in NAMES.items())}
+            <fieldset class="wide picks" id="ws-kind"><legend>Who is it for?</legend>
+{nl.join(f'              <label class="pk"><input type="radio" name="kind" value="{k}"><span class="pk-pic">{shot(*PICKPIC[k], "(max-width: 560px) 46vw, 260px") if k in PICKPIC else ""}</span><span class="pk-say">{e_(v["name"])}</span></label>' for k, v in NAMES.items())}
             </fieldset>
 {nl.join(goals(k) for k in KINDS)}
             <fieldset class="wide" data-only="rescue" hidden disabled><legend>What have you lost? <span>Tap all that fit</span></legend>
-{nl.join(f'              <label><input type="checkbox" name="goal" value="{g}"><span>{e_(w)}</span></label>' for g, w in NAMES["rescue"]["goals"].items())}
+{nl.join(f'              <label class="tap"><input type="checkbox" name="goal" value="{g}"><span>{e_(w)}</span></label>' for g, w in NAMES["rescue"]["goals"].items())}
             </fieldset>
             <div class="wide"><label for="ws-story">Whose story is it?</label><textarea id="ws-story" name="story" rows="2" maxlength="600" aria-describedby="ws-story-h"></textarea><small id="ws-story-h">A sentence is enough.</small></div>
-            <div class="wide"><label for="ws-link">Your Instagram or old site</label><input id="ws-link" name="link" type="text" inputmode="url" maxlength="160" enterkeyhint="next" autocapitalize="none" spellcheck="false" aria-describedby="ws-link-h"><small id="ws-link-h">If you have one, so I can look before I answer.</small></div>
-            <fieldset class="wide" id="ws-tier"><legend>Which way in</legend>
-{nl.join(f'              <label><input type="radio" name="tier" value="{k}"{" checked" if k == "story" else ""}><span>{e_(n)}, {usd(c)}</span></label>' for k, n, c, *_ in P.SITES)}
-              <label><input type="radio" name="tier" value="unsure"><span>Not sure yet</span></label>
-              <small class="ws-way" aria-live="polite"></small>
+            <div class="wide"><label for="ws-link">Your Instagram or old site</label><input id="ws-link" name="link" type="text" inputmode="url" maxlength="160" enterkeyhint="next" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="ws-link-h"><small id="ws-link-h">If you have one, so I can look before I answer.</small></div>
+            <fieldset class="wide picks ways3" id="ws-tier"><legend>Which way in?</legend>
+{nl.join(f'              <label class="pk"><input type="radio" name="tier" value="{k}"{" checked" if k == "story" else ""}><span class="pk-pic">{shot(*WAYPIC[k], "(max-width: 560px) 40vw, 260px")}</span><span class="pk-say"><b>{e_(n)}</b><strong>{usd(c)}</strong><small>{e_(w)}</small></span></label>' for k, n, c, w, *_ in P.SITES)}
+              <label class="tap"><input type="radio" name="tier" value="unsure"><span>Not sure yet, help me pick</span></label>
             </fieldset>
 {nl.join(adds(k) for k in KINDS)}
             <fieldset class="wide" data-only="rescue" hidden disabled><legend>In a hurry?</legend>
-              <label><input type="checkbox" name="extra" value="rush"><span>Put me first, {P.RUSH}% more</span></label>
+              <label class="tap"><input type="checkbox" name="extra" value="rush"><span>Put me first, {P.RUSH}% more</span></label>
             </fieldset>
             <div><label for="ws-name">Your name</label><input id="ws-name" name="name" type="text" autocomplete="name" maxlength="60" enterkeyhint="next" required></div>
-            <div><label for="ws-reach">WhatsApp, email or Telegram</label><input id="ws-reach" name="reach" type="text" maxlength="80" enterkeyhint="next" autocapitalize="none" aria-describedby="ws-reach-h" required><small id="ws-reach-h">Where I answer you</small></div>
+            <div><label for="ws-reach">WhatsApp, email or Telegram</label><input id="ws-reach" name="reach" type="text" maxlength="80" enterkeyhint="send" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="ws-reach-h" required><small id="ws-reach-h">Where I answer you</small></div>
             <div class="trap" aria-hidden="true"><label for="ws-website">Leave this empty</label><input id="ws-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-            <div class="wide"><p class="sum" aria-live="polite"></p><button class="btn primary" type="submit">Send it to me</button><p class="told" role="status"></p><small>Only I read this. No list, no newsletter.</small></div>
+            <div class="wide wz-send"><p class="sum" aria-live="polite"></p><button class="btn primary" type="submit">Send it to me</button><p class="told" role="status"></p></div>
+            <small class="wide wz-note">All I need is who it’s for, your name and one way to reach you. Only I read it. No list, no newsletter.</small>
           </form>
           <div class="sent" tabindex="-1" hidden>
             <h3>Got it.</h3>
@@ -393,6 +416,14 @@ main = f'''    <section class="page-hero hero-pic t-blue ptop" id="paint" aria-l
             <blockquote></blockquote>
             <div class="btns"><a class="btn primary" data-go="wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" data-go="tg" target="_blank" rel="noopener">Send on Telegram</a><button class="btn" type="button" data-go="li">Copy it for LinkedIn</button></div>
             <p class="told" role="status"></p>
+          </div>
+        </div>
+        <div class="wz-or">
+          <p>Or just message me</p>
+          <div class="wz-chat">
+            <a data-wa href="{WA}?text={quote("Hi Zac, I’d like a website that tells my story.")}" target="_blank" rel="noopener"><img src="/assets/brand/whatsapp.svg" alt="" width="34" height="34" loading="lazy"><b>WhatsApp</b><span>+1 540 618 0904</span></a>
+            <a href="{TG}" target="_blank" rel="noopener"><img src="/assets/brand/telegram.svg" alt="" width="34" height="34" loading="lazy"><b>Telegram</b><span>@zaccrush</span></a>
+            <a href="{LI}" target="_blank" rel="noopener"><img src="/assets/brand/linkedin.svg" alt="" width="34" height="34" loading="lazy"><b>LinkedIn</b><span>Zac Crush</span></a>
           </div>
         </div>
       </div>
@@ -410,7 +441,7 @@ main = f'''    <section class="page-hero hero-pic t-blue ptop" id="paint" aria-l
 {CTA}'''
 
 JS = (ROOT / "_build/templates/websites.js").read_text().rstrip()
-for k, v in {"__T__": SUM, "__X__": XN, "__CARE__": P.CARE, "__R__": {"jobs": {k: c for k, _, c, _ in P.RESCUE}, "look": P.LOOK, "hour": P.HOUR, "min": P.HOURS_MIN, "rush": P.RUSH}, "__K__": {k: {**{x: d[x] for x in ("start", "h1", "hi", "q", "hint", "link")}, **NAMES[k]} for k, d in KINDS.items()} | {"rescue": {**FIX, **NAMES["rescue"]}}, "__WAY__": {k: w for k, _, _, w, _ in P.SITES}}.items(): JS = JS.replace(k, json.dumps(v, ensure_ascii=False))
+for k, v in {"__T__": SUM, "__X__": XN, "__CARE__": P.CARE, "__R__": {"jobs": {k: c for k, _, c, _ in P.RESCUE}, "look": P.LOOK, "hour": P.HOUR, "min": P.HOURS_MIN, "rush": P.RUSH}, "__K__": {k: {**{x: d[x] for x in ("start", "h1", "hi", "q", "hint", "link")}, **NAMES[k]} for k, d in KINDS.items()} | {"rescue": {**FIX, **NAMES["rescue"]}}, "__M__": {k: {"head": d["head"], "go": d["go"]} for k, d in DEMO.items()}}.items(): JS = JS.replace(k, json.dumps(v, ensure_ascii=False))
 JS = JS.replace("__WA__", WA).replace("__TG__", TG).replace("__LI__", LI)
 
 offers = [{"@type": "Offer", "@id": f"{U}#{k}-offer", "name": f"{n}: a website that tells your story", "description": ". ".join(g) + ".", "price": c, "priceCurrency": "USD", "url": f"{U}#{k}", "availability": "https://schema.org/LimitedAvailability"} for k, n, c, _, g in P.SITES]

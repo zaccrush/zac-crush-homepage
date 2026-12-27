@@ -64,5 +64,8 @@ for p, s in [*src.items(), *((f, (ROOT / f).read_text()) for f in ("llms.txt", "
     t = html.unescape(re.sub(r"<(?!/?(?:p|li|h\d|div|dd|dt)\b)[^>]+>", "", s))
     if re.search(r"\bSov(?: Men)?\s*(?:and|&|,|\+)\s*(?:Zac|I|me)\b|co-?found\w*[^.\n]*\bSov\b[^.\n]*\bwith Zac", t): flag(p, "names Sov Men before Zac Crush")
     if re.search(r'"founder":\s*\[\s*\{[^}]*"Sov Men"', s): flag(p, "structured data lists Sov Men before Zac Crush")
+# Zac's rule (Dec 28, 2026): no cut-out that its box clips. The flexing one had its fists and elbows sliced on an article, the hub and the calculator.
+for p, s in src.items():
+    if "/assets/img/z/zac-" in s and p != "websites/index.html": flag(p, "uses the flexing cut-out (zac), which a box clips: pick a whole photo")   # the websites form draws it whole, on its own ground
 if bad: sys.exit("BUILD STOPPED\n" + "\n".join(" - " + b for b in bad))
 print("checks passed:", len(pages), "pages")
