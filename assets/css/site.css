@@ -1157,3 +1157,11 @@ section.vx.bam-corner { padding: clamp(56px, 6vw, 104px) 0; background: radial-g
 .bam-sent { margin-top: 24px; } .bam-sent blockquote { margin: 14px 0 22px; padding-left: 16px; border-left: 4px solid #ff3a26; font-size: 21px; overflow-wrap: anywhere; white-space: pre-line; }
 .bam-heard { margin-top: 36px; } .bam-heard ol { list-style: none; margin: 14px 0 0; padding: 0; max-height: 420px; overflow-y: auto; } .bam-heard li { padding: 14px 0; border-top: 1px solid var(--rule); } .bam-heard li p { font-size: 19px; font-weight: 700; overflow-wrap: anywhere; white-space: pre-line; } .bam-heard li b { color: #f6dc93; } .bam-heard li .reply { margin-top: 8px; font-weight: 400; color: var(--sub); }
 @media (max-width: 760px) { .bam-two { grid-template-columns: minmax(0, 1fr); } .vx-home h2 span + span { font-size: 17.4vw; } .vx-home h2 span:first-child { font-size: 9.4vw; } }
+/* Grappling events and Street Jiu Jitsu (Dec 27, 2026) */
+.facts div[hidden] { display: none; } .gp a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .gp dd b { font-size: 1.16em; font-weight: 800; color: var(--fg); }
+.gp a:hover { text-decoration-thickness: 4px; } .t-blue .gp dd { color: #fff; }
+.date-logo { display: block; width: min(300px, 78%); height: auto; margin: 0 0 22px; }
+.sj-plate { display: grid; place-items: center; } .half > .pic.sj-plate img.sj-logo { position: static; width: min(82%, 640px); height: auto; object-fit: contain; }
+.half.sj-top h1 { font-size: clamp(46px, 5.2vw, 96px); } .wall.four .you.ko .pic { place-items: center; } .you.ko b { padding: 0; font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-stretch: normal; letter-spacing: 0; font-size: clamp(40px, 5.4vw, 104px); }
+@media (max-width: 800px) { .half > .pic.sj-plate { min-height: 0; padding: 44px 0 6px; } }
+.reels.three.wide .play { inset: 14px auto auto 14px; }

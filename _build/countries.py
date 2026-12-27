@@ -145,7 +145,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-th"
       </ul>
     </section>
 
-{answers(QA, 'Planning a trip? <a href="/articles/muay-thai-camp-thailand-cost/">What a month at a Muay Thai camp costs</a>. More places: <a href="/vietnam/">Vietnam</a>, <a href="/cambodia/">Cambodia</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/myanmar/">Myanmar</a>.')}
+{answers(QA, 'Want to compete? See <a href="/grappling-events/thailand/">grappling events in Thailand</a>. Planning a trip? <a href="/articles/muay-thai-camp-thailand-cost/">What a month at a Muay Thai camp costs</a>. More places: <a href="/vietnam/">Vietnam</a>, <a href="/cambodia/">Cambodia</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/myanmar/">Myanmar</a>.')}
 
 {sources(SRC)}
 

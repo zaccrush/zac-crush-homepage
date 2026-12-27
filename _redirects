@@ -65,6 +65,13 @@
 /vortex-mma          /road-to-vortex/      301
 /vortexpro           /vortex-pro/          301
 /vpl                 /vortex-pro/          301
+/grappling           /grappling-events/                       301
+/promotions          /grappling-events/                       301
+/grappling-promotions /grappling-events/                      301
+/tournaments         /grappling-events/                       301
+/street              /grappling-events/street-jiu-jitsu/      301
+/street-jiu-jitsu    /grappling-events/street-jiu-jitsu/      301
+/streetjiujitsu      /grappling-events/street-jiu-jitsu/      301
 /afc                 /afc-ho-tram/         301
 /walt-power          /afc-ho-tram/         301
 /crushcombat         /crush-combat/        301

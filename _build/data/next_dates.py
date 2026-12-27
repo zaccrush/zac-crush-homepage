@@ -2,7 +2,7 @@
 
 Add a date: copy an entry, keep them in date order, then build. A row hides itself the day after "ends", but take old ones out now and then.
 "gates" and "live" are optional local times, 24-hour: when the doors open and when the live show starts (Zac, Dec 23, 2026). "free" adds “Free entry.” hours() turns them into words.
-"plain" replaces "words" outside the page (calendar, llms files), where "I" would be confusing. "ends" only needs to be exact when "fixed" is True; otherwise it is the last day the event could be. Facts: Zac (Dec 23, 2026), plus the sources in _build/schedule.py.
+"logo" is the promotion’s own logo, shown above the name on /schedule/: (file, width, height, whose). "plain" replaces "words" outside the page (calendar, llms files), where "I" would be confusing. "ends" only needs to be exact when "fixed" is True; otherwise it is the last day the event could be. Facts: Zac (Dec 23, 2026), plus the sources in _build/schedule.py.
 """
 WA = "https://wa.me/15406180904?text="
 def clock(t): h, m = map(int, t.split(":")); return f"{h % 12 or 12}:{m:02d}\u00a0{'pm' if h > 11 else 'am'}"
@@ -29,8 +29,9 @@ DATES = [
          links=[("Sign up", "/da-lat-superfights/#join"), ("Tiếng Việt", "/da-lat-superfights/vi/")]),
     dict(key="street-jiu-jitsu-saigon", start="2027-02-27", ends="2027-02-27", fixed=True, big="27", rest="February 2027", weekday="Saturday", short="Feb 27", tone="t-blue",
          name="Street Jiu Jitsu Saigon", venue="", city="Ho Chi Minh City", country="VN", place="Saigon, Vietnam. Venue to come", sport="Jiu-jitsu",
-         pic="sch-alex", pos="7% 40%", line="Korea, Vietnam and Cambodia on one mat",
+         pic="vn-shark-mic", pos="50% 22%", line="Korea, Vietnam and Cambodia on one mat",
          words="A Korean promotion, hosted in Saigon by Alex Jung and Team Shark. Grapplers are flying in from all over, many of them from Korea. "
                "Jasper Paas and Kiri Jiu Jitsu are coming too, which makes it a huge day for Vietnam’s and Cambodia’s martial arts communities, side by side.",
-         links=[("Alex on my podcast", "/vietnam-grappling-podcast/alex-jung/"), ("Their site, in Korean", "https://www.street-jiujitsu.com/")]),
+         logo=("/assets/img/street-jiu-jitsu-graffiti.webp", 572, 323, "Street Jiu-Jitsu"),
+         links=[("Meet Street Jiu Jitsu", "/grappling-events/street-jiu-jitsu/"), ("Alex on my podcast", "/vietnam-grappling-podcast/alex-jung/")]),
 ]

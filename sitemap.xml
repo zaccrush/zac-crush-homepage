@@ -2099,6 +2099,84 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/grappling-events/cambodia/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-cambodia.jpg?v=8fe3620b</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/grappling-events/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-events.jpg?v=1023f5c0</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/grappling-events/malaysia/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-malaysia.jpg?v=793b6f05</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/grappling-events/street-jiu-jitsu/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/street-jiu-jitsu.jpg?v=503b64f2</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/VvF_l10zoZg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Pato vs Jang Byungil, Street Jiu-Jitsu Saigon Open 2023</video:title>
+      <video:description>Arkain Grappling against Exo Gym. No-gi, featherweight. A superfight at the first Street Jiu-Jitsu International Saigon Open, December 2, 2023.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/VvF_l10zoZg</video:player_loc>
+      <video:duration>335</video:duration>
+      <video:publication_date>2023-12-20T02:36:05+00:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/k8-cY7Zb8mc/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Jovidon vs Ji Sangwon, Street Jiu-Jitsu Saigon Open 2023</video:title>
+      <video:description>Team Shark against Paraestra Ochang. No-gi, medium heavy. A superfight at the first Street Jiu-Jitsu International Saigon Open, December 2, 2023.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/k8-cY7Zb8mc</video:player_loc>
+      <video:duration>403</video:duration>
+      <video:publication_date>2023-12-20T02:36:08+00:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/WNdsNCb1fmw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Đoàn Anh Tú vs Jang Joonhyuk, Street Jiu-Jitsu Saigon Open 2023</video:title>
+      <video:description>ELAB against Mokpo Jiujitsu. Roosterweight. A superfight at the first Street Jiu-Jitsu International Saigon Open, December 2, 2023.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/WNdsNCb1fmw</video:player_loc>
+      <video:duration>461</video:duration>
+      <video:publication_date>2023-12-20T02:36:11+00:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/jPfef_LKsiM/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Felipe Thanos vs Jeong Jihong, Street Jiu-Jitsu Saigon Open 2023</video:title>
+      <video:description>Jiboia against Team Roots. Black belts, eleven minutes. A superfight at the first Street Jiu-Jitsu International Saigon Open, December 2, 2023.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/jPfef_LKsiM</video:player_loc>
+      <video:duration>658</video:duration>
+      <video:publication_date>2023-12-20T02:36:16+00:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Fis6_0J35Cw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Hisanori Kotani vs Kim Sungbae, Street Jiu-Jitsu Saigon Open 2023</video:title>
+      <video:description>Overlimit Vietnam against Team Roots. Masters black belts. A superfight at the first Street Jiu-Jitsu International Saigon Open, December 2, 2023.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Fis6_0J35Cw</video:player_loc>
+      <video:duration>397</video:duration>
+      <video:publication_date>2023-12-20T02:36:13+00:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ktEDIXco2HQ/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Denis Gurinenko vs Min Hyeonki, Street Jiu-Jitsu Saigon Open 2023</video:title>
+      <video:description>Gracie Barra Nha Trang against Team Roots. The big men. A superfight at the first Street Jiu-Jitsu International Saigon Open, December 2, 2023.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/ktEDIXco2HQ</video:player_loc>
+      <video:duration>432</video:duration>
+      <video:publication_date>2023-12-20T02:42:17+00:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/grappling-events/thailand/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-thailand.jpg?v=b306428c</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/grappling-events/vietnam/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-vietnam.jpg?v=4a7ecaa7</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/gyms/cambodia/cambodian-top-team/</loc>
     <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/cambodian-top-team.jpg?v=c15341b1</image:loc></image:image>
@@ -2247,7 +2325,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/team-shark-saigon/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/team-shark-saigon.jpg?v=b8504e4a</image:loc></image:image>
   </url>
   <url>

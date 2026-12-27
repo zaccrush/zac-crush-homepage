@@ -21,11 +21,14 @@ def link(t, u):
     out = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
     return f'<a class="btn" href="{e_(u)}"{out}>{e_(t)}</a>'
 def nb(t): return re.sub(r"(Jiu[- ]Jitsu)", r'<span class="jj">\1</span>', e_(t))      # never break "Jiu-Jitsu" over two lines
+def mark(d):
+    if "logo" not in d: return ""
+    f, w, h, whose = d["logo"]; return f'<img class="date-logo" src="{f}" alt="{e_(whose)} logo" width="{w}" height="{h}" loading="lazy" decoding="async">\n            '
 def row(d):
     return f'''        <li class="date {d['tone']}" id="{d['key']}" data-ends="{d['ends']}">
           {when(d)}
           <div>
-            <h3>{nb(d['name'])}</h3>
+            {mark(d)}<h3>{nb(d['name'])}</h3>
             <p class="at">{e_(d['place'])}{"<br>" + hours(d) if hours(d) else ""}</p>
             <p>{e_(d['words'])}</p>
             <div class="btns">{"".join(link(*x) for x in d['links'])}</div>
@@ -80,6 +83,10 @@ main = f'''    <section class="page-hero hero-pic t-mist" aria-labelledby="h-sch
       </ol>
     </section>
 
+    <section class="snug" aria-label="More events">
+      <div class="wrap"><div class="site-cta top"><p>Looking for a match of your own? Here’s who runs grappling in Vietnam, Cambodia, Thailand and Malaysia.</p><div class="btns"><a class="btn primary" href="/grappling-events/">See every event</a></div></div></div>
+    </section>
+
     <section class="snug" aria-label="Sponsors">
       <div class="wrap"><div class="site-cta top"><p>Want your business’s name on the next fight night?</p><div class="btns"><a class="btn primary" href="/sponsor/">Sponsor Da Lat Superfights</a></div></div></div>
     </section>
@@ -122,7 +129,7 @@ LIVE = {"eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode
 def who(n, **k): return {"@type": "Person", "name": n, **k}
 HOSTS = {"road-to-vortex": [who("Hun Chanreach", jobTitle="CEO", worksFor={"@type": "SportsOrganization", "name": "Cambodian Top Team"}), {"@type": "SportsOrganization", "name": "Vortex"}],
          "cambodia-nationals": {"@type": "SportsOrganization", "name": "Ju-Jitsu Federation of Cambodia", "member": who("Jasper Paas")},
-         "street-jiu-jitsu-saigon": [who("Alex Jung"), {"@type": "SportsTeam", "name": "Team Shark"}, {"@type": "SportsOrganization", "name": "Street Jiu Jitsu", "url": "https://www.street-jiujitsu.com/"}]}
+         "street-jiu-jitsu-saigon": [who("Alex Jung"), {"@type": "SportsTeam", "name": "Team Shark"}, {"@type": "SportsOrganization", "@id": f"{SITE}/grappling-events/street-jiu-jitsu/#org", "name": "Street Jiu-Jitsu", "url": "https://www.street-jiujitsu.com/"}]}
 def event(d):
     if d["key"] == "da-lat-superfights": return {"@id": f"{SITE}/da-lat-superfights/#event"}
     land = {"KH": "Cambodia", "VN": "Vietnam"}[d["country"]]

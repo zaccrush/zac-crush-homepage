@@ -64,7 +64,7 @@ GYMS = [
         dict(name="Huyền Lê", role=("Lớp nhu thuật cho nữ", "Jiu-jitsu for women")), dict(name="Dung Do", role=("Huấn luyện viên", "Coach")), dict(name="Nguyễn Hoàng Duy", role=("Huấn luyện viên", "Coach"))],
   watch_head=("Xem và nghe", "Watch and listen"),
   cards=[dict(href="/vietnam-grappling-podcast/alex-jung/", pic="sch-alex", t=("Alex trên podcast, tập 20", "Alex on the podcast, episode 20"), q=("Vì sao tên là cá mập, và vì sao Việt Nam giống Hàn Quốc ngày trước.", "Why it’s called Shark, and why Vietnam reminds him of early Korea.")),
-         dict(href="/schedule/", pic="vn-shark-tien", t=("Street Jiu Jitsu Sài Gòn, 27 tháng 2, 2027", "Street Jiu Jitsu Saigon, February 27, 2027"), q=("Hàn Quốc, Việt Nam và Campuchia trên cùng một thảm. Đội của tôi cũng đến.", "Korea, Vietnam and Cambodia on one mat. My team is coming too."))],
+         dict(href="/grappling-events/street-jiu-jitsu/", pic="vn-shark-tien", t=("Street Jiu Jitsu Sài Gòn, 27 tháng 2, 2027", "Street Jiu Jitsu Saigon, February 27, 2027"), q=("Hàn Quốc, Việt Nam và Campuchia trên cùng một thảm. Đội của tôi cũng đến.", "Korea, Vietnam and Cambodia on one mat. My team is coming too."))],
   ssf_pic="vn-shark-duong", ssf_p=("Ở Superfights II, Team Shark đánh hai trận. Cả hai vào hiệp phụ. Cả hai đều thắng.", "Team Shark had two matches at Superfights II. Both went to overtime. They won both."),
   ssf=[("i", ("Kyu Kim đấu với Adam Oscienny và thua.", "Kyu Kim faced Adam Oscienny and lost.")),
        ("ii", ("Alex thắng người bạn cũ Vũ Đình Tiến 2–0 trong hiệp phụ. Bạch Dương thắng điểm Lâm Thị Đoan Trang, cũng trong hiệp phụ.", "Alex beat his old friend Vũ Đình Tiến 2–0 in overtime. Bạch Dương beat Lâm Thị Đoan Trang on points, also in overtime.")),

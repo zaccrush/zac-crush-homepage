@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "5bee6f1687f3",
+  "content": "84785a75e3cb",
   "updated": "2026-12-27"
  },
  "afc-ho-tram/index.html": {
@@ -232,7 +232,7 @@
   "updated": "2026-12-27"
  },
  "book/index.html": {
-  "content": "256e8fdc9e6d",
+  "content": "3ae9bb372f83",
   "updated": "2026-12-27"
  },
  "cambodia/index.html": {
@@ -256,7 +256,7 @@
   "updated": "2026-12-27"
  },
  "faq/index.html": {
-  "content": "a45782b306b6",
+  "content": "eab49b5c8698",
   "updated": "2026-12-27"
  },
  "fightbook-mma/index.html": {
@@ -269,6 +269,30 @@
  },
  "films/index.html": {
   "content": "dda3f25f6f27",
+  "updated": "2026-12-27"
+ },
+ "grappling-events/cambodia/index.html": {
+  "content": "788958340c4a",
+  "updated": "2026-12-27"
+ },
+ "grappling-events/index.html": {
+  "content": "5156f932767f",
+  "updated": "2026-12-27"
+ },
+ "grappling-events/malaysia/index.html": {
+  "content": "020b60df29c0",
+  "updated": "2026-12-27"
+ },
+ "grappling-events/street-jiu-jitsu/index.html": {
+  "content": "841306fd6b24",
+  "updated": "2026-12-27"
+ },
+ "grappling-events/thailand/index.html": {
+  "content": "2596a331ce88",
+  "updated": "2026-12-27"
+ },
+ "grappling-events/vietnam/index.html": {
+  "content": "8bcb1d3664f4",
   "updated": "2026-12-27"
  },
  "gyms/cambodia/cambodian-top-team/index.html": {
@@ -360,8 +384,8 @@
   "updated": "2026-12-26"
  },
  "gyms/vietnam/team-shark-saigon/index.html": {
-  "content": "b4c80a2c50bf",
-  "updated": "2026-12-26"
+  "content": "8ba7d7006b20",
+  "updated": "2026-12-27"
  },
  "gyms/vietnam/thao-dien-jiu-jitsu/index.html": {
   "content": "cf18e2874438",
@@ -468,7 +492,7 @@
   "updated": "2026-12-26"
  },
  "schedule/index.html": {
-  "content": "0b39b60461c4",
+  "content": "26a0933452ab",
   "updated": "2026-12-27"
  },
  "sponsor/index.html": {
@@ -504,7 +528,7 @@
   "updated": "2026-12-27"
  },
  "thailand/index.html": {
-  "content": "5d1f5485a4f9",
+  "content": "87e5b84d66a8",
   "updated": "2026-12-27"
  },
  "the-jungle-grind/bam/index.html": {
@@ -588,7 +612,7 @@
   "updated": "2026-12-23"
  },
  "vietnam/index.html": {
-  "content": "50d6cb62720c",
+  "content": "dc1006281d76",
   "updated": "2026-12-27"
  },
  "vortex-pro/index.html": {
