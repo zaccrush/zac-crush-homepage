@@ -27,4 +27,4 @@ export default async (req, context) => {
     return json({ ...shown(done.list, n), id: done.id }, 201);
   } catch (e) { console.error(e); return json({ code: "again" }, 502); }
 };
-export const config = { path: "/api/dalat/join", method: "POST", rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ["ip", "domain"] } };
+export const config = { path: "/api/dalat/join", method: "POST", rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] } };
