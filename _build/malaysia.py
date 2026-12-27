@@ -102,7 +102,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-my"
         <p>That’s the idea. I push. He pushes back. I use it. Then I end up in one of two safe places: the front headlock, or behind him.</p>
         <p>If you’re pulling and jerking, you’re doing it wrong. It should be effortless.</p>
         <div class="meta"><span>Kuching</span><time datetime="2024-11-30">{day("2024-11-30", True)}</time><span>2 min</span></div>
-        <div class="btns"><button class="btn primary" type="button" data-plays="lesson-film">Watch the lesson</button></div>
+        <div class="btns"><button class="btn primary" type="button" data-plays="lesson-film">Watch the lesson</button><a class="btn" href="/techniques/">Learn it step by step</a></div>
       </div>
       {box("lesson-film", LESSON, "(max-width: 800px) 100vw, 58vw", "Play: Zac teaches wrestling at SBG Borneo")}
     </section>

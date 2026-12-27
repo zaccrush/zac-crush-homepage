@@ -1,7 +1,7 @@
 {
  "about/index.html": {
-  "content": "47c7562a6237",
-  "updated": "2026-12-26"
+  "content": "64bbe5bd5ee9",
+  "updated": "2026-12-27"
  },
  "articles/adcc-rules/index.html": {
   "content": "cfc2a0c37bca",
@@ -160,8 +160,8 @@
   "updated": "2026-12-26"
  },
  "articles/wrestling-takedowns-for-bjj/index.html": {
-  "content": "ea1992f367ed",
-  "updated": "2026-12-26"
+  "content": "0d1d1952bd9f",
+  "updated": "2026-12-27"
  },
  "articles/wrestling-vs-bjj/index.html": {
   "content": "fa54819f2e98",
@@ -228,8 +228,8 @@
   "updated": "2026-12-24"
  },
  "book/index.html": {
-  "content": "fb7b1d8b7310",
-  "updated": "2026-12-26"
+  "content": "5499ca2b2079",
+  "updated": "2026-12-27"
  },
  "cambodia/index.html": {
   "content": "6e29f4670986",
@@ -252,8 +252,8 @@
   "updated": "2026-12-26"
  },
  "faq/index.html": {
-  "content": "e4e384254473",
-  "updated": "2026-12-26"
+  "content": "4bd1d395f257",
+  "updated": "2026-12-27"
  },
  "fightbook-mma/index.html": {
   "content": "2bc779331c08",
@@ -372,12 +372,12 @@
   "updated": "2026-12-25"
  },
  "highlights/index.html": {
-  "content": "e39d596aabc6",
+  "content": "2102210a190a",
   "updated": "2026-12-27"
  },
  "index.html": {
-  "content": "16efdbf149b3",
-  "updated": "2026-12-26"
+  "content": "5ad09fcc34ca",
+  "updated": "2026-12-27"
  },
  "indonesia/index.html": {
   "content": "bd0545b36404",
@@ -412,8 +412,8 @@
   "updated": "2026-12-26"
  },
  "malaysia/index.html": {
-  "content": "711ee0ecf2e1",
-  "updated": "2026-12-24"
+  "content": "76ec0ede3174",
+  "updated": "2026-12-27"
  },
  "myanmar/index.html": {
   "content": "4489e2a645b8",
@@ -470,6 +470,10 @@
  "story/index.html": {
   "content": "ca4f089a6477",
   "updated": "2026-12-25"
+ },
+ "techniques/index.html": {
+  "content": "fc7e14493a96",
+  "updated": "2026-12-27"
  },
  "thailand/index.html": {
   "content": "0ba3ed334205",

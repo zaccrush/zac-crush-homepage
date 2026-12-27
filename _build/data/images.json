@@ -3396,5 +3396,117 @@
    720
   ],
   "alt": ""
+ },
+ "tq-takedowns": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush, in a red and white rash guard, holds an inside tie on his training partner while the class at SBG Borneo watches",
+  "pos": "50% 50%"
+ },
+ "tq-headlock": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush on top of his training partner in a front headlock at SBG Borneo",
+  "pos": "50% 50%"
+ },
+ "tq-s-standing": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush locks a front headlock and looks up before he goes to the anaconda",
+  "pos": "50% 60%"
+ },
+ "tq-s-feel": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush with his hands inside his partner’s arms and his eyes closed, waiting to feel the shot",
+  "pos": "50% 60%"
+ },
+ "tq-s-duck": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush behind his partner with both arms around him after a duck under",
+  "pos": "50% 60%"
+ },
+ "tq-s-snap": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush pushes into his partner from an inside tie and a collar tie before the snap down",
+  "pos": "50% 60%"
+ },
+ "tq-s-elbow": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush blocks his partner’s elbow on the mat before he goes behind",
+  "pos": "50% 60%"
+ },
+ "tq-s-shoot": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush caught under his partner’s sprawl, to show what a bad shot costs",
+  "pos": "50% 60%"
+ },
+ "tq-s-grip": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush kneels in front of his partner and holds up the grip you should never use",
+  "pos": "50% 60%"
+ },
+ "tq-s-lift": {
+  "w": 1080,
+  "h": 1350,
+  "widths": [
+   480,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush in a front headlock, about to come up underneath his partner’s elbow",
+  "pos": "50% 60%"
  }
 }

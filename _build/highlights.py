@@ -122,7 +122,7 @@ main = f'''    <section class="t-deep hl-top" aria-labelledby="h-hl">
         <div class="answers">
 {nl.join(f"          <div><h3>{e_(q)}</h3><p>{e_(a)}</p></div>" for q, a in QA)}
         </div>
-        <p class="note">More of the mat: <a href="/high-school/">high school</a>, <a href="/work/#competitor">the competitor</a>, <a href="/thailand/">Thailand</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/films/">the short films</a>.</p>
+        <p class="note">More of the mat: <a href="/high-school/">high school</a>, <a href="/work/#competitor">the competitor</a>, <a href="/thailand/">Thailand</a>, <a href="/malaysia/">Malaysia</a>, <a href="/indonesia/">Indonesia</a> and <a href="/films/">the short films</a>. Want to learn one? <a href="/techniques/">The techniques</a>.</p>
       </div>
     </section>
 

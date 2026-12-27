@@ -93,7 +93,7 @@ dict(slug="wrestling-takedowns-for-bjj", g=G, q="What are the best wrestling tak
   "Bend your knees, not your back. Keep your head up and your elbows in. Then get your hands on him first: a collar tie on the neck, or two hands on one wrist. If he’s busy fighting your hands, he isn’t attacking your legs.",
   ("h", "1. Snap down to front headlock"),
   "Push him. When he pushes back, step away and pull his head to the mat. Now you’re on top of his shoulders, and you spin behind.",
-  "It’s what I taught at my seminar in Borneo, because he does the work. If you’re pulling and jerking, you’re doing it wrong. There’s two minutes of it on [my Malaysia page](/malaysia/).",
+  "It’s what I taught at my seminar in Borneo, because he does the work. If you’re pulling and jerking, you’re doing it wrong. The whole lesson is on [my techniques page](/techniques/), step by step.",
   ("h", "2. Body lock"),
   "Chest to chest, arms around his waist, hands locked at the small of his back, head tight to his chest. Squeeze his hips to yours and walk him over your outside leg. There’s no shot, so there’s nothing for him to sprawl on. If you’re older, or tall, or your knees complain, start here.",
   ("pic", "chris-lesson", "Chris Kennedy coaching me in Phnom Penh. I still take lessons"),
@@ -113,7 +113,7 @@ dict(slug="wrestling-takedowns-for-bjj", g=G, q="What are the best wrestling tak
       ("How do you avoid getting guillotined on a takedown?", "Keep your head up and tight to his body, get your hips under you quickly, and finish to the side instead of straight into his guard."),
       ("Do takedowns matter in BJJ?", "Yes. They score, they put you on top, and they decide where the match happens. In a real fight you don’t get to start on your knees."),
       ("Are wrestling takedowns allowed in BJJ competitions?", "Yes, almost all of them. Slams and scissor takedowns are the usual exceptions. Check your event’s rules.")],
-  src=[("My wrestling lesson at SBG Borneo, on video", "/malaysia/"), ("Chris Kennedy, Face to Face", "/interviews/chris-kennedy/"), ADCC], rel=["wrestling-vs-bjj", "first-bjj-competition", "adcc-rules"]),
+  src=[("My wrestling lessons at SBG Borneo, on video", "/techniques/"), ("Chris Kennedy, Face to Face", "/interviews/chris-kennedy/"), ADCC], rel=["wrestling-vs-bjj", "first-bjj-competition", "adcc-rules"]),
 
 dict(slug="adcc-rules", g=G, q="What are the ADCC rules?", title="ADCC Rules 2026: Points, Weight Classes and Heel Hooks", tone="t-blue",
   desc="ADCC rules in plain words, from the official September 2026 rulebook: points, match length, negative points, weight classes, and who is allowed to heel hook.",
