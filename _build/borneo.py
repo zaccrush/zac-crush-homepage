@@ -5,7 +5,7 @@ Zac, December 27, 2026: an SBG Borneo team page, "use the podcasts and interview
   Anyone else over 18 who wants to be on it can write to Zac (the block at the end), and then gets a page the same way.
 - The two talks were filmed at Aeon Mall, Kuching, on December 1, 2024. Swee's film leaves out the first minute (it's about somebody else) and silences one swear word. Captions come from speech recognition, corrected by hand where it matters.
 - 2024's list is from the gym's own "SBG Borneo 2024 In Review" (YouTube GyCYMKgEHIE). It isn't embedded, because it names teenagers. The 2026 events are from the Sarawak Tribune and the What About Kuching programme (which prints a phone number: leave it out).
-- Accounts: only the gym's own, from its website and its YouTube channel. Doreen's personal ones, and the Hornbill club's, go in when Zac sends them.
+- Accounts: the gym's own, from its website and its YouTube channel, and the Hornbill club's Instagram, which is a co-author of Zac's own podcast post (instagram.com/p/DDtRN6IvnqA). Doreen's personal ones go in when Zac sends them and she's fine with it.
 """
 from urllib.parse import quote_plus
 from cinema import BOX, JS as REELS
@@ -22,12 +22,12 @@ RENTAP = ("Submission Grappling 2.0 at Rentap Fighting Championship 7 (Sarawak T
 RENTAP_MY = ("The teams at Rentap Fighting Championship 7 (Utusan Borneo, in Malay)", "https://www.utusanborneo.com.my/2026/01/22/submission-grappling-dipertanding-buat-kali-kedua-pada-rentap-fighting-championship")
 WAK = ("What About Kuching 2026 programme (PDF)", "https://wakfestival.com/wp-content/uploads/2026/08/WAK2026-Calendar-Programme-190826.pdf")
 EP47 = ("Vietnam Grappling Podcast, episode 47 (YouTube)", "https://www.youtube.com/watch?v=n6JFvvz1-ZY")
-FOLLOW = [("Instagram", "@sbgborneo", "https://www.instagram.com/sbgborneo"), ("Facebook", "SBG Borneo", "https://www.facebook.com/sbgborneo/"), ("YouTube", "@sbg-borneo", "https://www.youtube.com/@sbg-borneo"), ("Website", "sbgborneo.com", "https://sbgborneo.com/")]
+FOLLOW = [("Instagram", "@sbgborneo", "https://www.instagram.com/sbgborneo"), ("Instagram", "@hornbillgrapplingbjj", "https://www.instagram.com/hornbillgrapplingbjj/"), ("Facebook", "SBG Borneo", "https://www.facebook.com/sbgborneo/"), ("YouTube", "@sbg-borneo", "https://www.youtube.com/@sbg-borneo"), ("Website", "sbgborneo.com", "https://sbgborneo.com/")]
 def follow(h, p): return f'''    <section class="kh-follow vg-follow t-deep" id="follow" aria-labelledby="h-follow">
       <div class="wrap">
         <h2 id="h-follow">{e_(h)}</h2>
         <p>{e_(p)}</p>
-        <ul class="by-four">
+        <ul class="by-five">
 {nl.join(f'          <li><a href="{u}" target="_blank" rel="noopener"><span class="net">{n}</span><b>{e_(w)}</b></a></li>' for n, w, u in FOLLOW)}
         </ul>
       </div>
@@ -177,7 +177,7 @@ main = f'''    <section class="half t-red latest talk boss" aria-labelledby="h-i
   "Her motto is on the gym’s site: “We are stronger together when we learn from each other.”"],
   [("Coaches at", "SBG Borneo, Kuching"), ("Black belt", "Kyokushin karate"), ("In martial arts", "More than 25 years"), ("Also trained", "Boxing, Muay Thai and jiu-jitsu"), ("Certified", "SBG Coach Training Level 1, first aid and CPR"), ("Cares most about", "Women’s self-defense")])}
 
-{follow("Follow what she’s building", "The gym’s own pages. That’s where the next event shows up first.")}
+{follow("Follow what she’s building", "The gym and the Hornbill Grappling club. That’s where the next event shows up first.")}
 
 {answers(QA)}
 
@@ -272,7 +272,7 @@ main = f'''    <section class="page-hero hero-pic t-deep" aria-labelledby="h-gym
       <div class="pic">{pic("my-qa", "(max-width: 800px) 100vw, 47vw")}</div>
     </section>
 
-{follow("Follow them", "The gym’s own pages. One tap and you’re there.")}
+{follow("Follow them", "The gym’s own pages, and the Hornbill Grappling club’s. One tap and you’re there.")}
 
     <section class="t-mist" id="where" aria-labelledby="h-where">
       <div class="wrap camp">
@@ -291,7 +291,7 @@ main = f'''    <section class="page-hero hero-pic t-deep" aria-labelledby="h-gym
 
 {CTA}
 {BOX}'''
-GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#gym", "name": "SBG Borneo", "alternateName": "Straight Blast Gym Borneo", "url": U, "description": "Brazilian jiu-jitsu gym in Kuching, Sarawak, Malaysia, part of SBG International.", "image": f"{SITE}/assets/img/z/bo-group-1800.webp", "hasMap": MAP, "sameAs": [u for _, _, u in FOLLOW],
+GYM = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#gym", "name": "SBG Borneo", "alternateName": "Straight Blast Gym Borneo", "url": U, "description": "Brazilian jiu-jitsu gym in Kuching, Sarawak, Malaysia, part of SBG International.", "image": f"{SITE}/assets/img/z/bo-group-1800.webp", "hasMap": MAP, "sameAs": [u for _, _, u in FOLLOW if "hornbill" not in u],
        "address": {"@type": "PostalAddress", "streetAddress": "The Laksamana Commercial Suites, Block A, Jalan Laksamana Cheng Ho", "postalCode": "93350", "addressLocality": "Kuching", "addressRegion": "Sarawak", "addressCountry": "MY"},
        "employee": [{"@type": "Person", "@id": HUB + "doreen-wong/#doreen-wong", "name": "Doreen Wong", "jobTitle": "Coach"}, {"@type": "Person", "name": "Eric", "jobTitle": "Head coach"}]}
 page = {"@type": "WebPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "SBG Borneo", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "about": [{"@id": GYM["@id"]}, Z], "mainEntity": {"@id": GYM["@id"]}, "author": Z, "breadcrumb": {"@id": U + "#breadcrumb"},
