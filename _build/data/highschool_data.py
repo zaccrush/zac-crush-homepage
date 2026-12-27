@@ -89,7 +89,7 @@ SOURCES = [
 ]
 
 QA = [
-    ("Where did Zac Crush go to high school?", "Alleghany High School in Alleghany County, Virginia. VMI’s 2003-04 wrestling guide lists him as Zach Crush of Clifton Forge, Virginia, from Alleghany."),
+    ("Where did Zac Crush go to high school?", "Alleghany High School in Alleghany County, Virginia. VMI’s 2003-04 wrestling guide lists him from Clifton Forge, Virginia, out of Alleghany."),
     ("What weight did Zac Crush wrestle in high school?", "Mostly 135 pounds in his last season, 2002 to 2003, with matches at 140 and 145. The season before, he placed in his district at 130."),
     ("How did Zac Crush do in his last high school season?", "He finished second at 135 pounds in the Blue Ridge District and in Virginia’s Region III, and won his first match at the Group AA state tournament 10-1. The dual-meet results that survive show 14 wins: five pins, two technical falls, a major decision, a 10-7 decision and five forfeits."),
     ("Did Zac Crush place at the Virginia state tournament?", "No. In March 2003 he won his first-round match at 135 pounds 10-1, lost in the quarterfinals and lost his next match in the consolation bracket."),
