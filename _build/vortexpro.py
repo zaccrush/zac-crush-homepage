@@ -25,7 +25,7 @@ WHO = [("saroth", "Rin Saroth", "The main event. Cambodia", [("Instagram", "http
        ("koromak", "Koromak Chanreach", "The co-main event. Cambodia", [("My Kun Khmer", "https://mykunkhmer.com/koramak-chanreach/"), *CTT]),
        ("netajit", "Netajit", "Takhellambam Netajit. India", [("Facebook", "https://www.facebook.com/netatakhellambam.enaobatakhellambam")]),
        ("catalan", "Rene Catalan Jr.", "Philippines", [("Instagram", "https://www.instagram.com/theisraelcatalan/"), ("His record", "https://www.sherdog.com/fighter/Rene-Catalan-Jr-337611")]),
-       ("sapalo", "Deyson Sapalo", "Angola", [("YouTube", "https://www.youtube.com/watch?v=iniFLqKl4n0"), ("His record", "https://www.tapology.com/fightcenter/fighters/591719-deyson-sapalo")]),
+       ("sapalo", "Deyson Sapalo", "Angola", [("YouTube", "https://www.youtube.com/watch?v=iniFLqKl4n0"), ("His record", "https://www.tapology.com/fightcenter/fighters/591719-deizon-b-k-sapalo")]),
        ("amandoran", "Jerlen Amandoran", "Philippines", [("Her record", "https://www.tapology.com/fightcenter/fighters/524575-jerlen-amandoron")]),
        ("chakora", "Chakora Chanreach", "Cambodia", CTT), ("harani", "Harani Chanreach", "Cambodia", CTT),
        ("iboyaima", "Iboyaima", "The main event. India", []), ("abdoli", "Amir Abdoli", "The co-main event. Iran", []), ("reza", "Mohammad Reza", "Iran", []), ("abolfes", "Abolfes", "77 kg", []), ("imperial", "Brookshield Imperial", "Philippines", [])]
