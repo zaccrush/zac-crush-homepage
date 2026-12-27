@@ -21,21 +21,21 @@ G={
 "W":(1.10,[[(.0,-.03),(.12,.5),(.25,1.02)],[(.52,.12),(.38,.55),(.26,1.0)],[(.50,.10),(.62,.55),(.75,1.02)],[(1.02,-.06),(.90,.5),(.75,1.0)]]),
 "Y":(.74,[[(.0,-.03),(.48,.54)],[(1.02,-.05),(.62,.42),(.44,1.05)]]),
 "’":(.16,[[(.7,-.10),(.55,.10),(.2,.34)]]),
-".":(.20,[[(.05,.90),(.6,.94),(.9,.98)]]),
+".":(.20,[[(.10,.90),(.55,.905),(1.0,.90)]]),
 " ":(.30,[]),
 }
-def compose(lines,W,seed,gap=.05,tilt=-3.6,hs=None,wt=.33,track=.20,slant=.13,drips=True):
+def compose(lines,W,seed,gap=.20,tilt=-2.2,hs=None,wt=.30,track=.25,slant=.10,drips=False):
     """returns canvas size, strokes text, y where the last block starts (fraction)"""
     r=random.Random(seed); out=[]; y=0; pad=W*.045; iw=W-2*pad; rows=[]
     for li,(txt,stretch) in enumerate(lines):
         un=sum(G[c][0] for c in txt)+track*(len(txt)-1); h=iw/un*stretch; rows.append((txt,iw/un,h)); 
     y=pad*1.1+math.tan(math.radians(-tilt))*W*.5+W*.01; tops=[]
-    for (txt,k,h) in rows: tops.append(y); y+=h*(1+gap)+k*wt*.55
+    for i,(txt,k,h) in enumerate(rows): tops.append(y); y+=h*(1+gap)+k*wt*.55+(W*.022 if i==len(rows)-2 else 0)      # a little more air above the last word
     H=int(y+pad*1.6+math.tan(math.radians(-tilt))*W*.42); n=0; T=[]
     for li,((txt,k,h),top) in enumerate(zip(rows,tops)):
         x=pad; w=k*wt*(1.0+.45*(h/k-1)); lean=slant*h
         for ci,c in enumerate(txt):
-            adv,strokes=G[c]; jx=r.uniform(-.025,.025)*k; jy=r.uniform(-.03,.03)*h; sc=1+r.uniform(-.035,.035); rot=math.radians(r.uniform(-2.2,2.2))
+            adv,strokes=G[c]; jx=r.uniform(-.012,.012)*k; jy=r.uniform(-.012,.012)*h; sc=1+r.uniform(-.015,.015); rot=math.radians(r.uniform(-1.1,1.1))
             for st in strokes:
                 pts=[]
                 for i,p in enumerate(st):
@@ -44,7 +44,7 @@ def compose(lines,W,seed,gap=.05,tilt=-3.6,hs=None,wt=.33,track=.20,slant=.13,dr
                     X,Y=x+px+jx+(.5-(py/h))*lean,top+py+jy; Y+=math.tan(math.radians(tilt))*(X-W/2)
                     f=i/max(1,len(st)-1); pr=[1.06,1.0,.93][0 if f<.25 else 1 if f<.75 else 2]*r.uniform(.94,1.06)
                     pts.append((X,Y,pr))
-                L=sum(math.dist(a[:2],b[:2]) for a,b in zip(pts,pts[1:])); T.append((L,li,w*(1.0 if c=='.' else .8 if c=='’' else 1)*r.uniform(.88,1.12),pts,(r.uniform(.45,.95) if c not in '.’' else 0),r.uniform(.98,1.30)))
+                L=sum(math.dist(a[:2],b[:2]) for a,b in zip(pts,pts[1:])); T.append((L,li,w*(1.0 if c=='.' else .8 if c=='’' else 1)*r.uniform(.96,1.05),pts,(r.uniform(.45,.95) if c not in '.’' else 0),r.uniform(.98,1.30)))
             x+=adv*k+track*k
     # writing time: each stroke takes as long as it is long, with a small lift between; lines overlap a touch
     tot=sum(t[0]**.75 for t in T)*1.12; now=0; S=[]

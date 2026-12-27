@@ -4,7 +4,7 @@
   var box = document.getElementById('paint'); if (!box) return;
   var cv = box.querySelector('canvas'), pw = box.querySelector('.pw'), pic = box.querySelector('picture'), hold = box.querySelector('.hold'), dabs = [].slice.call(box.querySelectorAll('.dab'));
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 960px)'), save = navigator.connection && navigator.connection.saveData;
-  var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false }), D = '/assets/img/paint/', V = '?v=' + box.dataset.v, Q = JSON.parse(box.dataset.looks);
+  var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: matchMedia('(prefers-reduced-motion: reduce)').matches }), D = '/assets/img/paint/', V = '?v=' + box.dataset.v, Q = JSON.parse(box.dataset.looks);
   function give() { box.classList.remove('wait', 'wet'); }                       // no drawing here: the finished words are a picture
   if (!gl) return give();
   var FS = 'precision highp float;varying vec2 p;uniform vec2 R;uniform vec4 bw,bp;uniform vec3 g0,g1,f0,f1,s0,s1;uniform float S,T,P,Z,flat_;uniform vec4 c0,c1;uniform sampler2D W,L,E,A,B;' +
