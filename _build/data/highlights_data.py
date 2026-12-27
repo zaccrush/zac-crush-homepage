@@ -13,7 +13,7 @@ To change the film: put the new files under the same names in assets/video/ and 
 REEL = dict(
     key="highlights-reel", secs=114, date="2026-12-25",
     name="The Wrestler: Zac Crush’s competition highlights",
-    desc="Two minutes of Zac Crush on the mat, told as a story: his family’s camcorder in a Virginia high school gym in 2003, the takedowns and a rear naked choke in overtime twenty years later, two matches with Rafael Raimond of Dagestan, and why he wrestles. From Roll Pro 1, the ADCC Asian Open, the ADCC Thailand Superfights on UFC Fight Pass, ADCC Malaysia, C88 and Saigon Fight Factory 008, with the commentators’ own words and an original score.")
+    desc="Two minutes of Zac Crush on the mat, told as a story: his family’s camcorder in a Virginia high school gym in 2003, the takedowns and a rear naked choke in overtime twenty years later, two matches with Rafael Raimond of Dagestan, and why he wrestles. From Roll Pro 1, the ADCC Asian Open, the ADCC Thailand Superfights on UFC Fight Pass, ADCC Malaysia, C88 and Saigon Fight Factory 008, with the commentators’ own words.")
 
 # The loops under the film: assets/video/KEY.mp4 (silent, a few seconds, 4:5) and KEY.jpg.
 MOVES = [
