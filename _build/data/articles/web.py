@@ -465,7 +465,7 @@ dict(slug="does-a-website-need-ssl", g="web", up=UP, tone="t-deep", pic="swim", 
          ("How do I get the padlock on my website?", "Turn on the certificate where the site is hosted. On builders it’s automatic. On your own hosting it’s usually one setting.")],
      src=[CHR, CFL, NSM, MINE], rel=["how-much-does-a-domain-name-cost", "what-is-web-hosting-and-what-does-it-cost", "how-to-get-a-website-on-google"]),
 
-dict(slug="website-builder-vs-custom-website", g="web", up=UP, tone="t-blue", pic="zac", cap="Me, pleased with myself",
+dict(slug="website-builder-vs-custom-website", g="web", up=UP, tone="t-blue", pic="suit-smile", cap="On set, in a suit and tie",
      q="Website builder or custom website: what’s the difference?", title="Website Builder vs Custom Website: The Difference",
      desc="A builder rents you a template you fill in yourself. A custom site is made for you and belongs to you. How to tell which one you need.",
      short="A builder like Wix or Squarespace rents you a template and the tools to fill it in yourself, for a monthly fee. A custom website is made for you, around what you have to say, and you own the result. Builders cost less money. Custom costs less of your time.",

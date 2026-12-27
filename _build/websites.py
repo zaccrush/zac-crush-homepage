@@ -129,7 +129,7 @@ MOCK = f'''<figure class="mk" data-look="">
             <div class="mk-win" aria-hidden="true">
               <div class="mk-bar"><i></i><i></i><i></i><span>yourname.com</span></div>
               <div class="mk-site">
-                <div class="mk-pics">{"".join(f'<span data-pic="{k}">{shot(d["pic"], {"fighter": "50% 0", "gym": "50% 74%", "event": "50% 20%", "business": "50% 40%", "story": "50% 20%"}.get(k, "50% 60%"), "(max-width: 960px) 92vw, 600px")}</span>' for k, d in DEMO.items())}</div>
+                <div class="mk-pics">{"".join(f'<span data-pic="{k}">{shot(d["pic"], {"fighter": "50% 100%", "gym": "50% 74%", "event": "50% 20%", "business": "50% 40%", "story": "50% 20%"}.get(k, "50% 60%"), "(max-width: 960px) 92vw, 600px")}</span>' for k, d in DEMO.items())}</div>
                 <div class="mk-top"><b data-m="name">Your name</b><span data-m="nav"></span></div>
                 <div class="mk-say"><p data-m="head"></p><span class="mk-go" data-m="go"></span></div>
                 <div class="mk-play" hidden><svg viewBox="0 0 24 24"><path d="M7 3L20 12L7 21Z"/></svg><span data-m="play"></span></div>
