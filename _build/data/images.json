@@ -3901,5 +3901,49 @@
    1080
   ],
   "alt": "Zac Crush, an Ocean Club grappler and Mirko Horn flexing arm in arm"
+ },
+ "cj-hero": {
+  "w": 1660,
+  "h": 2076,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Coach Jackson in a black and white rash guard showing Bam Bam how a kick starts, on the mats in Phnom Penh",
+  "pos": "40% 30%"
+ },
+ "cj-grin": {
+  "w": 2160,
+  "h": 2160,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Coach Jackson grinning as he holds Bam Bam down in a grappling round, Zac Crush kneeling beside them",
+  "pos": "70% 40%"
+ },
+ "cj-coach": {
+  "w": 1380,
+  "h": 1725,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Coach Jackson grinning in the middle of a grappling round",
+  "pos": "60% 40%"
+ },
+ "cj-hands": {
+  "w": 2160,
+  "h": 2700,
+  "widths": [
+   400,
+   720,
+   1080
+  ],
+  "alt": "Zac Crush raising a grappler’s hand after a match on Coach Jackson’s mats, the other grappler beside them",
+  "pos": "45% 30%"
  }
 }

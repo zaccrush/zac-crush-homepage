@@ -1,6 +1,6 @@
 {
  "about/index.html": {
-  "content": "84785a75e3cb",
+  "content": "f276e255b9e9",
   "updated": "2026-12-27"
  },
  "afc-ho-tram/index.html": {
@@ -232,7 +232,7 @@
   "updated": "2026-12-27"
  },
  "book/index.html": {
-  "content": "3ae9bb372f83",
+  "content": "32a9a432fd36",
   "updated": "2026-12-27"
  },
  "cambodia/index.html": {
@@ -256,7 +256,7 @@
   "updated": "2026-12-27"
  },
  "faq/index.html": {
-  "content": "eab49b5c8698",
+  "content": "c5e3155b7286",
   "updated": "2026-12-27"
  },
  "fightbook-mma/index.html": {
@@ -299,8 +299,12 @@
   "content": "0ef0d1939ded",
   "updated": "2026-12-27"
  },
+ "gyms/cambodia/coach-jackson/index.html": {
+  "content": "22ac8aa9e581",
+  "updated": "2026-12-27"
+ },
  "gyms/cambodia/index.html": {
-  "content": "331f53e3ffcb",
+  "content": "0f302ad0ee22",
   "updated": "2026-12-27"
  },
  "gyms/cambodia/kick-center/index.html": {
@@ -316,15 +320,15 @@
   "updated": "2026-12-26"
  },
  "gyms/index.html": {
-  "content": "3ff56e04c9ed",
+  "content": "4c2698a8742e",
   "updated": "2026-12-27"
  },
  "gyms/indonesia/index.html": {
-  "content": "87bcaf276f9a",
+  "content": "a3bba4533420",
   "updated": "2026-12-27"
  },
  "gyms/malaysia/index.html": {
-  "content": "644346735ea4",
+  "content": "5ef8855d43c2",
   "updated": "2026-12-27"
  },
  "gyms/vietnam/10th-planet-saigon/index.html": {
@@ -348,7 +352,7 @@
   "updated": "2026-12-26"
  },
  "gyms/vietnam/index.html": {
-  "content": "2f3c378558cf",
+  "content": "fd1a39ba8356",
   "updated": "2026-12-27"
  },
  "gyms/vietnam/jiboia-martial-arts/index.html": {
