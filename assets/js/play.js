@@ -7,7 +7,7 @@
   function fine(p) { if (p) p.catch(function () { if (cur) cur.stage.classList.add('on'); }); }
 
   /* ---------- YouTube: some phones ignore autoplay in a frame, so the player is also told to play; if it still won't, it starts without sound ---------- */
-  var frames = [];
+  var frames = [], SHY = matchMedia('(hover: none)').matches || (/Safari\//.test(navigator.userAgent) && !/Chrome|Chromium|Edg|Android/.test(navigator.userAgent));      // Safari and phones
   function tell(f, name) { if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: name, args: [] }), '*'); }
   document.addEventListener('load', function (e) {
     var f = e.target; if (f.tagName !== 'IFRAME' || f.src.indexOf('enablejsapi=1') < 0) return;
@@ -24,7 +24,7 @@
     var s = d.event === 'onStateChange' ? d.info : d.info && typeof d.info === 'object' && typeof d.info.playerState === 'number' ? d.info.playerState : null;
     if (d.event === 'onReady' || d.event === 'initialDelivery' || s !== null) {
       if (x.state === null) x.state = -1;
-      if (!x.asked) { x.asked = true; tell(x.f, 'playVideo'); if (matchMedia('(hover: none)').matches) setTimeout(function () { if (x.state === -1 || x.state === 5) { tell(x.f, 'mute'); tell(x.f, 'playVideo'); } }, 2600); }
+      if (!x.asked) { x.asked = true; tell(x.f, 'playVideo'); var tries = 0, nudge = SHY && setInterval(function () { if (x.state === 1 || x.state === 3 || ++tries > 6 || !x.f.isConnected) return clearInterval(nudge); tell(x.f, 'mute'); tell(x.f, 'playVideo'); }, 900); }
     }
     if (s === null) return; var was = x.state; x.state = s;
     if (cur && cur.media === x.f) { if (s === 1) cur.stage.classList.add('on'); if (s === 0 && was > 0) over(); }
