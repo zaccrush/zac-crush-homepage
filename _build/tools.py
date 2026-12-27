@@ -105,7 +105,7 @@ pm_main = f'''    <section class="page-hero hero-pic" aria-labelledby="h-pm">
           <p class="lede">Two names, a date and a place. Add photos if you have them. You get a poster for your story and one for your feed, and your photos never leave your phone.</p>{presented("poster")}
           <div class="btns"><a class="btn primary" href="#make">Make one</a></div>
         </div>
-        {pic("mcring", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+        {pic("gma-stage", "(max-width: 960px) 100vw, 50vw", "", "eager")}
       </div>
     </section>
 
@@ -304,7 +304,7 @@ hub_main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h
           <p class="lede">A poster for your next fight, and what a website really costs. No account, nothing to install. Then five lists for when you’re about to pay for software.</p>
           <nav class="toc" aria-label="On this page"><a href="#poster">Fight poster maker</a><a href="#cost">Website cost calculator</a><a href="#lists">The lists</a></nav>
         </div>
-        {pic("gma-stage", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+        {pic("suit-smile", "(max-width: 960px) 100vw, 50vw", "", "eager")}
       </div>
     </section>
 
