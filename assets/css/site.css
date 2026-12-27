@@ -1146,3 +1146,9 @@ section.vx.bam-corner { padding: clamp(56px, 6vw, 104px) 0; background: radial-g
 .bam-sent { margin-top: 24px; } .bam-sent blockquote { margin: 14px 0 22px; padding-left: 16px; border-left: 4px solid #ff3a26; font-size: 21px; overflow-wrap: anywhere; white-space: pre-line; }
 .bam-heard { margin-top: 36px; } .bam-heard ol { list-style: none; margin: 14px 0 0; padding: 0; max-height: 420px; overflow-y: auto; } .bam-heard li { padding: 14px 0; border-top: 1px solid var(--rule); } .bam-heard li p { font-size: 19px; font-weight: 700; overflow-wrap: anywhere; white-space: pre-line; } .bam-heard li b { color: #f6dc93; } .bam-heard li .reply { margin-top: 8px; font-weight: 400; color: var(--sub); }
 @media (max-width: 760px) { .bam-two { grid-template-columns: minmax(0, 1fr); } .vx-home h2 span + span { font-size: 17.4vw; } .vx-home h2 span:first-child { font-size: 9.4vw; } }
+
+/* ---------- SBG Borneo, Doreen Wong and Swee (borneo.py) ---------- */
+.yearlist { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg); } .yearlist li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 6px clamp(20px, 4vw, 72px); align-items: baseline; padding: clamp(16px, 1.7vw, 28px) 0; border-bottom: 1px solid var(--rule); } .yearlist time { font-weight: 900; font-stretch: 88%; font-size: clamp(30px, 3.5vw, 60px); line-height: .95; letter-spacing: -.03em; color: var(--accent); } .yearlist p { margin-top: 6px; color: var(--sub); max-width: 38em; } .yearlist a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.rounds.names { grid-template-columns: none; display: flex; flex-wrap: wrap; } .rounds.names li { flex: none; } .rounds.names button { width: auto; padding: 0 16px; }
+@media (max-width: 680px) { .yearlist li { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1001px) { .kh-follow ul.by-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

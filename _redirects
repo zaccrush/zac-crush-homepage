@@ -197,7 +197,11 @@
 # Malaysia aliases
 /my                        /malaysia/                  301
 /borneo                    /malaysia/                  301
-/sbg-borneo                /malaysia/                  301
+/sbg-borneo                /gyms/malaysia/sbg-borneo/  301
+/sbg                       /gyms/malaysia/sbg-borneo/  301
+/swee                      /interviews/swee/           301
+/doreen                    /interviews/doreen-wong/    301
+/doreen-wong               /interviews/doreen-wong/    301
 /zac-crush-malaysia        /malaysia/                  301
 
 # Thailand, Myanmar and Indonesia aliases

@@ -768,7 +768,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/malaysia/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-malaysia.jpg?v=e664ed34</image:loc></image:image>
   </url>
   <url>
@@ -2090,6 +2090,11 @@
     </video:video>
   </url>
   <url>
+    <loc>https://zaccrush.com/gyms/malaysia/sbg-borneo/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/sbg-borneo.jpg?v=0fdefa20</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://zaccrush.com/gyms/vietnam/10th-planet-saigon/</loc>
     <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/10th-planet-saigon.jpg?v=892f2852</image:loc></image:image>
@@ -2239,6 +2244,40 @@
       <video:content_loc>https://zaccrush.com/assets/video/highlights-reel.mp4</video:content_loc>
       <video:duration>114</video:duration>
       <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/interviews/doreen-wong/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/doreen-wong.jpg?v=e056a5aa</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/doreen-wong.jpg</video:thumbnail_loc>
+      <video:title>Doreen Wong of SBG Borneo, Face to Face with Zac Crush</video:title>
+      <video:description>Coach and organizer Doreen Wong tells Zac Crush why she made him wrestle ten people in a row at a mall in Kuching, how she found him, and what it takes to bring jiu-jitsu to Sarawak.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/doreen-wong.mp4</video:content_loc>
+      <video:duration>608</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/interviews/swee/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/swee.jpg?v=1c6aceb0</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/swee.jpg</video:thumbnail_loc>
+      <video:title>Swee of SBG Borneo, Face to Face with Zac Crush</video:title>
+      <video:description>In a shopping mall in Kuching, Swee tells Zac Crush how a fishmonger who only did squats found jiu-jitsu, lost his first tournament by having too much fun, and started thinking about superfights.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/swee.mp4</video:content_loc>
+      <video:duration>798</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/swee-vs-zac.jpg</video:thumbnail_loc>
+      <video:title>Swee against Zac Crush in the shark tank at SBG Borneo</video:title>
+      <video:description>Swee snaps Zac Crush down into a front headlock and finishes him, with live commentary by the gym. SBG Borneo, Kuching, November 30, 2024.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/swee-vs-zac.mp4</video:content_loc>
+      <video:duration>50</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -2492,7 +2531,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/borneo/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-47.jpg?v=5dc70c38</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/n6JFvvz1-ZY/maxresdefault.jpg</video:thumbnail_loc>

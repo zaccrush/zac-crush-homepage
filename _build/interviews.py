@@ -18,12 +18,12 @@ nl = "\n"
 WALL = "(max-width: 680px) 50vw, 25vw"
 def at(html, pos): return re.sub(r' style="object-position:[^"]*"', "", html).replace("<img ", f'<img style="object-position:{pos}" ', 1) if pos else html   # a tighter crop just for the card
 def tile(p): return f'''        <li><a class="who" href="{p['url']}"><span class="pic">{at(pic(p['pic'], WALL, alt=""), p.get("pos"))}</span><h3 class="nametape">{e_(p['name'])}</h3><p>{e_(p['line'])}</p></a></li>'''
-def others(key):
+def others(key, first=()):
     """The strip at the end of each interview: three of the others, and the way to the whole section."""
     return f'''    <section class="more-people" id="more" aria-labelledby="h-more">
       <div class="wrap head-row"><h2 id="h-more">Face to Face</h2><p>More people I’ve sat down with, or stood next to. <a class="lnk" href="/interviews/">All the interviews</a></p></div>
       <ul class="wall four">
-{nl.join(tile(p) for p in [p for p in PEOPLE if p["key"] != key][:3])}
+{nl.join(tile(p) for p in sorted((p for p in PEOPLE if p["key"] != key), key=lambda p: p["key"] not in first)[:3])}
         <li><a class="who you" href="/book/"><span class="pic"><b>You?</b></span><h3 class="nametape">Your name here</h3><p>Got something to say? I’ll bring the mic.</p></a></li>
       </ul>
     </section>'''

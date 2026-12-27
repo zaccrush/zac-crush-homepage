@@ -93,6 +93,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-my"
           <li>Saturday: the wrestling seminar</li>
           <li>Sunday: takedown games at Aeon Mall</li>
         </ul>
+        <div class="btns"><a class="btn primary" href="/gyms/malaysia/sbg-borneo/">Meet the team</a><a class="btn" href="/interviews/doreen-wong/">Meet the boss</a></div>
       </div>
     </section>
 
@@ -153,7 +154,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-my"
       <div class="wrap">
         <div>
           <h2 id="h-ep">I brought the microphone too.</h2>
-          <p class="lede">Swee, Lorna, Fatima and Ken are building grappling in Kuching. When the seminar was over, they told me how.</p>
+          <p class="lede"><a href="/interviews/swee/">Swee</a>, Lorna, Fatima and Ken are building grappling in Kuching. When the seminar was over, they told me how.</p>
           <div class="btns"><a class="btn" href="{EP['page']}">Read about the episode</a><a class="btn" href="/gyms/malaysia/">Where to train in Malaysia</a></div>
         </div>
         <div class="screen" id="player" data-id="{EP['id']}" data-start="0" data-title="Vietnam Grappling Podcast Ep. 47: Borneo’s grapplers">
@@ -210,7 +211,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-my"
 MY = {"@type": "Country", "@id": U + "#malaysia", "name": "Malaysia", "sameAs": "https://en.wikipedia.org/wiki/Malaysia"}
 KCH = {"@type": "City", "@id": U + "#kuching", "name": "Kuching", "sameAs": "https://en.wikipedia.org/wiki/Kuching", "containedInPlace": {"@id": MY["@id"]}}
 KL = {"@type": "City", "@id": U + "#kuala-lumpur", "name": "Kuala Lumpur", "sameAs": "https://en.wikipedia.org/wiki/Kuala_Lumpur", "containedInPlace": {"@id": MY["@id"]}}
-SBG = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": U + "#sbg-borneo-gym", "name": "SBG Borneo", "alternateName": "Straight Blast Gym Borneo", "description": "Brazilian jiu-jitsu gym in Kuching, Sarawak, Malaysia, part of SBG International.",
+SBG = {"@type": ["SportsActivityLocation", "ExerciseGym"], "@id": SITE + "/gyms/malaysia/sbg-borneo/#gym", "url": SITE + "/gyms/malaysia/sbg-borneo/", "name": "SBG Borneo", "alternateName": "Straight Blast Gym Borneo", "description": "Brazilian jiu-jitsu gym in Kuching, Sarawak, Malaysia, part of SBG International.",
        "address": {"@type": "PostalAddress", "addressLocality": "Kuching", "addressRegion": "Sarawak", "addressCountry": "MY"}, "containedInPlace": {"@id": KCH["@id"]}}
 def mall(name, city): return {"@type": "Place", "name": name, "address": {"@type": "PostalAddress", "addressLocality": city, "addressCountry": "MY"}}
 DONE = {"eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode"}
