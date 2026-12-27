@@ -1,0 +1,3 @@
+How the Dragon MMA seminar films were cut (Dec 27, 2026). Not part of the site build.
+Source: Zac's Drive folder "WRESTLING SEMINAR W/ HIEP", saved as src/1547.mov and so on (takes.tsv says which seconds). track.py finds the two wrestlers, vids.py is the cut list (every cut on a bar of the music), rn.py renders, mix2.py lays one uncut track, fin2.py joins, afix.py pulls down sound peaks, vtt2.py writes the captions, pics2.py the posters and covers. Needs archivo.ttf, yolo11s.onnx, the four Kevin MacLeod tracks and score.py from the claude.ai project (claude/techniques-builder.md).
+yt.json: titles, descriptions and tags for YouTube, for these twelve videos and tech-top-pressure.
