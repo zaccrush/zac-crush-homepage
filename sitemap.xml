@@ -2632,6 +2632,14 @@
       <video:duration>91</video:duration>
       <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
     </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/nACpicLzPs4/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>There are more of us coming</video:title>
+      <video:description>In Khmer: Bam Bam came from Ratanakiri to fight in Phnom Penh, and more fighters from the province are on their way.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/nACpicLzPs4</video:player_loc>
+      <video:duration>38</video:duration>
+      <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/i/</loc>
