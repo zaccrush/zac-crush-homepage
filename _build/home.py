@@ -4,12 +4,8 @@ from shell import DATA, HERE, PLAY, ROOT, day, e_, expand, iso, pic
 sys.path.insert(0, str(DATA))
 from latest import LATEST as N
 from schedule import HIDE, stops
-import say
-from today import AGO, band
-import fightweek, voices
+import voices
 
-FIGHT_WEEK = True      # Road to Vortex sits where Where is Zac today was (Zac, Dec 27, 2026). False puts it back.
-TOP = fightweek.window() if FIGHT_WEEK else band()      # Bam Bam’s coconut game and messages are on /road-to-vortex/#bam-corner
 from offers import NEWS, NEWS_JS, PAID, evolve
 
 def at(html, pos): return re.sub(r' style="object-position:[^"]*"', "", html).replace("<img ", f'<img style="object-position:{pos}" ', 1) if pos else html   # where the faces are, for the wide crop
@@ -18,19 +14,26 @@ def player(v, sizes, label):
     return f'''<button class="facade" type="button" {own} data-title="{e_(v['title'])}" aria-label="{e_(label)}">{at(pic(v['pic'], sizes), v.get("pos"))}{PLAY}</button>'''
 length = lambda v: f"{round(v['secs'] / 60)} min"
 watch = f'''<a class="btn primary" href="https://www.youtube.com/watch?v={N['id']}" target="_blank" rel="noopener">Watch on YouTube</a>''' if N.get("id") else '''<button class="btn primary" type="button" data-plays="latest">Play the interview</button>'''
-latest = f'''    <section class="half t-deep latest" id="latest" aria-labelledby="h-latest">
-      <div class="pic">{player(N, "(max-width: 800px) 100vw, 50vw", "Play the interview with " + N["guest"])}</div>
-      <div>
-        <h2 id="h-latest">Latest interview</h2>
-        <h3 class="nametape">{e_(N['guest'])}</h3>
-        <p>{e_(N['line'])}</p>
-        <div class="meta"><span>{e_(N['place'])}</span><time datetime="{N['date']}">{day(N['date'], True)}</time><span>{length(N)}</span></div>
-        <div class="btns">{watch}<a class="btn" href="/interviews/">More interviews</a></div>
-      </div>
+latest = f'''    <section class="latest t-mist torn" id="latest" aria-labelledby="h-latest" data-pop>
+      <div class="wrap"><div class="spread">
+        <div class="pic">{player(N, "(max-width: 800px) 100vw, 62vw", "Play the interview with " + N["guest"])}</div>
+        <div class="leaf-r t-deep">
+          <h2 id="h-latest">Latest interview</h2>
+          <h3 class="nametape">{e_(N['guest'])}</h3>
+          <p>{e_(N['line'])}</p>
+          <div class="meta"><span>{e_(N['place'])}</span><time datetime="{N['date']}">{day(N['date'], True)}</time><span>{length(N)}</span></div>
+          <div class="btns">{watch}<a class="btn" href="/interviews/">More interviews</a></div>
+        </div>
+      </div></div>
     </section>'''
+# The paper. The pictures are drawn once by _build/paper/make.py; the look is assets/css/paper.css, which only this page loads.
+stamp = lambda *fs: hashlib.sha1(b"".join(f.read_bytes() for f in fs)).hexdigest()[:8]
+PP, PV = "/assets/img/paper/", "?v=" + stamp(*sorted((ROOT / "assets/img/paper").iterdir()))
+def hill(n, h): return f'<picture class="{n}"><source type="image/avif" srcset="{PP}{n}-1200.avif{PV} 1200w, {PP}{n}-2400.avif{PV} 2400w" sizes="max(100vw, 1180px)"><img src="{PP}{n}-1200.webp{PV}" srcset="{PP}{n}-1200.webp{PV} 1200w, {PP}{n}-2400.webp{PV} 2400w" sizes="max(100vw, 1180px)" alt="" width="2400" height="{h}"></picture>'
+RIDER = (HERE / "paper/rider.svg").read_text().strip()
 # One stamp for the opening film and its stills: it changes with the files, so nobody keeps an old cut from a cache.
 FILM = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/video").glob("film-*")))).hexdigest()[:8]
-main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__TODAY__", TOP).replace("__LATEST__", latest).replace("__STOPS__", stops()).replace("__NEWS__", NEWS).replace("__EVOLVE__", evolve("home")).replace("__PAID__", PAID).replace("__FILM__", FILM).rstrip()
+main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__FAR__", hill("far", 820)).replace("__MID__", hill("mid", 560)).replace("__FRONT__", hill("front", 300)).replace("__RIDER__", RIDER).replace("__P__", PP).replace("__V__", PV).replace("__LATEST__", latest).replace("__STOPS__", stops().replace('class="t-deep"', 'class="t-deep torn stubs" data-pop', 1).replace("Full schedule</a>", 'Full schedule</a> <a class="lnk" href="/where-is-zac/">Where is Zac today?</a>')).replace("__NEWS__", NEWS.replace('class="t-blue"', 'class="t-blue torn post"', 1).replace("asking calm", "letter").replace("</form>", '</form>\n        <div class="pocket" aria-hidden="true"><span class="stamp st-saigon"></span></div>')).replace("__EVOLVE__", evolve("home")).replace("__PAID__", PAID).replace("__FILM__", FILM).rstrip()
 SCRIPT = '''  <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     // The opening film: a still first, then the loop starts by itself, for everyone (Zac's call; the pause button stays on screen).
@@ -73,8 +76,13 @@ SCRIPT = '''  <script>
       if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) nudge(); else if (v.parentNode) v.pause(); }).observe(film);
     })();
 __HIDE__
-__AGO__
-__SAY__
+    // Paper: a block stands up once, the first time it comes on screen. Without this script, or with Reduce Motion, it is already standing.
+    (function () {
+      if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('pop');
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -22% 0px' });
+      document.querySelectorAll('[data-pop]').forEach(function (n) { io.observe(n); });
+    })();
 __NEWS_JS__
     // Blocks that moved off the homepage on Dec 28, 2026: old links still land on them.
     (function () { var to = { voices: '/about/#voices', reach: '/work/', press: '/work/#press', work: '/work/', watch: '/highlights/', places: '/travels/', johnny: '/johnny-tri-nguyen/', showcase: '/beyond-the-fight/liam-resnekov/', 'your-story': '/the-jungle-grind/#your-story', 'bam-corner': '/road-to-vortex/#bam-corner' }[location.hash.slice(1)]; if (to) location.replace(to); })();
@@ -103,7 +111,8 @@ __NEWS_JS__
   </script>'''
 p = ROOT / "index.html"; s = p.read_text()
 s = re.sub(r"<main>.*?</main>", lambda m: "<main>\n" + main + "\n  </main>", s, count=1, flags=re.S)
-s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM).replace("__HIDE__", HIDE).replace("__AGO__", fightweek.WINDOW_JS if FIGHT_WEEK else AGO).replace("__SAY__", "" if FIGHT_WEEK else say.JS).replace("__NEWS_JS__", NEWS_JS), s, count=1, flags=re.S)
+s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM).replace("__HIDE__", HIDE).replace("__NEWS_JS__", NEWS_JS), s, count=1, flags=re.S)
+s = re.sub(r'(\s*<link rel="stylesheet" href="/assets/css/paper\.css[^>]*>)?\s*</head>', f'\n  <link rel="stylesheet" href="/assets/css/paper.css?v={stamp(ROOT / "assets/css/paper.css")}">\n</head>', s, count=1)
 # the latest interview and the lesson, for search engines
 SITE = "https://zaccrush.com"
 def node(v, me):
