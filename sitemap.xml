@@ -5,12 +5,12 @@
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush.jpg?v=e19a5554</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy.jpg</video:thumbnail_loc>
-      <video:title>Chris Kennedy on teaching jiu-jitsu in Cambodia, with Zac Crush</video:title>
-      <video:description>Zac Crush sits down with grappling and wrestling coach Chris Kennedy on the mat in Phnom Penh, Cambodia: 25 years of grappling, wrestling in New Jersey and Utah, how he teaches beginners, and what Cambodian grappling needs next.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/chris-kennedy.mp4</video:content_loc>
-      <video:duration>580</video:duration>
-      <video:publication_date>2026-12-22T00:00:00+07:00</video:publication_date>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/mirko-horn.jpg</video:thumbnail_loc>
+      <video:title>Mirko Horn at Ocean Club on Christmas Day, with Zac Crush</video:title>
+      <video:description>After a day of wrestling at Jiu-Jitsu Ocean Club in Lâm Đồng, Mirko Horn tells Zac Crush what he saw in the kids there, and what comes next for pool jitsu.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/mirko-horn.mp4</video:content_loc>
+      <video:duration>170</video:duration>
+      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -1523,14 +1523,6 @@
     <loc>https://zaccrush.com/interviews/mirko-horn/</loc>
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/mirko-horn.jpg?v=334df845</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/mirko-horn.jpg</video:thumbnail_loc>
-      <video:title>Mirko Horn at Ocean Club on Christmas Day, with Zac Crush</video:title>
-      <video:description>After a day of wrestling at Jiu-Jitsu Ocean Club in Lâm Đồng, Mirko Horn tells Zac Crush what he saw in the kids there, and what comes next for pool jitsu.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/mirko-horn.mp4</video:content_loc>
-      <video:duration>170</video:duration>
-      <video:publication_date>2026-12-26T00:00:00+07:00</video:publication_date>
-    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/michael-hillebrand/</loc>
@@ -1577,6 +1569,14 @@
     <loc>https://zaccrush.com/interviews/chris-kennedy/</loc>
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/chris-kennedy.jpg?v=ab5dbabf</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy.jpg</video:thumbnail_loc>
+      <video:title>Chris Kennedy on teaching jiu-jitsu in Cambodia, with Zac Crush</video:title>
+      <video:description>Zac Crush sits down with grappling and wrestling coach Chris Kennedy on the mat in Phnom Penh, Cambodia: 25 years of grappling, wrestling in New Jersey and Utah, how he teaches beginners, and what Cambodian grappling needs next.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/chris-kennedy.mp4</video:content_loc>
+      <video:duration>580</video:duration>
+      <video:publication_date>2026-12-22T00:00:00+07:00</video:publication_date>
+    </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy-teaching.jpg</video:thumbnail_loc>
       <video:title>Chris Kennedy teaches Zac Crush: two moves for every position</video:title>
