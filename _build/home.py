@@ -12,9 +12,10 @@ FIGHT_WEEK = True      # Road to Vortex sits where Where is Zac today was (Zac, 
 TOP = fightweek.window() if FIGHT_WEEK else band()      # Bam Bam’s coconut game and messages are on /road-to-vortex/#bam-corner
 from offers import NEWS, NEWS_JS, PAID, evolve
 
+def at(html, pos): return re.sub(r' style="object-position:[^"]*"', "", html).replace("<img ", f'<img style="object-position:{pos}" ', 1) if pos else html   # where the faces are, for the wide crop
 def player(v, sizes, label):
     own = f'data-src="{v["src"]}"' + (f' data-captions-src="{v["captions"]}"' if v.get("captions") else "") if v.get("src") else f'data-id="{v["id"]}"'
-    return f'''<button class="facade" type="button" {own} data-title="{e_(v['title'])}" aria-label="{e_(label)}">{pic(v['pic'], sizes)}{PLAY}</button>'''
+    return f'''<button class="facade" type="button" {own} data-title="{e_(v['title'])}" aria-label="{e_(label)}">{at(pic(v['pic'], sizes), v.get("pos"))}{PLAY}</button>'''
 length = lambda v: f"{round(v['secs'] / 60)} min"
 watch = f'''<a class="btn primary" href="https://www.youtube.com/watch?v={N['id']}" target="_blank" rel="noopener">Watch on YouTube</a>''' if N.get("id") else '''<button class="btn primary" type="button" data-plays="latest">Play the interview</button>'''
 latest = f'''    <section class="half t-deep latest" id="latest" aria-labelledby="h-latest">

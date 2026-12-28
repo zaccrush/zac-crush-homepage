@@ -9,7 +9,7 @@ import re, sys
 from shell import CTA, DATA, PLAY, ROOT, SCRIPT as YT_SCRIPT, SITE, Z, crumbs, day, e_, faq, iso, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
 from people import PEOPLE
-from latest import LATEST, LESSON
+from latest import CHRIS, LESSON, MIRKO
 from talks import GROUPS
 from cinema import JS as REELS
 
@@ -152,8 +152,6 @@ render("interviews/michael-hillebrand/index.html", U, TITLE, DESC, "article", f"
 
 # ---------- Mirko Horn: Christmas Day 2026 at Ocean Club ----------
 U = HUB + "mirko-horn/"; G = {"@id": U + "#mirko-horn"}
-TALK = dict(src="/assets/video/mirko-horn.mp4", captions="/assets/video/mirko-horn.vtt", thumb="/assets/video/mirko-horn.jpg", secs=170, pic="iv-mirko", title="Mirko Horn at Ocean Club on Christmas Day, with Zac Crush",
-            desc="After a day of wrestling at Jiu-Jitsu Ocean Club in Lâm Đồng, Mirko Horn tells Zac Crush what he saw in the kids there, and what comes next for pool jitsu.", date="2026-12-25", up="2026-12-26")
 MOMENTS = [(0, "A gym in the mountains, called Ocean Club"), (24, "“Raw potential”"), (42, "Why this is the place to be"), (62, "What he saw in the takedown games"), (96, "The tough match at the end"), (120, "The future of pool jitsu")]
 QA = [("Who is Mirko Horn?", "A German grappler and MMA fighter, and my best friend. He started MMA at 34, and he was the guest on episode 7 of the Vietnam Grappling Podcast.", None),
       ("What did he think of Ocean Club?", "That everybody there is highly motivated, with raw potential. If you live west of Đà Lạt and don’t want to drive an hour and a half to train, he says, this is the place to be.", 24),
@@ -163,7 +161,7 @@ QA = [("Who is Mirko Horn?", "A German grappler and MMA fighter, and my best fri
 TITLE = "Mirko Horn Interview, Christmas 2026 | Zac Crush"
 DESC = "Mirko Horn sits down with Zac Crush on Christmas Day at Jiu-Jitsu Ocean Club in Lâm Đồng, Vietnam: the kids, the takedown games and the future of pool jitsu."
 main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
-      {box("interview", TALK, "(max-width: 800px) 100vw, 53vw", "Play the interview with Mirko Horn", "eager")}
+      {box("interview", MIRKO, "(max-width: 800px) 100vw, 53vw", "Play the interview with Mirko Horn", "eager")}
       <div>
         {nav("Mirko Horn")}
         <h1 id="h-iv">Mirko Horn is lost in the sauce.</h1>
@@ -189,7 +187,7 @@ main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
 {CTA}'''
 guest = {"@type": "Person", **G, "name": "Mirko Horn", "jobTitle": "Grappler and MMA fighter", "description": "German grappler and MMA fighter, and the inventor of pool jitsu.", "nationality": {"@type": "Country", "name": "Germany"}}
 render("interviews/mirko-horn/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/mirko-horn.jpg", "Zac Crush and Mirko Horn laughing in folding chairs at Jiu-Jitsu Ocean Club",
-       nodes(U, TITLE, DESC, "Mirko Horn", guest, QA, [video(U, "interview", TALK, G, MOMENTS)], "2026-12-26"), main, own_script("interview"), "a-blue")
+       nodes(U, TITLE, DESC, "Mirko Horn", guest, QA, [video(U, "interview", MIRKO, G, MOMENTS)], "2026-12-26"), main, own_script("interview"), "a-blue")
 
 # ---------- Chris Kennedy ----------
 U = HUB + "chris-kennedy/"; G = {"@id": U + "#chris-kennedy"}
@@ -203,17 +201,17 @@ QA = [("Who is Chris Kennedy?", "A grappling and wrestling coach in Phnom Penh, 
 TITLE = "Chris Kennedy Interview, Phnom Penh | Zac Crush"
 DESC = "Grappling and wrestling coach Chris Kennedy talks to Zac Crush in Phnom Penh: how he teaches beginners, why experimenting works and what Cambodia needs next."
 main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
-      {box("interview", LATEST, "(max-width: 800px) 100vw, 53vw", "Play the interview with Chris Kennedy", "eager")}
+      {box("interview", CHRIS, "(max-width: 800px) 100vw, 53vw", "Play the interview with Chris Kennedy", "eager")}
       <div>
         {nav("Chris Kennedy")}
         <h1 id="h-iv">Chris Kennedy wants you to mess with it.</h1>
         <p class="lede">He shows you a move, then tells you to go and play with it. I brought my team down from Ratanakiri to train with him at The Kick Center in Phnom Penh. Afterwards we sat against the wall and I asked him why it works.</p>
-        <div class="meta"><span>Phnom Penh</span><time datetime="{LATEST['date']}">{day(LATEST['date'], True)}</time><span>10 min</span></div>
+        <div class="meta"><span>Phnom Penh</span><time datetime="{CHRIS['date']}">{day(CHRIS['date'], True)}</time><span>10 min</span></div>
         <div class="btns"><button class="btn primary" type="button" data-plays="interview">Play the interview</button><a class="btn" href="#the-lesson">The lesson</a></div>
       </div>
     </section>
 
-{chapters(MOMENTS, LATEST["quote"], "Chris, on why more gyms will work", 406)}
+{chapters(MOMENTS, CHRIS["quote"], "Chris, on why more gyms will work", 406)}
 
     <section class="half flip t-blue latest talk" id="the-lesson" aria-labelledby="h-ls">
       <div>
@@ -238,7 +236,7 @@ main = f'''    <section class="half t-deep latest talk" aria-labelledby="h-iv">
 {CTA}'''
 guest = {"@type": "Person", **G, "name": "Chris Kennedy", "jobTitle": "Grappling and wrestling coach", "description": "Grappling and wrestling coach in Phnom Penh, Cambodia.", "workLocation": {"@type": "City", "name": "Phnom Penh"}}
 render("interviews/chris-kennedy/index.html", U, TITLE, DESC, "article", f"{SITE}/assets/og/chris-kennedy.jpg", "Zac Crush and Chris Kennedy laughing on the mat in Phnom Penh",
-       nodes(U, TITLE, DESC, "Chris Kennedy", guest, QA, [video(U, "interview", LATEST, G, MOMENTS), video(U, "lesson", LESSON, G)], "2026-12-23"), main, own_script("interview"), "a-blue")
+       nodes(U, TITLE, DESC, "Chris Kennedy", guest, QA, [video(U, "interview", CHRIS, G, MOMENTS), video(U, "lesson", LESSON, G)], "2026-12-23"), main, own_script("interview"), "a-blue")
 
 # ---------- Jasper Paas ----------
 U = HUB + "jasper-paas/"; G = {"@id": U + "#jasper-paas"}; YT = "XkybGAmyO38"
