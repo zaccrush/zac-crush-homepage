@@ -29,7 +29,7 @@ latest = f'''    <section class="latest t-mist torn" id="latest" aria-labelledby
 # The paper. The pictures are drawn once by _build/paper/make.py; the look is assets/css/paper.css, which only this page loads.
 stamp = lambda *fs: hashlib.sha1(b"".join(f.read_bytes() for f in fs)).hexdigest()[:8]
 PP, PV = "/assets/img/paper/", "?v=" + stamp(*sorted((ROOT / "assets/img/paper").iterdir()))
-def hill(n, h): return f'<picture class="{n}"><source type="image/avif" srcset="{PP}{n}-1200.avif{PV} 1200w, {PP}{n}-2400.avif{PV} 2400w" sizes="max(100vw, 1180px)"><img src="{PP}{n}-1200.webp{PV}" srcset="{PP}{n}-1200.webp{PV} 1200w, {PP}{n}-2400.webp{PV} 2400w" sizes="max(100vw, 1180px)" alt="" width="2400" height="{h}"></picture>'
+def hill(n, h): return f'<picture class="{n}"><source type="image/avif" srcset="{PP}{n}-1200.avif{PV} 1200w, {PP}{n}-2400.avif{PV} 2400w" sizes="max(100vw, 1180px)"><img decoding="async" fetchpriority="low" src="{PP}{n}-1200.webp{PV}" srcset="{PP}{n}-1200.webp{PV} 1200w, {PP}{n}-2400.webp{PV} 2400w" sizes="max(100vw, 1180px)" alt="" width="2400" height="{h}"></picture>'
 RIDER = (HERE / "paper/rider.svg").read_text().strip()
 # One stamp for the opening film and its stills: it changes with the files, so nobody keeps an old cut from a cache.
 FILM = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/video").glob("film-*")))).hexdigest()[:8]
@@ -70,7 +70,9 @@ SCRIPT = '''  <script>
       hold.hidden = false; show(false);
       hold.addEventListener('click', function (e) { e.stopPropagation(); held = !v.paused; if (held) v.pause(); else play(); });
       if (navigator.connection && navigator.connection.saveData) { held = true; return; }
-      play();
+      // The still is painted before the film is fetched, so a slow phone has a picture at once.
+      var still = film.querySelector('.reel img'), begin = function () { requestAnimationFrame(function () { setTimeout(function () { if (!held) play(); }, 60); }); };
+      if (still.decode) still.decode().then(begin, begin); else begin();
       document.addEventListener('visibilitychange', nudge); window.addEventListener('pageshow', nudge);
       ['pointerdown', 'touchstart', 'keydown', 'scroll'].forEach(function (t) { window.addEventListener(t, function (e) { if (!e.target.closest || !e.target.closest('.hold')) nudge(); }, { passive: true }); });
       if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) nudge(); else if (v.parentNode) v.pause(); }).observe(film);

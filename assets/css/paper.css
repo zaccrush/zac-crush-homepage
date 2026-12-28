@@ -10,7 +10,6 @@ main .t-mist, main .t-deep, main .t-blue { background-image: var(--grain); }
 
 /* ---------- The opening: his film as the sky, torn hills in front of it ---------- */
 .pp-top { --L: max(100vw, 1180px); max-height: none; overflow: clip; background: var(--ink); }
-.pp-top .reel { bottom: 12%; }
 .pp-top .hold { z-index: 6; top: 16px; bottom: auto; }
 .ground { position: absolute; inset: auto 0 0; }
 .hills picture { position: absolute; left: calc(50% - var(--L) / 2); width: var(--L); max-width: none; } .hills img { width: 100%; max-width: none; height: auto; }
