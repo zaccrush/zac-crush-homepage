@@ -7,6 +7,10 @@
   var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: matchMedia('(prefers-reduced-motion: reduce)').matches }), D = '/assets/img/paint/', V = '?v=' + box.dataset.v, Q = JSON.parse(box.dataset.looks);
   function give() { box.classList.remove('wait', 'wet'); }                       // no drawing here: the finished words are a picture
   if (!gl) return give();
+  // No graphics chip (a search engine's renderer, Google's speed test, a few old phones): the processor would draw every frame and the page would stall.
+  // There the finished painting is shown instead. Google's phone test, Dec 28, 2026: 9 seconds of blocking without this, on a page that sells websites.
+  var info = gl.getExtension('WEBGL_debug_renderer_info'), chip = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+  if (/swiftshader|llvmpipe|software|basic render/i.test(chip)) return give();
   var FS = 'precision highp float;varying vec2 p;uniform vec2 R;uniform vec4 bw,bp;uniform vec3 g0,g1,f0,f1,s0,s1;uniform float S,T,P,Z,flat_;uniform vec4 c0,c1;uniform sampler2D W,L,E,A,B;' +
     'vec4 cov(sampler2D t,vec2 u,vec4 c){float a=bp.z/bp.w,z=1./c.w;vec2 k=a>c.x?vec2(1.,c.x/a):vec2(a/c.x,1.);k*=z;vec2 o=(1.-k)*vec2(c.y,c.z);return texture2D(t,o+u*k);}' +
     'vec4 pk(sampler2D t,vec2 q){q.y=clamp(q.y,.003,.997);return vec4(texture2D(t,vec2(q.x,(q.y+2.)/3.)).r,texture2D(t,vec2(q.x,(q.y+1.)/3.)).r,0.,texture2D(t,vec2(q.x,q.y/3.)).r);}' +
@@ -46,7 +50,10 @@
     function fit(u, o, q, z) { var f = up && q.pos2 || q.pos; gl.uniform4f(U(u), o.r, f[0], f[1], 1 + .07 * (1 - Math.exp(-z / 7))); }      // the photo comes closer, slowly
     fit('c0', A, a, za); fit('c1', B || A, n, zb); use(words, 1); use(ed, 2); use(A.t, 3); use((B || A).t, 4); use(wall, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  var slow = 0;
   function step(t) {
+    // A chip that can't keep up (twenty frames in a row slower than 16 a second, once the words are on): the painting stops repainting by itself. The play button starts it again.
+    if (auto && !moving && T >= 1.1) { slow = t - last > 60 ? slow + 1 : 0; if (slow > 20) { auto = false; sign(); } }
     raf = 0; var d = Math.min(.05, (t - last) / 1000 || 0); last = t;
     if (P < 1.1) P += d / 1.35; if (P > .3 && T < 1.1) T += d / 4.1;
     if (moving) { S += d / (still ? .45 : 1.75); if (S > .6 && !moving.said) { moving.said = 1; look(to); } if (S >= (still ? 1 : 1.2)) { from = to; A = B; za = zb; S = 0; moving = false; wait = 0; load((from + 1) % Q.length); } }
