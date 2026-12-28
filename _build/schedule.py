@@ -6,6 +6,7 @@ import datetime, re, sys
 from urllib.parse import quote
 from shell import CTA, DATA, ROOT, SITE, Z, crumbs, e_, faq, person, pic, press, render, website
 sys.path.insert(0, str(DATA))
+import prices as P
 from next_dates import DATES, WA, hours
 
 U = f"{SITE}/schedule/"
@@ -86,6 +87,10 @@ main = f'''    <section class="page-hero hero-pic t-mist" aria-labelledby="h-sch
 
     <section class="snug" aria-label="More events">
       <div class="wrap"><div class="site-cta top"><p>Looking for a match of your own? Here’s who runs grappling in Vietnam, Cambodia, Thailand and Malaysia.</p><div class="btns"><a class="btn primary" href="/grappling-events/">See every event</a></div></div></div>
+    </section>
+
+    <section class="snug" data-ends="{P.CAMP_WHEN[1]}" aria-label="Train first">
+      <div class="wrap"><div class="site-cta top"><p>Want to get ready first? Train with me in Banlung, {P.CAMP_WHEN[0]}, from ${P.CAMPS[0][3]}.</p><div class="btns"><a class="btn primary" href="/the-jungle-grind/#camp">See the camps</a></div></div></div>
     </section>
 
     <section class="snug" aria-label="Sponsors">
