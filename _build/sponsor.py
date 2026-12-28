@@ -157,6 +157,7 @@ def both_languages(out, url, vi, en_url, vi_url):
     f.write_text(s)
 
 def build(lang, T, out, url, og):
+    T = {**T, "qa": T["qa"][:4]}      # bare bones: four answers
     vi = lang == "vi"; num, pct, when, facts = words(lang)
     big = (lambda p: dong(p[-1]).rsplit(" ", 1)) if vi else (lambda p: [usd(p[-2]), ""])       # the big figure, and the word after it
     other = (lambda p: do(p[-2])) if vi else (lambda p: vnd(p[-1]))                            # the same price in the other currency
@@ -359,6 +360,10 @@ def build(lang, T, out, url, og):
 
 {in_vietnamese(CTA) if vi else CTA}'''
 
+    for cut in ("audience", "how"):      # bare bones, Dec 28, 2026
+        gone = re.search(rf'    <section id="{cut}".*?</section>\n\n', main, flags=re.S)
+        old = "".join(f'<span id="{i}"></span>' for i in re.findall(r' id="([^"]+)"', gone[0]) if i != cut and not i.startswith("h-"))      # old addresses land on the form
+        main = main.replace(gone[0], "").replace('<div class="wrap split asking calm ws-ask">', '<div class="wrap split asking calm ws-ask">' + old, 1)
     share = f"{SITE}/assets/og/{og}.jpg"; qa = [(q, say(x)) for q, x in T["qa"]]
     def both(p, **more): return [{"@type": "UnitPriceSpecification", "priceCurrency": c, **({"minPrice": v} if more else {"price": v}), **more} for c, v in (("USD", p[-2]), ("VND", p[-1]))]
     offers = [{"@type": "Offer", "@id": f"{U}#{p[0]}-offer", "name": f"{T['packs'][p[0]][0]}, Da Lat Superfights", "description": ". ".join(you(x, True) for x in T["packs"][p[0]][2]) + ".", "url": f"{url}#{p[0]}",

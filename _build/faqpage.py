@@ -15,6 +15,7 @@ sys.path.insert(0, str(DATA))
 from faq_words import ANSWER, REWORD
 from articles import ALL as ARTICLES
 nl = "\n"
+BARE = True      # Zac, Dec 28, 2026: bare bones. The page holds 40 hand-written questions; each page keeps its own answers. False brings every page’s questions back.
 F = ROOT / "faq/index.html"; HERE = SITE + "/faq/"
 MORE = json.loads((DATA / "faq_more.json").read_text())
 SSF, VGP, BTF = "saigon-superfights", "vietnam-grappling-podcast", "beyond-the-fight"
@@ -122,6 +123,7 @@ def extra(sec):
         seen.add(norm(x["q"])); more_ld.append(x); rows.append(one(x["q"], rich(x["a"]), src=source(x["u"])))
     return nl.join(rows)
 hand = re.findall(r'<section id="([^"]+)"', main)
+if BARE: MORE, EXTRA, PAGES, found = [], [], [], {}
 for sec in hand:                                   # more questions at the end of the hand-written sections
     rows = extra(sec)
     if rows:
@@ -134,11 +136,11 @@ new = [section(i, head, line, batch(text, pages)) for i, head, line, text, pages
 if found:
     print("FAQ: put these pages in PAGES in faqpage.py:", ", ".join(found))
     new.append(section("around-the-site", "More from around the site", "The newest pages.", batch("See the page", sorted(found))))
-k = after("zac-crush"); s = s[:k] + new.pop(0) + "\n\n" + s[k:]      # the big questions come second, right after who Zac is
-k = s.index("    <!--cta-->"); s = s[:k] + "\n\n".join(new) + "\n\n" + s[k:]
+if new: k = after("zac-crush"); s = s[:k] + new.pop(0) + "\n\n" + s[k:]      # the big questions come second, right after who Zac is
+if new: k = s.index("    <!--cta-->"); s = s[:k] + "\n\n".join(new) + "\n\n" + s[k:]
 lost = [x["q"] for x in MORE if x not in more_ld]
 if lost: sys.exit(f"BUILD STOPPED\n - faq_more.json: no place on the page for {lost}")
-vague = [q for q in re.findall(r"<h[34]>(.*?)</h[34]>", s[s.index("data-auto"):]) if re.match(r"(?:What|Where|When|Why|How|Who|Did|Does|Do|Has|Is|Was|Can)\b[^?]*\b(?:he|she|they|him|her|them|this(?! site))\b", re.sub("“.*?”", "", q)) and not re.search(r"Zac|[A-Z]\w+ [A-Z]", q[4:])]
+vague = [] if BARE else [q for q in re.findall(r"<h[34]>(.*?)</h[34]>", s[s.index("data-auto"):]) if re.match(r"(?:What|Where|When|Why|How|Who|Did|Does|Do|Has|Is|Was|Can)\b[^?]*\b(?:he|she|they|him|her|them|this(?! site))\b", re.sub("“.*?”", "", q)) and not re.search(r"Zac|[A-Z]\w+ [A-Z]", q[4:])]
 if vague: print("FAQ: these need fuller wording in data/faq_words.py:", vague)
 
 # ---------- the list of sections, the counts and the structured data ----------
@@ -158,9 +160,11 @@ if s != F.read_text(): F.write_text(s)
 for f in ("about/index.html", "book/index.html", "llms.txt"):
     t = (ROOT / f).read_text(); t2 = counted(t)
     if t2 != t: (ROOT / f).write_text(t2)
-f = ROOT / "llms-full.txt"; t = f.read_text(); head = "### Also asked on kf-arena.com and thejunglegrind.com"
-if head in t: t = t[:t.index(head)]
-t = re.sub(r"^## Frequently asked questions \(\d+\)", f"## Frequently asked questions ({len(page['mainEntity'])})", t.rstrip(), flags=re.M)
-t += f"\n\n{head}\n\n" + "\n\n".join(f"**Q: {x['q']}**\n\n" + re.sub(r"\]\(/", f"]({SITE}/", x["a"]) for x in more_ld) + "\n"
-if t != f.read_text(): f.write_text(t)
-print(f"FAQ: {N} questions, {len(page['mainEntity'])} of them marked up here")
+if BARE: print(f"FAQ: {N} questions")
+else:
+    f = ROOT / "llms-full.txt"; t = f.read_text(); head = "### Also asked on kf-arena.com and thejunglegrind.com"
+    if head in t: t = t[:t.index(head)]
+    t = re.sub(r"^## Frequently asked questions \(\d+\)", f"## Frequently asked questions ({len(page['mainEntity'])})", t.rstrip(), flags=re.M)
+    t += f"\n\n{head}\n\n" + "\n\n".join(f"**Q: {x['q']}**\n\n" + re.sub(r"\]\(/", f"]({SITE}/", x["a"]) for x in more_ld) + "\n"
+    if t != f.read_text(): f.write_text(t)
+    print(f"FAQ: {N} questions, {len(page['mainEntity'])} of them marked up here")

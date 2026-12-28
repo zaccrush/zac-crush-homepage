@@ -184,6 +184,7 @@ QA += [("What does a one-time price mean for a website from Zac Crush?", f"You p
        ("What if I want an expensive domain for my website?", "That’s your choice and your bill. Names sold as premium, and endings like .ai or .io, cost more every year. Zac’s price for the website doesn’t change, because the domain is never part of it."),
        ("Does Zac Crush buy or hold domains for clients?", "No. He doesn’t resell domains or take a commission on them. The domain stays in your account, you keep the login, and he only gets access to its settings to connect the site."),
        ("Is there a contract for a website from Zac Crush?", "Yes. Before work starts you get a short agreement in plain language: what’s built, the price, the dates, who owns what, and a one-page sheet about your domain. Care has its own, and you can stop it any time.")]
+QA = QA[:6]      # bare bones, Dec 28, 2026: six answers
 # The four rules about a client's domain (Zac, Dec 26, 2026). The same four are in the client agreement's domain sheet: change both.
 RULES = [("You buy it, in your own name.", "On your own card, in your own account. I’m never the owner."),
          ("It isn’t in my price.", "A normal .com is about $10 to $20 a year. A premium name or an ending like .ai costs more, and that’s your call."),
@@ -440,6 +441,8 @@ main = f'''    <section class="page-hero hero-pic t-blue ptop" id="paint" aria-l
 
 {CTA}'''
 
+for cut in ("example", "yours", "compare"):      # bare bones, Dec 28, 2026
+    main, n = re.subn(rf'    <section[^>]*id="{cut}".*?</section>\n\n', "", main, count=1, flags=re.S); assert n == 1, cut
 JS = (ROOT / "_build/templates/websites.js").read_text().rstrip()
 for k, v in {"__T__": SUM, "__X__": XN, "__CARE__": P.CARE, "__R__": {"jobs": {k: c for k, _, c, _ in P.RESCUE}, "look": P.LOOK, "hour": P.HOUR, "min": P.HOURS_MIN, "rush": P.RUSH}, "__K__": {k: {**{x: d[x] for x in ("start", "h1", "hi", "q", "hint", "link")}, **NAMES[k]} for k, d in KINDS.items()} | {"rescue": {**FIX, **NAMES["rescue"]}}, "__M__": {k: {"head": d["head"], "go": d["go"]} for k, d in DEMO.items()}}.items(): JS = JS.replace(k, json.dumps(v, ensure_ascii=False))
 JS = JS.replace("__WA__", WA).replace("__TG__", TG).replace("__LI__", LI)
