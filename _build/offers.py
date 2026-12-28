@@ -3,6 +3,7 @@
 Prices and packages: data/prices.py. The sponsor page: sponsor.py. This file also fills the markers in the two pages edited by hand, /book/ and /the-jungle-grind/:
 <!--offer NAME--><!--/offer--> takes what's in FILL below.
 """
+from photos import pic
 import re, sys
 from urllib.parse import quote
 from shell import DATA, ROOT, e_, pic
@@ -50,24 +51,20 @@ CAMP_PAGE = "https://thejunglegrind.com/competition-camp"
 CAMP_ASK = "Start date: \nName: \nExperience: \nInjuries I should know about: \nHow many of us: \nWhere I'd like to stay (with you, a hotel, not sure): \nFood (vegan, allergies): "
 def camps():
     def one(c):
-        k, name, days, price, start, gets = c
-        ask = WA + "?text=" + quote(f"Hi Zac, I'm interested in the {name} ({days}).\n{CAMP_ASK}")
-        return f'''          <article class="svc pack sp-card {'t-deep' if k == 'week' else 't-mist'}">
-            <div><h3>{name}</h3><p class="price"><b>{usd(price)}</b> <span>{days}</span></p><p class="note">{start}</p></div>
-            <ul class="plain">{"".join(f"<li>{g}</li>" for g in gets)}</ul>
-            <footer><a class="btn primary" href="{e_(ask)}" target="_blank" rel="noopener">Ask for this one</a></footer>
+        photo, name, price, line = c
+        return f'''          <article class="jgt">
+            {pic(photo, "(max-width: 760px) 92vw, 400px")}
+            <h3>{name}</h3>
+            <p class="jgt-from">From {usd(price)}</p>
+            <p>{line}</p>
           </article>'''
     return f'''    <section id="camp" data-ends="{P.CAMP_WHEN[1]}" aria-labelledby="h-camps">
       <div class="wrap">
-        <div class="head-row"><h2 id="h-camps">Train with me in January.</h2><p>{P.CAMP_WHEN[0]}, in Banlung, Cambodia. Wrestling, jiu-jitsu and no-gi, for your next tournament or your first one. All levels.</p></div>
-        <div class="svcs">
+        <div class="head-row"><h2 id="h-camps">Come to the jungle in January.</h2><p>{P.CAMP_WHEN[0]}, in Banlung, Cambodia. Tell me what you want out of it. We talk, and I send you a plan with one price.</p></div>
+        <div class="jgts">
 {nl.join(one(c) for c in P.CAMPS)}
         </div>
-        <div class="split" id="customize" style="margin-top:56px">
-          <h2>Customize your camp.</h2>
-          <div><p class="lede">Talk to me and we’ll design it together. There’s a variety of places to stay, starting from about $10 a night: our own accommodation, and hotels in town. Tell me your dates, how many you are, what you like and what you eat.</p>
-          <div class="btns"><a class="btn primary" href="{e_(WA + "?text=" + quote("Hi Zac, I'd like to customize a camp." + chr(10) + CAMP_ASK))}" target="_blank" rel="noopener">Talk to Zac</a><a class="btn" href="{CAMP_PAGE}" target="_blank" rel="noopener">Everything about the camp</a></div></div>
-        </div>
+        <div class="btns"><a class="btn primary" href="{CAMP_PAGE}#stay" target="_blank" rel="noopener">Tell me about you</a><a class="btn" href="{e_(WA + "?text=" + quote("Hi Zac, I want to come to Banlung." + chr(10) + CAMP_ASK))}" target="_blank" rel="noopener">WhatsApp me</a></div>
       </div>
     </section>
     <script>(function () {{ var s = document.getElementById('camp'); if (Date.now() > Date.parse(s.dataset.ends + 'T23:59:59+07:00')) s.hidden = true; }})();</script>'''
@@ -176,7 +173,7 @@ FILL = {
     "quotes": quotes(),
     "from-day": f"From {usd(P.DAY)} a day, plus travel", "from-seminar": f"From {usd(P.SEMINAR)}, plus travel", "from-sponsor": f'From {usd(low)}, or {vnd(low_vnd)}. <a class="lnk" href="/sponsor/">See the packages</a>',
     "from-site": f'From {usd(P.SITES[0][2])}, live in {P.SITE_DAYS} days. <a class="lnk" href="/websites/">See how it works</a>',
-    "from-training": f'{usd(P.TRAINING[0][1])} a day, {usd(P.TRAINING[1][1])} a week, {usd(P.TRAINING[2][1])} a month. <a class="lnk" href="/the-jungle-grind/#camp">January camps from {usd(P.CAMPS[0][3])}</a>. <a class="lnk" href="/the-jungle-grind/#your-story">We film your story: {usd(P.JOURNEY)}</a>',
+    "from-training": f'{usd(P.TRAINING[0][1])} a day, {usd(P.TRAINING[1][1])} a week, {usd(P.TRAINING[2][1])} a month. <a class="lnk" href="/the-jungle-grind/#camp">January trips from {usd(P.CAMPS[0][2])}</a>. <a class="lnk" href="/the-jungle-grind/#your-story">We film your story: {usd(P.JOURNEY)}</a>',
 }
 for rel, js in (("book/index.html", WRITES_JS), ("the-jungle-grind/index.html", "")):
     p = ROOT / rel; old = p.read_text()

@@ -90,7 +90,7 @@ main = f'''    <section class="page-hero hero-pic t-mist" aria-labelledby="h-sch
     </section>
 
     <section class="snug" data-ends="{P.CAMP_WHEN[1]}" aria-label="Train first">
-      <div class="wrap"><div class="site-cta top"><p>Want to get ready first? Train with me in Banlung, {P.CAMP_WHEN[0]}, from ${P.CAMPS[0][3]}.</p><div class="btns"><a class="btn primary" href="/the-jungle-grind/#camp">See the camps</a></div></div></div>
+      <div class="wrap"><div class="site-cta top"><p>Want to get ready first? Train with me in Banlung, {P.CAMP_WHEN[0]}, from ${P.CAMPS[0][2]}.</p><div class="btns"><a class="btn primary" href="/the-jungle-grind/#camp">See the trips</a></div></div></div>
     </section>
 
     <section class="snug" aria-label="Sponsors">
