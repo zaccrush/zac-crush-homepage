@@ -9,9 +9,7 @@ Pages about somebody else's channel (Vietnam Grappling Podcast, Beyond The Fight
 import re
 URL = "https://www.youtube.com/@zac_crush"
 LOGO = '<img src="/assets/brand/youtube.svg" alt="" width="40" height="28">'
-WALL = {"/", "/work/", "/films/", "/highlights/", "/bloopers/", "/techniques/", "/techniques/front-headlock-seminar/", "/techniques/leg-locks/", "/interviews/", "/interviews/mirko-horn/", "/interviews/michael-hillebrand/",
-        "/interviews/chris-kennedy/", "/interviews/jasper-paas/", "/interviews/pato/", "/johnny-tri-nguyen/", "/high-school/", "/fights-by-request/", "/where-is-zac/", "/travels/", "/story/", "/about/", "/faq/", "/vietnam/", "/cambodia/", "/thailand/",
-        "/malaysia/", "/indonesia/", "/myanmar/", "/gyms/vietnam/lien-phong/"}
+WALL = set()      # taken off every page on Dec 28, 2026 ("strip everything down to bare bones"); put page paths here to bring it back
 SIZE = {1: 2895, 2: 3207, 3: 2976, 4: 3166}
 def col(n):
     p = f'<picture><source type="image/avif" srcset="/assets/img/yt/wall-{n}.avif"><img src="/assets/img/yt/wall-{n}.webp" alt="" width="400" height="{SIZE[n]}" loading="lazy" decoding="async"></picture>'

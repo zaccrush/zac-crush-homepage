@@ -2,53 +2,34 @@
 import hashlib, json, re, sys
 from shell import DATA, HERE, PLAY, ROOT, day, e_, expand, iso, pic
 sys.path.insert(0, str(DATA))
-from latest import LATEST as N, LESSON as L
+from latest import LATEST as N
 from schedule import HIDE, stops
 import say
 from today import AGO, band
 import fightweek, voices
 
 FIGHT_WEEK = True      # Road to Vortex sits where Where is Zac today was (Zac, Dec 27, 2026). False puts it back.
-TOP = fightweek.window() + "\n\n" + fightweek.corner() if FIGHT_WEEK else band()
-from offers import NEWS, NEWS_JS, PAID, evolve, journey
+TOP = fightweek.window() if FIGHT_WEEK else band()      # Bam Bam’s coconut game and messages are on /road-to-vortex/#bam-corner
+from offers import NEWS, NEWS_JS, PAID, evolve
 
-MATCHES = [("LUoRhPot8Fc", "Zac Crush vs Larry Marsella", "UFC Fight Pass"),
-           ("x8qRViODQzk", "Zac Crush vs Leonardo Souza", "ADCC Thailand"),
-           ("MOakDTVDxVM", "Zac Crush beats Vietnam’s champion", "No-gi, absolute division")]
-def match(i, t, sub):
-    return f'''          <figure>
-            <div class="screen"><button class="facade" type="button" data-id="{i}" data-title="{e_(t)}" aria-label="Play: {e_(t)}"><img src="https://i.ytimg.com/vi/{i}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">{PLAY}</button></div>
-            <figcaption><h3>{e_(t)}</h3><p>{e_(sub)}</p></figcaption>
-          </figure>'''
 def player(v, sizes, label):
     own = f'data-src="{v["src"]}"' + (f' data-captions-src="{v["captions"]}"' if v.get("captions") else "") if v.get("src") else f'data-id="{v["id"]}"'
     return f'''<button class="facade" type="button" {own} data-title="{e_(v['title'])}" aria-label="{e_(label)}">{pic(v['pic'], sizes)}{PLAY}</button>'''
-def paras(v, pad): return "\n".join(f"{pad}<p>{e_(w)}</p>" for w in v["words"])
 length = lambda v: f"{round(v['secs'] / 60)} min"
-lesson = f'''
-      <div class="lesson t-mist">
-        <div class="pic">{player(L, "(max-width: 800px) 100vw, (max-width: 1100px) 50vw, 31vw", "Play the lesson with " + L["guest"])}</div>
-        <div>
-          <h3>{e_(L['head'])}</h3>
-{paras(L, "          ")}
-          <div class="meta"><span>The lesson</span><span>{length(L)}</span></div>
-        </div>
-      </div>''' if L else ""
 watch = f'''<a class="btn primary" href="https://www.youtube.com/watch?v={N['id']}" target="_blank" rel="noopener">Watch on YouTube</a>''' if N.get("id") else '''<button class="btn primary" type="button" data-plays="latest">Play the interview</button>'''
-latest = f'''    <section class="half t-deep latest{' duo' if L else ''}" id="latest" aria-labelledby="h-latest">
+latest = f'''    <section class="half t-deep latest" id="latest" aria-labelledby="h-latest">
       <div class="pic">{player(N, "(max-width: 800px) 100vw, 50vw", "Play the interview with " + N["guest"])}</div>
       <div>
         <h2 id="h-latest">Latest interview</h2>
         <h3 class="nametape">{e_(N['guest'])}</h3>
-        <p class="said">“{e_(N['quote'])}”</p>
-{paras(N, "        ")}
+        <p>{e_(N['line'])}</p>
         <div class="meta"><span>{e_(N['place'])}</span><time datetime="{N['date']}">{day(N['date'], True)}</time><span>{length(N)}</span></div>
         <div class="btns">{watch}<a class="btn" href="/interviews/">More interviews</a></div>
-      </div>{lesson}
+      </div>
     </section>'''
 # One stamp for the opening film and its stills: it changes with the files, so nobody keeps an old cut from a cache.
 FILM = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/video").glob("film-*")))).hexdigest()[:8]
-main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__TODAY__", TOP).replace("__REACH__", voices.reach()).replace("__VOICES__", voices.voices()).replace("__LATEST__", latest).replace("__STOPS__", stops()).replace("__JOURNEY__", journey(home=True)).replace("__NEWS__", NEWS).replace("__EVOLVE__", evolve("home")).replace("__PAID__", PAID).replace("__FILM__", FILM).replace("__MATCHES__", "\n".join(match(*m) for m in MATCHES)).rstrip()
+main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__TODAY__", TOP).replace("__LATEST__", latest).replace("__STOPS__", stops()).replace("__NEWS__", NEWS).replace("__EVOLVE__", evolve("home")).replace("__PAID__", PAID).replace("__FILM__", FILM).rstrip()
 SCRIPT = '''  <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     // The opening film: a still first, then the loop starts by itself, for everyone (Zac's call; the pause button stays on screen).
@@ -94,18 +75,8 @@ __HIDE__
 __AGO__
 __SAY__
 __NEWS_JS__
-    // The passport stamps land one after another as the road comes into view. On phones the panels unfold with the scroll (site.css) and each stamp lands on its own.
-    (function () {
-      var r = document.querySelector('.places'); if (!r || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var tall = matchMedia('(max-width: 800px)').matches;
-      r.classList.add('wait');
-      var o = new IntersectionObserver(function (es) {
-        es.filter(function (e) { return e.isIntersecting; }).forEach(function (e, k) {
-          var p = e.target.closest('.place'); o.unobserve(e.target); p.style.setProperty('--d', k * .16 + 's'); p.classList.add('in');
-        });
-      }, tall ? { threshold: .6, rootMargin: '0px 0px -14% 0px' } : { threshold: .35 });
-      r.querySelectorAll(tall ? '.place' : '.place h3').forEach(function (x) { o.observe(x); });
-    })();
+    // Blocks that moved off the homepage on Dec 28, 2026: old links still land on them.
+    (function () { var to = { voices: '/about/#voices', reach: '/work/', press: '/work/#press', work: '/work/', watch: '/highlights/', places: '/travels/', johnny: '/johnny-tri-nguyen/', showcase: '/beyond-the-fight/liam-resnekov/', 'your-story': '/the-jungle-grind/#your-story', 'bam-corner': '/road-to-vortex/#bam-corner' }[location.hash.slice(1)]; if (to) location.replace(to); })();
     // A video loads only when someone presses play: from YouTube, or one of our own files.
     document.querySelectorAll('.facade').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -131,7 +102,7 @@ __NEWS_JS__
   </script>'''
 p = ROOT / "index.html"; s = p.read_text()
 s = re.sub(r"<main>.*?</main>", lambda m: "<main>\n" + main + "\n  </main>", s, count=1, flags=re.S)
-s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM).replace("__HIDE__", HIDE).replace("__AGO__", fightweek.WINDOW_JS if FIGHT_WEEK else AGO).replace("__SAY__", fightweek.GAME_JS if FIGHT_WEEK else say.JS).replace("__NEWS_JS__", NEWS_JS + "\n" + voices.JS), s, count=1, flags=re.S)
+s = re.sub(r"(</footer>\s*)<script>.*?</script>", lambda m: m[1].rstrip() + "\n\n" + SCRIPT.replace("__FILM__", FILM).replace("__HIDE__", HIDE).replace("__AGO__", fightweek.WINDOW_JS if FIGHT_WEEK else AGO).replace("__SAY__", "" if FIGHT_WEEK else say.JS).replace("__NEWS_JS__", NEWS_JS), s, count=1, flags=re.S)
 # the latest interview and the lesson, for search engines
 SITE = "https://zaccrush.com"
 def node(v, me):
@@ -139,10 +110,14 @@ def node(v, me):
     return {"@type": "VideoObject", "@id": me, "name": v["title"], "description": v["desc"], **at, "uploadDate": v.get("up", v["date"]) + "T00:00:00+07:00", "duration": iso(v["secs"]), "inLanguage": "en",
             "actor": [{"@id": SITE + "/#zac"}, {"@type": "Person", "name": v["guest"]}]}
 def ld(m):
-    d = json.loads(m[2]); ids = [SITE + "/#latest-interview", SITE + "/#latest-lesson"]; vs = [node(v, i) for v, i in zip((N, L), ids) if v]
+    d = json.loads(m[2]); ids = [SITE + "/#latest-interview", SITE + "/#latest-lesson"]; vs = [node(v, i) for v, i in zip((N,), ids)]
     g = [n for n in d["@graph"] if n.get("@id") not in ids]; k = next(i for i, n in enumerate(g) if n.get("@type") == "WebPage")
     g[k]["video"] = [{"@id": v["@id"]} for v in vs]; g[k + 1:k + 1] = vs; d["@graph"] = g
     return m[1] + "\n" + json.dumps(d, indent=2, ensure_ascii=False) + "\n  " + m[3]
 s = re.sub(r'(<script type="application/ld\+json">)\s*(.*?)\s*(</script>)', ld, s, count=1, flags=re.S)
 p.write_text(s)
+# In their words moved to About on Dec 28, 2026
+a = ROOT / "about/index.html"; t = a.read_text()
+t, n = re.subn(r"[ \t]*<!--voices-->.*?<!--/voices-->", lambda m: "    <!--voices-->\n" + voices.voices() + "\n    <script>\n" + voices.JS + "\n    </script>\n    <!--/voices-->", t, count=1, flags=re.S); assert n == 1
+a.write_text(t)
 print("home built")

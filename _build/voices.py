@@ -1,36 +1,25 @@
-"""Two homepage blocks Zac asked for on Dec 27, 2026, after looking at Jason Cavness's site: the count so far (`reach`) and In their words (`voices`).
+"""In their words, on About (Zac asked on Dec 27, 2026, after looking at Jason Cavness's site; it was on the homepage until Dec 28).
 
-The numbers are ones the site already states elsewhere: change them there first, then here.
 In their words shows only real, published words about Zac (one short quote per source, with a link), and a box where a guest, student or sponsor can leave a sentence.
 What people write waits for his yes on /comments-desk, like every comment (day key KEY, which no video may use). Never write a testimonial for anybody.
 """
 from shell import e_
 
 KEY = "2024-05-04-9"
-KPIS = [("250+", "matches of my own, in wrestling, jiu-jitsu and grappling"), ("67", "episodes hosted: 54 of the Vietnam Grappling Podcast and 13 of GMA Beyond The Fight"),
-        ("1M+", "views on The Jungle Grind since late October 2026"), ("100+", "videos on my YouTube channel")]
 SAID = [("a pivotal figure in uniting Vietnam’s grappling community", "The Jason Cavness Experience, show notes", "/jason-cavness/", False),
         ("He Lost Nearly All of His First 50 Matches. Then He Built a Stage for Everyone Else.", "FightBook MMA, headline", "https://www.fightbookmma.com/zac-crush-saigon-superfights-vietnam/", True)]
-def reach(): return f'''    <section id="reach" aria-labelledby="h-reach">
-      <div class="wrap">
-        <h2 id="h-reach">The count so far.</h2>
-        <ul class="sp-kpis" style="margin-top:clamp(26px,3vw,46px)">
-{chr(10).join(f"          <li><b>{e_(a)}</b><span>{e_(b)}</span></li>" for a, b in KPIS)}
-        </ul>
-      </div>
-    </section>'''
 def voices():
     q = "\n".join(f'          <figure><blockquote><p>“{e_(t)}”</p></blockquote><figcaption><a class="lnk" href="{u}"{" target=_blank rel=noopener" if out else ""}>{e_(w)}</a></figcaption></figure>' for t, w, u, out in SAID)
     return f'''    <section class="t-deep voices" id="voices" aria-labelledby="h-voices" data-key="{KEY}" data-nosnippet>
       <div class="wrap vo-two">
         <div>
-          <h2 id="h-voices">In their words.</h2>
+          <h2 id="h-voices">In their words</h2>
 {q}
           <div class="vo-heard" hidden><ol></ol></div>
         </div>
         <div class="vo-talk">
-          <h3>Sat across from me? Say so.</h3>
-          <p>If I’ve interviewed you, coached you, matched you or worked with you, leave one sentence about it.</p>
+          <h3>Worked with me?</h3>
+          <p>Leave one sentence about it.</p>
           <form class="vo-form" novalidate>
             <div><label for="vo-text">Your sentence</label><textarea id="vo-text" name="text" rows="3" maxlength="500"></textarea></div>
             <div><label for="vo-name">Your name, and where I know you from</label><input id="vo-name" name="name" type="text" maxlength="30" autocomplete="name" placeholder="Liam, Ep. 6"></div>

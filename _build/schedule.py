@@ -42,11 +42,10 @@ def stops():
         return f'''          <li data-ends="{d['ends']}"><a class="next{' mine' if d['key'] == 'da-lat-superfights' else ''}" href="{href}"><time datetime="{d['start']}">{d['short']}</time><b>{nb(d['name'])}</b><span>{e_(d['line'])}</span></a></li>'''
     return f'''    <section class="t-deep" id="next-stops" aria-labelledby="h-stops">
       <div class="wrap">
-        <div class="head-row"><h2 id="h-stops">Next stops</h2><p>The jungle team and I will be at all of these. Come and tell me your story, and you could be on this site. <a class="lnk" href="/schedule/">The whole schedule</a></p></div>
+        <div class="head-row"><h2 id="h-stops">Next stops</h2><p><a class="lnk" href="/schedule/">Full schedule</a></p></div>
         <ol class="nexts">
 {nl.join(one(d) for d in DATES)}
         </ol>
-        <p class="lede" style="margin-top:32px">Coming out here to train or compete? I made lists: <a class="lnk" href="/gyms/vietnam/">BJJ and MMA gyms in Vietnam</a>, <a class="lnk" href="/gyms/cambodia/">Cambodia</a>, <a class="lnk" href="/gyms/malaysia/">Malaysia</a> and <a class="lnk" href="/gyms/indonesia/">Bali</a>, and the <a class="lnk" href="/grappling-events/">grappling events coming up in 2027</a>.</p>
       </div>
     </section>'''
 

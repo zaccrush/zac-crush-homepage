@@ -49,8 +49,8 @@ def journey(tone="t-mist", home=False):
 NEWS = '''    <section class="t-blue" id="weekly" aria-labelledby="h-weekly">
       <div class="wrap split asking calm">
         <div>
-          <h2 id="h-weekly">One email a week from the jungle.</h2>
-          <p class="lede">The week’s best video, what’s new at the gym and how the fighters are doing. Sign up and you get two free guides: how to train in Cambodia, and 33 ideas from 11 fighters and coaches I’ve interviewed.</p>
+          <h2 id="h-weekly">One email a week</h2>
+          <p class="lede">The best video and news from the gym. You also get two free guides.</p>
         </div>
         <form class="req news" action="/api/newsletter" method="post" novalidate aria-labelledby="h-weekly">
           <div><label for="nw-name">First name</label><input id="nw-name" name="name" type="text" autocomplete="given-name" maxlength="80" enterkeyhint="next"></div>

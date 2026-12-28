@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zaccrush.com/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush.jpg?v=e19a5554</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy.jpg</video:thumbnail_loc>
@@ -12,18 +12,10 @@
       <video:duration>580</video:duration>
       <video:publication_date>2026-12-22T00:00:00+07:00</video:publication_date>
     </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy-teaching.jpg</video:thumbnail_loc>
-      <video:title>Chris Kennedy teaches Zac Crush: two moves for every position</video:title>
-      <video:description>Before their interview, coach Chris Kennedy rolls with Zac Crush in Phnom Penh, Cambodia, and stops to teach: turning wrestling into submissions, and having two moves ready for every position.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/chris-kennedy-teaching.mp4</video:content_loc>
-      <video:duration>363</video:duration>
-      <video:publication_date>2026-12-22T00:00:00+07:00</video:publication_date>
-    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/work/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work.jpg?v=047d1d74</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LUoRhPot8Fc/maxresdefault.jpg</video:thumbnail_loc>
@@ -134,7 +126,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/about/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-about.jpg?v=77cbb219</image:loc></image:image>
   </url>
   <url>
@@ -144,32 +136,32 @@
   </url>
   <url>
     <loc>https://zaccrush.com/the-jungle-grind/bam/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/bam-media.jpg?v=4493380e</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/fightbook-mma/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/fightbook-mma.jpg?v=09e08f90</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/combat-matrix/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/combat-matrix.jpg?v=c94b8441</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/jason-cavness/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/jason-cavness.jpg?v=ae6e3ef0</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/story/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-story.jpg?v=3555940b</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/cambodia/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-cambodia.jpg?v=42e065fd</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/5tVYYxE5B3c/maxresdefault.jpg</video:thumbnail_loc>
@@ -182,12 +174,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-vietnam.jpg?v=e7273eb7</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/thailand/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-thailand.jpg?v=794875c7</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/patrick-simon-bangkok.jpg</video:thumbnail_loc>
@@ -208,7 +200,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/malaysia/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-malaysia.jpg?v=403d88e7</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/sbg-borneo-lesson.jpg</video:thumbnail_loc>
@@ -277,12 +269,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/indonesia/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-indonesia.jpg?v=3f4844d2</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/myanmar/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-myanmar.jpg?v=5054a00c</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/nick-chapman-yangon-invite.jpg</video:thumbnail_loc>
@@ -303,17 +295,17 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms.jpg?v=59d9afe0</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-vietnam.jpg?v=234500a3</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/lien-phong/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/lien-phong.jpg?v=1c84ad40</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/lien-phong-hoai.jpg</video:thumbnail_loc>
@@ -550,7 +542,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/ocean-club/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/ocean-club.jpg?v=a3a397b3</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/oc-meet-intro.jpg</video:thumbnail_loc>
@@ -803,22 +795,22 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-cambodia.jpg?v=638bf5f9</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/malaysia/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-malaysia.jpg?v=4a936251</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/indonesia/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gyms-indonesia.jpg?v=86b5974a</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/faq/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-faq.jpg?v=d3e5a732</image:loc></image:image>
   </url>
   <url>
@@ -828,17 +820,17 @@
   </url>
   <url>
     <loc>https://zaccrush.com/sponsor/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor.jpg?v=8807a2ed</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/sponsor/investors/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor.jpg?v=8807a2ed</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/crush-combat/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-crush-combat.jpg?v=bda692b3</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/crush-combat-reel.jpg</video:thumbnail_loc>
@@ -851,7 +843,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/face-to-face.jpg?v=2f3045c2</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/talk-alexis.jpg</video:thumbnail_loc>
@@ -1072,7 +1064,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/films/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/films.jpg?v=d25f56d8</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/on-the-mic.jpg</video:thumbnail_loc>
@@ -1117,7 +1109,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/techniques/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/techniques.jpg?v=292e2f30</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/tech-takedowns.jpg</video:thumbnail_loc>
@@ -1210,7 +1202,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/techniques/front-headlock-seminar/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/front-headlock-seminar.jpg?v=5dc8c16e</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/dragon-stop-the-shot.jpg</video:thumbnail_loc>
@@ -1311,7 +1303,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/techniques/leg-locks/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/leg-locks.jpg?v=f543473f</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/E6SxZYqBMkU/maxresdefault.jpg</video:thumbnail_loc>
@@ -1372,7 +1364,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/bloopers/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/bloopers.jpg?v=b6b30ae6</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-why.jpg</video:thumbnail_loc>
@@ -1529,7 +1521,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/mirko-horn/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/mirko-horn.jpg?v=334df845</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/mirko-horn.jpg</video:thumbnail_loc>
@@ -1542,7 +1534,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/michael-hillebrand/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/michael-hillebrand.jpg?v=7398f55d</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/michael-hillebrand.jpg</video:thumbnail_loc>
@@ -1571,7 +1563,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/jasper-paas/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/jasper-paas.jpg?v=7d266e43</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/XkybGAmyO38/maxresdefault.jpg</video:thumbnail_loc>
@@ -1583,17 +1575,25 @@
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/chris-kennedy/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/chris-kennedy.jpg?v=ab5dbabf</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/chris-kennedy-teaching.jpg</video:thumbnail_loc>
+      <video:title>Chris Kennedy teaches Zac Crush: two moves for every position</video:title>
+      <video:description>Before their interview, coach Chris Kennedy rolls with Zac Crush in Phnom Penh, Cambodia, and stops to teach: turning wrestling into submissions, and having two moves ready for every position.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/chris-kennedy-teaching.mp4</video:content_loc>
+      <video:duration>363</video:duration>
+      <video:publication_date>2026-12-22T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/interviews/pato/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/pato.jpg?v=4283ec75</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/johnny-tri-nguyen/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/johnny-tri-nguyen.jpg?v=7219e2e3</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/johnny-tri-nguyen-gma-02.jpg</video:thumbnail_loc>
@@ -1614,27 +1614,27 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights.jpg?v=5d4dfa37</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-invitational/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-invitational.jpg?v=5b14e427</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast.jpg?v=073a25a9</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight.jpg?v=8d532d81</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/afc-ho-tram/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/afc-ho-tram.jpg?v=5f28ce91</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/afc-walt-whole.jpg</video:thumbnail_loc>
@@ -1687,7 +1687,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/articles/adcc-rules/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-adcc-rules.jpg?v=90181847</image:loc></image:image>
   </url>
   <url>
@@ -1702,42 +1702,42 @@
   </url>
   <url>
     <loc>https://zaccrush.com/articles/cheapest-way-to-make-a-website/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-cheapest-way-to-make-a-website.jpg?v=87ab388f</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/do-i-need-a-website-if-i-have-instagram/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-do-i-need-a-website-if-i-have-instagram.jpg?v=fdb2bf00</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/does-a-fighter-need-a-website/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-does-a-fighter-need-a-website.jpg?v=60472ed0</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/does-a-website-need-ssl/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-does-a-website-need-ssl.jpg?v=20c62e93</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/first-bjj-competition/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-first-bjj-competition.jpg?v=b5af9aef</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/gi-vs-no-gi/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-gi-vs-no-gi.jpg?v=2dbe424c</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/ha-giang-loop-motorbike/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-ha-giang-loop-motorbike.jpg?v=2b9477fc</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-long-bjj-blue-belt/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-long-bjj-blue-belt.jpg?v=0ad64f0c</image:loc></image:image>
   </url>
   <url>
@@ -1747,27 +1747,27 @@
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-many-fields-should-a-contact-form-have/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-many-fields-should-a-contact-form-have.jpg?v=0898d50d</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-much-do-mma-fighters-make/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-do-mma-fighters-make.jpg?v=b58c9fa3</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-much-does-a-domain-name-cost/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-does-a-domain-name-cost.jpg?v=16ba99cb</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-much-does-a-web-designer-charge/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-does-a-web-designer-charge.jpg?v=a6edb449</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-much-does-a-website-cost/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-does-a-website-cost.jpg?v=e1dad762</image:loc></image:image>
   </url>
   <url>
@@ -1777,22 +1777,22 @@
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-to-become-an-mma-commentator/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-become-an-mma-commentator.jpg?v=7b881aa3</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-to-become-an-mma-fighter/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-become-an-mma-fighter.jpg?v=d72c965e</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-to-get-a-website-on-google/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-get-a-website-on-google.jpg?v=ff55f426</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-to-get-media-coverage-as-a-fighter/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-get-media-coverage-as-a-fighter.jpg?v=d0f18471</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/vortex-bam-bam-walks-in.jpg</video:thumbnail_loc>
@@ -1805,7 +1805,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-to-get-sponsored-as-a-fighter/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-get-sponsored-as-a-fighter.jpg?v=c75578d6</image:loc></image:image>
   </url>
   <url>
@@ -1820,52 +1820,52 @@
   </url>
   <url>
     <loc>https://zaccrush.com/articles/kun-khmer-vs-muay-thai/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-kun-khmer-vs-muay-thai.jpg?v=4f4b100a</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/lethwei-vs-muay-thai/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-lethwei-vs-muay-thai.jpg?v=ad075edd</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/mma-in-vietnam/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-mma-in-vietnam.jpg?v=cbe97a81</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/muay-thai-camp-thailand-cost/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-muay-thai-camp-thailand-cost.jpg?v=48c1a962</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/riverside-alternatives/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-riverside-alternatives.jpg?v=f6cd1a0a</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/smoothcomp-alternatives/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-smoothcomp-alternatives.jpg?v=31084f3c</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/starting-bjj-at-30-or-40/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-starting-bjj-at-30-or-40.jpg?v=ae1f6951</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/streamyard-alternatives-fight-night/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-streamyard-alternatives-fight-night.jpg?v=54365eca</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/submission-wrestling-vs-bjj/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-submission-wrestling-vs-bjj.jpg?v=95e7c435</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/tiger-muay-thai-alternatives/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-tiger-muay-thai-alternatives.jpg?v=83e78200</image:loc></image:image>
   </url>
   <url>
@@ -1875,37 +1875,37 @@
   </url>
   <url>
     <loc>https://zaccrush.com/articles/website-maintenance-cost/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-website-maintenance-cost.jpg?v=e12f7b8c</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/what-is-bokator/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-bokator.jpg?v=f2a9f582</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/what-is-kun-khmer/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-kun-khmer.jpg?v=7aeb4fba</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/what-is-lethwei/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-lethwei.jpg?v=252153b2</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/what-is-vovinam/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-vovinam.jpg?v=935e32c8</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/what-is-web-hosting-and-what-does-it-cost/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-web-hosting-and-what-does-it-cost.jpg?v=89f1cc14</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/what-pages-does-a-personal-website-need/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-what-pages-does-a-personal-website-need.jpg?v=94fce876</image:loc></image:image>
   </url>
   <url>
@@ -1920,17 +1920,17 @@
   </url>
   <url>
     <loc>https://zaccrush.com/articles/wrestling-takedowns-for-bjj/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-wrestling-takedowns-for-bjj.jpg?v=cdc815c3</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/wrestling-vs-bjj/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-wrestling-vs-bjj.jpg?v=a1657a19</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/adam-kayoom/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-13.jpg?v=053b48a7</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/pmqp-Ap3whY/maxresdefault.jpg</video:thumbnail_loc>
@@ -1943,7 +1943,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/arnaud-lepont/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-03.jpg?v=f9f29cbe</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/39GGU5Vgwcc/maxresdefault.jpg</video:thumbnail_loc>
@@ -1956,7 +1956,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/bar-belfer/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-05.jpg?v=67ea36ac</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Je9g6Baa62Q/maxresdefault.jpg</video:thumbnail_loc>
@@ -1969,7 +1969,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/carey-wass/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-12.jpg?v=31992ed5</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/EakU9F1GJ8A/maxresdefault.jpg</video:thumbnail_loc>
@@ -1982,7 +1982,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/johnathan-lytle/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-04.jpg?v=91466135</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/Y3Z7DodhmQ8/maxresdefault.jpg</video:thumbnail_loc>
@@ -1995,7 +1995,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/khun-sa/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-09.jpg?v=13b79f28</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/4VxOQbrOIyU/sddefault.jpg</video:thumbnail_loc>
@@ -2008,7 +2008,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/liam-resnekov/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-06.jpg?v=9f1832dd</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/6teQ-U7zbQI/sddefault.jpg</video:thumbnail_loc>
@@ -2021,7 +2021,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/pierre-desdevises/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-02.jpg?v=d9f2ac8e</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/x0bNg4wrBJs/maxresdefault.jpg</video:thumbnail_loc>
@@ -2034,7 +2034,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/robson-oliveira/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-11.jpg?v=5909e4d1</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/hebkVEQ8wnQ/maxresdefault.jpg</video:thumbnail_loc>
@@ -2047,7 +2047,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/sov-men/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-07.jpg?v=e99b29ba</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/8k8LayMChXE/maxresdefault.jpg</video:thumbnail_loc>
@@ -2060,7 +2060,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/tommy-hayden/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-10.jpg?v=00656ec8</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/SLMkuglan28/maxresdefault.jpg</video:thumbnail_loc>
@@ -2073,12 +2073,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/vu-dinh-tien-tran-khanh-huan/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-01.jpg?v=84a13516</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/beyond-the-fight/zahir-eaton/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-08.jpg?v=5befbb90</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/oA_urL3c5_0/maxresdefault.jpg</video:thumbnail_loc>
@@ -2091,7 +2091,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/da-lat-superfights/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/da-lat-superfights.jpg?v=9f9e876c</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/ocean-club-tour.jpg</video:thumbnail_loc>
@@ -2120,17 +2120,17 @@
   </url>
   <url>
     <loc>https://zaccrush.com/da-lat-superfights/vi/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/da-lat-superfights-vi.jpg?v=2a75cf5c</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/fight-poster-maker/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-fight-poster-maker.jpg?v=619c1cee</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/fights-by-request/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/fights-by-request.jpg?v=c0e812b8</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/johnathan-vs-dirkie-full.jpg</video:thumbnail_loc>
@@ -2151,22 +2151,22 @@
   </url>
   <url>
     <loc>https://zaccrush.com/grappling-events/cambodia/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/grappling-cambodia.jpg?v=29cb5063</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/grappling-events/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/grappling-events.jpg?v=6baecee4</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/grappling-events/malaysia/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/grappling-malaysia.jpg?v=945ccd27</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/grappling-events/street-jiu-jitsu/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/street-jiu-jitsu.jpg?v=f6e3812d</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/VvF_l10zoZg/maxresdefault.jpg</video:thumbnail_loc>
@@ -2219,17 +2219,17 @@
   </url>
   <url>
     <loc>https://zaccrush.com/grappling-events/thailand/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/grappling-thailand.jpg?v=b72759e5</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/grappling-events/vietnam/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/grappling-vietnam.jpg?v=d68c7cab</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/cambodian-top-team/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/cambodian-top-team.jpg?v=9a79b376</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/cambodian-top-team-round.jpg</video:thumbnail_loc>
@@ -2242,7 +2242,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/coach-jackson/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/coach-jackson.jpg?v=169c530b</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/coach-jackson-round.jpg</video:thumbnail_loc>
@@ -2271,7 +2271,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/kick-center/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/kick-center.jpg?v=187e17bf</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/kick-center-leg-drag.jpg</video:thumbnail_loc>
@@ -2292,12 +2292,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/kingdom-fight-gym/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/kingdom-fight-gym.jpg?v=d0b333f9</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/kiri-jiu-jitsu/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/kiri-jiu-jitsu-gym.jpg?v=b0baf751</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/kiri-walk-in.jpg</video:thumbnail_loc>
@@ -2326,7 +2326,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/kong-mma/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/kong-mma.jpg?v=adf58615</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/kong-mma-jump.jpg</video:thumbnail_loc>
@@ -2339,12 +2339,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/kun-khmer-club/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/kun-khmer-club.jpg?v=1b5079d4</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/cambodia/mekong-grappling-club/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/mekong-grappling-club.jpg?v=6c776c6a</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/mekong-wave.jpg</video:thumbnail_loc>
@@ -2357,7 +2357,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/10th-planet-saigon/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/10th-planet-saigon.jpg?v=acc4d38b</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/hillebrand-seminar-photo.jpg</video:thumbnail_loc>
@@ -2370,17 +2370,17 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/arkain-grappling/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/arkain-grappling.jpg?v=7a3dd609</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/bjj-hoi-an/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/bjj-hoi-an.jpg?v=5224b32f</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/dragon-mma/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/dragon-mma.jpg?v=d166c96b</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/dragon-mma-class-photo.jpg</video:thumbnail_loc>
@@ -2393,57 +2393,57 @@
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/gisdio/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/gisdio.jpg?v=9a2e549a</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/jiboia-martial-arts/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/jiboia-martial-arts.jpg?v=2ab4a26b</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/ram-muay-thai/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/ram-muay-thai.jpg?v=5087530a</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/renzo-gracie-da-nang/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/renzo-gracie-da-nang.jpg?v=defbce1d</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/ronin-bjj/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/ronin-bjj.jpg?v=fc0ce776</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/saigon-sports-club/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-sports-club.jpg?v=6c6166dc</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/soi-jiu-jitsu/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/soi-jiu-jitsu.jpg?v=450d4c9a</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/team-shark-saigon/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/team-shark-saigon.jpg?v=c3d06a44</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/thao-dien-jiu-jitsu/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/thao-dien-jiu-jitsu.jpg?v=f0606b23</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/gyms/vietnam/vietnam-top-team/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-top-team.jpg?v=2b3cbad3</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/high-school/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/high-school.jpg?v=7bb12846</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/senior-year.jpg</video:thumbnail_loc>
@@ -2496,7 +2496,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/highlights/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/highlights.jpg?v=977b3083</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/highlights-reel.jpg</video:thumbnail_loc>
@@ -2524,12 +2524,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/pay/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-pay.jpg?v=4b703025</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/play/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/play.jpg?v=59321db9</image:loc></image:image>
   </url>
   <url>
@@ -2643,7 +2643,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/i/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-i.jpg?v=e7e8361d</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/uKvlMoGJFkY/maxresdefault.jpg</video:thumbnail_loc>
@@ -2670,7 +2670,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/ii/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-ii.jpg?v=18a89019</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/oeg1JEVvbsg/maxresdefault.jpg</video:thumbnail_loc>
@@ -2697,7 +2697,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/iii/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-iii.jpg?v=be8a4d68</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/YI0Xs8Zj_e0/maxresdefault.jpg</video:thumbnail_loc>
@@ -2725,7 +2725,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/iv/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-iv.jpg?v=190b2a1c</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/vrNz-ul0RQ8/hqdefault.jpg</video:thumbnail_loc>
@@ -2738,7 +2738,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/thursday-night/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-thursday-night.jpg?v=e8c50423</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/iDCKg2yT3FY/maxresdefault.jpg</video:thumbnail_loc>
@@ -2757,7 +2757,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/v/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-v.jpg?v=1e453031</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/la3lHRmBw2k/maxresdefault.jpg</video:thumbnail_loc>
@@ -2770,32 +2770,32 @@
   </url>
   <url>
     <loc>https://zaccrush.com/schedule/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-schedule.jpg?v=2653def2</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/sponsor/vi/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor-vi.jpg?v=1150ce58</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/sponsor/vi/investors/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor-vi.jpg?v=1150ce58</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/tools/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-tools.jpg?v=65b543ef</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/alex-jung/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-20.jpg?v=621c5e0c</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/borneo/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-47.jpg?v=f063fcb7</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/n6JFvvz1-ZY/maxresdefault.jpg</video:thumbnail_loc>
@@ -2808,17 +2808,17 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/brian-saigon-ruck/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-27.jpg?v=8153f1f6</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/chelsey-cashwell/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-28.jpg?v=2a973d51</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/daniel-anderson/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-19.jpg?v=d41e2985</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/ssE7MrtbJII/maxresdefault.jpg</video:thumbnail_loc>
@@ -2831,7 +2831,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/dharma/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-46.jpg?v=bca70b3a</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/T9Gwvl6Xy90/maxresdefault.jpg</video:thumbnail_loc>
@@ -2844,12 +2844,12 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/dien-wally/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-21.jpg?v=69b50ae7</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/dung-pham/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-18.jpg?v=82f38046</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/xl1F5X-1uFg/maxresdefault.jpg</video:thumbnail_loc>
@@ -2862,7 +2862,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/gma-and-pro-wrestling/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-40.jpg?v=08b8f6d7</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/4Rozr6I8ovc/maxresdefault.jpg</video:thumbnail_loc>
@@ -2875,27 +2875,27 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/liam-resnekov/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-17.jpg?v=f4f4b1c9</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/paul/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-22.jpg?v=ce8a217c</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/ridley/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-24.jpg?v=0c1047af</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/theo/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-25.jpg?v=d24249e0</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/what-is-the-saigon-saga/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-43.jpg?v=4bbd0e32</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/VFABG7dJZf0/maxresdefault.jpg</video:thumbnail_loc>
@@ -2908,7 +2908,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/what-to-expect-in-2025/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-50.jpg?v=231de048</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/0uetnFk7dt4/maxresdefault.jpg</video:thumbnail_loc>

@@ -22,8 +22,8 @@ def _pic(spec): return pic(*[x.strip() for x in spec.split("|")])
 # where turbines-land.webp cuts the sky away, so the words rise from behind the mountains as you scroll. Both copies are one download.
 CTA = '''    <section class="cta" aria-labelledby="h-cta">
       <div class="in">
-        <h2 id="h-cta">So, what’s <br>your story?</h2>
-        <div class="say"><p>Interviews, commentary, fight nights. I’ll bring the mic.</p><div class="btns"><a class="btn primary" href="/book/">Book Zac</a></div></div>
+        <h2 id="h-cta">Book me</h2>
+        <div class="say"><p>Commentary, hosting and interviews.</p><div class="btns"><a class="btn primary" href="/book/">Book Zac</a></div></div>
       </div>
       <div class="land">{{pic turbines-sky|(max-width: 800px) 215vw, 100vw}}<div class="front" aria-hidden="true">{{pic turbines-sky|(max-width: 800px) 215vw, 100vw}}</div></div>
     </section>'''

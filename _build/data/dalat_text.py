@@ -97,4 +97,4 @@ VI = dict(
     sponsor=("Tài trợ sự kiện", f"Treo banner trên tường, gắn tên bạn với một trận đấu, hoặc tài trợ cả sự kiện. Từ {dong(low_vnd)}, hoặc {do(low)}.", "Xem các gói tài trợ"),
 )
 # The booking band at the end of every page, for the Vietnamese page: English on the left, as it's written in photos.py.
-BAND = [("So, what’s <br>your story?", "Câu chuyện <br>của bạn?"), ("Interviews, commentary, fight nights. I’ll bring the mic.", "Phỏng vấn, bình luận, dẫn chương trình. Zac mang micro tới."), (">Book Zac<", ">Mời Zac<")]
+BAND = [("Book me", "Mời Zac"), ("Commentary, hosting and interviews.", "Bình luận, dẫn chương trình và phỏng vấn."), (">Book Zac<", ">Mời Zac<")]
