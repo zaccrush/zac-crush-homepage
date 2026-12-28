@@ -9,6 +9,14 @@ DAY = 400            # commentary or hosting, a day, travel on top
 SEMINAR = 300        # one seminar, travel on top
 JOURNEY = 1000       # Document Your Journey: training and a room are separate
 TRAINING = [("A day", 15), ("A week", 90), ("A month", 280), ("A private", 35)]
+# The camp in Banlung (Zac, Dec 28, 2026). Must match thejunglegrind.com/competition-camp. Training only: rooms are arranged case by case, so say only “from about $10 a night”, never how many there are.
+# (key, name, days, price, start, what they get)
+CAMP_WHEN = ("January 15 to 30, 2027", "2027-01-30")   # in words, and the last day it's shown
+CAMPS = [
+    ("start", "Three-Day Start", "3 days", 99, "Start any day, January 15 to 28", ["Every group session", "One private with me", "One round filmed and reviewed"]),
+    ("week", "Competition Week", "7 days", 199, "Start any day, January 15 to 24", ["Every group session", "One private with me", "A filmed practice match", "A jungle day and a sunrise swim"]),
+    ("camp", "Competition Camp", "14 days", 269, "Start January 15, 16 or 17", ["Every group session", "Two privates with me", "Two filmed practice matches", "Two jungle days"]),
+]
 REPLY = "I answer within two days."
 LOGO_BY = "January 25, 2027"
 REPORT_DAYS = 7      # every sponsor gets a report within this many days (Zac, Dec 26, 2026)
