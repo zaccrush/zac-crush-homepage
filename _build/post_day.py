@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Posts a video to "Where is Zac today?": the band on the homepage and the archive at /where-is-zac/. Needs ffmpeg and Pillow.
+"""OFF THE SITE since December 29, 2026, when Zac asked for it to go. Not in build.py's SECTIONS; the videos, data/days.json and people's comments are kept. Don't bring it back or post to it unless he asks.
+Posts a video to "Where is Zac today?": the band on the homepage and the archive at /where-is-zac/. Needs ffmpeg and Pillow.
 
     python3 _build/post_day.py VIDEO --place "Banlung" --land "Cambodia" --line "One short sentence, the way Zac says it."
     then: python3 _build/build.py, look at it, commit, push
