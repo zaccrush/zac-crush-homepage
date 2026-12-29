@@ -416,7 +416,7 @@
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css?v=004884ca">
   <script defer src="/assets/js/play.js?v=5759339f"></script>
-  <link rel="stylesheet" href="/assets/css/paper.css?v=47dd7fca">
+  <link rel="stylesheet" href="/assets/css/paper.css?v=819f1170">
 </head>
 <body class="a-red">
 
@@ -451,8 +451,8 @@
     <section class="cnw torn" id="road-to-vortex-results" aria-label="Lead story" data-pop>
       <div class="wrap">
         <div class="cnw-bar"><p class="cnw-tag">Road to Vortex results</p><p><time datetime="2026-12-28">December 28, 2026</time></p></div>
-        <article class="cnw-in">
-          <a class="cnw-pic" href="/road-to-vortex/#full-fight" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="/assets/img/z/vx-faceoff-480.avif 480w, /assets/img/z/vx-faceoff-801.avif 801w" sizes="(max-width: 900px) 100vw, 40vw"><img style="object-position:62% 84%" src="/assets/img/z/vx-faceoff-801.webp" srcset="/assets/img/z/vx-faceoff-480.webp 480w, /assets/img/z/vx-faceoff-801.webp 801w" sizes="(max-width: 900px) 100vw, 40vw" alt="Varantak Chanreach and Bam Bam face to face under the lights at the Road to Vortex weigh-in" width="801" height="1280" fetchpriority="high"></picture></a>
+        <article class="cnw-in has-film">
+          <div class="cnw-film"><button class="facade" type="button" data-src="/assets/video/farmer-to-fighter.mp4?v=7e9f7b0d" data-small="/assets/video/farmer-to-fighter-small.mp4?v=7e9f7b0d" data-captions-src="/assets/video/farmer-to-fighter.vtt?v=32a454aa" data-title="From Coconut Farmer to Fighter, a short film by Zac Crush" aria-label="Play From Coconut Farmer to Fighter, 4 minutes"><picture><source type="image/avif" srcset="/assets/img/z/film-farmer-to-fighter-480.avif 480w, /assets/img/z/film-farmer-to-fighter-800.avif 800w, /assets/img/z/film-farmer-to-fighter-1280.avif 1280w, /assets/img/z/film-farmer-to-fighter-1920.avif 1920w" sizes="(max-width: 900px) 100vw, 56vw"><img src="/assets/img/z/film-farmer-to-fighter-800.webp" srcset="/assets/img/z/film-farmer-to-fighter-480.webp 480w, /assets/img/z/film-farmer-to-fighter-800.webp 800w, /assets/img/z/film-farmer-to-fighter-1280.webp 1280w, /assets/img/z/film-farmer-to-fighter-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 56vw" alt="From Coconut Farmer to Fighter, a short film by Zac Crush: Bam Bam holding a coconut in Ratanakiri, and two months later walking out to his first professional MMA fight" width="1920" height="1080" fetchpriority="high" style="object-position:50% 50%"></picture><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span></button></div>
           <div>
             <h2>Bam Bam goes three rounds, loses the decision and wins Takedown of the Night</h2>
             <dl><div><dt>Winner</dt><dd>Varantak Chanreach</dd></div><div><dt>How</dt><dd>Decision, three rounds</dd></div><div><dt>Weight</dt><dd>53 kg</dd></div><div><dt>Takedown of the Night</dt><dd>Bam Bam</dd></div></dl>
@@ -581,6 +581,14 @@
     document.getElementById('yr').textContent = new Date().getFullYear();
     // A date goes away by itself the day after (Vietnam time).
     document.querySelectorAll('[data-ends]').forEach(function (li) { if (Date.now() > Date.parse(li.dataset.ends + 'T23:59:59+07:00')) li.hidden = true; });
+    document.querySelectorAll('.cnw-film .facade').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.dataset, v = document.createElement('video'), t = document.createElement('track');
+        v.controls = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.title); v.src = matchMedia('(max-width: 800px), (max-height: 500px)').matches ? d.small : d.src;
+        t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = d.captionsSrc; v.appendChild(t);
+        b.replaceWith(v); v.focus({ preventScroll: true }); var p = v.play(); if (p) p.catch(function () {});
+      });
+    });
     (function () {
       var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches, top = document.querySelector('.cnw-top'), tape = top.querySelector('.cnw-tape'), b = top.querySelector('.cnw-hold');
       if (!window.IntersectionObserver) return;

@@ -14,7 +14,8 @@ DESC = "Short films by Zac Crush, cut from real tapes: how the first Saigon Supe
 OG = f"{SITE}/assets/og/films.jpg"
 # the music credit is part of the license (CC BY 4.0): keep the name, the artist, both links and "edited"
 SHADOW = 'The Breathing Shadow by <a href="https://freemusicarchive.org/music/elijah-k/single/the-breathing-shadowmp3/" rel="noopener">Elijah_K</a>, edited to fit, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>'
-def music(f): return nl + f"          <div><dt>Music</dt><dd>{SHADOW}</dd></div>" if f.get("shadow") else ""
+def music(f):
+    m = f.get("music") or (SHADOW if f.get("shadow") else ""); return nl + f"          <div><dt>Music</dt><dd>{m}</dd></div>" if m else ""
 def links(f):
     L = f.get("links"); return "" if not L else nl + '          <p class="btns">' + "".join(f'<a class="btn" href="{h}">{e_(t)}</a>' for h, t in L) + "</p>"
 def fresh(path):   # a new cut gets a new address, so nobody is shown yesterday's copy (files under /assets/ are kept for a day)
@@ -31,7 +32,7 @@ def poster(f, k):
     return f'<picture>{"".join(out)}<img src="/assets/img/z/{f["pic"]}-1280.webp" alt="{e_(w["alt"])}" width="{w["w"]}" height="{w["h"]}"{"" if k else ' fetchpriority="high"'}{' loading="lazy"' if k else ""}></picture>'
 def film(f, k):
     v = f"/assets/video/{f['key']}"; meta = [tc(f["secs"]), day(f["date"])] + (["Cuss words beeped"] if f.get("swears") else [])
-    tall = f' data-tall="{fresh(v + "-tall.mp4")}"' if f.get("tall") else ""
+    tall = f' data-tall="{fresh(v + "-tall.mp4")}"' if f.get("tall") else f' data-small="{fresh(v + "-small.mp4")}"' if f.get("small") else ""
     return f'''    <section class="t-deep film-room" id="{f['key']}" aria-labelledby="h-{f['key']}">
       <div class="wrap">
         <div class="screen talk{" has-tall" if f.get("tall") else ""}"><button class="facade" type="button" data-src="{fresh(v + '.mp4')}"{tall} data-captions-src="{fresh(v + '.vtt')}" data-title="{e_(f['name'])}, a short film by Zac Crush" aria-label="Play {e_(f['name'])}">{poster(f, k)}{PLAY}</button></div>
@@ -77,7 +78,7 @@ SCRIPT = '''    // A film loads when someone presses play. Captions are off unti
     (function () {
       function play(box) {
         var b = box.querySelector('.facade'), d = b.dataset, v = document.createElement('video'), k = document.createElement('track');
-        v.controls = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.title); v.src = (d.tall && matchMedia('__PHONE__').matches) ? d.tall : d.src;
+        v.controls = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.title); v.src = (d.tall && matchMedia('__PHONE__').matches) ? d.tall : (d.small && matchMedia('(max-width: 800px), (max-height: 500px)').matches) ? d.small : d.src;
         k.kind = 'captions'; k.srclang = 'en'; k.label = 'English'; k.src = d.captionsSrc; v.appendChild(k);
         v.addEventListener('play', function () { document.querySelectorAll('.film-room video').forEach(function (o) { if (o !== v) o.pause(); }); });
         b.replaceWith(v); v.focus({ preventScroll: true }); var p = v.play(); if (p) p.catch(function () {});

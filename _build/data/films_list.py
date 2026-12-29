@@ -2,7 +2,18 @@
 
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Cuss words beeped" next to the length; beep them in the sound and the .vtt first.
 """
+# Zac, Dec 29, 2026: the mini movie, also the lead of Crush News Now on the homepage (film="farmer-to-fighter" in news.py). small=True: KEY-small.mp4 is what phones get.
+BUCKLEY = '“Vanguard”, “Titan” and “Uprising” by <a href="https://www.scottbuckley.com.au" rel="noopener">Scott Buckley</a>, released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, edited to fit'
 FILMS = [
+ dict(key="farmer-to-fighter", music=BUCKLEY, small=True, name="From Coconut Farmer to Fighter", date="2026-12-29", secs=235, pic="film-farmer-to-fighter", place="Ratanakiri", genre=["Documentary"],
+      line="I took a coconut farmer to a professional MMA fight in two months. People told me he was going to get hurt.",
+      desc="A short film by Zac Crush about Bam Bam, a Tampuon coconut farmer from Ratanakiri, Cambodia, who trained for two months and fought his first professional MMA fight at Road to Vortex in Phnom Penh on December 28, 2026.",
+      head=["Two months.", "Three rounds."],
+      story=["Bam Bam is Tampuon, from Ratanakiri in northeast Cambodia. He climbed palm trees for coconuts and had never trained a day.",
+             "I made him a deal by the Sesan River: swim to that island, wrestle, fight a little, and if you have what it takes, you can become a fighter.",
+             "On December 28 he went all three rounds in Phnom Penh. Varantak Chanreach won the decision. Bam Bam went home with Takedown of the Night."],
+      facts=[("Filmed", "Ratanakiri and Phnom Penh, October to December 2026"), ("The fight", "Road to Vortex, December 28, 2026"), ("Result", "Varantak Chanreach by decision, three rounds"), ("Thank you", "Hun ChanReach, Road to Vortex and BAM Media")],
+      links=[("/road-to-vortex/#full-fight", "Watch the full fight")]),
  dict(key="on-the-mic", shadow=True, name="On the Mic", date="2026-12-26", secs=74, pic="film-on-the-mic", tall=True, place="Saigon", genre=["Documentary"],
       line="Being a part of this event is an opportunity to further promote jiu-jitsu and martial arts throughout the country, and have a big impact on people of all ages.",
       desc="A short film about how Zac Crush went from competing to holding the microphone: his first time as MC at the C88 Championship in a Saigon mall in August 2023, the commentary desk for the ADCC Thailand Superfights on UFC Fight Pass in March 2024, and the ring at Gods of Martial Arts 09 in October 2025.",

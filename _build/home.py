@@ -96,8 +96,8 @@ __NEWS_JS__
         if (d.src) {
           f.controls = f.playsInline = true; f.setAttribute('playsinline', ''); f.setAttribute('aria-label', d.title); f.preload = 'auto';
           if (d.captionsSrc) { var t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = d.captionsSrc; f.appendChild(t); }
-          f.src = d.src; f.addEventListener('play', function () { document.querySelectorAll('.latest video, .today video').forEach(function (o) { if (o !== f) o.pause(); }); });
-          b.replaceWith(f); f.focus(); var p = f.play(); if (p) p.catch(function () {}); return;
+          f.src = d.small && matchMedia('(max-width: 800px), (max-height: 500px)').matches ? d.small : d.src; f.addEventListener('play', function () { document.querySelectorAll('.latest video, .cnw-film video').forEach(function (o) { if (o !== f) o.pause(); }); });
+          b.replaceWith(f); f.focus({ preventScroll: true }); var p = f.play(); if (p) p.catch(function () {}); return;
         }
         f.src = 'https://www.youtube-nocookie.com/embed/' + (d.list ? 'videoseries?list=' + d.list + '&' : d.id + '?') + (d.start ? 'start=' + d.start + '&' : '') + 'autoplay=1&playsinline=1&rel=0&enablejsapi=1';
         f.title = d.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; web-share; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
