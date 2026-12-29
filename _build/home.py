@@ -3,6 +3,7 @@ import hashlib, json, re, sys
 from shell import DATA, HERE, PLAY, ROOT, day, e_, expand, iso, pic
 sys.path.insert(0, str(DATA))
 from latest import LATEST as N
+from news import NEWS as STORY
 from schedule import HIDE, stops
 import voices
 
@@ -26,6 +27,25 @@ latest = f'''    <section class="latest t-mist torn" id="latest" aria-labelledby
         </div>
       </div></div>
     </section>'''
+# Crush News Now: the story is in _build/data/news.py
+def crush_news(n):
+    if not n: return ""
+    facts = "".join(f"<div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in n.get("facts", []))
+    links = "".join(f'<a class="btn{"" if i else " primary"}" href="{u}">{e_(t)}</a>' for i, (u, t) in enumerate(n["links"]))
+    return f'''    <section class="cnn torn" id="news" aria-labelledby="h-news">
+      <div class="wrap">
+        <div class="cnn-bar"><h2 id="h-news">Crush News Now</h2><p>{e_(n["tag"])} <time datetime="{n["date"]}">{day(n["date"], True)}</time></p></div>
+        <article class="cnn-in">
+          <a class="cnn-pic" href="{n["links"][0][0]}" tabindex="-1" aria-hidden="true">{at(pic(n["pic"], "(max-width: 900px) 100vw, 40vw"), n.get("pos"))}</a>
+          <div>
+            <h3>{e_(n["head"])}</h3>
+            {f"<dl>{facts}</dl>" if facts else ""}
+            <p>{e_(n["text"])}</p>
+            <div class="btns">{links}</div>
+          </div>
+        </article>
+      </div>
+    </section>'''
 # The paper. The pictures are drawn once by _build/paper/make.py; the look is assets/css/paper.css, which only this page loads.
 stamp = lambda *fs: hashlib.sha1(b"".join(f.read_bytes() for f in fs)).hexdigest()[:8]
 PP, PV = "/assets/img/paper/", "?v=" + stamp(*sorted((ROOT / "assets/img/paper").iterdir()))
@@ -33,7 +53,7 @@ def hill(n, h): return f'<picture class="{n}"><source type="image/avif" srcset="
 RIDER = (HERE / "paper/rider.svg").read_text().strip()
 # One stamp for the opening film and its stills: it changes with the files, so nobody keeps an old cut from a cache.
 FILM = hashlib.sha1(b"".join(f.read_bytes() for f in sorted((ROOT / "assets/video").glob("film-*")))).hexdigest()[:8]
-main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__FAR__", hill("far", 820)).replace("__MID__", hill("mid", 560)).replace("__FRONT__", hill("front", 300)).replace("__RIDER__", RIDER).replace("__P__", PP).replace("__V__", PV).replace("__LATEST__", latest).replace("__STOPS__", stops().replace('class="t-deep"', 'class="t-deep torn stubs" data-pop', 1).replace("Full schedule</a>", 'Full schedule</a> <a class="lnk" href="/where-is-zac/">Where is Zac today?</a>')).replace("__NEWS__", NEWS.replace('class="t-blue"', 'class="t-blue torn post"', 1).replace("asking calm", "letter").replace("</form>", '</form>\n        <div class="pocket" aria-hidden="true"><span class="stamp st-saigon"></span></div>')).replace("__EVOLVE__", evolve("home")).replace("__PAID__", PAID).replace("__FILM__", FILM).rstrip()
+main = expand((HERE / "templates/home.html").read_text()).replace("{{play}}", PLAY).replace("__FAR__", hill("far", 820)).replace("__MID__", hill("mid", 560)).replace("__FRONT__", hill("front", 300)).replace("__RIDER__", RIDER).replace("__P__", PP).replace("__V__", PV).replace("__CRUSHNEWS__", crush_news(STORY)).replace("__LATEST__", latest).replace("__STOPS__", stops().replace('class="t-deep"', 'class="t-deep torn stubs" data-pop', 1).replace("Full schedule</a>", 'Full schedule</a> <a class="lnk" href="/where-is-zac/">Where is Zac today?</a>')).replace("__NEWS__", NEWS.replace('class="t-blue"', 'class="t-blue torn post"', 1).replace("asking calm", "letter").replace("</form>", '</form>\n        <div class="pocket" aria-hidden="true"><span class="stamp st-saigon"></span></div>')).replace("__EVOLVE__", evolve("home")).replace("__PAID__", PAID).replace("__FILM__", FILM).rstrip()
 SCRIPT = '''  <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     // The opening film: a still first, then the loop starts by itself, for everyone (Zac's call; the pause button stays on screen).
