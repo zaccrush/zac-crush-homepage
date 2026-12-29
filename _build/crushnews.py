@@ -14,6 +14,7 @@ stamp = lambda *fs: hashlib.sha1(b"".join(f.read_bytes() for f in fs)).hexdigest
 PAPER_CSS = f'<link rel="stylesheet" href="/assets/css/paper.css?v={stamp(ROOT / "assets/css/paper.css")}">'
 _v = "?v=" + stamp(*sorted((ROOT / "assets/img/paper").glob("news-*")))
 nl = "\n"
+LEAD = next((n for n in NEWS if n.get("front")), NEWS[0])
 assert [n["date"] for n in NEWS] == sorted((n["date"] for n in NEWS), reverse=True), "news.py: newest story first"
 assert len({n["key"] for n in NEWS}) == len(NEWS)
 for n in NEWS: assert n["pic"] in IMAGES and n["links"], n["key"]
@@ -44,7 +45,7 @@ def lead(n, h="h2", first=False, home=False):
           </div>
         </article>'''
 def home_block():
-    n = NEWS[0]
+    n = LEAD
     return f'''    <section class="cnw torn" id="news" aria-labelledby="h-news" data-pop>
       <div class="wrap">
         <div class="cnw-bar"><h2 id="h-news"><a href="/news/">{logo("(max-width: 700px) 62vw, 300px")}</a></h2><p>{e_(n["tag"])} <time datetime="{n["date"]}">{day(n["date"], True)}</time></p></div>
@@ -74,10 +75,10 @@ main = f'''    <section class="cnw-top" aria-labelledby="h-cnw">
 {strip()}
     </section>
 
-    <section class="cnw torn" id="{NEWS[0]["key"]}" aria-label="Lead story" data-pop>
+    <section class="cnw torn" id="{LEAD["key"]}" aria-label="Lead story" data-pop>
       <div class="wrap">
-        <div class="cnw-bar"><p class="cnw-tag">{e_(NEWS[0]["tag"])}</p><p><time datetime="{NEWS[0]["date"]}">{day(NEWS[0]["date"])}</time></p></div>
-        {lead(NEWS[0], first=True).replace("__MORE__", "")}
+        <div class="cnw-bar"><p class="cnw-tag">{e_(LEAD["tag"])}</p><p><time datetime="{LEAD["date"]}">{day(LEAD["date"])}</time></p></div>
+        {lead(LEAD, first=True).replace("__MORE__", "")}
       </div>
     </section>
 
@@ -85,7 +86,7 @@ main = f'''    <section class="cnw-top" aria-labelledby="h-cnw">
       <div class="wrap">
         <h2 id="h-more">More news</h2>
         <ol class="cnw-clips">
-{nl.join(clip(n) for n in NEWS[1:])}
+{nl.join(clip(n) for n in NEWS if n is not LEAD)}
         </ol>
       </div>
     </section>

@@ -8,7 +8,7 @@ STORIES = [
     dict(key="zac-returns-to-ratanakiri", title="Zac Returns to Ratanakiri After Bam Bam’s First MMA Fight",
          desc="The day after Bam Bam’s first professional MMA fight, Zac Crush took the night bus back to Ratanakiri, Cambodia, where the story began two months earlier.",
          short="On December 29, 2026, the day after Bam Bam’s first professional MMA fight, I took the night bus back to Ratanakiri.",
-         cap="With two of the team at The Jungle Grind in Banlung, Ratanakiri", film="farmer-to-fighter",
+         cap="With two of the team at The Jungle Grind in Banlung, Ratanakiri", film="farmer-to-fighter",   # until its own video is made and Zac has seen it (Dec 29, 2026)
          body=[
              "Bam Bam lost. Varantak Chanreach won the decision at Road to Vortex in Phnom Penh, after three rounds at 53 kg. Bam Bam went home with Takedown of the Night.",
              ("h", "Where it started"),
