@@ -1,14 +1,11 @@
-"""Builds /bloopers/: the takes that went wrong. Everything on the page is in data/funny.py."""
+"""The bloopers on /films/: the takes that went wrong. The clips and their words are in data/funny.py. They had a page of their own until Dec 29, 2026; films.py puts ROWS and vids on its page."""
 import sys
-from cinema import JS
 from interviews import when
-from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, e_, iso, person, pic, press, render, tc, website
+from shell import DATA, PLAY, ROOT, SITE, Z, e_, iso, pic, tc
 sys.path.insert(0, str(DATA))
 from funny import FLIP, MIC, REST
 
-U, UP, nl = f"{SITE}/bloopers/", "2026-12-24", "\n"
-TITLE = "Bloopers | Zac Crush"
-DESC = "Interviews that got away from Zac Crush: fighters forgetting their words, free drinks, flip-flops on a zip line and a dog in the team photo."
+U, UP, nl = f"{SITE}/films/", "2026-12-24", "\n"
 def ready(rows):
     out = []
     for x in rows:
@@ -34,14 +31,9 @@ def row(id_, h, p, rows, cols, sizes, tone=""): return f'''    <section class="f
       </ul>
     </section>''' if rows else ""
 FOUR, THREE = "(max-width: 680px) 78vw, (max-width: 1100px) 33vw, 25vw", "(max-width: 680px) 78vw, 33vw"
-main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bl">
+ROWS = f'''    <section class="t-blue" id="bloopers" aria-labelledby="h-bl">
       <div class="wrap">
-        <div>
-          <h1 id="h-bl">Bloopers</h1>
-          <p class="lede">I talk to strangers on camera for a living. Sometimes it goes well.</p>
-          <div class="btns"><a class="btn primary" href="#the-mic">Watch it go wrong</a><a class="btn" href="/interviews/">The proper interviews</a></div>
-        </div>
-        {pic("bl-hero", "(max-width: 960px) 100vw, 50vw", "", "eager")}
+        <div class="head-row"><h2 id="h-bl">Bloopers</h2><p>I talk to strangers on camera for a living. Sometimes it goes well.</p></div>
       </div>
     </section>
 
@@ -49,9 +41,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-bl"
 
 {row("flip-flops", "The flip-flop trilogy", "Ratanakiri, Cambodia. It lasted two days.", FLIP, "three", THREE, " t-mist")}
 
-{row("the-rest", "No excuse for these", "We had all day and nobody was asking questions.", REST, "four", FOUR)}
-
-{CTA}'''
+{row("the-rest", "No excuse for these", "We had all day and nobody was asking questions.", REST, "four", FOUR)}'''
 ALL = MIC + FLIP + REST
 def video(x):
     n = {"@type": "VideoObject", "@id": f"{U}#{x['key']}-video", "name": f"Zac Crush bloopers: {x['b'].strip('“”')}", "description": x["line"], "thumbnailUrl": f"{SITE}/assets/video/{x['file']}.jpg", "contentUrl": f"{SITE}/assets/video/{x['file']}.mp4", "url": f"{U}#{x['key']}",
@@ -59,6 +49,3 @@ def video(x):
     if x.get("date"): n["dateCreated"] = x["date"]
     return n
 vids = [video(x) for x in ALL if x["file"].startswith("bl-")]      # the others have their VideoObject on their own page
-page = {"@type": "CollectionPage", "@id": U + "#page", "url": U, "name": TITLE, "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "about": Z, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "video": [{"@id": v["@id"]} for v in vids]}
-render("bloopers/index.html", U, TITLE, DESC, "website", f"{SITE}/assets/og/bloopers.jpg", "Zac Crush in a pink helmet on a zip line", [person, website, page, *vids, *press, crumbs([("Zac Crush", SITE + "/"), ("Bloopers", U)])], main, JS, "a-blue")
-print("built Bloopers:", len(ALL), "clips")

@@ -70,12 +70,10 @@ REWORD = {
 "vietnam-grappling-podcast/daniel-anderson": {"What does he say about jiu-jitsu in Vietnam?": "What does Daniel Anderson say about jiu-jitsu in Vietnam?", "Does he compete?": "Does Daniel Anderson compete?"},
 "vietnam-grappling-podcast/dien-wally": {"What does he say about gi and no-gi?": "What does Dien Wally say about gi and no-gi?", "Why does the Craig Jones Invitational come up?": "Why does the Craig Jones Invitational come up in Dien Wally’s episode?"},
 "vietnam-grappling-podcast/dung-pham": {"Did he start with jiu-jitsu?": "Did Dung Pham start with jiu-jitsu?", "Does he prefer gi or no-gi?": "Does Dung Pham prefer gi or no-gi?", "What are Hanoi’s gyms like now?": "What are Hanoi’s jiu-jitsu gyms like now?"},
-"vietnam-grappling-podcast/gma-and-pro-wrestling": {"What was Zac’s first Gods of Martial Arts event like?": "What was Zac Crush’s first Gods of Martial Arts event like?", "What was the Halloween show?": "What was the Vietnam Pro Wrestling Halloween show?", "Did Zac later work for GMA?": "Did Zac Crush later work for GMA?"},
 "vietnam-grappling-podcast/liam-resnekov": {"Who is Liam Resnekov?": None, "What is a jiu-jitsu coach’s main job?": "What does Liam Resnekov say is a jiu-jitsu coach’s main job?", "Why does he think Vietnam suits jiu-jitsu?": "Why does Liam Resnekov think Vietnam suits jiu-jitsu?"},
 "vietnam-grappling-podcast/paul": {"What is Saigon Superfights?": None, "Why did Paul move to Saigon?": "Why did Paul, a guest on the podcast, move to Saigon?", "Where did he start jiu-jitsu?": "Where did Paul start jiu-jitsu?", "What do they say about gym etiquette?": "What do Zac and Paul say about gym etiquette?"},
 "vietnam-grappling-podcast/ridley": {"Who is Ridley?": "Who is Ridley, the jiu-jitsu coach on Koh Samui?", "What made him switch to jiu-jitsu?": "What made Ridley switch to jiu-jitsu?", "What does he tell beginners?": "What does Ridley tell beginners?"},
 "vietnam-grappling-podcast/theo": {"Who is Theo?": "Who is Theo, the grappler from Jakarta?", "Why does he visit Vietnam?": "Why does Theo visit Vietnam?", "What else does the episode cover?": "What else does Theo’s episode cover?"},
-"vietnam-grappling-podcast/what-to-expect-in-2025": {"What was planned for 2025?": "What was planned for Vietnamese grappling in 2025?"},
 }
 _ssf = "/saigon-superfights/"
 ANSWER = {
@@ -88,8 +86,5 @@ ANSWER = {
 "saigon-superfights/thursday-night": {"Did Zac Crush compete?": f"Yes. His matches with Michael Cox and Baochimp are both on [the event’s page]({_ssf}thursday-night/)."},
 "vietnam-grappling-podcast": {"Where can I listen?": "All 54 episodes are on [the podcast’s page](/vietnam-grappling-podcast/) and on YouTube. Some of the earlier ones are on Spotify too, under The Saigon Saga Podcast."},
 "vietnam-grappling-podcast/borneo": {"What is Hornbill Grappling?": "A Brazilian jiu-jitsu club in Kuching. Its president, Ken, explains its mission in [episode 47](/vietnam-grappling-podcast/borneo/)."},
-"vietnam-grappling-podcast/gma-and-pro-wrestling": {"What is Female Fury?": "A women-only grappling tournament, announced in [episode 40](/vietnam-grappling-podcast/gma-and-pro-wrestling/) as the first of its kind in Vietnam."},
-"vietnam-grappling-podcast/what-is-the-saigon-saga": {"What is Saigon Grappling Academy?": "A training space for beginners, people who want to get fit and experienced grapplers. It was announced around the time of that episode, in 2024."},
-"vietnam-grappling-podcast/what-to-expect-in-2025": {"Why is there pickleball in a grappling podcast?": "It was growing fast in Saigon, and the episode looks ahead to a tournament."},
 "beyond-the-fight/liam-resnekov": {"Who is Liam Resnekov?": "A Brazilian jiu-jitsu black belt and MMA coach. He ran VT1 Academy in Sydney with his brother Dylan, worked with fighters in the UFC, and was living in Vietnam when the episode was recorded. The brothers were guests on Joe Rogan Experience #489."},
 }

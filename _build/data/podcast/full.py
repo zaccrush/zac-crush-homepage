@@ -138,12 +138,12 @@ dict(n=28, slug="chelsey-cashwell", date="2024-08-07", yt_date=None, spotify=SP+
  facts=[("Guest","Chelsey “Machete” Cashwell, an MMA fighter and grappler, and the first guest the show ever had."),("Big ideas","Give women their own space to start. Ask what would help. Keep doing it.")],
  intro=["Chelsey had just been training on a trip back to Georgia, and she’d competed at the first Saigon Superfights. This time she wanted to talk about everybody else: the women who’d like to grapple in Saigon and don’t yet.","She describes the first female-only open mat, how it went, and the plans for more. She also has ideas for how events like Saigon Superfights could bring in more women."],
  why=["The idea grew. Later in 2024 the show was reporting on Vietnam’s first grappling tournament for women, which you can hear about in episodes 38 and 40."],
- more=("/vietnam-grappling-podcast/gma-and-pro-wrestling/","Hear about Female Fury in Ep. 40"),
+ more=("/vietnam-grappling-podcast/#ep-40","Hear about Female Fury in Ep. 40"),
  quote=None,
  ideas=[("Start with a safe room.","A women-only open mat gives beginners a comfortable first step.",None),("Change the events too.","She has suggestions for getting more women into Saigon Superfights.",None),("Be visible.","She argues that women need to see other women training and competing.",None)],
  qa=[("Who is Chelsey Cashwell?","An American MMA fighter and grappler known as “Machete”. She was the podcast’s first guest, in episode 2."),("What is “Chelsey’s Challenge”?","Her push to get more women into grappling and martial arts in Saigon."),("Was there a women-only open mat in Saigon?","Yes. She talks about how the first one went and the plans for more."),("Did she compete at Saigon Superfights?","Yes, at the first event, which took place on May 4, 2024.")]),
 
-dict(n=40, slug="gma-and-pro-wrestling", date="2024-10-30", yt_date="2024-10-30", spotify=None, short="GMA and pro wrestling",
+dict(n=40, slug="gma-and-pro-wrestling", hub=True, date="2024-10-30", yt_date="2024-10-30", spotify=None, short="GMA and pro wrestling",
  guests=[],
  h1="A first night at GMA, <em>and a wrestling Halloween</em>",
  title="GMA and Vietnam Pro Wrestling | Vietnam Grappling Podcast 40",
@@ -157,7 +157,7 @@ dict(n=40, slug="gma-and-pro-wrestling", date="2024-10-30", yt_date="2024-10-30"
  ideas=[("A fight night can feel like a film.","Zac describes the mix of serious MMA and showmanship at GMA.",None),("The crowd is ready.","A sold-out wrestling show told them that live sports entertainment has an audience in Vietnam.",None),("Give people a home.","They announce plans for a gym and event space in An Phu.",None)],
  qa=[("What was Zac’s first Gods of Martial Arts event like?","He describes strong fights, great showmanship and a room full of people from more than ten gyms across Vietnam."),("What was the Halloween show?","A sold-out Vietnam Pro Wrestling event with a Halloween theme. Adam watched from ringside."),("What is Female Fury?","A women-only grappling tournament announced in this episode as the first of its kind in Vietnam."),("Did Zac later work for GMA?","Yes. He became its first English commentator and hosted all 13 episodes of GMA Beyond The Fight.")]),
 
-dict(n=43, slug="what-is-the-saigon-saga", date="2024-11-19", yt_date="2024-11-19", spotify=None, short="What is The Saigon Saga?",
+dict(n=43, slug="what-is-the-saigon-saga", hub=True, date="2024-11-19", yt_date="2024-11-19", spotify=None, short="What is The Saigon Saga?",
  guests=[dict(name="Daniel", job="Guest on this episode", same=[])],
  h1="What is The Saigon Saga, <em>and what’s it for?</em>",
  title="What Is The Saigon Saga? | Vietnam Grappling Podcast Ep. 43",
@@ -200,7 +200,7 @@ dict(n=47, slug="borneo", date="2024-12-17", yt_date="2024-12-17", spotify=None,
  ideas=[("Strength you can use.","Several guests, women especially, talk about the confidence the sport gave them.",0),("Train with your kids.","Swee explains how the family trains, and why children should be active.",898),("Feel it to learn it.","Lorna says a technique makes sense once somebody does it to you.",1367),("Somebody has to organise.","Ken describes the fundraising and events behind a small club.",2219)],
  qa=[("Where is Kuching?","It’s the capital of Sarawak, a Malaysian state on the island of Borneo.",None),("What is Hornbill Grappling?","A Brazilian jiu-jitsu club in Kuching. Its president, Ken, explains its mission here.",2485),("What is SBG Borneo?","The gym where Lorna trains, under Coach Eric.",1259),("Why was Zac in Borneo?","For a wrestling seminar. The guests talk about what they learned from it.",715),("Any advice for a first competition?","Fatima Zira talks about nerves and how it felt to compete for the first time.",1584),("Is jiu-jitsu good for families?","Swee thinks so, and talks about training together and keeping kids active.",898)]),
 
-dict(n=50, slug="what-to-expect-in-2025", date="2025-01-08", yt_date="2025-01-08", spotify=None, short="Looking ahead to 2025",
+dict(n=50, slug="what-to-expect-in-2025", hub=True, date="2025-01-08", yt_date="2025-01-08", spotify=None, short="Looking ahead to 2025",
  guests=[],
  h1="Saigon grappling: <em>2024 in review</em>, 2025 ahead",
  title="Saigon Grappling in 2025 | Vietnam Grappling Podcast Ep. 50",
@@ -215,3 +215,6 @@ dict(n=50, slug="what-to-expect-in-2025", date="2025-01-08", yt_date="2025-01-08
  ideas=[("A year of firsts.","New gyms, international seminars and bigger events all came in 2024.",15),("Borrow a crowd.","The hosts see pickleball and pro wrestling as part of the same live-sports wave.",232),("Beginners are the point.","The 50th episode ends with someone who has only just begun.",750)],
  qa=[("What happened in Vietnamese grappling in 2024?","The hosts point to new gyms, seminars with international names and more events.",15),("What was planned for 2025?","A seminar with Michael Hillebrand, more shows, and Gods of Martial Arts growing across Southeast Asia.",93),("Why is there pickleball in a grappling podcast?","It was growing fast in Saigon, and this episode looks ahead to a tournament.",232)]),
 ]
+# Episodes that aren’t about one guest are told on the podcast page itself (#ep-40), not on a page of their own (Zac, Dec 29, 2026).
+NOTES = [e for e in FULL if e.get("hub")]
+FULL = [e for e in FULL if not e.get("hub")]
