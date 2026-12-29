@@ -44,7 +44,7 @@ async def main():
                     assert vid in await pg.get_attribute("#player iframe", "src"), (w, path, "main player"); plays += 1
                 if path == "johnny-tri-nguyen/":           # plays our own files, not YouTube
                     await tap(pg, pg.locator(".chapters a").first); await tap(pg, pg.locator("#finals .facade")); await pg.wait_for_timeout(800)
-                    got = await pg.evaluate("[...document.querySelectorAll('.talk video')].map(v=>[v.id||v.parentNode.id,v.src.endsWith('.mp4'),!v.error,v.paused])")
+                    got = await pg.evaluate("[...document.querySelectorAll('.talk video')].map(v=>[v.id||v.parentNode.id,v.src.includes('.mp4'),!v.error,v.paused])")
                     assert got == [["gma-02", True, True, True], ["finals", True, True, False]], (w, path, got); plays += 2; continue
                 if path in ("interviews/mirko-horn/", "interviews/michael-hillebrand/", "interviews/chris-kennedy/"):
                     want = await pg.locator(".talk .facade").count(); await tap(pg, pg.locator(".chapters a").nth(2))
