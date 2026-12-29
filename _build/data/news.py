@@ -7,6 +7,7 @@ To add a story: a new block at the TOP of NEWS, then build. The first one is the
   text    one or two short sentences                                           pic    a name from images.json; pos moves the crop to the faces
   film    a film from films_list.py: it plays in the lead story instead of the photo, and on the homepage it stands in for the facts
   front   True keeps a story on the homepage and at the top of /news/ while newer ones go under it. Without one, it is the newest
+  home    a shorter headline for the homepage, where the story is only the logo, the film or photo, this line and one button
   links   the first one is the main button and the photo's link: where the whole story is, or the source
 
 Only what really happened, and only with a page, a video or an outside report to link to. No filler: a week with nothing new gets no new story. A result: the official one comes first.
@@ -21,6 +22,7 @@ NEWS = [
          facts=[("Winner", "Varantak Chanreach"), ("How", "Decision, three rounds"), ("Weight", "53 kg"), ("Takedown of the Night", "Bam Bam")],
          text="It was his first professional MMA fight. Thank you to Hun ChanReach, the promoter, who let Bam Bam in and treated our team well.",
          pic="vx-faceoff", pos="62% 84%", film="farmer-to-fighter", front=True,
+         home="Bam Bam loses the decision and wins Takedown of the Night",
          links=[("/road-to-vortex/#full-fight", "Watch the full fight"), ("/road-to-vortex/#result", "How it went")]),
     dict(key="play-bam-bam", tag="New on the site", date="2026-12-27", tick="Bam Bam’s story is now a game",
          head="You can play Bam Bam’s story", text="Eight chapters, from the coconut trees to the cage door. Mine has five. Both run in your browser.",

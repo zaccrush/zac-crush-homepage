@@ -31,10 +31,10 @@ def film(n, first):
     f = next(f for f in FILMS if f["key"] == n["film"]); u = f"/assets/video/{f['key']}"
     a = lambda x: f"{u}{x}?v=" + stamp(ROOT / f"{u[1:]}{x}")
     return f'''<div class="cnw-film"><button class="facade" type="button" data-src="{a(".mp4")}" data-small="{a("-small.mp4")}" data-captions-src="{a(".vtt")}" data-title="{e_(f["name"])}, a short film by Zac Crush" aria-label="Play {e_(f["name"])}, {round(f["secs"] / 60)} minutes">{pic(f["pic"], "(max-width: 900px) 100vw, 56vw", "", "eager" if first else "")}{PLAY}</button></div>'''
-def lead(n, h="h2", first=False, home=False):
+def lead(n, h="h2", first=False):
     movie = n.get("film"); photo = film(n, first) if movie else f'''<a class="cnw-pic" href="{n["links"][0][0]}" tabindex="-1" aria-hidden="true">{at(pic(n["pic"], "(max-width: 900px) 100vw, 40vw", "", "eager" if first else ""), n.get("pos"))}</a>'''
-    facts = "" if home and movie else "".join(f"<div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in n.get("facts", []))
-    links = "".join(f'<a class="btn{"" if i else " primary"}" href="{u}">{e_(t)}</a>' for i, (u, t) in enumerate(n["links"][:1] if home and movie else n["links"]))
+    facts = "".join(f"<div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in n.get("facts", []))
+    links = "".join(f'<a class="btn{"" if i else " primary"}" href="{u}">{e_(t)}</a>' for i, (u, t) in enumerate(n["links"]))
     return f'''<article class="cnw-in{" has-film" if movie else ""}">
           {photo}
           <div>
@@ -45,11 +45,16 @@ def lead(n, h="h2", first=False, home=False):
           </div>
         </article>'''
 def home_block():
-    n = LEAD
-    return f'''    <section class="cnw torn" id="news" aria-labelledby="h-news" data-pop>
+    """The front page keeps it to four things: the logo, the film or photo, one line and one button (Zac, Dec 29, 2026: "it's too messy on the front page")."""
+    n = LEAD; u, t = n["links"][0]
+    show = film(n, False) if n.get("film") else f'''<a class="cnw-pic" href="{u}" tabindex="-1" aria-hidden="true">{at(pic(n["pic"], "(max-width: 900px) 100vw, 56vw"), n.get("pos"))}</a>'''
+    return f'''    <section class="cnw cnw-home torn" id="news" aria-labelledby="h-news">
       <div class="wrap">
-        <div class="cnw-bar"><h2 id="h-news"><a href="/news/">{logo("(max-width: 700px) 62vw, 300px")}</a></h2><p>{e_(n["tag"])} <time datetime="{n["date"]}">{day(n["date"], True)}</time></p></div>
-        {lead(n, "h3", home=True).replace("__MORE__", '<a class="btn" href="/news/">All the news</a>')}
+        <h2 id="h-news"><a href="/news/">{logo("210px")}</a></h2>
+        <div class="cnw-one">
+          {show}
+          <div><h3>{e_(n.get("home") or n["head"])}</h3><p><a class="btn" href="{u}">{e_(t)}</a></p></div>
+        </div>
       </div>
     </section>'''
 

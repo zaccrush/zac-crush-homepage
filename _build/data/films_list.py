@@ -5,7 +5,7 @@ Real recordings only, and every line in a film is one somebody really said. swea
 # Zac, Dec 29, 2026: the mini movie, also the lead of Crush News Now on the homepage (film="farmer-to-fighter" in news.py). small=True: KEY-small.mp4 is what phones get.
 BUCKLEY = '“Vanguard”, “Titan” and “Uprising” by <a href="https://www.scottbuckley.com.au" rel="noopener">Scott Buckley</a>, released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, edited to fit'
 FILMS = [
- dict(key="farmer-to-fighter", music=BUCKLEY, small=True, name="From Coconut Farmer to Fighter", date="2026-12-29", secs=235, pic="film-farmer-to-fighter", place="Ratanakiri", genre=["Documentary"],
+ dict(key="farmer-to-fighter", music=BUCKLEY, small=True, name="From Coconut Farmer to Fighter", date="2026-12-29", secs=214, pic="film-farmer-to-fighter", place="Ratanakiri", genre=["Documentary"],
       line="I took a coconut farmer to a professional MMA fight in two months. People told me he was going to get hurt.",
       desc="A short film by Zac Crush about Bam Bam, a Tampuon coconut farmer from Ratanakiri, Cambodia, who trained for two months and fought his first professional MMA fight at Road to Vortex in Phnom Penh on December 28, 2026.",
       head=["Two months.", "Three rounds."],
