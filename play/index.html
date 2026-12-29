@@ -165,7 +165,7 @@
         "@id": "https://zaccrush.com/play/#breadcrumb"
       },
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-29",
       "primaryImageOfPage": "https://zaccrush.com/assets/og/play.jpg?v=59321db9",
       "hasPart": [
         {
@@ -260,7 +260,7 @@
           "name": "Who is Bam Bam?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bam Bam is a Tampuon fighter from Ratanakiri in northeast Cambodia. He was the first fighter to train with Zac Crush at The Jungle Grind in Banlung. BAM Media sponsors him. His first professional MMA fight was booked for December 28, 2026, at Road to Vortex in Phnom Penh."
+            "text": "Bam Bam is a Tampuon fighter from Ratanakiri in northeast Cambodia. He was the first fighter to train with Zac Crush at The Jungle Grind in Banlung. BAM Media sponsors him. His first professional MMA fight was on December 28, 2026, at Road to Vortex in Phnom Penh. He went all three rounds and lost the decision."
           }
         },
         {
@@ -460,7 +460,7 @@
       <div class="pic"><picture><source type="image/avif" srcset="/assets/img/z/play-b1-480.avif 480w, /assets/img/z/play-b1-800.avif 800w, /assets/img/z/play-b1-1200.avif 1200w" sizes="(max-width: 800px) 100vw, 47vw"><img src="/assets/img/z/play-b1-800.webp" srcset="/assets/img/z/play-b1-480.webp 480w, /assets/img/z/play-b1-800.webp 800w, /assets/img/z/play-b1-1200.webp 1200w" sizes="(max-width: 800px) 100vw, 47vw" alt="Bam Bam with a coconut in his teeth, flexing beside Zac Crush under a palm" width="1200" height="900" loading="lazy" decoding="async"></picture></div>
       <div>
         <h2 id="h-nuts">Got 30 seconds?</h2>
-        <p class="lede">There’s a third game. Catch as many coconuts as you can and stay away from the mushrooms. Then leave Bam Bam a message for his fight.</p>
+        <p class="lede">There’s a third game. Catch as many coconuts as you can and stay away from the mushrooms. Then leave Bam Bam a message.</p>
         <div class="btns"><a class="btn primary" href="/road-to-vortex/#bam-corner"><span>Catch like Bam Bam</span></a></div>
       </div>
     </section>
@@ -470,7 +470,7 @@
         <h2 id="h-qa">Quick answers</h2>
         <div class="answers">
           <div><h3>Is the story of Bam Bam true?</h3><p>Yes. Bam Bam was a coconut farmer in Ratanakiri, Cambodia, who had never trained. He swam to an island with Zac Crush for a chance to become a fighter, lost his first grappling match on December 11, 2026, and won a fight on an island in the Sesan River a week later. The logs and the ring of taps are the game’s own idea.</p></div>
-          <div><h3>Who is Bam Bam?</h3><p>Bam Bam is a Tampuon fighter from Ratanakiri in northeast Cambodia. He was the first fighter to train with Zac Crush at The Jungle Grind in Banlung. BAM Media sponsors him. His first professional MMA fight was booked for December 28, 2026, at Road to Vortex in Phnom Penh.</p></div>
+          <div><h3>Who is Bam Bam?</h3><p>Bam Bam is a Tampuon fighter from Ratanakiri in northeast Cambodia. He was the first fighter to train with Zac Crush at The Jungle Grind in Banlung. BAM Media sponsors him. His first professional MMA fight was on December 28, 2026, at Road to Vortex in Phnom Penh. He went all three rounds and lost the decision.</p></div>
           <div><h3>How do you play the games?</h3><p>With one thumb. Tap left and right, tap when two rings meet, or press and hold. On a computer, use the arrow keys and the space bar. You can’t get stuck, and you can start from any chapter.</p></div>
           <div><h3>Do the games cost anything?</h3><p>No. They’re free, there are no ads in them, and you don’t need an app or an account. They run in the browser on a phone or a computer.</p></div>
           <div><h3>Can you win Bam Bam’s first match in the game?</h3><p>No. He lost it in real life, so everybody loses it here too. The next chapter is the bus ride home.</p></div>
@@ -563,7 +563,7 @@
     // The games: nothing is loaded until somebody presses Play. Where they stopped is remembered on their own phone.
     (function () {
       var dlg = document.getElementById('pg'), oops = document.querySelector('.pl-oops'), snd = dlg.querySelector('.pg-snd'), load = dlg.querySelector('.pg-load'), now = null, busy = false, from = null, mod = null, NAMES = {"bam-bam": ["No rope", "The deal", "Stay on your feet", "The first match", "The night bus", "The island", "Across and back", "The cage door"], "zac-crush": ["The first fifty", "The Army", "Seventeen golds", "The microphone", "The end of the road"]};
-      function get() { return mod || (mod = import('/assets/play/story.js?v=c3364602').catch(function (e) { mod = null; throw e; })); }
+      function get() { return mod || (mod = import('/assets/play/story.js?v=723b8e8c').catch(function (e) { mod = null; throw e; })); }
       function mem(k, v) { try { if (v === undefined) return +(localStorage.getItem('pl-' + k) || 0); localStorage.setItem('pl-' + k, v); } catch (e) { return 0; } }
       function carry() { document.querySelectorAll('[data-carry]').forEach(function (b) { var n = mem(b.dataset.play); b.hidden = !(n > 0 && NAMES[b.dataset.play][n]); if (!b.hidden) { b.dataset.from = n; b.firstChild.textContent = 'Carry on: ' + NAMES[b.dataset.play][n]; } }); }
       function sorry(t) { oops.textContent = t; oops.hidden = false; oops.scrollIntoView({ block: 'center' }); }

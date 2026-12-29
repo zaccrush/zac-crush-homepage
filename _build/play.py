@@ -2,7 +2,7 @@
 
 - The games are in _build/play/ (kit.js: the drawing kit; game.js: buttons and chapters; bam.js and zac.js: the stories; sound.js). After a change there: sh _build/play/bundle.sh, then this build.
 - The pictures are taken out of the games by _build/play/pics.py.
-- Only true things happen in the stories. Bam Bam's stops at the cage door: no result until Zac gives one.
+- Only true things happen in the stories. Bam Bam's stops at the cage door; the card after it gives the result (Zac, Dec 29, 2026: three rounds, lost the decision).
 - Nothing 3D loads until somebody presses Play.
 """
 import hashlib
@@ -33,7 +33,7 @@ def real(x):
     if w: return f'''        <li><button type="button" data-src="{V}{k}.mp4"{f' data-captions-src="{V}{k}.vtt"' if cc else ""} data-tall data-title="{e_(t)}"><span class="pic"><img src="{V}{k}.jpg" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">{PLAY}</span><b>{e_(t)}</b><span class="when"><span>{n}</span></span></button></li>'''
     return f'''        <li><button type="button" data-id="{k}" data-tall data-title="{e_(t)}"><span class="pic"><img src="https://i.ytimg.com/vi/{k}/oar2.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">{PLAY}</span><b>{e_(t)}</b><span class="when"><span>{n}</span></span></button></li>'''
 QA = [("Is the story of Bam Bam true?", "Yes. Bam Bam was a coconut farmer in Ratanakiri, Cambodia, who had never trained. He swam to an island with Zac Crush for a chance to become a fighter, lost his first grappling match on December 11, 2026, and won a fight on an island in the Sesan River a week later. The logs and the ring of taps are the game’s own idea."),
-      ("Who is Bam Bam?", "Bam Bam is a Tampuon fighter from Ratanakiri in northeast Cambodia. He was the first fighter to train with Zac Crush at The Jungle Grind in Banlung. BAM Media sponsors him. His first professional MMA fight was booked for December 28, 2026, at Road to Vortex in Phnom Penh."),
+      ("Who is Bam Bam?", "Bam Bam is a Tampuon fighter from Ratanakiri in northeast Cambodia. He was the first fighter to train with Zac Crush at The Jungle Grind in Banlung. BAM Media sponsors him. His first professional MMA fight was on December 28, 2026, at Road to Vortex in Phnom Penh. He went all three rounds and lost the decision."),
       ("How do you play the games?", "With one thumb. Tap left and right, tap when two rings meet, or press and hold. On a computer, use the arrow keys and the space bar. You can’t get stuck, and you can start from any chapter."),
       ("Do the games cost anything?", "No. They’re free, there are no ads in them, and you don’t need an app or an account. They run in the browser on a phone or a computer."),
       ("Can you win Bam Bam’s first match in the game?", "No. He lost it in real life, so everybody loses it here too. The next chapter is the bus ride home.")]
@@ -74,7 +74,7 @@ main = f'''    <section class="page-hero t-deep pl-top" aria-labelledby="h-play"
       <div class="pic">{pic("play-b1", "(max-width: 800px) 100vw, 47vw")}</div>
       <div>
         <h2 id="h-nuts">Got 30 seconds?</h2>
-        <p class="lede">There’s a third game. Catch as many coconuts as you can and stay away from the mushrooms. Then leave Bam Bam a message for his fight.</p>
+        <p class="lede">There’s a third game. Catch as many coconuts as you can and stay away from the mushrooms. Then leave Bam Bam a message.</p>
         <div class="btns"><a class="btn primary" href="/road-to-vortex/#bam-corner"><span>Catch like Bam Bam</span></a></div>
       </div>
     </section>

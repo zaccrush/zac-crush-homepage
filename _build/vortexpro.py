@@ -104,7 +104,7 @@ main = f'''    <section class="vx-hero vp" aria-labelledby="h-vp">
         <div class="head-row"><h2 id="h-nx">What’s next</h2><p>One card a month: local, then international.</p></div>
         <ol class="vx-road">
           <li><time datetime="2026-11-28">Nov 28</time><h3>VPL 1, The Beginning</h3><p>Seven fights. The videos are up there.</p></li>
-          <li><time datetime="2026-12-28">Dec 28</time><h3><a class="lnk" href="/road-to-vortex/">Road to Vortex</a></h3><p>Nine fights for new Cambodian talent, with our own Bam Bam. Free entry.</p></li>
+          <li><time datetime="2026-12-28">Dec 28</time><h3><a class="lnk" href="/road-to-vortex/">Road to Vortex</a></h3><p>Nine fights for new Cambodian talent, with our own Bam Bam. He went three rounds and lost the decision.</p></li>
           <li class="here"><time datetime="2027-01-29">Jan 29</time><h3>Vortex Pro League</h3><p>Back to the international card. The names go here as soon as they’re out.</p></li>
         </ol>
         <div class="vx-sub"><h3>Follow the league</h3>
