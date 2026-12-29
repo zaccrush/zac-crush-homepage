@@ -5,7 +5,7 @@ and everything about Vortex", link Hun ChanReach, Cambodian Top Team and the res
 - Films have no words on the picture (Zac, Dec 27). The phone clips are small Telegram copies: swap in the originals under the same names if he sends them.
 - The card, weights and order come from the official poster; the fighters' pictures are cut from it. BOUTS is the list.
 - Bam Bam's result (Zac, Dec 29, 2026): all three rounds, an official loss. RESULT prints it under his bout and #result tells it. The official result always comes first; the stand-ups are Zac's own account.
-  Not on the page until Zac says so: what the promoter told him afterwards. No other bout has a result yet. His opponent is young: be kind, and never give an age.
+  Not on the page until Zac says so: what the promoter told him afterwards. He won Takedown of the Night (Zac, the same day). No other bout has a result yet. His opponent is young: be kind, and never give an age.
 - The man beside Bam Bam at the weigh-in isn't named: Zac hasn't said who he is.
 - Fighters' accounts (Zac, Dec 27, 2026: "add social profiles of all the fighters of the road to vortex and put them on the page"): WHO. Link one only when it is clearly the fighter's own (tagged or linked by ChanReach, the team, a promotion or a record site).
   Same-name profiles are not enough. Nobody who may be under 18 gets a personal link: the team page stands in. A fighter with no page gets a "Know the page?" link that opens a WhatsApp message to Zac.
@@ -61,7 +61,7 @@ SRC = [("The official Road to Vortex fight card, posted by Hun ChanReach (Facebo
        ("Before the first Vortex card (Kampuchea Thmey, in Khmer)", "https://www.kampucheathmey.com/sports/1220368"), ("Koromak Chanreach’s first-round win (Kampuchea Thmey, in Khmer)", "https://www.kampucheathmey.com/sports/1221596"),
        ("The second gym in Sen Sok (Kampuchea Thmey, in Khmer)", "https://www.kampucheathmey.com/sports/1228701"), ("Rin Saroth’s record (Tapology)", "https://www.tapology.com/fightcenter/fighters/79040-ren-sarith"), ("Rin Saroth’s GMA title (My Kun Khmer)", "https://mykunkhmer.com/rin-saroth/")]
 QA = [("Who fought at Road to Vortex on December 28, 2026?", "Nine MMA fights: " + "; ".join(f"{a} against {b} at {kg}" for kg, a, b, *_ in BOUTS) + ".", None),
-      ("Did Bam Bam win at Road to Vortex?", "No. He went all three rounds with Varantak Chanreach at 53 kg and lost the decision. It was Bam Bam’s first professional MMA fight. His coach, Zac Crush, says the referees kept standing the fight up when Bam Bam was on top.", None),
+      ("Did Bam Bam win at Road to Vortex?", "No. He went all three rounds with Varantak Chanreach at 53 kg and lost the decision. It was Bam Bam’s first professional MMA fight. His coach, Zac Crush, says the referees kept standing the fight up when Bam Bam was on top. Bam Bam won Takedown of the Night.", None),
       ("When and where was Road to Vortex?", "On Monday, December 28, 2026, at MPL Arena on 60 Metre Road in Phnom Penh. Entry was free.", None),
       ("What is the difference between Road to Vortex and Vortex Pro League?", "Road to Vortex is the local card, made to build new Cambodian fighters. Vortex Pro League is the international card. A fighter who does well on the first can earn a place on the second. The next Vortex Pro League card is January 29, 2027.", None),
       ("Who are the biggest names to fight for Vortex so far?", "Rin Saroth headlined the first card on November 28, 2026, against Iboyaima. He won the Gods of Martial Arts title at 63 kg in December 2025, and he has won in ONE Championship. Koromak Chanreach beat Amir Abdoli in the first round the same night.", None)]
@@ -137,11 +137,11 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
         <div class="vx-pic p45">{pic("vx-faceoff", "(max-width: 760px) 100vw, 47vw")}</div>
         <div>
           <h2 id="h-res">How it went</h2>
-          <p class="lede">Bam Bam fought all three rounds and lost the decision. That makes him 0-1 as a professional.</p>
+          <p class="lede">Bam Bam fought all three rounds and lost the decision. That makes him 0-1 as a professional. He won Takedown of the Night.</p>
           <p>The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach. Hun ChanReach, the promoter, told me he thought Bam Bam won.</p>
           <p>Two months ago Bam Bam had never trained. On December 28 he went the distance in a professional MMA fight.</p>
           <p>I’m grateful to Hun ChanReach for letting Bam Bam in. He treated him well, and he treated our team well. We can’t wait for the next one.</p>
-          <div class="btns">{btn("#weigh-in", "Watch the weigh-in", "primary")}{btn("https://www.facebook.com/vortexpromma/videos/1797427822102602", "Watch the full livestream")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
+          <div class="btns">{btn("/articles/how-long-to-train-before-first-mma-fight/", "Two months to a pro fight", "primary")}{btn("https://www.facebook.com/vortexpromma/videos/1797427822102602", "Watch the full livestream")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
         </div>
       </div>
     </section>
@@ -185,7 +185,7 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
             <h2 id="h-bb">Bam Bam</h2>
             <p class="lede">I met him on a coconut farm on the Sesan River. He had never trained a day in his life.</p>
             <p>He’s Tampuon, from Ratanakiri in the far northeast of Cambodia. I offered him a deal: swim to that island with me, wrestle me, and if you’ve got it, you can be a fighter. Then we jumped in the river.</p>
-            <p>His first grappling match went badly. He got on the night bus home, and he came back to the mats. On December 28 he fought Varantak Chanreach at MPL Arena, at 53 kg. He went three rounds and lost the decision.</p>
+            <p>His first grappling match went badly. He got on the night bus home, and he came back to the mats. On December 28 he fought Varantak Chanreach at MPL Arena, at 53 kg. He went three rounds, lost the decision and won Takedown of the Night.</p>
             <div class="btns">{btn("/play/", "Play his story", "primary")}{btn("https://thejunglegrind.com/bam-bam", "His page", "", True)}{btn("/the-jungle-grind/bam/", "BAM Media, his sponsor")}</div>
           </div>
         </div>
