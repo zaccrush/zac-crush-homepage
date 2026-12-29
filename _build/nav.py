@@ -119,7 +119,17 @@ def site_pages():
     """Every page of the site, relative to the repo root."""
     return sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("**/index.html") if "_build" not in p.parts)
 
+VER = {}
+def film_v(name):   # the first 256 KB and the size are enough: the index of the whole file sits at the front
+    if name not in VER:
+        f = ROOT / "assets/video" / name
+        with f.open("rb") as o: VER[name] = hashlib.sha1(o.read(262144) + str(f.stat().st_size).encode()).hexdigest()[:8]
+    return VER[name]
+def stamp(html):
+    """A new cut, or new sound, gets a new address, so nobody plays yesterday's copy (files under /assets/ are kept for a day). Addresses that already carry a ?v= are left alone unless this wrote them (?f=)."""
+    def one(m): return m[0] if not (ROOT / "assets/video" / m[2]).exists() else f"{m[1]}/assets/video/{m[2]}?f={film_v(m[2])}{m[3]}"
+    return re.sub(r'(["\'])/assets/video/([\w-]+\.mp4)(?:\?f=\w+)?((?:#[^"\']*)?["\'])', one, html)
 def sync(rel):
     p = ROOT / rel; old = p.read_text()
-    new = typeset(fix_jsonld(renav(old, "/" + rel.replace("index.html", ""))))
+    new = stamp(typeset(fix_jsonld(renav(old, "/" + rel.replace("index.html", "")))))
     if new != old: p.write_text(new)
