@@ -14,12 +14,23 @@ main .t-mist, main .t-deep, main .t-blue { background-image: var(--grain); }
 .ground { position: absolute; inset: auto 0 0; }
 .hills picture { position: absolute; left: calc(50% - var(--L) / 2); width: var(--L); max-width: none; } .hills img { width: 100%; max-width: none; height: auto; }
 .hills .far { bottom: calc(100% + var(--L) * .05); } .hills .mid { bottom: calc(100% + var(--L) * .044); } .hills .front { bottom: calc(100% - 2px); }
-.pp-top h1 { position: absolute; bottom: calc(100% + var(--L) * .082); left: calc(var(--gutter) - 1.1vw); width: min(64vw, 1180px); font-size: inherit; line-height: 0; } .pp-top h1 img { width: 100%; height: auto; }
+.pp-top h1 { position: absolute; bottom: calc(100% + var(--L) * .082); left: calc(var(--gutter) - 1.1vw); width: min(78vw, 1420px); font-size: inherit; line-height: 0; } .pp-top h1 img { width: 100%; height: auto; }
 .pp-top .say { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; padding: 0 var(--gutter) clamp(26px, 3.4vh, 44px); background-image: none; }
 .pp-top .say p { max-width: 24em; font-weight: 700; font-size: clamp(20px, 1.8vw, 29px); line-height: 1.25; text-wrap: balance; } .pp-top .say .btns { margin: 0; }
 .rider { position: absolute; bottom: calc(100% - 2px); left: calc(50% - var(--L) / 2); width: var(--L); height: calc(var(--L) * .125); }
 .rider svg { position: absolute; left: 0; top: 0; width: clamp(92px, 10vw, 168px); height: auto; margin: 0 0 0 calc(clamp(92px, 10vw, 168px) / -2); overflow: visible; translate: 0 -95%; transform-origin: 50% 195%; transform: translate(calc(var(--L) * 0.8000), calc(var(--L) * 0.0259)) rotate(0.9deg); filter: drop-shadow(3px 5px 3px rgb(3 12 34 / .5)); }
 .rider .wheel { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- Crush News Now: a red tag and an ink strip over one sheet of newsprint. The story is in _build/data/news.py ---------- */
+.cnn.cnn { padding-block: clamp(40px, 4.4vw, 72px) clamp(64px, 6.4vw, 104px); }
+.cnn-bar { position: relative; z-index: 1; display: flex; align-items: stretch; margin-inline: clamp(-14px, -1vw, -6px); background: var(--ink) var(--grain); color: #fff; box-shadow: var(--lift); rotate: -.5deg; }
+.cnn-bar h2 { flex: none; margin: 0; padding: .3em .55em .34em; background: var(--red) var(--grain); color: #fff; font-size: clamp(27px, 3.1vw, 50px); line-height: 1; white-space: nowrap; }
+.cnn-bar p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin: 0; padding: 8px clamp(14px, 1.6vw, 26px); font-weight: 700; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.25; } .cnn-bar time { color: #b9c6d8; font-weight: 500; }
+.cnn-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); background: #fff var(--grain); box-shadow: var(--lift); }
+.cnn-pic { display: block; position: relative; min-height: 340px; overflow: hidden; background: var(--ink); } .cnn-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cnn-in > div { padding: clamp(26px, 3vw, 52px) clamp(20px, 3vw, 52px); } .cnn-in h3 { font-size: clamp(27px, 2.7vw, 44px); line-height: 1.06; text-wrap: balance; }
+.cnn-in dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 22px 0 0; } .cnn-in dl div { padding: 10px 0; border-top: 2px solid var(--ink); } .cnn-in dt { color: #4d5d73; font-size: 16px; } .cnn-in dd { margin: 0; font-weight: 700; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.25; }
+.cnn-in p { max-width: 36em; margin-top: 16px; font-size: clamp(18px, 1.3vw, 20px); line-height: 1.45; } .cnn-in .btns { margin-top: 22px; }
 
 /* ---------- Latest interview: a card that opens at the fold ---------- */
 .latest.latest { padding-block: clamp(64px, 7vw, 116px); }
@@ -63,15 +74,18 @@ main .t-mist, main .t-deep, main .t-blue { background-image: var(--grain); }
 @media (max-width: 900px) {
   .spread, .done-in { grid-template-columns: minmax(0, 1fr); } .spread .pic { min-height: 0; aspect-ratio: 4 / 3.4; } .leaf-r { transform-origin: 50% 0; }
   .spread .pic::after { inset: auto 0 0; width: auto; height: 34px; background: linear-gradient(transparent, rgb(3 12 34 / .42)); } .leaf-r::before { inset: 0 0 auto; width: auto; height: 46px; background: linear-gradient(rgb(255 255 255 / .14), transparent); }
+  .cnn-in { grid-template-columns: minmax(0, 1fr); } .cnn-pic { min-height: 0; aspect-ratio: 4 / 3; }
   .stubs .nexts { grid-auto-flow: row; } .print { max-width: 460px; }
 }
+@media (min-width: 1180px) { .rider svg { transform: translate(calc(var(--L) * .88), calc(var(--L) * .0322)) rotate(7.7deg); } }   /* clear of the H */
 @media (max-width: 1100px) { .people .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
+  .cnn-bar { flex-direction: column; } .cnn-bar h2 { font-size: clamp(27px, 9.6vw, 44px); }
   .pp-top { height: 76svh; min-height: 560px; }
   .people .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hills .far { bottom: calc(100% + 60px); } .hills .mid { --L: 1640px; bottom: calc(100% + 48px); }
   .pp-top .say { margin-top: -26px; }
-  .pp-top h1 { bottom: calc(100% + 150px); left: 4px; width: min(86vw, 420px); }
+  .pp-top h1 { bottom: calc(100% + 150px); left: 2vw; width: min(95vw, 480px); }
   .rider svg { width: 88px; margin-left: -44px; transform: translate(calc(var(--L) * 0.6150), calc(var(--L) * 0.0467)) rotate(-10.2deg); }
 }
 
@@ -93,5 +107,5 @@ main .t-mist, main .t-deep, main .t-blue { background-image: var(--grain); }
 }
 @keyframes sink { to { transform: translateY(var(--sink)); } }
 @keyframes roll { to { transform: rotate(1turn); } }
-@keyframes ride { 0% { transform: translate(calc(var(--L) * -0.0600), calc(var(--L) * 0.0482)) rotate(-10.1deg); } 11% { transform: translate(calc(var(--L) * 0.0356), calc(var(--L) * 0.0321)) rotate(-7.6deg); } 22% { transform: translate(calc(var(--L) * 0.1311), calc(var(--L) * 0.0259)) rotate(0.7deg); } 33% { transform: translate(calc(var(--L) * 0.2267), calc(var(--L) * 0.0341)) rotate(8.4deg); } 44% { transform: translate(calc(var(--L) * 0.3222), calc(var(--L) * 0.0506)) rotate(9.8deg); } 56% { transform: translate(calc(var(--L) * 0.4178), calc(var(--L) * 0.0628)) rotate(3.8deg); } 67% { transform: translate(calc(var(--L) * 0.5133), calc(var(--L) * 0.0616)) rotate(-5.2deg); } 78% { transform: translate(calc(var(--L) * 0.6089), calc(var(--L) * 0.0478)) rotate(-10.1deg); } 89% { transform: translate(calc(var(--L) * 0.7044), calc(var(--L) * 0.0319)) rotate(-7.5deg); } 100% { transform: translate(calc(var(--L) * 0.8000), calc(var(--L) * 0.0259)) rotate(0.9deg); } }
+@keyframes ride { 0% { transform: translate(calc(var(--L) * -0.0600), calc(var(--L) * 0.0482)) rotate(-10.1deg); } 11% { transform: translate(calc(var(--L) * 0.0356), calc(var(--L) * 0.0321)) rotate(-7.6deg); } 22% { transform: translate(calc(var(--L) * 0.1311), calc(var(--L) * 0.0259)) rotate(0.7deg); } 33% { transform: translate(calc(var(--L) * 0.2267), calc(var(--L) * 0.0341)) rotate(8.4deg); } 44% { transform: translate(calc(var(--L) * 0.3222), calc(var(--L) * 0.0506)) rotate(9.8deg); } 56% { transform: translate(calc(var(--L) * 0.4178), calc(var(--L) * 0.0628)) rotate(3.8deg); } 67% { transform: translate(calc(var(--L) * 0.5133), calc(var(--L) * 0.0616)) rotate(-5.2deg); } 78% { transform: translate(calc(var(--L) * 0.6089), calc(var(--L) * 0.0478)) rotate(-10.1deg); } 89% { transform: translate(calc(var(--L) * 0.7044), calc(var(--L) * 0.0319)) rotate(-7.5deg); } }
 @keyframes ride-s { 0% { transform: translate(calc(var(--L) * 0.2800), calc(var(--L) * 0.0430)) rotate(10.2deg); } 11% { transform: translate(calc(var(--L) * 0.3172), calc(var(--L) * 0.0497)) rotate(9.9deg); } 22% { transform: translate(calc(var(--L) * 0.3544), calc(var(--L) * 0.0558)) rotate(8.5deg); } 33% { transform: translate(calc(var(--L) * 0.3917), calc(var(--L) * 0.0606)) rotate(6.0deg); } 44% { transform: translate(calc(var(--L) * 0.4289), calc(var(--L) * 0.0635)) rotate(2.8deg); } 56% { transform: translate(calc(var(--L) * 0.4661), calc(var(--L) * 0.0641)) rotate(-0.8deg); } 67% { transform: translate(calc(var(--L) * 0.5033), calc(var(--L) * 0.0624)) rotate(-4.3deg); } 78% { transform: translate(calc(var(--L) * 0.5406), calc(var(--L) * 0.0586)) rotate(-7.2deg); } 89% { transform: translate(calc(var(--L) * 0.5778), calc(var(--L) * 0.0531)) rotate(-9.3deg); } 100% { transform: translate(calc(var(--L) * 0.6150), calc(var(--L) * 0.0467)) rotate(-10.2deg); } }
