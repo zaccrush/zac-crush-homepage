@@ -140,8 +140,7 @@ main = f'''    <section class="page-hero hero-pic t-deep oc-hero" aria-labelledb
       <div class="wrap">
         <p class="arrival" style="--fs:.185"><span>Vietnam</span><b>Tân Hà</b><time datetime="{D}">{day(D, True)}</time></p>
 {facing("h-practice", ("Buổi tập vật ngày Giáng Sinh", "Christmas Day wrestling practice"),
-        ("Chúng tôi bắt đầu khi nắng chiều còn vàng trên thảm. Bài hôm nay: vào bên hông, hông sát hông, rồi nhấc.", "We started while the sun was still gold on the mat. The lesson: get to the side, hip to hip, then lift."),
-        more=f'{nl}          <p lang="vi"><a class="lnk" href="/where-is-zac/#{D}">Xem cả ngày Giáng Sinh của tôi</a></p><p lang="en"><a class="lnk" href="/where-is-zac/#{D}">See my whole Christmas Day</a></p>')}
+        ("Chúng tôi bắt đầu khi nắng chiều còn vàng trên thảm. Bài hôm nay: vào bên hông, hông sát hông, rồi nhấc.", "We started while the sun was still gold on the mat. The lesson: get to the side, hip to hip, then lift."))}
       </div>
 {row(PRACTICE, "practice", "Buổi tập vật ngày Giáng Sinh. Christmas Day wrestling practice")}
     </section>
