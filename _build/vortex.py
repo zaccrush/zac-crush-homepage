@@ -115,6 +115,8 @@ PREDICT = f'''    <section class="vx-pick" id="predict" aria-labelledby="h-pick"
       </div>
       <script src="/assets/js/predict.js?v={hashlib.sha1((ROOT / "assets/js/predict.js").read_bytes()).hexdigest()[:8]}" defer></script>
     </section>'''
+# The full fight (Zac, Dec 29, 2026: "add a full fight video of bam bam's fight"): the promotion's own livestream, played here from Facebook at Bam Bam's walkout. The broadcast belongs to them and BTV, so no copy of it is hosted here without their OK.
+LIVE = "https://www.facebook.com/vortexpromma/videos/1797427822102602/"
 def btn(u, t, k="", out=False): return f'<a class="btn{" " + k if k else ""}" href="{u}"{" target=" + chr(34) + "_blank" + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) if out else ""}><span>{e_(t)}</span></a>'
 order = [b for b in BOUTS if b[2] == "Bam Bam"] + [b for b in BOUTS if b[2] != "Bam Bam"]
 
@@ -141,8 +143,14 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
           <p>The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach. Hun ChanReach, the promoter, told me about Bam Bam on camera: “Technically no experience, and then he took on almost an elite striker. So he did good.”</p>
           <p>Two months ago Bam Bam had never trained. On December 28 he went the distance in a professional MMA fight.</p>
           <p>I’m grateful to Hun ChanReach for letting Bam Bam in. He treated him well, and he treated our team well. We can’t wait for the next one.</p>
-          <div class="btns">{btn("/articles/how-long-to-train-before-first-mma-fight/", "Two months to a pro fight", "primary")}{btn("https://www.facebook.com/vortexpromma/videos/1797427822102602", "Watch the full livestream")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
+          <div class="btns">{btn("#full-fight", "Watch the full fight", "primary")}{btn("/articles/how-long-to-train-before-first-mma-fight/", "Two months to a pro fight")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
         </div>
+      </div>
+      <div class="wrap vx-full" id="full-fight">
+        <h3>The full fight</h3>
+        <p>This is Road to Vortex’s own livestream. Bam Bam walks out at 1:27:53, round one starts at 1:34:41 and the decision is at 1:57:16.</p>
+        <div class="vx-stage"><button type="button" data-live="{LIVE}" data-t="5273" aria-label="Play Bam Bam’s full fight">{pic("vx-scale", "(max-width: 1240px) 100vw, 1160px")}{PLAY}</button></div>
+        <p class="vx-else">Not playing, or starting at the beginning? <a href="{LIVE}" target="_blank" rel="noopener">Open it on Facebook</a> and go to 1:27:53.</p>
       </div>
     </section>
 
@@ -265,6 +273,11 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
 SCRIPT = '''    // Videos: each loads only when someone presses play. One at a time.
     (function () {
       function hush(me) { document.querySelectorAll('main video[controls]').forEach(function (o) { if (o !== me) o.pause(); }); document.querySelectorAll('main iframe').forEach(function (f) { if (f !== me) f.src = 'about:blank'; }); }
+      document.querySelectorAll('[data-live]').forEach(function (b) { b.addEventListener('click', function () {      // Facebook's own player, at Bam Bam's walkout; it wants its size in pixels
+        var w = Math.min(1280, Math.round(b.offsetWidth)), x = document.createElement('iframe'); hush(x); x.title = b.getAttribute('aria-label'); x.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen'; x.allowFullscreen = true;
+        x.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(b.dataset.live) + '&show_text=false&autoplay=true&width=' + w + '&height=' + Math.round(w * 9 / 16) + '&t=' + b.dataset.t; b.style.display = 'none'; b.after(x); x.focus({ preventScroll: true });
+        new MutationObserver(function () { if (x.getAttribute('src') === 'about:blank') { x.remove(); b.style.display = ''; } }).observe(x, { attributes: true, attributeFilter: ['src'] });
+      }); });
       document.querySelectorAll('.facade').forEach(function (b) { b.addEventListener('click', function () {
         var d = b.dataset, x;
         if (d.id) {

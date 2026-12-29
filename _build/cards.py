@@ -57,6 +57,7 @@ def jobs(which):
         yield "zac-crush-fight-poster-maker", card("deep", "Fight poster maker", "Two names, a date and your photos. Free, and nothing is uploaded", "gma-stage", 100, "--p:66% 50%")
         yield "zac-crush-website-cost-calculator", card("mist", "Website cost calculator", "Three years of every way to get a website, added up", "host", 88, "--p:76% 40%")
         yield "play", card("deep", "Play Bam Bam’s story", "A coconut farmer, a river and a cage door. Free in your browser", "play-bam", 104, "--p:50% 12%")
+        yield "crush-news-now", f'''<!doctype html><meta charset=utf-8><style>{CSS} body{{background:repeating-conic-gradient(from 4deg at 50% 118%,#1249c6 0 7deg,#0f3da8 7deg 14deg)!important}} .n{{left:180px;top:62px;width:840px;height:auto}}</style><body><img class="n" src="/assets/img/paper/news-strip-1520.webp"><img class="n" src="/assets/img/paper/news-slab-1520.webp">'''
         yield "zac-crush-pay", card("blue", "Pay<br>Zac Crush", "Wise in most countries. Cash App from the United States", "on-set-smile", 112, "--p:50% 30%")
         yield "zac-crush-sponsor", card("blue", "Sponsor a fight. See what you get back.", "Da Lat Superfights, February 20, 2027. From $150 (4 million VND)", "suit-smile", 84, "--p:44% 40%")
         yield "zac-crush-sponsor-vi", card("blue", "Tài trợ một trận đấu. Biết rõ mình nhận lại gì.", "Da Lat Superfights, 20/2/2027. Từ 4 triệu đồng (150 USD)", "suit-smile", 72, "--p:44% 40%;--lh:1.12")   # Vietnamese marks need more room between the lines
