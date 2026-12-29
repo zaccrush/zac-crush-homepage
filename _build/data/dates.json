@@ -372,7 +372,7 @@
   "updated": "2026-12-28"
  },
  "index.html": {
-  "content": "647c11ac519b",
+  "content": "268602223d51",
   "updated": "2026-12-29"
  },
  "indonesia/index.html": {
@@ -412,7 +412,7 @@
   "updated": "2026-12-29"
  },
  "km/road-to-vortex/index.html": {
-  "content": "1ca1c71a2327",
+  "content": "138eaf9c922d",
   "updated": "2026-12-29"
  },
  "km/vortex-pro/index.html": {
@@ -431,6 +431,10 @@
   "content": "f6a71e20a63d",
   "updated": "2026-12-29"
  },
+ "news/index.html": {
+  "content": "19fdec62d7d0",
+  "updated": "2026-12-29"
+ },
  "pay/index.html": {
   "content": "6e2d026997fb",
   "updated": "2026-12-28"
@@ -440,7 +444,7 @@
   "updated": "2026-12-29"
  },
  "road-to-vortex/index.html": {
-  "content": "e6ecbf834831",
+  "content": "a9259082c961",
   "updated": "2026-12-29"
  },
  "saigon-superfights/i/index.html": {
@@ -596,7 +600,7 @@
   "updated": "2026-12-28"
  },
  "work/index.html": {
-  "content": "18a3cc10578a",
+  "content": "c9d72d64c2a8",
   "updated": "2026-12-29"
  }
 }

@@ -24,11 +24,13 @@ HEADER = (TPL / "header.html").read_text().rstrip()
 FOOTER = (TPL / "footer.html").read_text().rstrip()
 sys.path.insert(0, str(ROOT / "_build/data"))
 
+NEWS_V = hashlib.sha1((ROOT / "assets/brand/crush-news-now.svg").read_bytes()).hexdigest()[:8]
 def header_html(path):
     def tab(href, label):
         cur = ' aria-current="page"' if href == path else ' aria-current="true"' if (UNDER.get(path) or ("/about/" if path.startswith("/articles/") else "")) == href else ""
         return f'      <a href="{href}"{cur}>{label}</a>'
-    return HEADER.replace("__TABS__", "\n".join(tab(*t) for t in TABS))
+    news = f'      <a class="cnw-mark" href="/news/"{' aria-current="page"' if path == "/news/" else ""}><img src="/assets/brand/crush-news-now.svg?v={NEWS_V}" alt="Crush News Now" width="1000" height="560"></a>'      # Zac, Dec 29, 2026: "put it up in the header"
+    return HEADER.replace("__TABS__", "\n".join([news, *(tab(*t) for t in TABS)]))
 
 def css_tag():
     """The stylesheet link. The hash changes with the file, so browsers never show an old one."""

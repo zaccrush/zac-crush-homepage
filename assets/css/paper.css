@@ -21,16 +21,35 @@ main .t-mist, main .t-deep, main .t-blue { background-image: var(--grain); }
 .rider svg { position: absolute; left: 0; top: 0; width: clamp(92px, 10vw, 168px); height: auto; margin: 0 0 0 calc(clamp(92px, 10vw, 168px) / -2); overflow: visible; translate: 0 -95%; transform-origin: 50% 195%; transform: translate(calc(var(--L) * 0.8000), calc(var(--L) * 0.0259)) rotate(0.9deg); filter: drop-shadow(3px 5px 3px rgb(3 12 34 / .5)); }
 .rider .wheel { transform-box: fill-box; transform-origin: center; }
 
-/* ---------- Crush News Now: a red tag and an ink strip over one sheet of newsprint. The story is in _build/data/news.py ---------- */
-.cnn.cnn { padding-block: clamp(40px, 4.4vw, 72px) clamp(64px, 6.4vw, 104px); }
-.cnn-bar { position: relative; z-index: 1; display: flex; align-items: stretch; margin-inline: clamp(-14px, -1vw, -6px); background: var(--ink) var(--grain); color: #fff; box-shadow: var(--lift); rotate: -.5deg; }
-.cnn-bar h2 { flex: none; margin: 0; padding: .3em .55em .34em; background: var(--red) var(--grain); color: #fff; font-size: clamp(27px, 3.1vw, 50px); line-height: 1; white-space: nowrap; }
-.cnn-bar p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin: 0; padding: 8px clamp(14px, 1.6vw, 26px); font-weight: 700; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.25; } .cnn-bar time { color: #b9c6d8; font-weight: 500; }
-.cnn-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); background: #fff var(--grain); box-shadow: var(--lift); }
-.cnn-pic { display: block; position: relative; min-height: 340px; overflow: hidden; background: var(--ink); } .cnn-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cnn-in > div { padding: clamp(26px, 3vw, 52px) clamp(20px, 3vw, 52px); } .cnn-in h3 { font-size: clamp(27px, 2.7vw, 44px); line-height: 1.06; text-wrap: balance; }
-.cnn-in dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 22px 0 0; } .cnn-in dl div { padding: 10px 0; border-top: 2px solid var(--ink); } .cnn-in dt { color: #4d5d73; font-size: 16px; } .cnn-in dd { margin: 0; font-weight: 700; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.25; }
-.cnn-in p { max-width: 36em; margin-top: 16px; font-size: clamp(18px, 1.3vw, 20px); line-height: 1.45; } .cnn-in .btns { margin-top: 22px; }
+/* ---------- Crush News Now (homepage and /news/). Stories: _build/data/news.py. Logo: _build/paper/newslogo.py ---------- */
+.cnw.cnw { padding-block: clamp(40px, 4.4vw, 72px) clamp(64px, 6.4vw, 104px); }
+.cnw-logo { position: relative; display: block; aspect-ratio: 1520 / 904; } .cnw-logo > span + span { position: absolute; inset: 0; } .cnw-logo picture { position: absolute; inset: 0; transform-origin: 50% 93%; } .cnw-logo picture img { width: 100%; height: 100%; } .cnw-logo .cnw-slab { transform-origin: 90% 70%; }
+.cnw-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cnw-bits i { position: absolute; left: var(--x, 50%); top: 60%; width: var(--w, 5%); aspect-ratio: 1.5; background: var(--c, #fff) var(--grain); clip-path: polygon(6% 22%, 38% 4%, 71% 14%, 97% 40%, 84% 92%, 42% 78%, 12% 96%); opacity: 0; }
+.cnw-bar { position: relative; z-index: 1; display: flex; align-items: stretch; margin-inline: clamp(-14px, -1vw, -6px); background: var(--ink) var(--grain); color: #fff; box-shadow: var(--lift); rotate: -.5deg; }
+.cnw-bar h2 { flex: none; width: clamp(196px, 21vw, 300px); margin: -34px 0 -26px clamp(4px, 1vw, 16px); } .cnw-bar h2 a { display: block; }
+.cnw-bar p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin: 0; padding: 12px clamp(14px, 1.6vw, 26px); font-weight: 700; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.25; } .cnw-bar time { color: #b9c6d8; font-weight: 500; }
+.cnw-bar .cnw-tag { background: var(--red) var(--grain); font-weight: 900; font-size: clamp(20px, 1.9vw, 30px); }
+.cnw-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); background: #fff var(--grain); box-shadow: var(--lift); transform-origin: 50% 0; }
+.cnw-pic { display: block; position: relative; min-height: 340px; overflow: hidden; background: var(--ink); } .cnw-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cnw-in > div { padding: clamp(26px, 3vw, 52px) clamp(20px, 3vw, 52px); } .cnw-in :is(h2, h3) { font-size: clamp(27px, 2.7vw, 44px); line-height: 1.06; text-wrap: balance; }
+#news .cnw-in > div { padding-top: clamp(40px, 3.6vw, 60px); }
+.cnw-in dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 22px 0 0; } .cnw-in dl div { padding: 10px 0; border-top: 2px solid var(--ink); } .cnw-in dt { color: #4d5d73; font-size: 16px; } .cnw-in dd { margin: 0; font-weight: 700; font-size: clamp(18px, 1.35vw, 21px); line-height: 1.25; }
+.cnw-in p { max-width: 36em; margin-top: 16px; font-size: clamp(18px, 1.3vw, 20px); line-height: 1.45; } .cnw-in .btns { margin-top: 22px; }
+/* /news/: a paper sunburst, the logo landing in front of it, and a strip of headlines */
+.cnw-top.cnw-top { --rim: 26px; position: relative; padding: clamp(20px, 3vw, 44px) 0 clamp(44px, 4vw, 64px); overflow: hidden; background: var(--grain), repeating-conic-gradient(from 4deg at 50% 118%, #1249c6 0 7deg, #0f3da8 7deg 14deg); color: #fff; }
+.cnw-top .wrap { display: grid; justify-items: center; text-align: center; } .cnw-top h1 { width: min(100%, 720px, 108svh - 200px); margin: 0; }
+.cnw-top .wrap > p { max-width: 34em; margin: clamp(2px, .8vw, 12px) 0 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.4; font-weight: 600; text-wrap: balance; } .cnw-top .wrap time { display: block; }
+.cnw-tape { position: relative; display: flex; align-items: stretch; width: 104%; margin: clamp(20px, 2.4vw, 34px) 0 0 -2%; padding: 0 2%; background: #fff var(--grain); color: var(--ink); box-shadow: 0 14px 22px -10px rgb(3 12 34 / .6); rotate: -1deg; }
+.cnw-hold { flex: none; display: none; place-items: center; width: 56px; min-height: 54px; border: 0; background: var(--red) var(--grain); color: #fff; cursor: pointer; } .cnw-hold svg { fill: currentColor; } .cnw-hold .b, .held .cnw-hold .a { display: none; } .held .cnw-hold .b { display: block; } .runs .cnw-hold { display: grid; }
+.cnw-run { flex: 1; display: flex; overflow-x: auto; scrollbar-width: none; } .cnw-run ul { flex: none; display: flex; margin: 0; padding: 0; list-style: none; } .cnw-run ul + ul { display: none; }
+.cnw-run a { display: flex; align-items: center; gap: .5em; min-height: 54px; padding: 0 26px; border-right: 2px solid #d3dbe7; font-weight: 800; font-size: 18px; white-space: nowrap; } .cnw-run a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } .cnw-run b { color: var(--red); font-weight: 900; }
+.cnw-clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 2.8vw, 44px); margin: clamp(26px, 3vw, 48px) 0 0; padding: 0; list-style: none; perspective: 1500px; } .cnw-clips li { scroll-margin-top: 20px; }
+.cnw-clip { display: flex; flex-direction: column; height: 100%; padding: clamp(8px, .8vw, 12px); background: #fff var(--grain); box-shadow: var(--lift); transform-origin: 50% 0; rotate: -.6deg; } .cnw-clips li:nth-child(even) .cnw-clip { rotate: .7deg; }
+.cnw-clip .cnw-pic { min-height: 0; aspect-ratio: 4 / 3; } .cnw-clip > div { display: flex; flex-direction: column; flex: 1; padding: 18px clamp(8px, .9vw, 16px) 12px; } .cnw-clip h3 { margin-top: 6px; font-size: clamp(24px, 1.75vw, 29px); line-height: 1.1; text-wrap: balance; } .cnw-clip p { margin-top: 10px; font-size: 18px; line-height: 1.42; }
+.cnw-clip .cnw-when { margin: 0; color: var(--red); font-weight: 800; font-size: 17px; } .cnw-when time { margin-left: .5em; color: #4d5d73; font-weight: 500; } .cnw-clip .cnw-go { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: auto; padding-top: 8px; } .cnw-go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+@media (max-width: 1100px) { .cnw-clips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .cnw-clips { grid-template-columns: minmax(0, 1fr); } .cnw-bar h2 { width: 56%; max-width: 250px; margin: -26px 0 -22px -4px; } .cnw-bar p { flex-direction: column; align-items: flex-start; justify-content: center; } .cnw-bar p + p { justify-content: center; } }
 
 /* ---------- Latest interview: a card that opens at the fold ---------- */
 .latest.latest { padding-block: clamp(64px, 7vw, 116px); }
@@ -74,13 +93,12 @@ main .t-mist, main .t-deep, main .t-blue { background-image: var(--grain); }
 @media (max-width: 900px) {
   .spread, .done-in { grid-template-columns: minmax(0, 1fr); } .spread .pic { min-height: 0; aspect-ratio: 4 / 3.4; } .leaf-r { transform-origin: 50% 0; }
   .spread .pic::after { inset: auto 0 0; width: auto; height: 34px; background: linear-gradient(transparent, rgb(3 12 34 / .42)); } .leaf-r::before { inset: 0 0 auto; width: auto; height: 46px; background: linear-gradient(rgb(255 255 255 / .14), transparent); }
-  .cnn-in { grid-template-columns: minmax(0, 1fr); } .cnn-pic { min-height: 0; aspect-ratio: 4 / 3; }
+  .cnw-in { grid-template-columns: minmax(0, 1fr); } .cnw-pic { min-height: 0; aspect-ratio: 4 / 3; }
   .stubs .nexts { grid-auto-flow: row; } .print { max-width: 460px; }
 }
 @media (min-width: 1180px) { .rider svg { transform: translate(calc(var(--L) * .88), calc(var(--L) * .0322)) rotate(7.7deg); } }   /* clear of the H */
 @media (max-width: 1100px) { .people .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-  .cnn-bar { flex-direction: column; } .cnn-bar h2 { font-size: clamp(27px, 9.6vw, 44px); }
   .pp-top { height: 76svh; min-height: 560px; }
   .people .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hills .far { bottom: calc(100% + 60px); } .hills .mid { --L: 1640px; bottom: calc(100% + 48px); }
@@ -105,6 +123,22 @@ main .t-mist, main .t-deep, main .t-blue { background-image: var(--grain); }
     .hills .far, .hills .mid, .pp-top h1 { animation: sink linear both; animation-timeline: scroll(); animation-range: 0 90vh; } .hills .far { --sink: 110px; } .hills .mid { --sink: 46px; } .pp-top h1 { --sink: 26px; }
   }
 }
+/* The slab lands on the strip: the strip stands tall, the slab drops, the strip goes flat, scraps fly. Every part ends where it stands without any of this. */
+@media (prefers-reduced-motion: no-preference) {
+  .cnw-strip { animation: cnw-flat 1.25s both; } .cnw-slab { animation: cnw-drop 1.25s both; } .cnw-logo > span + span { animation: cnw-jolt .5s .84s backwards; } .cnw-bits i { animation: cnw-fly .95s .82s cubic-bezier(.12, .7, .4, 1); }
+  .cnw-bits i:nth-child(1) { --x: 6%; --dx: -190%; --dy: -260%; --t: -220deg; } .cnw-bits i:nth-child(2) { --x: 14%; --w: 3.4%; --c: var(--red); --dx: -340%; --dy: 120%; --t: 300deg; } .cnw-bits i:nth-child(3) { --x: 24%; --dx: -120%; --dy: 330%; --t: 160deg; } .cnw-bits i:nth-child(4) { --x: 92%; --w: 6%; --dx: 200%; --dy: -210%; --t: 260deg; } .cnw-bits i:nth-child(5) { --x: 95%; --w: 3.6%; --c: var(--red); --dx: 330%; --dy: 90%; --t: -320deg; }
+  .cnw-bits i:nth-child(6) { --x: 82%; --dx: 170%; --dy: 360%; --t: -140deg; } .cnw-bits i:nth-child(7) { --x: 50%; --w: 3%; --c: #1249c6; --dx: 60%; --dy: 640%; --t: 400deg; } .cnw-bits i:nth-child(8) { --x: 3%; --w: 2.8%; --dx: -420%; --dy: -40%; --t: 180deg; } .cnw-bits i:nth-child(9) { --x: 97%; --w: 2.8%; --dx: 460%; --dy: -90%; --t: -200deg; }
+  .pop [data-pop]:not(.up) .cnw-logo * { animation-play-state: paused; }
+  .cnw-in, .cnw-clip { transition: transform .95s var(--glide), filter .95s; } .pop .cnw[data-pop]:not(.up) .cnw-in { transform: perspective(1700px) rotateX(-32deg); filter: brightness(.72); } .pop .cnw-clips [data-pop]:not(.up) .cnw-clip { transform: rotateX(-58deg); filter: brightness(.72); }
+  .cnw-clips li:nth-child(3n + 2) .cnw-clip { transition-delay: .1s; } .cnw-clips li:nth-child(3n) .cnw-clip { transition-delay: .2s; }
+  .cnw-clip:hover { rotate: 0deg; }
+  .runs .cnw-run { overflow: hidden; } .runs .cnw-run ul { animation: cnw-run 70s linear infinite; } .runs .cnw-run ul + ul { display: flex; } .cnw-tape:is(.held, .off) .cnw-run ul, .cnw-run:is(:hover, :focus-within) ul { animation-play-state: paused; }
+}
+@keyframes cnw-run { to { transform: translateX(-100%); } }
+@keyframes cnw-drop { 0%, 18% { transform: translateY(-190%) rotate(-11deg); animation-timing-function: cubic-bezier(.6, 0, 1, .55); } 66% { transform: translateY(1.5%) rotate(.6deg); } 78% { transform: translateY(-3.4%) rotate(-1.3deg); } 90% { transform: translateY(.4%) rotate(.2deg); } 100% { transform: none; } }
+@keyframes cnw-flat { 0% { transform: translateX(-130%) scaleY(1.75); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 34%, 60% { transform: scaleY(1.75); } 68% { transform: scale(1.04, .8); } 80% { transform: scale(.99, 1.05); } 100% { transform: none; } }
+@keyframes cnw-jolt { 0% { transform: none; } 18% { transform: translate(-.7%, 1.6%) rotate(-.7deg); } 40% { transform: translate(.6%, -.9%) rotate(.5deg); } 66% { transform: translate(-.3%, .5%); } 100% { transform: none; } }
+@keyframes cnw-fly { 0% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 260%)) rotate(var(--t)); } }
 @keyframes sink { to { transform: translateY(var(--sink)); } }
 @keyframes roll { to { transform: rotate(1turn); } }
 @keyframes ride { 0% { transform: translate(calc(var(--L) * -0.0600), calc(var(--L) * 0.0482)) rotate(-10.1deg); } 11% { transform: translate(calc(var(--L) * 0.0356), calc(var(--L) * 0.0321)) rotate(-7.6deg); } 22% { transform: translate(calc(var(--L) * 0.1311), calc(var(--L) * 0.0259)) rotate(0.7deg); } 33% { transform: translate(calc(var(--L) * 0.2267), calc(var(--L) * 0.0341)) rotate(8.4deg); } 44% { transform: translate(calc(var(--L) * 0.3222), calc(var(--L) * 0.0506)) rotate(9.8deg); } 56% { transform: translate(calc(var(--L) * 0.4178), calc(var(--L) * 0.0628)) rotate(3.8deg); } 67% { transform: translate(calc(var(--L) * 0.5133), calc(var(--L) * 0.0616)) rotate(-5.2deg); } 78% { transform: translate(calc(var(--L) * 0.6089), calc(var(--L) * 0.0478)) rotate(-10.1deg); } 89% { transform: translate(calc(var(--L) * 0.7044), calc(var(--L) * 0.0319)) rotate(-7.5deg); } }
