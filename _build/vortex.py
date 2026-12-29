@@ -5,7 +5,7 @@ and everything about Vortex", link Hun ChanReach, Cambodian Top Team and the res
 - Films have no words on the picture (Zac, Dec 27). The phone clips are small Telegram copies: swap in the originals under the same names if he sends them.
 - The card, weights and order come from the official poster; the fighters' pictures are cut from it. BOUTS is the list.
 - Bam Bam's result (Zac, Dec 29, 2026): all three rounds, an official loss. RESULT prints it under his bout and #result tells it. The official result always comes first; the stand-ups are Zac's own account.
-  Not on the page until Zac says so: what the promoter told him afterwards. No other bout has a result yet. His opponent is young: be kind, and never give an age.
+  What the promoter says there is from Zac's recorded interview with him, word for word. What he said off camera stays off the site (Zac, Dec 29, 2026). No other bout has a result yet. His opponent is young: be kind, and never give an age.
 - The man beside Bam Bam at the weigh-in isn't named: Zac hasn't said who he is.
 - Fighters' accounts (Zac, Dec 27, 2026: "add social profiles of all the fighters of the road to vortex and put them on the page"): WHO. Link one only when it is clearly the fighter's own (tagged or linked by ChanReach, the team, a promotion or a record site).
   Same-name profiles are not enough. Nobody who may be under 18 gets a personal link: the team page stands in. A fighter with no page gets a "Know the page?" link that opens a WhatsApp message to Zac.
@@ -138,7 +138,7 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
         <div>
           <h2 id="h-res">How it went</h2>
           <p class="lede">Bam Bam fought all three rounds and lost the decision. That makes him 0-1 as a professional.</p>
-          <p>The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach. Hun ChanReach, the promoter, told me he thought Bam Bam won.</p>
+          <p>The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach. Hun ChanReach, the promoter, told me about Bam Bam on camera: “Technically no experience, and then he took on almost an elite striker. So he did good.”</p>
           <p>Two months ago Bam Bam had never trained. On December 28 he went the distance in a professional MMA fight.</p>
           <p>I’m grateful to Hun ChanReach for letting Bam Bam in. He treated him well, and he treated our team well. We can’t wait for the next one.</p>
           <div class="btns">{btn("#weigh-in", "Watch the weigh-in", "primary")}{btn("https://www.facebook.com/vortexpromma/videos/1797427822102602", "Watch the full livestream")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
