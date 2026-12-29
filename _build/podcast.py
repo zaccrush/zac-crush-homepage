@@ -228,7 +228,7 @@ hub = f'''    <section class="page-hero hero-pic t-vn" aria-labelledby="h-hub">
 
     <section class="t-mist" id="notes" aria-labelledby="h-no">
       <div class="wrap">
-        <h2 id="h-no">Three episodes without a guest page</h2>
+        <h2 id="h-no">Episodes 40, 43 and 50</h2>
         <div class="answers">
 {notes}
         </div>

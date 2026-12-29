@@ -69,7 +69,7 @@ def land(c):
       <div class="wrap">
         <h2 id="h-{c['key']}">{c['h1']}</h2>
         <p class="lede">{e_(c['lede'])}</p>
-        <dl class="facts big gp">
+        <dl class="facts big gp" style="margin-top:32px">
 {nl.join(f"          <div><dt>{e_(n)}</dt><dd>{rich(t)}</dd></div>" for n, t in c['rows'])}
         </dl>
       </div>
