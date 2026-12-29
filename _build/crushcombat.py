@@ -8,7 +8,7 @@ Zac’s answers that day, which this page follows:
 - A partner gets four things: their logo on every event, video content, a sponsored fighter, and Zac as host.
 - Bam Bam’s story is in Zac’s words: BAM Media sponsors him; Kiri Super Fights and Road to Vortex (December 28, 2026) both came through Zac; the island fight with Bong Ah Run
   was created by BAM Media; and he was given the opportunity to double his income within two months. Say “the opportunity to”: it is an opportunity, not a result.
-  After December 28, change “fights at” to “fought at” and add nothing about how it went unless Zac says.
+  Bam Bam went three rounds at Road to Vortex and lost the decision (Zac, Dec 29, 2026).
 - Partners he named for this page: Combat Matrix, FightBook MMA, BAM Media and Vortex, Phòng Khám Evolve.
 
 The film (0:44, 4:5): assets/video/crush-combat-reel.mp4 with sound, crush-combat-loop.mp4 silent for the top of the page, crush-combat-reel.jpg.
@@ -44,7 +44,7 @@ DOORS = [
 ]
 BAM = ["BAM Media sponsors him, in full",
        "He trains as much as he wants, in Cambodia and in Vietnam",
-       "He grappled at Kiri Super Fights in Phnom Penh and fights at Road to Vortex on December 28, 2026. Both came through us",
+       "He grappled at Kiri Super Fights in Phnom Penh and went three rounds in his first professional fight, at Road to Vortex on December 28, 2026. Both came through us",
        "BAM Media created his island fight with Bong Ah Run",
        "People have watched him across Cambodia, Southeast Asia and the United States",
        "He has the opportunity to double his income within two months, from training and fighting"]

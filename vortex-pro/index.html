@@ -175,7 +175,7 @@
         "@id": "https://zaccrush.com/vortex-pro/#breadcrumb"
       },
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "hasPart": {
         "@id": "https://zaccrush.com/vortex-pro/#answers"
       },
@@ -571,7 +571,7 @@
         <div class="head-row"><h2 id="h-nx">What’s next</h2><p>One card a month: local, then international.</p></div>
         <ol class="vx-road">
           <li><time datetime="2026-11-28">Nov 28</time><h3>VPL 1, The Beginning</h3><p>Seven fights. The videos are up there.</p></li>
-          <li><time datetime="2026-12-28">Dec 28</time><h3><a class="lnk" href="/road-to-vortex/">Road to Vortex</a></h3><p>Nine fights for new Cambodian talent, with our own Bam Bam. Free entry.</p></li>
+          <li><time datetime="2026-12-28">Dec 28</time><h3><a class="lnk" href="/road-to-vortex/">Road to Vortex</a></h3><p>Nine fights for new Cambodian talent, with our own Bam Bam. He went three rounds and lost the decision.</p></li>
           <li class="here"><time datetime="2027-01-29">Jan 29</time><h3>Vortex Pro League</h3><p>Back to the international card. The names go here as soon as they’re out.</p></li>
         </ol>
         <div class="vx-sub"><h3>Follow the league</h3>
@@ -692,15 +692,6 @@
       }); });
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, save = navigator.connection && navigator.connection.saveData;
       var v = document.getElementById('vx-loop'); if (v && !calm && !save) { v.src = v.dataset.src; new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }, { threshold: .1 }).observe(v); }
-
-      // the countdown to the first fight, 7:30 pm in Phnom Penh. Gone once it starts.
-      var box = document.getElementById('vx-count'), at = Date.parse('2026-12-28T19:30:00+07:00');
-      function tick() {
-        var s = Math.floor((at - Date.now()) / 1000); if (s <= 0) { box.hidden = true; return; }
-        var a = [[Math.floor(s / 86400), 'days'], [Math.floor(s / 3600) % 24, 'hours'], [Math.floor(s / 60) % 60, 'min'], [s % 60, 'sec']]; if (!a[0][0]) a.shift();
-        box.innerHTML = a.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + (x[0] === 1 ? x[1].replace(/s$/, '') : x[1]) + '</span></li>'; }).join(''); box.hidden = false; setTimeout(tick, 1000);
-      }
-      if (box) tick();
 
       // the vortex behind the title: sparks falling into a spiral
       var c = document.getElementById('vx-swirl'), g = c.getContext('2d'), W, H, X, Y, R, P = [], on = true, last = 0;

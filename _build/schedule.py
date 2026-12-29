@@ -49,10 +49,9 @@ def stops():
       </div>
     </section>'''
 
-QA = [("Where can I meet Zac Crush?", "At Road to Vortex in Phnom Penh on December 28, 2026, at Cambodia’s jiu-jitsu nationals in early February 2027, at Da Lat Superfights on February 20, 2027 and at Street Jiu Jitsu in Saigon on February 27, 2027."),
+QA = [("Where can I meet Zac Crush?", "At Cambodia’s jiu-jitsu nationals in early February 2027, at Da Lat Superfights on February 20, 2027 and at Street Jiu Jitsu in Saigon on February 27, 2027."),
       ("How do I get my story on this site?", "Come and talk to him at an event, or message him on WhatsApp first. He interviews fighters, coaches, promoters and anyone else with something to tell."),
       ("Who are the jungle team?", "The fighters who train at Zac’s gym, Jungle Grind MMA, in Banlung, Ratanakiri. Local Cambodians train there for free. Bam Bam was the first to fight."),
-      ("What time does Road to Vortex start?", "The gates open at 6:30 pm and it goes live at 7:30 pm, on Monday, December 28, 2026, at MPL Arena in Phnom Penh. Entry is free for everyone."),
       ("Who organizes Road to Vortex?", "Hun Chanreach, the CEO of Cambodian Top Team, the MMA gym in Phnom Penh."),
       ("What is Street Jiu Jitsu?", "A Korean jiu-jitsu promotion that runs tournaments across South Korea. Alex Jung and Team Shark are hosting it in Saigon on February 27, 2027."),
       ("Who runs Cambodia’s jiu-jitsu nationals?", "Jasper Paas. He founded Kiri Jiu Jitsu in Phnom Penh and is vice-president of the Ju-Jitsu Federation of Cambodia."),

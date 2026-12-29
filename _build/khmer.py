@@ -10,6 +10,27 @@ import vortex, vortexpro, fightweek
 from shell import ROOT, SITE, crumbs, e_, person, press, render, website
 
 KM = {
+ # after the fight, Dec 29, 2026
+ "Nine MMA fights in Phnom Penh. One of them was Bam Bam’s first as a professional. He went all three rounds and lost the decision.": "MMA ៩ គូនៅភ្នំពេញ។ មួយក្នុងនោះ ជាការប្រកួតអាជីពលើកដំបូងរបស់ Bam Bam។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។",
+ "How it went": "លទ្ធផលប្រកួត",
+ "Bam Bam fought all three rounds and lost the decision. That makes him 0-1 as a professional.": "Bam Bam ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។ ប្រវត្តិអាជីពរបស់គាត់គឺ ០-១។",
+ "The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach. Hun ChanReach, the promoter, told me he thought Bam Bam won.": "អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេលគាត់នៅខាងលើ។ លទ្ធផលផ្លូវការគឺ Varantak Chanreach ឈ្នះ។ Hun ChanReach អ្នករៀបចំកម្មវិធី បានប្រាប់ខ្ញុំថា គាត់គិតថា Bam Bam ឈ្នះ។",
+ "I’m grateful to Hun ChanReach for letting Bam Bam in. He treated him well, and he treated our team well. We can’t wait for the next one.": "ខ្ញុំអរគុណ Hun ChanReach ដែលឱ្យ Bam Bam ចូលរួម។ គាត់រាក់ទាក់ចំពោះ Bam Bam និងក្រុមរបស់យើង។ យើងទន្ទឹងរង់ចាំកម្មវិធីបន្ទាប់។",
+ "Varantak Chanreach and Bam Bam face to face under the lights at the Road to Vortex weigh-in": "Varantak Chanreach និង Bam Bam ប្រឈមមុខគ្នា នៅពិធីថ្លឹងទម្ងន់ Road to Vortex",
+ "Two months ago Bam Bam had never trained. On December 28 he went the distance in a professional MMA fight.": "ពីរខែមុន Bam Bam មិនធ្លាប់ហ្វឹកហាត់ទេ។ ថ្ងៃទី ២៨ ធ្នូ គាត់ប្រកួត MMA អាជីពបានគ្រប់ទឹក។",
+ "Who did you pick?": "អ្នកបានទាយអ្នកណា?",
+ "Picks closed when the fights started. Varantak won by decision.": "ការទាយបានបិទពេលការប្រកួតចាប់ផ្តើម។ Varantak ឈ្នះពិន្ទុ។",
+ "Lost by decision, three rounds": "ចាញ់ពិន្ទុ ក្រោយ ៣ ទឹក",
+ "The official poster": "ផ្ទាំងរូបភាពផ្លូវការ",
+ "Nine fights in one night, and entry was free.": "៩ គូក្នុងមួយយប់ ហើយចូលមើលឥតគិតថ្លៃ។",
+ "His first grappling match went badly. He got on the night bus home, and he came back to the mats. On December 28 he fought Varantak Chanreach at MPL Arena, at 53 kg. He went three rounds and lost the decision.": "ការប្រកួតចាប់ចងលើកដំបូងរបស់គាត់មិនល្អទេ។ គាត់ជិះឡានយប់ទៅផ្ទះ ហើយត្រឡប់មកហ្វឹកហាត់វិញ។ ថ្ងៃទី ២៨ ធ្នូ គាត់ប្រកួតជាមួយ Varantak Chanreach នៅ MPL Arena ទម្ងន់ ៥៣ គីឡូ។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។",
+ "Leave him a few words after his first pro fight.": "ផ្ញើពាក្យពីរបីម៉ាត់ទៅគាត់ ក្រោយការប្រកួតអាជីពលើកដំបូង។",
+ "Who fought at Road to Vortex on December 28, 2026?": "អ្នកណាខ្លះបានប្រកួតនៅ Road to Vortex ថ្ងៃទី ២៨ ធ្នូ ២០២៦?",
+ "Did Bam Bam win at Road to Vortex?": "តើ Bam Bam ឈ្នះនៅ Road to Vortex ទេ?",
+ "No. He went all three rounds with Varantak Chanreach at 53 kg and lost the decision. It was Bam Bam’s first professional MMA fight. His coach, Zac Crush, says the referees kept standing the fight up when Bam Bam was on top.": "ទេ។ គាត់ប្រកួតគ្រប់ ៣ ទឹកជាមួយ Varantak Chanreach ទម្ងន់ ៥៣ គីឡូ ហើយចាញ់ពិន្ទុ។ វាជាការប្រកួត MMA អាជីពលើកដំបូងរបស់ Bam Bam។ គ្រូរបស់គាត់ Zac Crush និយាយថា អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេល Bam Bam នៅខាងលើ។",
+ "When and where was Road to Vortex?": "Road to Vortex ធ្វើនៅពេលណា និងនៅឯណា?",
+ "On Monday, December 28, 2026, at MPL Arena on 60 Metre Road in Phnom Penh. Entry was free.": "ថ្ងៃចន្ទ ទី ២៨ ធ្នូ ២០២៦ នៅ MPL Arena ផ្លូវ ៦០ ម៉ែត្រ ភ្នំពេញ។ ចូលមើលឥតគិតថ្លៃ។",
+ "Nine fights for new Cambodian talent, with our own Bam Bam. He went three rounds and lost the decision.": "៩ គូសម្រាប់អ្នកប្រយុទ្ធកម្ពុជាថ្មីៗ មាន Bam Bam របស់យើងផង។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។",
  # shared
  "Breadcrumb": "ទីតាំងទំព័រ", "Schedule": "ប្រតិទិន", "Follow the fighters": "តាមដានអ្នកប្រយុទ្ធ", "against": "ទល់នឹង", "Know the page? Send it": "ស្គាល់ទំព័រទេ? ផ្ញើមក",
  "Every fighter we could find. If one is missing and you know the page, tap it and send it to me.": "អ្នកប្រយុទ្ធទាំងអស់ដែលយើងរកឃើញ។ បើខ្វះនរណាម្នាក់ ហើយអ្នកស្គាល់ទំព័ររបស់គាត់ សូមចុចផ្ញើមកខ្ញុំ។",
@@ -45,7 +66,7 @@ KM = {
  # his corner
  "Catch like Bam Bam": "ចាប់ដូងដូច Bam Bam", "He climbs the palm with no rope and comes down with a coconut in his teeth. You get 30 seconds, and you can use your hands.": "គាត់ឡើងដើមដូងដោយគ្មានខ្សែ ហើយចុះមកវិញទាំងខាំដូង។ អ្នកមាន ៣០ វិនាទី ហើយអាចប្រើដៃបាន។",
  "Coconut game. Move Bam Bam left and right to catch coconuts and stay away from the mushrooms.": "ហ្គេមដូង។ រំកិល Bam Bam ឆ្វេងស្តាំ ដើម្បីចាប់ដូង ហើយគេចពីផ្សិត។", "30 seconds. Go.": "៣០ វិនាទី។ ទៅ!", "Coconut": "ដូង", "Golden coconut": "ដូងមាស", "Mushroom": "ផ្សិត",
- "Drag him with your finger or your mouse, or use the arrow keys.": "អូសគាត់ដោយម្រាមដៃ ឬម៉ៅស៍ ឬប្រើគ្រាប់ចុចព្រួញ។", "Play": "លេង", "Say something to Bam Bam": "ផ្ញើសារទៅ Bam Bam", "Leave him a few words for his first pro fight.": "ផ្ញើពាក្យពីរបីម៉ាត់ សម្រាប់ការប្រកួតអាជីពលើកដំបូងរបស់គាត់។",
+ "Drag him with your finger or your mouse, or use the arrow keys.": "អូសគាត់ដោយម្រាមដៃ ឬម៉ៅស៍ ឬប្រើគ្រាប់ចុចព្រួញ។", "Play": "លេង", "Watch the full livestream": "មើលការផ្សាយផ្ទាល់ទាំងមូល", "Say something to Bam Bam": "ផ្ញើសារទៅ Bam Bam", "Leave him a few words for his first pro fight.": "ផ្ញើពាក្យពីរបីម៉ាត់ សម្រាប់ការប្រកួតអាជីពលើកដំបូងរបស់គាត់។",
  "Start with one of these": "ចាប់ផ្តើមជាមួយពាក្យទាំងនេះ", "Go Bam Bam!": "Bam Bam តស៊ូ!", "Hands up, chin down.": "លើកដៃ ឱនចង្កា។", "All of Ratanakiri is behind you.": "រតនគិរីទាំងមូលគាំទ្រឯង។", "Bring me a coconut.": "យកដូងមកឱ្យខ្ញុំមួយផង។",
  "Your message": "សាររបស់អ្នក", "Your name": "ឈ្មោះរបស់អ្នក", "(only if you want)": "(ដាក់ក៏បាន មិនដាក់ក៏បាន)", "Website": "គេហទំព័រ", "Send it": "ផ្ញើ", "No account and no email. I read each one first, and then it goes up.": "មិនបាច់មានគណនី ឬអ៊ីមែលទេ។ ខ្ញុំអានសារនីមួយៗមុន រួចទើបបង្ហាញ។",
  "Got it. Thank you.": "ទទួលបានហើយ។ អរគុណ!", "Say something else": "ផ្ញើសារផ្សេងទៀត", "From his corner": "ពីអ្នកគាំទ្រគាត់",
@@ -125,7 +146,7 @@ def script(s):
     for a, b in JS.items(): s = s.replace(a, b)
     return s
 
-PAGES = [("road-to-vortex", vortex, "Road to Vortex៖ គូប្រកួត វីដេអូថ្លឹងទម្ងន់ និងអ្នកប្រយុទ្ធ | Zac Crush", "Road to Vortex ថ្ងៃទី ២៨ ធ្នូ ២០២៦ នៅ MPL Arena ភ្នំពេញ៖ MMA ៩ គូ វីដេអូថ្លឹងទម្ងន់ និងការប្រកួតអាជីពលើកដំបូងរបស់ Bam Bam។ ចូលមើលឥតគិតថ្លៃ។", vortex.SCRIPT + "\n" + fightweek.GAME_JS),
+PAGES = [("road-to-vortex", vortex, "Road to Vortex៖ គូប្រកួត វីដេអូថ្លឹងទម្ងន់ និងអ្នកប្រយុទ្ធ | Zac Crush", "Road to Vortex ថ្ងៃទី ២៨ ធ្នូ ២០២៦ នៅ MPL Arena ភ្នំពេញ៖ លទ្ធផលប្រកួតអាជីពលើកដំបូងរបស់ Bam Bam គូប្រកួតទាំង ៩ និងវីដេអូថ្លឹងទម្ងន់។", vortex.SCRIPT + "\n" + fightweek.GAME_JS),
          ("vortex-pro", vortexpro, "Vortex Pro MMA League៖ អ្នកប្រយុទ្ធ កម្មវិធីដំបូង និងវីដេអូ | Zac Crush", "Vortex Pro MMA League នៅភ្នំពេញ៖ អ្នកប្រយុទ្ធទាំងអស់ក្នុងកម្មវិធីដំបូង វីដេអូប្រកួត និងកម្មវិធីបន្ទាប់ ថ្ងៃទី ២៩ មករា ២០២៧។", vortexpro.SCRIPT)]
 def alternates(rel):
     f = ROOT / rel; s = f.read_text(); base = rel.replace("km/", "").replace("index.html", "")

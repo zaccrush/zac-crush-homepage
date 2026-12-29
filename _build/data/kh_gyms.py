@@ -38,7 +38,7 @@ GYMS = [
   gifts=[("១", ("ក្លឹបមួយ ដោយដៃខ្លួនឯង", "A gym, by hand"), ("អ្នកប្រដាល់របស់គាត់ធ្លាប់ធ្វើការសំណង់ ដូច្នេះពួកគេសង់ជញ្ជាំង និងតបំពង់ទឹកដោយខ្លួនឯង ចាប់ពីប្រហែលឆ្នាំ២០១៦។", "His fighters came from construction work, so they did the walls and the plumbing themselves, starting around 2016.")),
          ("២", ("ផ្លូវទៅក្រៅប្រទេស", "A road out of the country"), ("អ្នកប្រដាល់របស់គាត់បានប្រកួតពាសពេញអាស៊ី រួមទាំង ONE Championship។", "His fighters have fought all over Asia, ONE Championship included.")),
          ("៣", ("ជើងឯកពីររូបនៅវៀតណាម", "Two champions in Vietnam"), ("Chanreach ប្រាប់ខ្ញុំថា Cambodian Top Team មានជើងឯកពីររូបនៅ Gods of Martial Arts។ ខ្ញុំជាអ្នកពណ៌នានៅទីនោះ។", "Chanreach told me Cambodian Top Team has two champions at Gods of Martial Arts. I was on the microphone there.")),
-         ("៤", ("លីគផ្ទាល់ខ្លួន", "A league of their own"), ("Road to Vortex ធ្វើឡើងថ្ងៃទី២៨ ខែធ្នូ ឆ្នាំ២០២៦។ Bam Bam របស់ខ្ញុំឡើងប្រកួតអាជីពលើកដំបូងនៅទីនោះ។", "Road to Vortex is on December 28, 2026. My fighter Bam Bam makes his pro debut on it."))],
+         ("៤", ("លីគផ្ទាល់ខ្លួន", "A league of their own"), ("Road to Vortex បានធ្វើឡើងថ្ងៃទី២៨ ខែធ្នូ ឆ្នាំ២០២៦។ Bam Bam របស់ខ្ញុំបានប្រកួតអាជីពលើកដំបូងនៅទីនោះ។", "Road to Vortex was on December 28, 2026. My fighter Bam Bam made his pro debut there."))],
   com_head=("អ្វីដែលគាត់មានមោទនភាពបំផុត", "What he’s proudest of"),
   com=[("ខ្ញុំសួរគាត់ថាសមិទ្ធផលធំបំផុតរបស់គាត់ជាអ្វី។ គាត់មិនបាននិយាយពីខ្សែក្រវាត់ទេ។ គាត់និយាយពីក្មេងៗដែលគាត់បង្វឹកតាំងពីតូច។ ឥឡូវខ្លះជាមេធាវី ខ្លះជាប៉ូលិស ខ្លះជាមន្ត្រីយោធា។",
         "I asked what his biggest accomplishment was. He didn’t name a belt. He talked about the kids he has coached since they were small. Some are lawyers now, some are police officers, some are military officials."),
@@ -55,7 +55,7 @@ GYMS = [
   qa=[(("Cambodian Top Team នៅឯណា?", "Where is Cambodian Top Team?"), ("ផ្លូវលេខ ៤៦៨ ទួលទំពូង រាជធានីភ្នំពេញ ប្រទេសកម្ពុជា។", "On Street 468 in Toul Tompoung, Phnom Penh, Cambodia.")),
       (("នរណាជាអ្នកដឹកនាំ Cambodian Top Team?", "Who runs Cambodian Top Team?"), ("Hun Chanreach។ គាត់មកពី Brooklyn ទីក្រុង New York ហើយបង្កើតក្រុមនេះនៅភ្នំពេញ។", "Hun Chanreach, who came from Brooklyn, New York, and started the team in Phnom Penh.")),
       (("តើ Cambodian Top Team សង់ក្លឹបដោយខ្លួនឯងមែនទេ?", "Did Cambodian Top Team really build its own gym?"), ("មែន។ Hun Chanreach និយាយថាពួកគេធ្វើឥដ្ឋគ្រប់ដុំដោយពុម្ពតែមួយ ហើយធ្វើការងារទាំងអស់ដោយខ្លួនឯង។", "Yes. Hun Chanreach says they made every brick with one mold and did all the work themselves.")),
-      (("កម្មវិធីបន្ទាប់របស់ Cambodian Top Team ជាអ្វី?", "What’s next for Cambodian Top Team?"), ("Road to Vortex ថ្ងៃទី២៨ ខែធ្នូ ឆ្នាំ២០២៦ នៅភ្នំពេញ។", "Road to Vortex, on December 28, 2026, in Phnom Penh."))]),
+      (("កម្មវិធីបន្ទាប់របស់ Cambodian Top Team ជាអ្វី?", "What’s next for Cambodian Top Team?"), ("Vortex Pro League ថ្ងៃទី២៩ ខែមករា ឆ្នាំ២០២៧។", "Vortex Pro League, on January 29, 2027."))]),
 
  dict(key="kiri-jiu-jitsu", og="kiri-jiu-jitsu-gym", name="Kiri Jiu Jitsu", look="g-kiri", hero="t-mist", pic="kiri-hero", film="kiri-hero", up="2026-12-26", visit=None,
   place="ភ្នំពេញ កម្ពុជា", h1="Kiri Jiu Jitsu", ogalt="The mats at Kiri Jiu Jitsu in Phnom Penh under a huge painted Khmer face",
