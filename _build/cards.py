@@ -138,6 +138,11 @@ def jobs(which):
     if which in ("articles", "all"):
         yield "articles", card("blue", "You asked Google", "Zac Crush answers the questions people keep asking about fighting in Southeast Asia", "suit-smile", 108, "--p:44% 40%")
         for a in ARTICLES: yield f"article-{a['slug']}", card(a["tone"][2:], e(a["q"]), "Answered by Zac Crush", a["pic"], None, f"--p:{a.get('card') or IMAGES[a['pic']].get('pos', '50% 30%')}")
+    if which in ("news", "all"):
+        from news import NEWS
+        from news_stories import STORIES
+        for n in NEWS:
+            if any(x["key"] == n["key"] for x in STORIES): yield f"news-{n['key']}", card("red", e(n["head"]), "Crush News Now", n["pic"], None, f"--p:{n.get('pos') or '50% 30%'}")
     if which in ("beyond", "all"):
         yield "beyond-the-fight", card("blue", "GMA Beyond The Fight", "13 episodes, hosted by Zac Crush", "on-set", 108, "--p:54% 40%")
         for x in EPS: yield f"beyond-the-fight-{x['n']:02d}", card("blue", e(names(x)), f"{BTF_SUB[x['n']]}<br>GMA Beyond The Fight, Ep. {x['n']}", "g-" + GUEST[x["n"]] if x["n"] in GUEST else {1: "e-01", 2: "host"}[x["n"]], None, "--p:50% 0" if x["n"] in GUEST else "--p:54% 50%" if x["n"] == 1 else "--p:78% 50%")

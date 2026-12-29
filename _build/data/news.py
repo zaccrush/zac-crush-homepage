@@ -12,6 +12,9 @@ Only what really happened, and only with a page, a video or an outside report to
 Names of competitors under 18 stay out, and so does anything Zac hasn't made public. Whoever is quoted said it on a recording.
 """
 NEWS = [
+    dict(key="zac-returns-to-ratanakiri", tag="Ratanakiri", date="2026-12-29", tick="Zac returns to Ratanakiri after Bam Bam’s fight",
+         head="Zac Returns to Ratanakiri Following a Tragic Story of Bam Bam", text="Bam Bam lost the decision in his first professional MMA fight. The day after, I took the night bus back to where it started.",
+         pic="jg-team", pos="50% 34%", film="farmer-to-fighter", links=[("/news/zac-returns-to-ratanakiri/", "Read the story"), ("/road-to-vortex/#full-fight", "Watch the full fight")]),
     dict(key="road-to-vortex-results", tag="Road to Vortex results", date="2026-12-28", tick="Bam Bam loses the decision at Road to Vortex and wins Takedown of the Night",
          head="Bam Bam goes three rounds, loses the decision and wins Takedown of the Night",
          facts=[("Winner", "Varantak Chanreach"), ("How", "Decision, three rounds"), ("Weight", "53 kg"), ("Takedown of the Night", "Bam Bam")],
