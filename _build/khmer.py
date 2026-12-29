@@ -14,7 +14,7 @@ KM = {
  "Nine MMA fights in Phnom Penh. One of them was Bam Bam’s first as a professional. He went all three rounds and lost the decision.": "MMA ៩ គូនៅភ្នំពេញ។ មួយក្នុងនោះ ជាការប្រកួតអាជីពលើកដំបូងរបស់ Bam Bam។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។",
  "How it went": "លទ្ធផលប្រកួត",
  "Bam Bam fought all three rounds and lost the decision. That makes him 0-1 as a professional.": "Bam Bam ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។ ប្រវត្តិអាជីពរបស់គាត់គឺ ០-១។",
- "The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach.": "អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេលគាត់នៅខាងលើ។ លទ្ធផលផ្លូវការគឺ Varantak Chanreach ឈ្នះ។",
+ "The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach. Hun ChanReach, the promoter, told me he thought Bam Bam won.": "អាជ្ញាកណ្តាលឱ្យពួកគេក្រោកឈរជាច្រើនដង ពេលគាត់នៅខាងលើ។ លទ្ធផលផ្លូវការគឺ Varantak Chanreach ឈ្នះ។ Hun ChanReach អ្នករៀបចំកម្មវិធី បានប្រាប់ខ្ញុំថា គាត់គិតថា Bam Bam ឈ្នះ។",
  "I’m grateful to Hun ChanReach for letting Bam Bam in. He treated him well, and he treated our team well. We can’t wait for the next one.": "ខ្ញុំអរគុណ Hun ChanReach ដែលឱ្យ Bam Bam ចូលរួម។ គាត់រាក់ទាក់ចំពោះ Bam Bam និងក្រុមរបស់យើង។ យើងទន្ទឹងរង់ចាំកម្មវិធីបន្ទាប់។",
  "Varantak Chanreach and Bam Bam face to face under the lights at the Road to Vortex weigh-in": "Varantak Chanreach និង Bam Bam ប្រឈមមុខគ្នា នៅពិធីថ្លឹងទម្ងន់ Road to Vortex",
  "Two months ago Bam Bam had never trained. On December 28 he went the distance in a professional MMA fight.": "ពីរខែមុន Bam Bam មិនធ្លាប់ហ្វឹកហាត់ទេ។ ថ្ងៃទី ២៨ ធ្នូ គាត់ប្រកួត MMA អាជីពបានគ្រប់ទឹក។",
@@ -66,7 +66,7 @@ KM = {
  # his corner
  "Catch like Bam Bam": "ចាប់ដូងដូច Bam Bam", "He climbs the palm with no rope and comes down with a coconut in his teeth. You get 30 seconds, and you can use your hands.": "គាត់ឡើងដើមដូងដោយគ្មានខ្សែ ហើយចុះមកវិញទាំងខាំដូង។ អ្នកមាន ៣០ វិនាទី ហើយអាចប្រើដៃបាន។",
  "Coconut game. Move Bam Bam left and right to catch coconuts and stay away from the mushrooms.": "ហ្គេមដូង។ រំកិល Bam Bam ឆ្វេងស្តាំ ដើម្បីចាប់ដូង ហើយគេចពីផ្សិត។", "30 seconds. Go.": "៣០ វិនាទី។ ទៅ!", "Coconut": "ដូង", "Golden coconut": "ដូងមាស", "Mushroom": "ផ្សិត",
- "Drag him with your finger or your mouse, or use the arrow keys.": "អូសគាត់ដោយម្រាមដៃ ឬម៉ៅស៍ ឬប្រើគ្រាប់ចុចព្រួញ។", "Play": "លេង", "Say something to Bam Bam": "ផ្ញើសារទៅ Bam Bam", "Leave him a few words for his first pro fight.": "ផ្ញើពាក្យពីរបីម៉ាត់ សម្រាប់ការប្រកួតអាជីពលើកដំបូងរបស់គាត់។",
+ "Drag him with your finger or your mouse, or use the arrow keys.": "អូសគាត់ដោយម្រាមដៃ ឬម៉ៅស៍ ឬប្រើគ្រាប់ចុចព្រួញ។", "Play": "លេង", "Watch the full livestream": "មើលការផ្សាយផ្ទាល់ទាំងមូល", "Say something to Bam Bam": "ផ្ញើសារទៅ Bam Bam", "Leave him a few words for his first pro fight.": "ផ្ញើពាក្យពីរបីម៉ាត់ សម្រាប់ការប្រកួតអាជីពលើកដំបូងរបស់គាត់។",
  "Start with one of these": "ចាប់ផ្តើមជាមួយពាក្យទាំងនេះ", "Go Bam Bam!": "Bam Bam តស៊ូ!", "Hands up, chin down.": "លើកដៃ ឱនចង្កា។", "All of Ratanakiri is behind you.": "រតនគិរីទាំងមូលគាំទ្រឯង។", "Bring me a coconut.": "យកដូងមកឱ្យខ្ញុំមួយផង។",
  "Your message": "សាររបស់អ្នក", "Your name": "ឈ្មោះរបស់អ្នក", "(only if you want)": "(ដាក់ក៏បាន មិនដាក់ក៏បាន)", "Website": "គេហទំព័រ", "Send it": "ផ្ញើ", "No account and no email. I read each one first, and then it goes up.": "មិនបាច់មានគណនី ឬអ៊ីមែលទេ។ ខ្ញុំអានសារនីមួយៗមុន រួចទើបបង្ហាញ។",
  "Got it. Thank you.": "ទទួលបានហើយ។ អរគុណ!", "Say something else": "ផ្ញើសារផ្សេងទៀត", "From his corner": "ពីអ្នកគាំទ្រគាត់",

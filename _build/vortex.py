@@ -138,10 +138,10 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
         <div>
           <h2 id="h-res">How it went</h2>
           <p class="lede">Bam Bam fought all three rounds and lost the decision. That makes him 0-1 as a professional.</p>
-          <p>The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach.</p>
+          <p>The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach. Hun ChanReach, the promoter, told me he thought Bam Bam won.</p>
           <p>Two months ago Bam Bam had never trained. On December 28 he went the distance in a professional MMA fight.</p>
           <p>I’m grateful to Hun ChanReach for letting Bam Bam in. He treated him well, and he treated our team well. We can’t wait for the next one.</p>
-          <div class="btns">{btn("#weigh-in", "Watch the weigh-in", "primary")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
+          <div class="btns">{btn("#weigh-in", "Watch the weigh-in", "primary")}{btn("https://www.facebook.com/vortexpromma/videos/1797427822102602", "Watch the full livestream")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
         </div>
       </div>
     </section>
