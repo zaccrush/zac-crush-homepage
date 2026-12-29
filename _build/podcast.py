@@ -3,7 +3,7 @@ import json, sys
 import shell as B
 
 sys.path.insert(0, str(B.DATA / "podcast"))
-from full import FULL
+from full import FULL, NOTES
 from listing import ALL
 e_, tc, iso, day, mins, Z = B.e_, B.tc, B.iso, B.day, B.mins, B.Z
 BASE = "https://zaccrush.com/vietnam-grappling-podcast/"; HUB = "/vietnam-grappling-podcast/"
@@ -13,10 +13,10 @@ CH = "https://www.youtube.com/@vietnam-grappling-podcast"
 YT = {x["n"]: x for x in json.loads((B.DATA / "podcast/episodes.json").read_text())}
 assert sorted(YT) == sorted(ALL) == list(range(1, 55))
 NOMAX = {2, 33, 53}
-for e in FULL: e["id"], e["secs"] = YT[e["n"]]["id"], YT[e["n"]]["secs"]
-PAGE = {e["n"]: e for e in FULL}
+for e in FULL + NOTES: e["id"], e["secs"] = YT[e["n"]]["id"], YT[e["n"]]["secs"]
+PAGE = {e["n"]: e for e in FULL}; NOTE = {e["n"]: e for e in NOTES}
 def yt(i, t=None): return f"https://www.youtube.com/watch?v={i}" + (f"&t={t}s" if t else "")
-def url(e): return BASE + e["slug"] + "/"
+def url(e): return BASE + (f"#ep-{e['n']}" if e.get("hub") else e["slug"] + "/")
 def thumb(n): return f"https://i.ytimg.com/vi/{YT[n]['id']}/{'sddefault' if n in NOMAX else 'maxresdefault'}.jpg"
 def ts(e, t): return "" if t is None else f' <a class="ts" href="{e_(yt(e["id"], t))}" data-t="{t}" target="_blank" rel="noopener" aria-label="Play from {tc(t)}">{tc(t)}</a>'
 
@@ -151,7 +151,7 @@ THEMES = [
 ]
 def row(n):
     t, b = ALL[n]; x = YT[n]; p = PAGE.get(n)
-    return (f'            <li><a class="row" href="{yt(x["id"])}" target="_blank" rel="noopener" data-ep="{n}" data-id="{x["id"]}"' + (f' data-page="{HUB}{p["slug"]}/"' if p else "") + (' aria-current="true"' if n == START else "") +
+    return (f'            <li><a class="row" href="{yt(x["id"])}" target="_blank" rel="noopener" data-ep="{n}" data-id="{x["id"]}"' + (f' data-page="{HUB}{p["slug"]}/"' if p else f' data-page="#ep-{n}"' if n in NOTE else "") + (' aria-current="true"' if n == START else "") +
             f'><span class="ts">{n}</span><span class="tx"><b>{e_(t)}</b><small>{e_(b)}</small></span><span class="len">{tc(x["secs"])}</span></a></li>')
 START = 43
 rows = "\n".join(row(n) for n in range(54, 0, -1))
@@ -165,6 +165,13 @@ def tl(n): return f'{HUB}{PAGE[n]["slug"]}/' if n in PAGE else f'{HUB}?ep={n}#ep
 themes = "\n".join(f'          <div><h3>{e_(t)}</h3><ul>\n' + "\n".join(f'            <li><a href="{tl(n)}"' + ("" if n in PAGE else f' data-go="{n}"') + f'><span class="ts">Ep. {n}</span><span>{e_(x)}</span></a></li>' for n, x in it) + "\n          </ul></div>" for t, it in THEMES)
 hours = round(sum(x["secs"] for x in YT.values()) / 3600)
 og = "https://zaccrush.com/assets/og/vietnam-grappling-podcast.jpg"
+notes = "\n".join(f'''          <div id="ep-{e['n']}">
+            <h3>Ep. {e['n']}: {e_(ALL[e['n']][0])}</h3>
+            <p>{e_(e['dek'])}</p>
+{chr(10).join(f"            <p>{e_(p)}</p>" for p in e['intro'])}
+{chr(10).join(f"            <p><strong>{e_(q[0])}</strong> {e_(q[1])}</p>" for q in e['qa'])}
+            <p><a class="lnk" href="{HUB}?ep={e['n']}#episodes" data-go="{e['n']}">Play episode {e['n']}</a></p>
+          </div>''' for e in NOTES)
 hub = f'''    <section class="page-hero hero-pic t-vn" aria-labelledby="h-hub">
       <div class="wrap">
         <div>
@@ -194,7 +201,7 @@ hub = f'''    <section class="page-hero hero-pic t-vn" aria-labelledby="h-hub">
               <p class="ts">Ep. {START}, a good place to start</p>
               <h3>{e_(ALL[START][0])}</h3>
               <p class="nb">{e_(ALL[START][1])}</p>
-              <div class="btns"><a class="btn" href="{HUB}{PAGE[START]['slug']}/">Read about it</a></div>
+              <div class="btns"><a class="btn" href="#ep-{START}">Read about it</a></div>
             </div>
           </div>
           <div class="pick">
@@ -215,6 +222,15 @@ hub = f'''    <section class="page-hero hero-pic t-vn" aria-labelledby="h-hub">
         <h2 id="h-full">Episodes with their own page</h2>
         <div class="eps-grid">
 {cards}
+        </div>
+      </div>
+    </section>
+
+    <section class="t-mist" id="notes" aria-labelledby="h-no">
+      <div class="wrap">
+        <h2 id="h-no">Episodes 40, 43 and 50</h2>
+        <div class="answers">
+{notes}
         </div>
       </div>
     </section>

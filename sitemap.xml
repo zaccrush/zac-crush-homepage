@@ -820,12 +820,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/sponsor/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor.jpg?v=8807a2ed</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/sponsor/investors/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor.jpg?v=8807a2ed</image:loc></image:image>
   </url>
   <url>
@@ -1106,6 +1101,158 @@
       <video:duration>177</video:duration>
       <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
     </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-why.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: His name is Why</video:title>
+      <video:description>It isn’t. It’s Hoài. I’d known him for a month and this was my best effort.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-why.mp4</video:content_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-take-two.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Take two</video:title>
+      <video:description>Chanreach, about a minute before our interview: “I’m about to sleep.”</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-take-two.mp4</video:content_loc>
+      <video:duration>60</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-glasses.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Where are your glasses?</video:title>
+      <video:description>He couldn’t think of a single word. So we sent for his glasses.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-glasses.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-shy.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: I got shy</video:title>
+      <video:description>Robyn chokes people for fun. Then I pointed a microphone at her.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-shy.mp4</video:content_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-free-drinks.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: We didn’t order these</video:title>
+      <video:description>Nick is explaining the most violent sport he knows. Then the drinks arrive.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-free-drinks.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-dropped-dave.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: What happened to Dave?</video:title>
+      <video:description>She told me Muay Thai is relaxing. Dave was on the floor.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-dropped-dave.mp4</video:content_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-message.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: A message for young fighters</video:title>
+      <video:description>Sinh took his time with this one. Ten weeks later he won a belt, so he may be right.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-message.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-claim-to-fame.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: His claim to fame</video:title>
+      <video:description>It’s me. I’m as surprised as you are.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-claim-to-fame.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-no-escape.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: You know you can’t get away, right?</video:title>
+      <video:description>Lucky hadn’t slept for 28 hours. I had questions.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-no-escape.mp4</video:content_loc>
+      <video:duration>34</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-yum.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: A question about his coach</video:title>
+      <video:description>“She’s not abusing you, is she?” He had to think about it.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-yum.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-teachers.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: I hope the teachers are not listening</video:title>
+      <video:description>Alinka goes over everything she learned on day one. She’s fairly sure that’s what it was called.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-teachers.mp4</video:content_loc>
+      <video:duration>23</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-lost-it.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: I lost what I want to say</video:title>
+      <video:description>Grapplers fell on Sava all night and he kept filming. One question from me and he was gone.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-lost-it.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-monster.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Why I came to Vietnam</video:title>
+      <video:description>Here I’m the biggest guy in the room. Hoài says that used to be him.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-monster.mp4</video:content_loc>
+      <video:duration>28</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-no-talking.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Hey! No talking!</video:title>
+      <video:description>Somebody was having fun behind us. Not for long.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-no-talking.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-drink-water.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Five minutes, drink water!</video:title>
+      <video:description>The coach at Liên Phong does his impression of me. It’s perfect.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-drink-water.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-1.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Fixed</video:title>
+      <video:description>3:35 in the afternoon. One broken flip-flop, one vine and a lot of confidence.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-1.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-2.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Not fixed</video:title>
+      <video:description>4:12. Same afternoon, same flip-flop.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-2.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-3.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Gone</video:title>
+      <video:description>Two days later I wore flip-flops on a zip line. Watch the landing too.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-3.mp4</video:content_loc>
+      <video:duration>56</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-straws.jpg</video:thumbnail_loc>
+      <video:title>Zac Crush bloopers: Two drinks, one director</video:title>
+      <video:description>They wanted a sip from each, quickly. It’s harder than it sounds.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bl-straws.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/techniques/</loc>
@@ -1363,163 +1510,6 @@
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/bloopers/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/bloopers.jpg?v=b6b30ae6</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-why.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: His name is Why</video:title>
-      <video:description>It isn’t. It’s Hoài. I’d known him for a month and this was my best effort.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-why.mp4</video:content_loc>
-      <video:duration>25</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-take-two.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Take two</video:title>
-      <video:description>Chanreach, about a minute before our interview: “I’m about to sleep.”</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-take-two.mp4</video:content_loc>
-      <video:duration>60</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-glasses.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Where are your glasses?</video:title>
-      <video:description>He couldn’t think of a single word. So we sent for his glasses.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-glasses.mp4</video:content_loc>
-      <video:duration>37</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-shy.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: I got shy</video:title>
-      <video:description>Robyn chokes people for fun. Then I pointed a microphone at her.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-shy.mp4</video:content_loc>
-      <video:duration>31</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-free-drinks.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: We didn’t order these</video:title>
-      <video:description>Nick is explaining the most violent sport he knows. Then the drinks arrive.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-free-drinks.mp4</video:content_loc>
-      <video:duration>17</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-dropped-dave.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: What happened to Dave?</video:title>
-      <video:description>She told me Muay Thai is relaxing. Dave was on the floor.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-dropped-dave.mp4</video:content_loc>
-      <video:duration>21</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-message.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: A message for young fighters</video:title>
-      <video:description>Sinh took his time with this one. Ten weeks later he won a belt, so he may be right.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-message.mp4</video:content_loc>
-      <video:duration>23</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-claim-to-fame.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: His claim to fame</video:title>
-      <video:description>It’s me. I’m as surprised as you are.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-claim-to-fame.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-no-escape.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: You know you can’t get away, right?</video:title>
-      <video:description>Lucky hadn’t slept for 28 hours. I had questions.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-no-escape.mp4</video:content_loc>
-      <video:duration>34</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-yum.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: A question about his coach</video:title>
-      <video:description>“She’s not abusing you, is she?” He had to think about it.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-yum.mp4</video:content_loc>
-      <video:duration>11</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-teachers.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: I hope the teachers are not listening</video:title>
-      <video:description>Alinka goes over everything she learned on day one. She’s fairly sure that’s what it was called.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-teachers.mp4</video:content_loc>
-      <video:duration>23</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-lost-it.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: I lost what I want to say</video:title>
-      <video:description>Grapplers fell on Sava all night and he kept filming. One question from me and he was gone.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-lost-it.mp4</video:content_loc>
-      <video:duration>27</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-monster.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Why I came to Vietnam</video:title>
-      <video:description>Here I’m the biggest guy in the room. Hoài says that used to be him.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-monster.mp4</video:content_loc>
-      <video:duration>28</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-no-talking.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Hey! No talking!</video:title>
-      <video:description>Somebody was having fun behind us. Not for long.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-no-talking.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-drink-water.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Five minutes, drink water!</video:title>
-      <video:description>The coach at Liên Phong does his impression of me. It’s perfect.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-drink-water.mp4</video:content_loc>
-      <video:duration>12</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-1.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Fixed</video:title>
-      <video:description>3:35 in the afternoon. One broken flip-flop, one vine and a lot of confidence.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-1.mp4</video:content_loc>
-      <video:duration>36</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-2.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Not fixed</video:title>
-      <video:description>4:12. Same afternoon, same flip-flop.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-2.mp4</video:content_loc>
-      <video:duration>36</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-flip-flop-3.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Gone</video:title>
-      <video:description>Two days later I wore flip-flops on a zip line. Watch the landing too.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-flip-flop-3.mp4</video:content_loc>
-      <video:duration>56</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/bl-straws.jpg</video:thumbnail_loc>
-      <video:title>Zac Crush bloopers: Two drinks, one director</video:title>
-      <video:description>They wanted a sip from each, quickly. It’s harder than it sounds.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/bl-straws.mp4</video:content_loc>
-      <video:duration>26</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
-  </url>
-  <url>
     <loc>https://zaccrush.com/interviews/mirko-horn/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/mirko-horn.jpg?v=334df845</image:loc></image:image>
@@ -1624,7 +1614,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast.jpg?v=073a25a9</image:loc></image:image>
   </url>
   <url>
@@ -1691,34 +1681,9 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/article-adcc-rules.jpg?v=90181847</image:loc></image:image>
   </url>
   <url>
-    <loc>https://zaccrush.com/articles/build-your-own-website-or-hire-someone/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-build-your-own-website-or-hire-someone.jpg?v=b261476b</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/can-you-move-a-wix-website/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-can-you-move-a-wix-website.jpg?v=c1d0be79</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/cheapest-way-to-make-a-website/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-cheapest-way-to-make-a-website.jpg?v=87ab388f</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/do-i-need-a-website-if-i-have-instagram/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-do-i-need-a-website-if-i-have-instagram.jpg?v=fdb2bf00</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/articles/does-a-fighter-need-a-website/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-does-a-fighter-need-a-website.jpg?v=60472ed0</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/does-a-website-need-ssl/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-does-a-website-need-ssl.jpg?v=20c62e93</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/first-bjj-competition/</loc>
@@ -1741,11 +1706,6 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-long-bjj-blue-belt.jpg?v=0ad64f0c</image:loc></image:image>
   </url>
   <url>
-    <loc>https://zaccrush.com/articles/how-long-does-it-take-to-build-a-website/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-long-does-it-take-to-build-a-website.jpg?v=6c0d5e6d</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/articles/how-long-to-train-before-first-mma-fight/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-long-to-train-before-first-mma-fight.jpg?v=44be82e1</image:loc></image:image>
@@ -1759,34 +1719,14 @@
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/articles/how-many-fields-should-a-contact-form-have/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-many-fields-should-a-contact-form-have.jpg?v=0898d50d</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/articles/how-much-do-mma-fighters-make/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-do-mma-fighters-make.jpg?v=b58c9fa3</image:loc></image:image>
   </url>
   <url>
-    <loc>https://zaccrush.com/articles/how-much-does-a-domain-name-cost/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-does-a-domain-name-cost.jpg?v=16ba99cb</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/how-much-does-a-web-designer-charge/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-does-a-web-designer-charge.jpg?v=a6edb449</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/articles/how-much-does-a-website-cost/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-does-a-website-cost.jpg?v=e1dad762</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/how-much-does-shopify-cost/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-much-does-shopify-cost.jpg?v=4489738e</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-to-become-an-mma-commentator/</loc>
@@ -1797,11 +1737,6 @@
     <loc>https://zaccrush.com/articles/how-to-become-an-mma-fighter/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-become-an-mma-fighter.jpg?v=d72c965e</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/how-to-get-a-website-on-google/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-how-to-get-a-website-on-google.jpg?v=ff55f426</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/how-to-get-media-coverage-as-a-fighter/</loc>
@@ -1825,11 +1760,6 @@
     <loc>https://zaccrush.com/articles/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/articles.jpg?v=02cbad5e</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/is-wordpress-free/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-is-wordpress-free.jpg?v=a90dc671</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/kun-khmer-vs-muay-thai/</loc>
@@ -1887,11 +1817,6 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/article-website-builder-vs-custom-website.jpg?v=859a1c77</image:loc></image:image>
   </url>
   <url>
-    <loc>https://zaccrush.com/articles/website-maintenance-cost/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-website-maintenance-cost.jpg?v=e12f7b8c</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/articles/what-is-bokator/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-bokator.jpg?v=f2a9f582</image:loc></image:image>
@@ -1912,24 +1837,9 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-vovinam.jpg?v=935e32c8</image:loc></image:image>
   </url>
   <url>
-    <loc>https://zaccrush.com/articles/what-is-web-hosting-and-what-does-it-cost/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-what-is-web-hosting-and-what-does-it-cost.jpg?v=89f1cc14</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/what-pages-does-a-personal-website-need/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-what-pages-does-a-personal-website-need.jpg?v=94fce876</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/articles/wix-alternatives/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/article-wix-alternatives.jpg?v=37ba8708</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/articles/wix-vs-squarespace-cost/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/article-wix-vs-squarespace-cost.jpg?v=acc7e140</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/articles/wrestling-takedowns-for-bjj/</loc>
@@ -2163,19 +2073,9 @@
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/grappling-events/cambodia/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-cambodia.jpg?v=29cb5063</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/grappling-events/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-events.jpg?v=6baecee4</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/grappling-events/malaysia/</loc>
     <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-malaysia.jpg?v=945ccd27</image:loc></image:image>
+    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-events.jpg?v=6baecee4</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/grappling-events/street-jiu-jitsu/</loc>
@@ -2231,13 +2131,8 @@
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/grappling-events/thailand/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/grappling-thailand.jpg?v=b72759e5</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://zaccrush.com/grappling-events/vietnam/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/grappling-vietnam.jpg?v=d68c7cab</image:loc></image:image>
   </url>
   <url>
@@ -2702,7 +2597,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/saigon-superfights/iii/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/saigon-superfights-iii.jpg?v=be8a4d68</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/YI0Xs8Zj_e0/maxresdefault.jpg</video:thumbnail_loc>
@@ -2780,12 +2675,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/sponsor/vi/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor-vi.jpg?v=1150ce58</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/sponsor/vi/investors/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-sponsor-vi.jpg?v=1150ce58</image:loc></image:image>
   </url>
   <url>
@@ -2800,7 +2690,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/borneo/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-47.jpg?v=f063fcb7</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/n6JFvvz1-ZY/maxresdefault.jpg</video:thumbnail_loc>
@@ -2818,7 +2708,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/chelsey-cashwell/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-28.jpg?v=2a973d51</image:loc></image:image>
   </url>
   <url>
@@ -2836,7 +2726,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/dharma/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-46.jpg?v=bca70b3a</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/T9Gwvl6Xy90/maxresdefault.jpg</video:thumbnail_loc>
@@ -2866,19 +2756,6 @@
     </video:video>
   </url>
   <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/gma-and-pro-wrestling/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-40.jpg?v=08b8f6d7</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/4Rozr6I8ovc/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Vietnam Grappling Podcast Ep. 40: A first night at GMA, and a wrestling Halloween</video:title>
-      <video:description>Zac Crush describes his first Gods of Martial Arts event and Adam goes ringside at Vietnam Pro Wrestling’s sold-out Halloween show. Episode 40.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/4Rozr6I8ovc</video:player_loc>
-      <video:duration>1016</video:duration>
-      <video:publication_date>2024-10-30T00:00:00+07:00</video:publication_date>
-    </video:video>
-  </url>
-  <url>
     <loc>https://zaccrush.com/vietnam-grappling-podcast/liam-resnekov/</loc>
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-17.jpg?v=f4f4b1c9</image:loc></image:image>
@@ -2897,32 +2774,6 @@
     <loc>https://zaccrush.com/vietnam-grappling-podcast/theo/</loc>
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-25.jpg?v=d24249e0</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/what-is-the-saigon-saga/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-43.jpg?v=4bbd0e32</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/VFABG7dJZf0/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Vietnam Grappling Podcast Ep. 43: What is The Saigon Saga?</video:title>
-      <video:description>Zac Crush sits down with Daniel to explain The Saigon Saga: a podcast, an event series and a grappling academy with one goal, growing the sport in Vietnam.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/VFABG7dJZf0</video:player_loc>
-      <video:duration>1911</video:duration>
-      <video:publication_date>2024-11-19T00:00:00+07:00</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/vietnam-grappling-podcast/what-to-expect-in-2025/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/vietnam-grappling-podcast-50.jpg?v=231de048</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/0uetnFk7dt4/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Vietnam Grappling Podcast Ep. 50: Looking ahead to 2025</video:title>
-      <video:description>The 50th episode looks back at a big 2024 for grappling in Vietnam and ahead to 2025: seminars, Gods of Martial Arts, pickleball and pro wrestling.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/0uetnFk7dt4</video:player_loc>
-      <video:duration>850</video:duration>
-      <video:publication_date>2025-01-08T00:00:00+07:00</video:publication_date>
-    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam-pro-wrestling/</loc>

@@ -4,7 +4,7 @@ Keep the two languages saying the same thing: change both. The English page is Z
 Prices come from data/prices.py. The audience figures and the dates they were counted on are in sponsor.py (YT), so both pages show the same numbers.
 In a line, {you} and {name} are where the visitor's business name appears once they type it at the top of the page ("you" and "your name" until then), and [words](address) is a link.
 Only say what has happened or what Zac has agreed to deliver. No crowd forecast for an event that hasn't run. Never “best”, “top” or “leading”.
-The investors page invites a call and nothing more: no valuation, no terms, no promised return, here or anywhere in this public repo.
+The investors section invites a call and nothing more: no valuation, no terms, no promised return, here or anywhere in this public repo.
 """
 from offers import P, PAID, do, dong, usd, vnd
 
@@ -100,16 +100,10 @@ EN = dict(
     inv_p="A sponsor puts a name on one night. An investor helps build the next ten. If that’s you, there are two ways in, and both start with a call.",
     inv_ways=[("Fund an event or a show", "You put up the money for a card or a series. What comes back to you, and when, is agreed in writing before anything is spent."),
               ("Come into Crush Combat", "Crush Combat Agency is my company. If you want to come in as a partner, we talk in private.")],
-    inv_facts=[("Five Saigon Superfights", "From May 2024 to November 2025, in Ho Chi Minh City."),
-               ("250 million+ VND", "In sponsorship for those events."),
-               ("1 million+ views", "On The Jungle Grind in its first two months, across every platform."),
-               ("BAM Media", "Has put money behind this work, and is The Jungle Grind’s media partner."),
-               ("In the press", "FightBook MMA, Cambodia Investment Review and Cambodge Mag. [Read it](/work/#press).")],
     inv_call="Ask for a call", inv_work=("See the work", "/work/"),
     inv_small="Nothing on this page is an offer to sell shares or any other investment. Terms are only ever agreed in private and in writing.",
 
     first="Hi Zac, I’d like to talk about sponsoring.", ask_h="Let’s talk.", ask_p=f"{P.REPLY} Tell me who you are and what you’d like.",
-    inv_line="Thinking of investing instead? That has its own page", inv_rec="What’s been built so far", inv_ask="Tell me who you are and I’ll set up a call. I answer within two days.",
     form=dict(want="What you’d like", name="Your name", biz="Your business", reach="How do I reach you?", reach_h="WhatsApp, Zalo or email", link="Your website or page", more="Anything I should know?", more_h="More customers, good videos, backing the sport. You can leave it empty.",
               send="Send it to Zac", small="Only I read this. I use it to answer you, nothing else.", trap="Leave this empty", sending="Sending", noname="Tell me your name.", noreach="Give me a WhatsApp or Zalo number, or an email, so I can answer.", nolink="That link is too long.",
               fail="That didn’t send. Your words are still here, so try again, or message me.", got="Got it, {n}.", test="Test copy: this works. ", after="I answer within two days. Want it faster? Send the same words where I’ll see them first.",
@@ -117,8 +111,7 @@ EN = dict(
               w=dict(want="I’d like", name="My name", biz="My business", reach="Reach me at", link="My page", more="More")),
     direct="Or just message me", zalo_scan="Scan it with Zalo",
     picks=[("gym", f"The gym wall, {usd(g[1])}"), ("match", f"Your match, {usd(m[1])}"), ("title", f"The whole event, {usd(t[1])}"), ("partner", "All year, category partner"), ("presenting", "All year, presenting partner"), ("show", "A show"), ("other", "Something else")],
-    inv_picks=[("invest-event", "Fund an event or a show"), ("invest-company", "Come into Crush Combat")], inv_first="Hi Zac, I’d like to talk about investing.",
-    inv_title="Invest in Combat Sports Events in Southeast Asia | Zac Crush", inv_desc="Fund a grappling event or a show, or come into Crush Combat Agency as a partner. It starts with a call with Zac Crush.", inv_here="Investors", inv_back="Just want your name on the fights? See the sponsor page",
+    inv_picks=[("invest-event", "Fund an event or a show"), ("invest-company", "Come into Crush Combat")],
 
     qa_h="Quick answers",
     qa=[("How much does it cost to sponsor Da Lat Superfights?", f"{en(g)} for the gym wall, {en(m)} for a match and {en(t)} for the whole event. There is one presenting sponsor."),
@@ -221,16 +214,10 @@ VI = dict(
     inv_p="Nhà tài trợ đặt tên mình lên một đêm đấu. Nhà đầu tư cùng xây mười đêm tiếp theo. Nếu đó là bạn, có hai cách tham gia, và cả hai đều bắt đầu bằng một cuộc gọi.",
     inv_ways=[("Góp vốn cho một sự kiện hoặc chương trình", "Bạn bỏ vốn cho một sự kiện hoặc một loạt chương trình. Bạn nhận lại gì và khi nào, hai bên thống nhất bằng văn bản trước khi tiêu bất cứ khoản nào."),
               ("Tham gia Crush Combat", "Crush Combat Agency là công ty của Zac. Nếu bạn muốn trở thành đối tác của công ty, hai bên sẽ trao đổi riêng.")],
-    inv_facts=[("Năm kỳ Saigon Superfights", "Từ tháng 5/2024 đến tháng 11/2025, tại TP. Hồ Chí Minh."),
-               ("Hơn 250 triệu đồng", "Tiền tài trợ cho các kỳ đó."),
-               ("Hơn 1 triệu lượt xem", "The Jungle Grind trong hai tháng đầu, trên mọi nền tảng."),
-               ("BAM Media", "Đã bỏ vốn cho công việc này, và là đối tác truyền thông của The Jungle Grind."),
-               ("Báo chí", "FightBook MMA, Cambodia Investment Review và Cambodge Mag. [Đọc các bài viết](/work/#press) (tiếng Anh).")],
     inv_call="Hẹn một cuộc gọi", inv_work=("Xem các dự án (tiếng Anh)", "/work/"),
     inv_small="Trang này không phải là lời chào bán cổ phần hay bất kỳ khoản đầu tư nào. Mọi điều khoản chỉ được thống nhất riêng và bằng văn bản.",
 
     first="Chào Zac, mình muốn trao đổi về việc tài trợ.", ask_h="Nói chuyện nhé.", ask_p="Zac trả lời trong vòng hai ngày. Cho Zac biết bạn là ai và bạn muốn gì.",
-    inv_line="Bạn muốn đầu tư? Có một trang riêng cho việc đó", inv_rec="Những gì đã xây dựng được", inv_ask="Cho Zac biết bạn là ai, Zac sẽ hẹn một cuộc gọi. Zac trả lời trong vòng hai ngày.",
     form=dict(want="Bạn muốn", name="Tên của bạn", biz="Doanh nghiệp của bạn", reach="Zac liên hệ với bạn thế nào?", reach_h="Zalo, WhatsApp hoặc email", link="Trang web hoặc trang mạng xã hội", more="Zac cần biết thêm điều gì?", more_h="Thêm khách hàng, video đẹp, ủng hộ môn thể thao. Bạn có thể để trống.",
               send="Gửi cho Zac", small="Chỉ Zac đọc được. Zac chỉ dùng thông tin này để trả lời bạn.", trap="Để trống ô này", sending="Đang gửi", noname="Cho Zac biết tên của bạn.", noreach="Cho Zac số Zalo, số WhatsApp hoặc email để Zac trả lời.", nolink="Đường link này quá dài.",
               fail="Chưa gửi được. Nội dung vẫn còn ở đây, bạn thử lại hoặc nhắn trực tiếp cho Zac nhé.", got="Zac đã nhận được, {n}.", test="Bản thử: gửi được rồi. ", after="Zac trả lời trong vòng hai ngày. Muốn nhanh hơn? Gửi chính nội dung này qua Zalo hoặc WhatsApp.",
@@ -238,8 +225,7 @@ VI = dict(
               w=dict(want="Mình muốn", name="Tên mình", biz="Doanh nghiệp", reach="Liên hệ", link="Trang", more="Thêm")),
     direct="Hoặc nhắn thẳng cho Zac", zalo_scan="Quét bằng Zalo",
     picks=[("gym", f"Tường phòng tập, {dong(g[2])}"), ("match", f"Trận đấu của bạn, {dong(m[2])}"), ("title", f"Cả sự kiện, {dong(t[2])}"), ("partner", "Cả năm, đối tác ngành hàng"), ("presenting", "Cả năm, đối tác đồng hành chính"), ("show", "Một chương trình"), ("other", "Ý tưởng khác")],
-    inv_picks=[("invest-event", "Góp vốn cho sự kiện hoặc chương trình"), ("invest-company", "Tham gia Crush Combat")], inv_first="Chào Zac, mình muốn trao đổi về việc đầu tư.",
-    inv_title="Đầu tư vào sự kiện võ thuật ở Đông Nam Á | Zac Crush", inv_desc="Góp vốn cho một sự kiện grappling hoặc một chương trình, hoặc trở thành đối tác của Crush Combat Agency. Bắt đầu bằng một cuộc gọi với Zac.", inv_here="Nhà đầu tư", inv_back="Chỉ muốn đưa tên mình lên sàn đấu? Xem trang tài trợ",
+    inv_picks=[("invest-event", "Góp vốn cho sự kiện hoặc chương trình"), ("invest-company", "Tham gia Crush Combat")],
 
     qa_h="Hỏi đáp nhanh",
     qa=[("Tài trợ Da Lat Superfights hết bao nhiêu?", f"{vn(g)} cho gói Tường phòng tập, {vn(m)} cho một trận đấu và {vn(t)} cho cả sự kiện. Mỗi sự kiện có một nhà tài trợ chính."),

@@ -1,7 +1,7 @@
 """Keeps the schedule, show and event sections of llms.txt and llms-full.txt in step with the pages. Everything else in those files is written by hand."""
 import re
 from beyond import EPS, names, url as btf_url, yt as btf_yt
-from podcast import ALL, FULL, PAGE, YT, url as vgp_url, yt as vgp_yt
+from podcast import ALL, FULL, NOTES, PAGE, YT, url as vgp_url, yt as vgp_yt
 from schedule import DATES, hours, QA as SCH_QA
 from shell import ROOT, SITE, mins
 from interviews import TALKS
@@ -70,8 +70,8 @@ full = [
 t = (ROOT / "llms-full.txt").read_text()
 m = re.search(rf"^## {re.escape(VGP_H)}[^\n]*\n(.*?)\n\n### ", t, re.S | re.M)
 full[5] = (VGP_H, f"## {VGP_H} ({SITE}/vietnam-grappling-podcast/)\n{m[1]}\n\n"
-  + "\n\n".join(f"### Ep. {e['n']}: {ALL[e['n']][0]} ({vgp_url(e)})\n{e['dek']}\n{qa(e)}" for e in FULL)
-  + "\n\n### Other episodes\n" + "\n".join(f"- Ep. {n}: {ALL[n][0]}. {ALL[n][1]} {vgp_yt(YT[n]['id'])}" for n in range(1, 55) if n not in PAGE))
+  + "\n\n".join(f"### Ep. {e['n']}: {ALL[e['n']][0]} ({vgp_url(e)})\n{e['dek']}\n{qa(e)}" for e in sorted(FULL + NOTES, key=lambda e: e["n"]))
+  + "\n\n### Other episodes\n" + "\n".join(f"- Ep. {n}: {ALL[n][0]}. {ALL[n][1]} {vgp_yt(YT[n]['id'])}" for n in range(1, 55) if n not in PAGE and n not in [e["n"] for e in NOTES]))
 for name, parts in (("llms.txt", short), ("llms-full.txt", full)):
     p = ROOT / name; t = old = p.read_text()
     for head, new in parts: t = section(t, head, new, "Match film")

@@ -1,4 +1,4 @@
-"""Builds the sponsor page and the investors page, each in English and Vietnamese: /sponsor/, /sponsor/vi/, /sponsor/investors/ and /sponsor/vi/investors/ (Zac asked for both languages and both currencies, Dec 26, 2026).
+"""Builds the sponsor page in English and Vietnamese: /sponsor/ and /sponsor/vi/. Investors are a section on it (#investors) since Dec 29, 2026 (Zac asked for both languages and both currencies, Dec 26, 2026).
 
 Rebuilt the same day, when Zac asked how to make the site better for sponsors and said “fix all”. The order: proof first (they came back), then Da Lat Superfights, then the year, then one show, where the name goes, how it works, the form.
 It used to be 18 screens long and led with The Jungle Grind's views, which a sponsor can't buy. Keep it short, and keep those views folded away under “Where your name goes”.
@@ -32,7 +32,7 @@ sys.path.insert(0, str(DATA))
 from sponsor_text import EN, VI
 from dalat_text import BAND
 
-PATH = "/sponsor/"; U = SITE + PATH; UV = U + "vi/"; INV = {"en": "/sponsor/investors/", "vi": "/sponsor/vi/investors/"}; DL = f"{SITE}/da-lat-superfights/"
+PATH = "/sponsor/"; U = SITE + PATH; UV = U + "vi/"; DL = f"{SITE}/da-lat-superfights/"
 BORN = dict(en="2026-12-25", vi="2026-12-26")      # the day each page first went up; the build keeps "dateModified" itself (finish.py)
 # YouTube Studio, The Jungle Grind With Zac. Views: the channel's whole life, first day to last. Ages, places, men, women and phone: YouTube's last 28 days of that.
 YT = dict(views=143000, views28=54700, first="2026-10-29", to="2026-12-24", read="2026-12-26", ages=[8.6, 8.2, 45.0, 26.6, 11.6], places=[19.0, 17.9, 12.0, 4.0, 3.9], men=56, women=44, phone=85)
@@ -344,7 +344,7 @@ def build(lang, T, out, url, og):
 
     <section class="t-red" id="ask" aria-labelledby="h-ask">
       <div class="wrap split asking calm ws-ask">
-{form(T, lang, T["picks"], T["first"], T["ask_h"], T["ask_p"])}
+{form(T, lang, T["picks"][:-1] + T["inv_picks"] + T["picks"][-1:], T["first"], T["ask_h"], T["ask_p"])}
       </div>
     </section>
 
@@ -354,7 +354,18 @@ def build(lang, T, out, url, og):
         <div class="answers">
 {nl.join(f'          <div><h3>{e_(q)}</h3><p>{e_(say(x))}</p></div>' for q, x in T["qa"])}
         </div>
-        <p class="sp-line" id="investors"><a class="lnk" href="{INV[lang]}">{e_(T["inv_line"])}</a></p>
+      </div>
+    </section>
+
+    <section class="t-deep" id="investors" aria-labelledby="h-inv">
+      <div class="wrap">
+        <h2 id="h-inv">{T["inv_h"]}</h2>
+        <p class="lede">{e_(T["inv_p"])}</p>
+        <div class="sp-two">
+{nl.join(f"          <div><h3>{e_(x)}</h3><p>{e_(y)}</p></div>" for x, y in T["inv_ways"])}
+        </div>
+        <div class="btns" style="margin-top:32px"><a class="btn primary" href="#ask" data-pick="invest-event">{T["inv_call"]}</a><a class="btn" href="{T["inv_work"][1]}">{e_(T["inv_work"][0])}</a></div>
+        <p class="note">{e_(T["inv_small"])}</p>
       </div>
     </section>
 
@@ -381,46 +392,6 @@ def build(lang, T, out, url, og):
     render(out, url, T["title"], T["desc"], "website", share, T["ogalt"], [person, website, page, service, *offers, {**faq(url, qa), "inLanguage": lang}, *press, crumbs(trail)], main, form_js(T, T["first"]) + "\n" + JS, "a-blue")
     both_languages(out, url, vi, U, UV)
 
-def investors(lang, T):
-    vi = lang == "vi"; path = INV[lang]; url = SITE + path; out = path[1:] + "index.html"; back = PATH + ("vi/" if vi else "")
-    main = f'''    <section class="half flip t-deep sp-invest" id="{lang}" aria-labelledby="h-inv">
-      <div>
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="{back}">{T["here"]}</a><span aria-hidden="true">/</span><span aria-current="page">{T["inv_here"]}</span></nav>
-        {langs(T, vi, INV["en"], INV["vi"])}
-        <h1 id="h-inv">{T["inv_h"]}</h1>
-        <p class="lede">{e_(T["inv_p"])}</p>
-        <div class="sp-two">
-{nl.join(f"          <div><h2>{e_(x)}</h2><p>{e_(y)}</p></div>" for x, y in T["inv_ways"])}
-        </div>
-        <div class="btns"><a class="btn primary" href="#ask">{T["inv_call"]}</a><a class="btn" href="{T["inv_work"][1]}">{e_(T["inv_work"][0])}</a></div>
-        <p class="note">{e_(T["inv_small"])}</p>
-      </div>
-      {pic("suit-hand", "(max-width: 800px) 100vw, 47vw", "", "eager", alt=T["pics"]["suit-hand"] if vi else None)}
-    </section>
-
-    <section id="record" aria-labelledby="h-rec">
-      <div class="wrap">
-        <h2 id="h-rec">{e_(T["inv_rec"])}</h2>
-        <dl class="facts">
-{nl.join(f"          <div><dt>{e_(x)}</dt><dd>{rich(y)}</dd></div>" for x, y in T["inv_facts"])}
-        </dl>
-        <p class="sp-line"><a class="lnk" href="{back}">{e_(T["inv_back"])}</a></p>
-      </div>
-    </section>
-
-    <section class="t-red" id="ask" aria-labelledby="h-ask">
-      <div class="wrap split asking calm ws-ask">
-{form(T, lang, T["inv_picks"], T["inv_first"], T["ask_h"], T["inv_ask"])}
-      </div>
-    </section>
-
-{in_vietnamese(CTA) if vi else CTA}'''
-    share = f"{SITE}/assets/og/zac-crush-sponsor{'-vi' if vi else ''}.jpg"
-    page = {"@type": "WebPage", "@id": url + "#page", "url": url, "name": T["inv_title"], "description": T["inv_desc"], "inLanguage": lang, "isPartOf": {"@id": website["@id"]}, "about": Z, "author": Z, "breadcrumb": {"@id": url + "#breadcrumb"},
-            "datePublished": BORN["vi"], "dateModified": BORN["vi"], **({"translationOfWork": {"@id": SITE + INV["en"] + "#page"}} if vi else {"workTranslation": {"@id": SITE + INV["vi"] + "#page"}}), "primaryImageOfPage": share}
-    render(out, url, T["inv_title"], T["inv_desc"], "website", share, T["ogalt"], [person, website, page, crumbs([("Zac Crush", SITE + "/"), (T["here"], SITE + back), (T["inv_here"], url)])], main, form_js(T, T["inv_first"]) + "\n" + JS.split("    // Type a business name")[0].rstrip(), "a-blue")
-    both_languages(out, url, vi, SITE + INV["en"], SITE + INV["vi"])
-
 def texts():
     """The same facts for AI assistants: a section in llms-full.txt and a line in llms.txt. Both are rewritten on every build, so a price or a count can't drift from the page."""
     T = EN; num, pct, when, facts = words("en"); both = lambda p: f"{usd(p[-2])} ({vnd(p[-1])})"; head = "Sponsor Zac Crush"
@@ -432,11 +403,11 @@ def texts():
 {nl.join(f"- {say(a)} {say(b)}" for a, b in T["kpis"])}
 - The Jungle Grind on YouTube, from YouTube Studio, read {facts["read"]}: {facts["views"]} views from {day(YT["first"])} to {facts["to"]}. Views by age in the 28 days to {facts["to"]}: {", ".join(f"{a} {pct(v)}" for a, v in zip(T["ages"], YT["ages"]))}. Top five countries: {", ".join(f"{a} {pct(v)}" for a, v in zip(T["places"], YT["places"]))}. {" ".join(say(x) for x in T["also"])}
 - Past sponsors: {", ".join(x for x, _ in T["backed"])}. BAM Media has put money behind Zac’s work, and Phòng Khám Evolve sponsors him.
-- Investors ({SITE}{INV["en"]}): {T["inv_ways"][0][0]}, or {T["inv_ways"][1][0][0].lower() + T["inv_ways"][1][0][1:]}. {T["inv_small"]}
+- Investors ({U}#investors): {T["inv_ways"][0][0]}, or {T["inv_ways"][1][0][0].lower() + T["inv_ways"][1][0][1:]}. {T["inv_small"]}
 {nl.join(f"- Q: {q} A: {say(a)}" for q, a in T["qa"])}
 """
     line = (f"- [Sponsor]({U}): sponsor a grappling event, a fighter or a show in Vietnam and Cambodia. Da Lat Superfights packages from {both(P.PACKAGES[0])}, "
-            f"shows and year-round deals, and who has sponsored before. In Vietnamese: {UV}. One page to forward: {SITE}{PDF['en']}. For investors: {SITE}{INV['en']}")
+            f"shows and year-round deals, and who has sponsored before. In Vietnamese: {UV}. One page to forward: {SITE}{PDF['en']}. For investors: {U}#investors")
     f = ROOT / "llms-full.txt"; t = old = f.read_text(); m = re.search(rf"^## {re.escape(head)}.*?(?=^## )", t, re.S | re.M); i = t.index("## Bookings")
     t = t[:m.start()] + full + "\n" + t[m.end():] if m else t[:i] + full + "\n" + t[i:]
     if t != old: f.write_text(t)
@@ -445,6 +416,5 @@ def texts():
 
 build("en", EN, "sponsor/index.html", U, "zac-crush-sponsor")
 build("vi", VI, "sponsor/vi/index.html", UV, "zac-crush-sponsor-vi")
-for l, T in (("en", EN), ("vi", VI)): investors(l, T)
 texts()
-print("built the sponsor and investors pages in English and Vietnamese")
+print("built the sponsor pages in English and Vietnamese")

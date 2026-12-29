@@ -1,4 +1,4 @@
-"""Builds /grappling-events/ (Southeast Asia's grappling promotions), one page per country under it, and /grappling-events/street-jiu-jitsu/ (Zac asked, Dec 27, 2026).
+"""Builds /grappling-events/ (Southeast Asia's grappling promotions), one page for Vietnam under it, a section for each other country, and /grappling-events/street-jiu-jitsu/ (Zac asked, Dec 27, 2026).
 
 Words, dates and links: data/grappling_data.py. The Street Jiu-Jitsu logo is theirs (assets/img/street-jiu-jitsu-graffiti.webp, cut out of the one on street-jiujitsu.com): never recolour or redraw it.
 The match videos on the Street page are theirs too and play from their own channel.
@@ -19,6 +19,7 @@ SJ = "/grappling-events/street-jiu-jitsu/"
 LOGO = "/assets/img/street-jiu-jitsu-graffiti.webp"
 HIDE = '''    // A date goes away by itself the day after.
     document.querySelectorAll('[data-ends]').forEach(function (r) { if (Date.now() > Date.parse(r.dataset.ends + 'T23:59:59+07:00')) r.hidden = true; });'''
+OWN = ("vietnam",)   # the only country with a page of its own since Dec 29, 2026; the others are sections of the hub
 NAMES = {c["key"]: c["name"] for c in COUNTRIES}
 LIST = HUB + "#promotions"
 def logo(cls="", w=572): return f'<img class="sj-logo{" " + cls if cls else ""}" src="{LOGO}" alt="Street Jiu-Jitsu’s logo, graffiti letters in rainbow colors" width="572" height="323">'
@@ -50,8 +51,36 @@ HOST = f'''    <section class="half flip t-red" id="add-yours" aria-labelledby="
       </div>
       <div class="pic wide">{pic("pp-laugh", "(max-width: 800px) 100vw, 53vw")}</div>
     </section>'''
-def place_tile(c): return f'''        <li><a class="who" href="/grappling-events/{c['key']}/"><span class="pic">{pic(c['pic'], "(max-width: 680px) 50vw, 25vw", alt="")}</span><h3>{c['name']}</h3><p>{e_(c['card'])}</p></a></li>'''
+def where(c): return f"/grappling-events/{c['key']}/" if c["key"] in OWN else f"/grappling-events/#{c['key']}"
+def place_tile(c): return f'''        <li><a class="who" href="{where(c)}"><span class="pic">{pic(c['pic'], "(max-width: 680px) 50vw, 25vw", alt="")}</span><h3>{c['name']}</h3><p>{e_(c['card'])}</p></a></li>'''
 def pg(u, title, head, desc, og, extra=None): return {"@type": "CollectionPage", "@id": u + "#page", "url": u, "name": title, "headline": head, "description": desc, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "breadcrumb": {"@id": u + "#breadcrumb"}, "datePublished": UP, "dateModified": UP, "hasPart": {"@id": u + "#answers"}, "primaryImageOfPage": og, **(extra or {})}
+
+def own(src, title, still, b, line, shape=""): return f'''        <li><button type="button" data-src="/assets/video/{src}.mp4"{shape} data-title="{e_(title)}"><span class="pic">{pic(still, "(max-width: 680px) 58vw, 33vw", alt="")}{PLAY}</span><b>{e_(b)}</b><span class="line">{e_(line)}</span></button></li>'''
+def onyt(i, title, still, b, line): return f'''        <li><button type="button" data-id="{i}" data-wide data-title="{e_(title)}"><span class="pic">{pic(still, "(max-width: 680px) 58vw, 33vw", alt="")}{PLAY}</span><b>{e_(b)}</b><span class="line">{e_(line)}</span></button></li>'''
+WATCH = {
+ "vietnam": ("four wide", [tube("U9AjTGtJJS8", "Saigon Superfights V", "The whole night at RAM Muay Thai."), tube("VvF_l10zoZg", "Pato vs Jang Byungil", "The first Street Jiu Jitsu Saigon Open."), tube("_kTdlWF3VBk", "Me against Hiep Nguyen", "C88 Championship, no-gi, 77 kg."), tube("z4XI1MNfCf8", "Hiep again, on the beach", "NoGi Beach Battle, Vũng Tàu.")]),
+ "cambodia": ("four three", [own("kiri-lets-wrestle", "Zac Crush wrestles at Kiri Jiu Jitsu in Phnom Penh", "kiri-wrestle", "“Ok, let’s wrestle.”", "Me and a training partner at Kiri. 15 seconds.", " data-tall"), own("kiri-the-room", "The people of Kiri Jiu Jitsu, Phnom Penh", "kiri-room", "The people of Kiri", "Faces and rolls from one night on the mats.", " data-tall"), onyt("XkybGAmyO38", "Jasper Paas interviewed by Zac Crush", "sch-jasper", "Jasper Paas", "I asked him how he built the place.")]),
+ "thailand": ("four wide", [tube(*c) for c in TH_CARDS]),
+ "malaysia": ("four three", [my_card(c) for c in MY if c["key"] in ("adcc-malaysia", "asjjf-malaysia", "omar")]),
+}
+def land(c):
+    k, cards = WATCH[c["key"]]
+    return f'''    <section id="{c['key']}" aria-labelledby="h-{c['key']}">
+      <div class="wrap">
+        <h2 id="h-{c['key']}">{c['h1']}</h2>
+        <p class="lede">{e_(c['lede'])}</p>
+        <dl class="facts big gp" style="margin-top:32px">
+{nl.join(f"          <div><dt>{e_(n)}</dt><dd>{rich(t)}</dd></div>" for n, t in c['rows'])}
+        </dl>
+      </div>
+      <ul class="reels {k}" tabindex="0" aria-label="Grappling videos from {c['name']}" style="margin-top:44px">
+{nl.join(cards)}
+      </ul>
+      <div class="wrap"><div class="btns" style="margin-top:28px">{"".join(a(*x) for x in c['more'])}</div></div>
+    </section>'''
+HERE = [c for c in COUNTRIES if c["key"] not in OWN]
+QAS = HUB_QA + [x for c in HERE for x in c["qa"]]
+SRC = list({u: (n, u) for c in HERE for n, u in c["src"]}.values())
 
 # ---------- the hub ----------
 TITLE = "Grappling & BJJ Tournaments in Southeast Asia 2027 | Zac Crush"
@@ -71,11 +100,13 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ge"
 {coming("Coming up in 2027")}
 
     <section class="more-people places-to-train" id="promotions" aria-labelledby="h-pr">
-      <div class="wrap head-row"><h2 id="h-pr">Where do you want to compete?</h2><p>Every page has the promotions, the people who run them and something to watch.</p></div>
+      <div class="wrap head-row"><h2 id="h-pr">Where do you want to compete?</h2><p>The promotions, the people who run them and something to watch.</p></div>
       <ul class="wall four">
 {nl.join(place_tile(c) for c in COUNTRIES)}
       </ul>
     </section>
+
+{(nl + nl).join(land(c) for c in HERE)}
 
     <section class="half t-deep" id="street-jiu-jitsu" aria-labelledby="h-sj">
       <div class="pic sj-plate">{logo()}</div>
@@ -88,21 +119,15 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ge"
 
 {HOST}
 
-{qa3(HUB_QA)}
+{qa3(QAS)}
+
+{sources(SRC)}
 
 {CTA}'''
-items = {"@type": "ItemList", "@id": LIST, "name": "Grappling promotions in Southeast Asia, by country", "numberOfItems": len(COUNTRIES) + 1, "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "url": u} for i, (n, u) in enumerate([*((c["h1"], f"{HUB}{c['key']}/") for c in COUNTRIES), ("Street Jiu Jitsu", SITE + SJ)], 1)]}
-render("grappling-events/index.html", HUB, TITLE, DESC, "website", OG, "Zac Crush wrestling on an outdoor mat", [person, website, pg(HUB, TITLE, "Grappling promotions and events in Southeast Asia", DESC, OG, {"mainEntity": {"@id": LIST}}), items, faq(HUB, HUB_QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Grappling events", HUB)])], main, HIDE, "a-blue")
+items = {"@type": "ItemList", "@id": LIST, "name": "Grappling promotions in Southeast Asia, by country", "numberOfItems": len(COUNTRIES) + 1, "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "url": u} for i, (n, u) in enumerate([*((c["h1"], SITE + where(c)) for c in COUNTRIES), ("Street Jiu Jitsu", SITE + SJ)], 1)]}
+render("grappling-events/index.html", HUB, TITLE, DESC, "website", OG, "Zac Crush wrestling on an outdoor mat", [person, website, pg(HUB, TITLE, "Grappling promotions and events in Southeast Asia", DESC, OG, {"mainEntity": {"@id": LIST}}), items, faq(HUB, QAS), *press, crumbs([("Zac Crush", SITE + "/"), ("Grappling events", HUB)])], main, HIDE, "a-blue")
 
 # ---------- one page per country ----------
-def own(src, title, still, b, line, shape=""): return f'''        <li><button type="button" data-src="/assets/video/{src}.mp4"{shape} data-title="{e_(title)}"><span class="pic">{pic(still, "(max-width: 680px) 58vw, 33vw", alt="")}{PLAY}</span><b>{e_(b)}</b><span class="line">{e_(line)}</span></button></li>'''
-def onyt(i, title, still, b, line): return f'''        <li><button type="button" data-id="{i}" data-wide data-title="{e_(title)}"><span class="pic">{pic(still, "(max-width: 680px) 58vw, 33vw", alt="")}{PLAY}</span><b>{e_(b)}</b><span class="line">{e_(line)}</span></button></li>'''
-WATCH = {
- "vietnam": ("four wide", [tube("U9AjTGtJJS8", "Saigon Superfights V", "The whole night at RAM Muay Thai."), tube("VvF_l10zoZg", "Pato vs Jang Byungil", "The first Street Jiu Jitsu Saigon Open."), tube("_kTdlWF3VBk", "Me against Hiep Nguyen", "C88 Championship, no-gi, 77 kg."), tube("z4XI1MNfCf8", "Hiep again, on the beach", "NoGi Beach Battle, Vũng Tàu.")]),
- "cambodia": ("four three", [own("kiri-lets-wrestle", "Zac Crush wrestles at Kiri Jiu Jitsu in Phnom Penh", "kiri-wrestle", "“Ok, let’s wrestle.”", "Me and a training partner at Kiri. 15 seconds.", " data-tall"), own("kiri-the-room", "The people of Kiri Jiu Jitsu, Phnom Penh", "kiri-room", "The people of Kiri", "Faces and rolls from one night on the mats.", " data-tall"), onyt("XkybGAmyO38", "Jasper Paas interviewed by Zac Crush", "sch-jasper", "Jasper Paas", "I asked him how he built the place.")]),
- "thailand": ("four wide", [tube(*c) for c in TH_CARDS]),
- "malaysia": ("four three", [my_card(c) for c in MY if c["key"] in ("adcc-malaysia", "asjjf-malaysia", "omar")]),
-}
 def build(c):
     u = f"{HUB}{c['key']}/"; og = f"{SITE}/assets/og/grappling-{c['key']}.jpg"; k, cards = WATCH[c["key"]]; tone = "t-deep" if c["key"] == "thailand" else "t-blue"
     rest = [x for x in COUNTRIES if x is not c]
@@ -143,7 +168,7 @@ def build(c):
     <section aria-labelledby="h-nx">
       <div class="wrap">
         <h2 id="h-nx">Keep going</h2>
-        <div class="btns" style="margin-top:28px">{"".join(a(*x) for x in c['more'])}{"".join(a(f"/grappling-events/{x['key']}/", "Events in " + x['name']) for x in rest)}</div>
+        <div class="btns" style="margin-top:28px">{"".join(a(*x) for x in c['more'])}{"".join(a(where(x), "Events in " + x['name']) for x in rest)}</div>
       </div>
     </section>
 
@@ -152,7 +177,8 @@ def build(c):
 {CTA}'''
     land = {"@type": "Country", "name": c["name"], "sameAs": f"https://en.wikipedia.org/wiki/{c['name']}"}
     render(f"grappling-events/{c['key']}/index.html", u, c["title"], c["desc"], "article", og, f"{c['h1']}: events and dates, by Zac Crush", [person, website, pg(u, c["title"], c["h1"], c["desc"], og, {"about": land}), faq(u, c["qa"]), *press, crumbs([("Zac Crush", SITE + "/"), ("Grappling events", HUB), (c["name"], u)])], m, JS + "\n" + HIDE, "a-blue")
-for c in COUNTRIES: build(c)
+for c in COUNTRIES:
+    if c["key"] in OWN: build(c)
 
 # ---------- Street Jiu Jitsu ----------
 U = SITE + SJ; OG2 = f"{SITE}/assets/og/street-jiu-jitsu.jpg"
