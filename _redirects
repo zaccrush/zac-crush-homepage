@@ -56,10 +56,10 @@
 /partner             /sponsor/             301
 /advertise           /sponsor/             301
 /tai-tro             /sponsor/vi/          301
-/dau-tu              /sponsor/vi/investors/ 301
-/invest              /sponsor/investors/   301
-/investors           /sponsor/investors/   301
-/investor            /sponsor/investors/   301
+/dau-tu              /sponsor/vi/#investors 301
+/invest              /sponsor/#investors 301
+/investors           /sponsor/#investors 301
+/investor            /sponsor/#investors 301
 /vortex              /road-to-vortex/      301
 /roadtovortex        /road-to-vortex/      301
 /vortex-mma          /road-to-vortex/      301
@@ -144,8 +144,8 @@
 /archive             /where-is-zac/         301
 /comments            /where-is-zac/         301
 /suggestions         /where-is-zac/         301
-/blooper             /bloopers/             301
-/outtakes            /bloopers/             301
+/blooper             /films/#bloopers 301
+/outtakes            /films/#bloopers 301
 /moment              /moments/              301
 /find                /moments/              301
 /quotes              /moments/              301
@@ -330,3 +330,14 @@
 /articles/what-pages-does-a-personal-website-need/  /articles/does-a-fighter-need-a-website/#the-five-pages  301
 /articles/how-many-fields-should-a-contact-form-have/  /articles/does-a-fighter-need-a-website/#the-contact-form  301
 /articles/how-to-get-a-website-on-google/  /articles/does-a-fighter-need-a-website/#getting-it-on-google  301
+
+# Nine more small pages, now sections of a bigger one
+/bloopers/  /films/#bloopers  301
+/sponsor/investors/  /sponsor/#investors  301
+/sponsor/vi/investors/  /sponsor/vi/#investors  301
+/grappling-events/cambodia/  /grappling-events/#cambodia  301
+/grappling-events/thailand/  /grappling-events/#thailand  301
+/grappling-events/malaysia/  /grappling-events/#malaysia  301
+/vietnam-grappling-podcast/gma-and-pro-wrestling/  /vietnam-grappling-podcast/#ep-40  301
+/vietnam-grappling-podcast/what-is-the-saigon-saga/  /vietnam-grappling-podcast/#ep-43  301
+/vietnam-grappling-podcast/what-to-expect-in-2025/  /vietnam-grappling-podcast/#ep-50  301

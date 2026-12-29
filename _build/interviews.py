@@ -419,7 +419,7 @@ main = f'''    <section class="page-hero hero-pic t-blue" aria-labelledby="h-ff"
       <div>
         <h2 id="h-oops">And then there are these.</h2>
         <p class="lede">Forgotten words, free drinks, a gym dog and a pair of flip-flops that didn’t make it.</p>
-        <div class="btns"><a class="btn primary" href="/bloopers/">Watch the bloopers</a></div>
+        <div class="btns"><a class="btn primary" href="/films/#bloopers">Watch the bloopers</a></div>
       </div>
       <div class="pic">{pic("bl-hero", "(max-width: 800px) 100vw, 47vw")}</div>
     </section>

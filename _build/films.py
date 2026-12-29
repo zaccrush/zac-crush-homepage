@@ -6,10 +6,11 @@ import hashlib, sys
 from shell import CTA, DATA, IMAGES, PLAY, ROOT, SITE, Z, crumbs, day, e_, iso, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
 from films_list import FILMS
+import bloopers
 
 U, nl = f"{SITE}/films/", "\n"
 TITLE = "Films | Short True Stories by Zac Crush"
-DESC = "Short films by Zac Crush, cut from real tapes: how the first Saigon Superfights nearly had no fighters, and a one-minute video that took twenty days."
+DESC = "Short films by Zac Crush, cut from real tapes: how the first Saigon Superfights nearly had no fighters, a one-minute video that took twenty days, and the bloopers."
 OG = f"{SITE}/assets/og/films.jpg"
 # the music credit is part of the license (CC BY 4.0): keep the name, the artist, both links and "edited"
 SHADOW = 'The Breathing Shadow by <a href="https://freemusicarchive.org/music/elijah-k/single/the-breathing-shadowmp3/" rel="noopener">Elijah_K</a>, edited to fit, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>'
@@ -63,21 +64,14 @@ main = f'''    <section class="t-deep film-top" aria-labelledby="h-films">
 
 {(nl + nl).join(film(f, k) for k, f in enumerate(FILMS))}
 
-    <section class="half flip t-blue" id="more" aria-labelledby="h-more">
-      <div>
-        <h2 id="h-more">Shorter, and nobody swears.</h2>
-        <p class="lede">Forgotten words, free drinks and three flip-flops that had a hard week.</p>
-        <div class="btns"><a class="btn primary" href="/bloopers/">Watch the bloopers</a><a class="btn" href="/interviews/">The proper interviews</a></div>
-      </div>
-      <div class="pic">{pic("bl-hero", "(max-width: 800px) 100vw, 47vw")}</div>
-    </section>
+{bloopers.ROWS}
 
 {CTA}'''
 def node(f):
     n = {"@type": "VideoObject", "@id": f"{U}#{f['key']}-video", "name": f"{f['name']}, a short film by Zac Crush", "description": f["desc"], "thumbnailUrl": f"{SITE}/assets/video/{f['key']}.jpg", "contentUrl": f"{SITE}/assets/video/{f['key']}.mp4", "url": f"{U}#{f['key']}",
          "uploadDate": f["date"] + "T00:00:00+07:00", "datePublished": f["date"], "duration": iso(f["secs"]), "inLanguage": "en", "genre": f.get("genre", ["Documentary", "Comedy"]), "director": Z, "author": Z, "actor": Z, "isFamilyFriendly": not f.get("swears")}
     return n
-vids = [node(f) for f in FILMS]
+vids = [node(f) for f in FILMS] + bloopers.vids
 page = {"@type": "CollectionPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Films", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "about": Z, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": min(f["date"] for f in FILMS), "dateModified": FILMS[0]["date"], "video": [{"@id": v["@id"]} for v in vids]}
 SCRIPT = '''    // A film loads when someone presses play. Captions are off until they're switched on in the player.
     (function () {

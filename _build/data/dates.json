@@ -187,10 +187,6 @@
   "content": "297dace6d311",
   "updated": "2026-12-28"
  },
- "bloopers/index.html": {
-  "content": "9e7c0fd5b70b",
-  "updated": "2026-12-28"
- },
  "book/index.html": {
   "content": "fbf38d90ba35",
   "updated": "2026-12-28"
@@ -232,32 +228,20 @@
   "updated": "2026-12-28"
  },
  "films/index.html": {
-  "content": "e775e6dc716e",
-  "updated": "2026-12-28"
- },
- "grappling-events/cambodia/index.html": {
-  "content": "a6f369d7cc1a",
-  "updated": "2026-12-28"
+  "content": "97f2d1f84871",
+  "updated": "2026-12-29"
  },
  "grappling-events/index.html": {
-  "content": "1de074c562f5",
-  "updated": "2026-12-28"
- },
- "grappling-events/malaysia/index.html": {
-  "content": "15a8f31c68b9",
-  "updated": "2026-12-28"
+  "content": "1a76c63fb4d7",
+  "updated": "2026-12-29"
  },
  "grappling-events/street-jiu-jitsu/index.html": {
   "content": "e56016436f23",
   "updated": "2026-12-28"
  },
- "grappling-events/thailand/index.html": {
-  "content": "0d6a3f895a59",
-  "updated": "2026-12-28"
- },
  "grappling-events/vietnam/index.html": {
-  "content": "978640ca7b35",
-  "updated": "2026-12-28"
+  "content": "793c6c31384a",
+  "updated": "2026-12-29"
  },
  "gyms/cambodia/cambodian-top-team/index.html": {
   "content": "ccc5202ea732",
@@ -396,8 +380,8 @@
   "updated": "2026-12-28"
  },
  "interviews/index.html": {
-  "content": "5f73c62e9ad6",
-  "updated": "2026-12-28"
+  "content": "4fffcb60d36f",
+  "updated": "2026-12-29"
  },
  "interviews/jasper-paas/index.html": {
   "content": "6412444f0276",
@@ -436,8 +420,8 @@
   "updated": "2026-12-28"
  },
  "moments/index.html": {
-  "content": "64584ff6800c",
-  "updated": "2026-12-28"
+  "content": "d7309a10a288",
+  "updated": "2026-12-29"
  },
  "myanmar/index.html": {
   "content": "f5ae83d671fe",
@@ -464,8 +448,8 @@
   "updated": "2026-12-28"
  },
  "saigon-superfights/iii/index.html": {
-  "content": "378b81283b6e",
-  "updated": "2026-12-28"
+  "content": "b8397cb683eb",
+  "updated": "2026-12-29"
  },
  "saigon-superfights/index.html": {
   "content": "97b2ba616129",
@@ -488,20 +472,12 @@
   "updated": "2026-12-29"
  },
  "sponsor/index.html": {
-  "content": "dd2fb492b9d8",
-  "updated": "2026-12-28"
- },
- "sponsor/investors/index.html": {
-  "content": "465e25050ef3",
-  "updated": "2026-12-28"
+  "content": "45cda686104f",
+  "updated": "2026-12-29"
  },
  "sponsor/vi/index.html": {
-  "content": "b37f70cf81fe",
-  "updated": "2026-12-28"
- },
- "sponsor/vi/investors/index.html": {
-  "content": "9d747e6fd01e",
-  "updated": "2026-12-28"
+  "content": "9143a9aab3c3",
+  "updated": "2026-12-29"
  },
  "story/index.html": {
   "content": "f9682ce3631e",
@@ -520,8 +496,8 @@
   "updated": "2026-12-28"
  },
  "thailand/index.html": {
-  "content": "6a8d1ba6372b",
-  "updated": "2026-12-28"
+  "content": "e60ec2a695f5",
+  "updated": "2026-12-29"
  },
  "the-jungle-grind/bam/index.html": {
   "content": "68ab41015135",
@@ -548,24 +524,24 @@
   "updated": "2026-12-28"
  },
  "vietnam-grappling-podcast/borneo/index.html": {
-  "content": "e8a1491bc99e",
-  "updated": "2026-12-28"
+  "content": "98edeee9013b",
+  "updated": "2026-12-29"
  },
  "vietnam-grappling-podcast/brian-saigon-ruck/index.html": {
   "content": "7f3afb931b91",
   "updated": "2026-12-28"
  },
  "vietnam-grappling-podcast/chelsey-cashwell/index.html": {
-  "content": "f14a6d9abfa1",
-  "updated": "2026-12-28"
+  "content": "bc0a4d6fc743",
+  "updated": "2026-12-29"
  },
  "vietnam-grappling-podcast/daniel-anderson/index.html": {
   "content": "5d172f124bb3",
   "updated": "2026-12-28"
  },
  "vietnam-grappling-podcast/dharma/index.html": {
-  "content": "ab31dba173ae",
-  "updated": "2026-12-28"
+  "content": "756b174ab91b",
+  "updated": "2026-12-29"
  },
  "vietnam-grappling-podcast/dien-wally/index.html": {
   "content": "5f40cece90b8",
@@ -575,13 +551,9 @@
   "content": "776c657e451d",
   "updated": "2026-12-28"
  },
- "vietnam-grappling-podcast/gma-and-pro-wrestling/index.html": {
-  "content": "dff3ffe788e0",
-  "updated": "2026-12-28"
- },
  "vietnam-grappling-podcast/index.html": {
-  "content": "040347cd7c19",
-  "updated": "2026-12-28"
+  "content": "53b159d1c9f7",
+  "updated": "2026-12-29"
  },
  "vietnam-grappling-podcast/liam-resnekov/index.html": {
   "content": "7592adb979fa",
@@ -597,14 +569,6 @@
  },
  "vietnam-grappling-podcast/theo/index.html": {
   "content": "3075a832d7d0",
-  "updated": "2026-12-28"
- },
- "vietnam-grappling-podcast/what-is-the-saigon-saga/index.html": {
-  "content": "237243dbbc13",
-  "updated": "2026-12-28"
- },
- "vietnam-grappling-podcast/what-to-expect-in-2025/index.html": {
-  "content": "130a3daff683",
   "updated": "2026-12-28"
  },
  "vietnam-pro-wrestling/index.html": {
@@ -628,11 +592,11 @@
   "updated": "2026-12-28"
  },
  "where-is-zac/index.html": {
-  "content": "ce2d014213cf",
-  "updated": "2026-12-28"
+  "content": "72d30ebf0b0a",
+  "updated": "2026-12-29"
  },
  "work/index.html": {
-  "content": "9917698d4f5b",
+  "content": "a5e4dc2d211d",
   "updated": "2026-12-29"
  }
 }
