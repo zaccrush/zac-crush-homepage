@@ -360,8 +360,8 @@
   "updated": "2026-12-28"
  },
  "high-school/index.html": {
-  "content": "1b417907ff31",
-  "updated": "2026-12-28"
+  "content": "a9d2e53627f3",
+  "updated": "2026-12-29"
  },
  "highlights/index.html": {
   "content": "3884e2eac846",
@@ -484,12 +484,12 @@
   "updated": "2026-12-28"
  },
  "techniques/front-headlock-seminar/index.html": {
-  "content": "4f2d9d914e18",
-  "updated": "2026-12-28"
+  "content": "0edf605c4082",
+  "updated": "2026-12-29"
  },
  "techniques/index.html": {
-  "content": "06e0ed905d25",
-  "updated": "2026-12-28"
+  "content": "e36d35aba820",
+  "updated": "2026-12-29"
  },
  "techniques/leg-locks/index.html": {
   "content": "bbe0dc1198a9",
@@ -598,5 +598,105 @@
  "work/index.html": {
   "content": "a5e4dc2d211d",
   "updated": "2026-12-29"
+ },
+ "articles/build-your-own-website-or-hire-someone/index.html": {
+  "content": "58e74d7851ce",
+  "updated": "2026-12-28"
+ },
+ "articles/can-you-move-a-wix-website/index.html": {
+  "content": "02c3114416c8",
+  "updated": "2026-12-28"
+ },
+ "articles/cheapest-way-to-make-a-website/index.html": {
+  "content": "1dfab2a0400d",
+  "updated": "2026-12-28"
+ },
+ "articles/do-i-need-a-website-if-i-have-instagram/index.html": {
+  "content": "e265999aa7a4",
+  "updated": "2026-12-28"
+ },
+ "articles/does-a-website-need-ssl/index.html": {
+  "content": "73a0e3bd1ff5",
+  "updated": "2026-12-28"
+ },
+ "articles/how-long-does-it-take-to-build-a-website/index.html": {
+  "content": "dc1099eac34c",
+  "updated": "2026-12-28"
+ },
+ "articles/how-many-fields-should-a-contact-form-have/index.html": {
+  "content": "b6b66e22dba1",
+  "updated": "2026-12-28"
+ },
+ "articles/how-much-does-a-domain-name-cost/index.html": {
+  "content": "d21f4ca15c93",
+  "updated": "2026-12-28"
+ },
+ "articles/how-much-does-a-web-designer-charge/index.html": {
+  "content": "9537bf9a31ab",
+  "updated": "2026-12-28"
+ },
+ "articles/how-much-does-shopify-cost/index.html": {
+  "content": "41ba203e52c1",
+  "updated": "2026-12-28"
+ },
+ "articles/how-to-get-a-website-on-google/index.html": {
+  "content": "c0e557e148d8",
+  "updated": "2026-12-28"
+ },
+ "articles/is-wordpress-free/index.html": {
+  "content": "bb1b8d6aaea4",
+  "updated": "2026-12-28"
+ },
+ "articles/website-maintenance-cost/index.html": {
+  "content": "5ab90b324413",
+  "updated": "2026-12-28"
+ },
+ "articles/what-is-web-hosting-and-what-does-it-cost/index.html": {
+  "content": "6c0774bf2ffb",
+  "updated": "2026-12-28"
+ },
+ "articles/what-pages-does-a-personal-website-need/index.html": {
+  "content": "458004fc926f",
+  "updated": "2026-12-28"
+ },
+ "articles/wix-vs-squarespace-cost/index.html": {
+  "content": "eb90a8986ae5",
+  "updated": "2026-12-28"
+ },
+ "bloopers/index.html": {
+  "content": "9e7c0fd5b70b",
+  "updated": "2026-12-28"
+ },
+ "grappling-events/cambodia/index.html": {
+  "content": "a6f369d7cc1a",
+  "updated": "2026-12-28"
+ },
+ "grappling-events/malaysia/index.html": {
+  "content": "15a8f31c68b9",
+  "updated": "2026-12-28"
+ },
+ "grappling-events/thailand/index.html": {
+  "content": "0d6a3f895a59",
+  "updated": "2026-12-28"
+ },
+ "sponsor/investors/index.html": {
+  "content": "465e25050ef3",
+  "updated": "2026-12-28"
+ },
+ "sponsor/vi/investors/index.html": {
+  "content": "9d747e6fd01e",
+  "updated": "2026-12-28"
+ },
+ "vietnam-grappling-podcast/gma-and-pro-wrestling/index.html": {
+  "content": "dff3ffe788e0",
+  "updated": "2026-12-28"
+ },
+ "vietnam-grappling-podcast/what-is-the-saigon-saga/index.html": {
+  "content": "237243dbbc13",
+  "updated": "2026-12-28"
+ },
+ "vietnam-grappling-podcast/what-to-expect-in-2025/index.html": {
+  "content": "130a3daff683",
+  "updated": "2026-12-28"
  }
 }
