@@ -1,4 +1,5 @@
-"""Where is Zac today? The band on the homepage (band()) and the archive at /where-is-zac/: the two newest days in full, comments and suggestions (say.py), then every video by date and place.
+"""OFF THE SITE since December 29, 2026, when Zac asked for it to go. Not in build.py's SECTIONS; the videos, data/days.json and people's comments are kept. Don't bring it back or post to it unless he asks.
+Where is Zac today? The band on the homepage (band()) and the archive at /where-is-zac/: the two newest days in full, comments and suggestions (say.py), then every video by date and place.
 
 Zac asked for it on December 24, 2026: he drops a video in the chat, and it goes on the site. Don't edit data/days.json by hand for a new video; post_day.py does all of it.
 "Last seen … days ago" is counted in the visitor's browser, in Vietnam time, so nothing needs a build to stay true.

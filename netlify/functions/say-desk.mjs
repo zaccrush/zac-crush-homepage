@@ -9,7 +9,7 @@ h1,h2{font-weight:900;line-height:.98;letter-spacing:-.03em}h1{font-size:40px;ma
 li{padding:18px 18px 12px;margin:0 0 10px;background:#f1f4f8}.q{font-weight:700;font-size:21px;line-height:1.3;white-space:pre-line;overflow-wrap:anywhere;margin:0 0 8px}.a{padding-left:14px;border-left:4px solid #1249c6;white-space:pre-line;overflow-wrap:anywhere}.w{color:#4d5d73}
 textarea{display:block;width:100%;min-height:92px;margin:4px 0 10px;padding:12px 14px;border:2px solid #0a1f3a;border-radius:0;font:inherit;color:inherit}
 button,.b{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;margin:0 6px 6px 0;border:2px solid #0a1f3a;background:#fff;color:#0a1f3a;font:700 16px/1.1 Archivo,system-ui,sans-serif;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}.main{background:#d2142c;border-color:#d2142c;color:#fff}.on{background:#0a1f3a;color:#fff}:focus-visible{outline:3px solid #1249c6;outline-offset:2px}</style></head>
-<body><h1>What people say</h1><p id="sum" role="status">Loading</p><p id="top" hidden><button id="again" type="button">Refresh</button><a class="b" href="/where-is-zac/#say">See it on the site</a></p><div id="all"></div>
+<body><h1>What people say</h1><p id="sum" role="status">Loading</p><p id="top" hidden><button id="again" type="button">Refresh</button><a class="b" href="/about/#voices">See it on the site</a></p><div id="all"></div>
 <script nonce="@@N@@">
 var key=location.hash.slice(1),list=[],$=function(i){return document.getElementById(i)};
 function el(t,x,c){var n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n}

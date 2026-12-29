@@ -84,45 +84,8 @@
   </url>
   <url>
     <loc>https://zaccrush.com/travels/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-travels.jpg?v=76a2fb87</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://zaccrush.com/where-is-zac/</loc>
     <lastmod>2026-12-29</lastmod>
-    <image:image><image:loc>https://zaccrush.com/assets/og/where-is-zac.jpg?v=a1606f73</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-27-54512a.jpg</video:thumbnail_loc>
-      <video:title>Saigon at 4:18 in the morning by motorbike with Zac Crush</video:title>
-      <video:description>4:18 in the morning, off the night bus and onto a motorbike. Saigon, all to myself.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-27-54512a.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-12-28T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-26-b53ce2.jpg</video:thumbnail_loc>
-      <video:title>The day after Christmas in the hills of Vietnam with Zac Crush</video:title>
-      <video:description>Off the mat: a smoothie, somebody on my back, a hug goodbye and the night bus out of the hills.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-26-b53ce2.mp4</video:content_loc>
-      <video:duration>20</video:duration>
-      <video:publication_date>2026-12-28T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-25-3d4db6.jpg</video:thumbnail_loc>
-      <video:title>Christmas Day in the hills of Vietnam with Zac Crush</video:title>
-      <video:description>Christmas Day: a spa in the morning, a ride out of Đà Lạt, then teaching takedowns to a room full of people in red. None of them were Santa.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-25-3d4db6.mp4</video:content_loc>
-      <video:duration>39</video:duration>
-      <video:publication_date>2026-12-25T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://zaccrush.com/assets/video/day-2026-12-24-1d44b1.jpg</video:thumbnail_loc>
-      <video:title>Christmas Eve in Đà Lạt with Zac Crush</video:title>
-      <video:description>Christmas Eve with friends: a ride through the lights, a bear hat, craft beer and something enormous and fried. Merry Christmas from the hills.</video:description>
-      <video:content_loc>https://zaccrush.com/assets/video/day-2026-12-24-1d44b1.mp4</video:content_loc>
-      <video:duration>32</video:duration>
-      <video:publication_date>2026-12-24T00:00:00+07:00</video:publication_date>
-    </video:video>
+    <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-travels.jpg?v=76a2fb87</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/about/</loc>

@@ -1,7 +1,7 @@
 """Fight week: the Road to Vortex window on the homepage, in the place of Where is Zac today, and Bam Bam's corner (a small game and messages for him).
 
 Zac, December 27, 2026: "put the road to vortex window page in place of this and add a countdown timer", then "add a little thing about bam bam where people can comment. make a fun game or something".
-- To put Where is Zac today back on the homepage: FIGHT_WEEK = False in home.py. Its own page never left.
+- Where is Zac today is off the site since Dec 29, 2026 (Zac asked).
 - The window looks after itself: it counts down to the first fight, says the fights are on, then says they're over. Since Dec 29, 2026 it gives Bam Bam's official result, and the clock is gone.
 - corner() is on the homepage and on /road-to-vortex/. The game is his own story: he was a coconut farmer, and he once told Zac "No" about a mushroom.
 - Messages use the same boxes as Where is Zac today (say.py): they wait for Zac's yes on his private page. They're filed under KEY, a day that no video uses.
