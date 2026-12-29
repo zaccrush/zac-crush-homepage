@@ -1025,6 +1025,14 @@
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/films.jpg?v=d25f56d8</image:loc></image:image>
     <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/farmer-to-fighter.jpg</video:thumbnail_loc>
+      <video:title>From Coconut Farmer to Fighter, a short film by Zac Crush</video:title>
+      <video:description>A short film by Zac Crush about Bam Bam, a Tampuon coconut farmer from Ratanakiri, Cambodia, who trained for two months and fought his first professional MMA fight at Road to Vortex in Phnom Penh on December 28, 2026.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/farmer-to-fighter.mp4</video:content_loc>
+      <video:duration>214</video:duration>
+      <video:publication_date>2026-12-29T00:00:00+07:00</video:publication_date>
+    </video:video>
+    <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/on-the-mic.jpg</video:thumbnail_loc>
       <video:title>On the Mic, a short film by Zac Crush</video:title>
       <video:description>A short film about how Zac Crush went from competing to holding the microphone: his first time as MC at the C88 Championship in a Saigon mall in August 2023, the commentary desk for the ADCC Thailand Superfights on UFC Fight Pass in March 2024, and the ring at Gods of Martial Arts 09 in October 2025.</video:description>
@@ -2397,6 +2405,11 @@
     <loc>https://zaccrush.com/news/</loc>
     <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/crush-news-now.jpg?v=efb487a1</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/news/zac-returns-to-ratanakiri/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/news-zac-returns-to-ratanakiri.jpg?v=0b67859e</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/pay/</loc>

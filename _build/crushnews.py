@@ -1,8 +1,9 @@
 """Builds /news/, Crush News Now, and the pieces the homepage borrows from it. The stories are in data/news.py. Styles: assets/css/paper.css. The logo: _build/paper/newslogo.py."""
 import datetime, hashlib, json, re, sys
-from shell import CTA, DATA, IMAGES, ROOT, SITE, Z, crumbs, day, e_, person, pic, press, render, website
+from shell import CTA, DATA, IMAGES, PLAY, ROOT, SITE, Z, crumbs, day, e_, person, pic, press, render, website
 sys.path.insert(0, str(DATA))
 from news import NEWS
+from films_list import FILMS
 from next_dates import DATES
 from schedule import HIDE, stops
 
@@ -13,6 +14,7 @@ stamp = lambda *fs: hashlib.sha1(b"".join(f.read_bytes() for f in fs)).hexdigest
 PAPER_CSS = f'<link rel="stylesheet" href="/assets/css/paper.css?v={stamp(ROOT / "assets/css/paper.css")}">'
 _v = "?v=" + stamp(*sorted((ROOT / "assets/img/paper").glob("news-*")))
 nl = "\n"
+LEAD = next((n for n in NEWS if n.get("front")), NEWS[0])
 assert [n["date"] for n in NEWS] == sorted((n["date"] for n in NEWS), reverse=True), "news.py: newest story first"
 assert len({n["key"] for n in NEWS}) == len(NEWS)
 for n in NEWS: assert n["pic"] in IMAGES and n["links"], n["key"]
@@ -24,11 +26,17 @@ def piece(n, sizes, eager=False):
 def logo(sizes, eager=False):
     """Two torn pieces: the slab lands on the strip and flattens it. The words are in the heading's own text for search engines and screen readers."""
     return f'<span class="cnw-logo"><span class="cnw-said">Crush News Now</span><span aria-hidden="true">{piece("strip", sizes, eager)}<i class="cnw-bits">{"<i></i>" * 9}</i>{piece("slab", sizes, eager)}</span></span>'
+def film(n, first):
+    """The film of a story, played where it is. Captions are off until somebody turns them on."""
+    f = next(f for f in FILMS if f["key"] == n["film"]); u = f"/assets/video/{f['key']}"
+    a = lambda x: f"{u}{x}?v=" + stamp(ROOT / f"{u[1:]}{x}")
+    return f'''<div class="cnw-film"><button class="facade" type="button" data-src="{a(".mp4")}" data-small="{a("-small.mp4")}" data-captions-src="{a(".vtt")}" data-title="{e_(f["name"])}, a short film by Zac Crush" aria-label="Play {e_(f["name"])}, {round(f["secs"] / 60)} minutes">{pic(f["pic"], "(max-width: 900px) 100vw, 56vw", "", "eager" if first else "")}{PLAY}</button></div>'''
 def lead(n, h="h2", first=False):
+    movie = n.get("film"); photo = film(n, first) if movie else f'''<a class="cnw-pic" href="{n["links"][0][0]}" tabindex="-1" aria-hidden="true">{at(pic(n["pic"], "(max-width: 900px) 100vw, 40vw", "", "eager" if first else ""), n.get("pos"))}</a>'''
     facts = "".join(f"<div><dt>{e_(a)}</dt><dd>{e_(b)}</dd></div>" for a, b in n.get("facts", []))
     links = "".join(f'<a class="btn{"" if i else " primary"}" href="{u}">{e_(t)}</a>' for i, (u, t) in enumerate(n["links"]))
-    return f'''<article class="cnw-in">
-          <a class="cnw-pic" href="{n["links"][0][0]}" tabindex="-1" aria-hidden="true">{at(pic(n["pic"], "(max-width: 900px) 100vw, 40vw", "", "eager" if first else ""), n.get("pos"))}</a>
+    return f'''<article class="cnw-in{" has-film" if movie else ""}">
+          {photo}
           <div>
             <{h}>{e_(n["head"])}</{h}>
             {f"<dl>{facts}</dl>" if facts else ""}
@@ -37,11 +45,16 @@ def lead(n, h="h2", first=False):
           </div>
         </article>'''
 def home_block():
-    n = NEWS[0]
-    return f'''    <section class="cnw torn" id="news" aria-labelledby="h-news" data-pop>
+    """The front page keeps it to four things: the logo, the film or photo, one line and one button (Zac, Dec 29, 2026: "it's too messy on the front page")."""
+    n = LEAD; u, t = n["links"][0]
+    show = film(n, False) if n.get("film") else f'''<a class="cnw-pic" href="{u}" tabindex="-1" aria-hidden="true">{at(pic(n["pic"], "(max-width: 900px) 100vw, 56vw"), n.get("pos"))}</a>'''
+    return f'''    <section class="cnw cnw-home torn" id="news" aria-labelledby="h-news">
       <div class="wrap">
-        <div class="cnw-bar"><h2 id="h-news"><a href="/news/">{logo("(max-width: 700px) 62vw, 300px")}</a></h2><p>{e_(n["tag"])} <time datetime="{n["date"]}">{day(n["date"], True)}</time></p></div>
-        {lead(n, "h3").replace("__MORE__", '<a class="btn" href="/news/">All the news</a>')}
+        <h2 id="h-news"><a href="/news/">{logo("210px")}</a></h2>
+        <div class="cnw-one">
+          {show}
+          <div><h3>{e_(n.get("home") or n["head"])}</h3><p><a class="btn" href="{u}">{e_(t)}</a></p></div>
+        </div>
       </div>
     </section>'''
 
@@ -67,10 +80,10 @@ main = f'''    <section class="cnw-top" aria-labelledby="h-cnw">
 {strip()}
     </section>
 
-    <section class="cnw torn" id="{NEWS[0]["key"]}" aria-label="Lead story" data-pop>
+    <section class="cnw torn" id="{LEAD["key"]}" aria-label="Lead story" data-pop>
       <div class="wrap">
-        <div class="cnw-bar"><p class="cnw-tag">{e_(NEWS[0]["tag"])}</p><p><time datetime="{NEWS[0]["date"]}">{day(NEWS[0]["date"])}</time></p></div>
-        {lead(NEWS[0], first=True).replace("__MORE__", "")}
+        <div class="cnw-bar"><p class="cnw-tag">{e_(LEAD["tag"])}</p><p><time datetime="{LEAD["date"]}">{day(LEAD["date"])}</time></p></div>
+        {lead(LEAD, first=True).replace("__MORE__", "")}
       </div>
     </section>
 
@@ -78,7 +91,7 @@ main = f'''    <section class="cnw-top" aria-labelledby="h-cnw">
       <div class="wrap">
         <h2 id="h-more">More news</h2>
         <ol class="cnw-clips">
-{nl.join(clip(n) for n in NEWS[1:])}
+{nl.join(clip(n) for n in NEWS if n is not LEAD)}
         </ol>
       </div>
     </section>
@@ -91,7 +104,16 @@ items = {"@type": "ItemList", "@id": U + "#stories", "name": "Crush News Now", "
      "image": f"{SITE}/assets/img/z/{n['pic']}-{max(IMAGES[n['pic']]['widths'])}.webp", "author": Z, "publisher": {"@id": U + "#org"}}} for i, n in enumerate(NEWS, 1)]}
 org = {"@type": "NewsMediaOrganization", "@id": U + "#org", "name": "Crush News Now", "url": U, "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/og/crush-news-now-logo.png", "width": 1000, "height": 560}, "founder": Z}
 page = {"@type": "CollectionPage", "@id": U + "#page", "url": U, "name": TITLE, "headline": "Crush News Now", "description": DESC, "inLanguage": "en", "isPartOf": {"@id": website["@id"]}, "author": Z, "publisher": {"@id": U + "#org"}, "mainEntity": {"@id": U + "#stories"}, "breadcrumb": {"@id": U + "#breadcrumb"}, "datePublished": "2026-12-29", "dateModified": max("2026-12-29", NEWS[0]["date"])}
-SCRIPT = HIDE + r'''
+FILM_JS = r'''
+    document.querySelectorAll('.cnw-film .facade').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.dataset, v = document.createElement('video'), t = document.createElement('track');
+        v.controls = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.title); v.src = matchMedia('(max-width: 800px), (max-height: 500px)').matches ? d.small : d.src;
+        t.kind = 'captions'; t.srclang = 'en'; t.label = 'English'; t.src = d.captionsSrc; v.appendChild(t);
+        b.replaceWith(v); v.focus({ preventScroll: true }); var p = v.play(); if (p) p.catch(function () {});
+      });
+    });'''
+SCRIPT = HIDE + FILM_JS + r'''
     (function () {
       var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches, top = document.querySelector('.cnw-top'), tape = top.querySelector('.cnw-tape'), b = top.querySelector('.cnw-hold');
       if (!window.IntersectionObserver) return;
