@@ -148,7 +148,7 @@ CHAPTERS = [
   "What comes next:",
   ("ul", ["**January 15 to 30:** a [competition camp](https://thejunglegrind.com/competition-camp) in Banlung, from $99",
           "**January 29:** Vortex Pro League",
-          "**February 20:** [Da Lat Superfights](/da-lat-superfights/), my grappling show in Vietnam",
+          "**February 20:** [Da Lat Superfights](/da-lat-superfights/) in Vietnam, led by our partner gym, [Jiu-Jitsu Ocean Club](/gyms/vietnam/ocean-club/), and its coach, Trần Đình Biển",
           "**February 27:** [Street Jiu Jitsu](/grappling-events/street-jiu-jitsu/) in Saigon"]),
   "Four sponsored places are open for Cambodian fighters. If you’re one, send me your experience, your record and your weight.",
   "If you’re from somewhere else, you can come and train. It’s $15 a day, and [everything you need to know is here](https://thejunglegrind.com/mma). If you want your own story filmed, [read this](/the-jungle-grind/#your-story).",
