@@ -22,7 +22,7 @@ NEWS = [
          head="Bam Bam goes three rounds, loses the decision and wins Takedown of the Night",
          facts=[("Winner", "Varantak Chanreach"), ("How", "Decision, three rounds"), ("Weight", "53 kg"), ("Takedown of the Night", "Bam Bam")],
          text="It was his first professional MMA fight. Thank you to Hun ChanReach, the promoter, who let Bam Bam in and treated our team well.",
-         pic="vx-faceoff", pos="62% 84%", homepos="50% 60%", front=True,
+         pic="vx-faceoff", pos="62% 84%", homepos="50% 60%", film="coconut-farmer-to-fighter", front=True,
          home="Bam Bam loses the decision and wins Takedown of the Night",
          links=[("/road-to-vortex/#full-fight", "Watch the full fight"), ("/road-to-vortex/#result", "How it went")]),
     dict(key="play-bam-bam", tag="New on the site", date="2026-12-27", tick="Bam Bam’s story is now a game",

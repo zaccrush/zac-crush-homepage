@@ -6,6 +6,7 @@ import hashlib, sys
 from shell import CTA, DATA, IMAGES, PLAY, ROOT, SITE, Z, crumbs, day, e_, iso, person, pic, press, render, tc, website
 sys.path.insert(0, str(DATA))
 from films_list import FILMS
+FILMS = [f for f in FILMS if not f.get("article")]
 import bloopers
 
 U, nl = f"{SITE}/films/", "\n"
