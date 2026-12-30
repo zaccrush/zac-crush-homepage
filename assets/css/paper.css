@@ -154,3 +154,4 @@ main .t-mist, main .t-deep, main .t-blue { background-image: var(--grain); }
 .cnw-one > .cnw-film, .cnw-one > .cnw-pic { position: relative; min-height: 0; aspect-ratio: 16 / 9; background: var(--ink); }
 .cnw-one h3 { font-size: clamp(27px, 2.9vw, 46px); line-height: 1.06; text-wrap: balance; } .cnw-one p { margin-top: clamp(18px, 1.8vw, 28px); }
 @media (max-width: 900px) { .cnw-one { grid-template-columns: minmax(0, 1fr); } }
+.cnw-story .cnw-wide { margin-bottom: 10px; } .cnw-credit.cnw-credit { margin: 0 0 34px; font-size: 14px; color: var(--quiet, #4d5d73); }

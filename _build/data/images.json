@@ -2670,18 +2670,6 @@
   "alt": "Zac Crush, the Mekong Grappling Club coach and two of the Jungle Grind team under the club’s wave logo",
   "pos": "50% 30%"
  },
- "film-farmer-to-fighter": {
-  "w": 1920,
-  "h": 1080,
-  "widths": [
-   480,
-   800,
-   1280,
-   1920
-  ],
-  "alt": "From Coconut Farmer to Fighter, a short film by Zac Crush: Bam Bam holding a coconut in Ratanakiri, and two months later walking out to his first professional MMA fight",
-  "pos": "50% 50%"
- },
  "film-the-coach": {
   "w": 1920,
   "h": 1080,
@@ -4175,5 +4163,29 @@
   ],
   "alt": "Zac Crush smiling at the camera while Sid Nguyen welcomes everybody to Brawl Hallows’ Eve",
   "pos": "40% 30%"
+ },
+ "film-coconut-farmer-to-fighter": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "From Coconut Farmer to Fighter, a short film by Zac Crush: Bam Bam holding a coconut in Ratanakiri, and two months later in a red Tampuon headband at Road to Vortex",
+  "pos": "50% 50%"
+ },
+ "film-return-to-ratanakiri": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Zac Crush smiling with one of the Jungle Grind team in front of a sunset over the hills in Ratanakiri",
+  "pos": "50% 50%"
  }
 }

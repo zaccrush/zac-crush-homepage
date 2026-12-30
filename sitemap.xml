@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://zaccrush.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush.jpg?v=e19a5554</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/mirko-horn.jpg</video:thumbnail_loc>
@@ -1022,8 +1022,16 @@
   </url>
   <url>
     <loc>https://zaccrush.com/films/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/films.jpg?v=d25f56d8</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/coconut-farmer-to-fighter.jpg</video:thumbnail_loc>
+      <video:title>From Coconut Farmer to Fighter, a short film by Zac Crush</video:title>
+      <video:description>A short film by Zac Crush about Bam Bam, a Tampuon coconut farmer from Ratanakiri, Cambodia, who trained for two months and fought his first professional MMA fight at Road to Vortex in Phnom Penh on December 28, 2026.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/coconut-farmer-to-fighter.mp4</video:content_loc>
+      <video:duration>201</video:duration>
+      <video:publication_date>2026-12-29T00:00:00+07:00</video:publication_date>
+    </video:video>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/on-the-mic.jpg</video:thumbnail_loc>
       <video:title>On the Mic, a short film by Zac Crush</video:title>
@@ -2390,18 +2398,26 @@
   </url>
   <url>
     <loc>https://zaccrush.com/moments/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/face-to-face.jpg?v=2f3045c2</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/news/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/crush-news-now.jpg?v=efb487a1</image:loc></image:image>
   </url>
   <url>
     <loc>https://zaccrush.com/news/zac-returns-to-ratanakiri/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/news-zac-returns-to-ratanakiri.jpg?v=0b67859e</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/return-to-ratanakiri.jpg</video:thumbnail_loc>
+      <video:title>Zac Returns to Ratanakiri</video:title>
+      <video:description>Zac Crush on why he left a fight promotion in Phnom Penh and went to Ratanakiri, Cambodia, to start The Jungle Grind, and on Bam Bam’s first professional MMA fight.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/return-to-ratanakiri.mp4</video:content_loc>
+      <video:duration>73</video:duration>
+      <video:publication_date>2026-12-30T08:00:00+07:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/pay/</loc>
