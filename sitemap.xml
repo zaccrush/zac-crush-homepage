@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/work/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work.jpg?v=047d1d74</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LUoRhPot8Fc/maxresdefault.jpg</video:thumbnail_loc>
@@ -94,8 +94,285 @@
   </url>
   <url>
     <loc>https://zaccrush.com/the-jungle-grind/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/the-jungle-grind.jpg?v=e8aa8ef8</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://zaccrush.com/the-jungle-grind/story/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/the-jungle-grind-story.jpg?v=e6c701aa</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/5tVYYxE5B3c/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>The first month in one minute</video:title>
+      <video:description>The first month in one minute. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/5tVYYxE5B3c</video:player_loc>
+      <video:duration>61</video:duration>
+      <video:publication_date>2026-11-30T13:28:34Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/bRAZl6xWMvU/oar2.jpg</video:thumbnail_loc>
+      <video:title>The view from my new house</video:title>
+      <video:description>The view from my new house. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/bRAZl6xWMvU</video:player_loc>
+      <video:duration>98</video:duration>
+      <video:publication_date>2026-11-01T13:00:35Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/xrGIl73f6iU/oar2.jpg</video:thumbnail_loc>
+      <video:title>Lost on the way to the lake</video:title>
+      <video:description>Lost on the way to the lake. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/xrGIl73f6iU</video:player_loc>
+      <video:duration>178</video:duration>
+      <video:publication_date>2026-10-31T15:15:16Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/cXLZwCUiG7U/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>The deal, the swim and the first wrestling lesson</video:title>
+      <video:description>The deal, the swim and the first wrestling lesson. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/cXLZwCUiG7U</video:player_loc>
+      <video:duration>303</video:duration>
+      <video:publication_date>2026-11-06T10:00:01Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/EOsK3wcVDsc/oar2.jpg</video:thumbnail_loc>
+      <video:title>He climbs a coconut tree with his bare hands</video:title>
+      <video:description>He climbs a coconut tree with his bare hands. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EOsK3wcVDsc</video:player_loc>
+      <video:duration>66</video:duration>
+      <video:publication_date>2026-11-07T01:00:12Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Yv4nSPjyFpY/oar2.jpg</video:thumbnail_loc>
+      <video:title>Bam Bam brings coconuts to my house</video:title>
+      <video:description>Bam Bam brings coconuts to my house. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Yv4nSPjyFpY</video:player_loc>
+      <video:duration>15</video:duration>
+      <video:publication_date>2026-11-08T01:13:22Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/dj-BXtX6JEY/oar2.jpg</video:thumbnail_loc>
+      <video:title>Sinat gives us a gym for a year</video:title>
+      <video:description>Sinat gives us a gym for a year. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/dj-BXtX6JEY</video:player_loc>
+      <video:duration>87</video:duration>
+      <video:publication_date>2026-11-08T08:00:21Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/Y9Cx4kVBUO0/oar2.jpg</video:thumbnail_loc>
+      <video:title>A viewer walks in and asks to train</video:title>
+      <video:description>A viewer walks in and asks to train. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Y9Cx4kVBUO0</video:player_loc>
+      <video:duration>59</video:duration>
+      <video:publication_date>2026-11-12T05:39:15Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/oAZqOM_qeNQ/oar2.jpg</video:thumbnail_loc>
+      <video:title>The stranger who translated</video:title>
+      <video:description>The stranger who translated. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/oAZqOM_qeNQ</video:player_loc>
+      <video:duration>67</video:duration>
+      <video:publication_date>2026-11-13T00:15:37Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/9ode0D8LZ80/oar2.jpg</video:thumbnail_loc>
+      <video:title>A heavy bag arrives in the back of an SUV</video:title>
+      <video:description>A heavy bag arrives in the back of an SUV. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/9ode0D8LZ80</video:player_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-11-23T10:00:28Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/t-MbGCPAl_g/oar2.jpg</video:thumbnail_loc>
+      <video:title>BAM shows Cambodia my first week</video:title>
+      <video:description>BAM shows Cambodia my first week. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/t-MbGCPAl_g</video:player_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-11-04T02:00:31Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/xLT2GJIdbrU/oar2.jpg</video:thumbnail_loc>
+      <video:title>The call with Tommy Hayden</video:title>
+      <video:description>The call with Tommy Hayden. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/xLT2GJIdbrU</video:player_loc>
+      <video:duration>67</video:duration>
+      <video:publication_date>2026-11-11T12:00:07Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/TINgL1a4Cvc/oar2.jpg</video:thumbnail_loc>
+      <video:title>The ride to Phnom Penh through Kratié</video:title>
+      <video:description>The ride to Phnom Penh through Kratié. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/TINgL1a4Cvc</video:player_loc>
+      <video:duration>29</video:duration>
+      <video:publication_date>2026-11-13T11:53:35Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/eMmqEaKxBVU/oar2.jpg</video:thumbnail_loc>
+      <video:title>Training in Phnom Penh</video:title>
+      <video:description>Training in Phnom Penh. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/eMmqEaKxBVU</video:player_loc>
+      <video:duration>44</video:duration>
+      <video:publication_date>2026-11-14T13:07:56Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/KHcWo-VqapA/oar2.jpg</video:thumbnail_loc>
+      <video:title>Bam Bam’s first two bouts</video:title>
+      <video:description>Bam Bam’s first two bouts. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/KHcWo-VqapA</video:player_loc>
+      <video:duration>41</video:duration>
+      <video:publication_date>2026-11-17T01:05:16Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/doOO6hNhxyE/oar2.jpg</video:thumbnail_loc>
+      <video:title>The team sees the city</video:title>
+      <video:description>The team sees the city. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/doOO6hNhxyE</video:player_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-11-15T14:09:41Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/-os6OkQ0j9M/oar2.jpg</video:thumbnail_loc>
+      <video:title>Kayaks and a full moon</video:title>
+      <video:description>Kayaks and a full moon. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/-os6OkQ0j9M</video:player_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-01T09:00:30Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/IOBMVyuSFis/oar2.jpg</video:thumbnail_loc>
+      <video:title>The kittens after a morning swim</video:title>
+      <video:description>The kittens after a morning swim. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/IOBMVyuSFis</video:player_loc>
+      <video:duration>13</video:duration>
+      <video:publication_date>2026-11-26T00:00:21Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/MMaup1mS_qs/oar2.jpg</video:thumbnail_loc>
+      <video:title>Two days of wrestling in Đà Lạt</video:title>
+      <video:description>Two days of wrestling in Đà Lạt. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/MMaup1mS_qs</video:player_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-01T05:28:06Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/L6R4XwCVkrY/oar2.jpg</video:thumbnail_loc>
+      <video:title>Mario joins as boxing coach</video:title>
+      <video:description>Mario joins as boxing coach. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/L6R4XwCVkrY</video:player_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-12-02T01:00:30Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kfcO1plB81M/oar2.jpg</video:thumbnail_loc>
+      <video:title>The most polite goodbye in Cambodia</video:title>
+      <video:description>The most polite goodbye in Cambodia. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/kfcO1plB81M</video:player_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-07T00:27:08Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/p5QTYxBYkVw/oar2.jpg</video:thumbnail_loc>
+      <video:title>A student throws Sinat</video:title>
+      <video:description>A student throws Sinat. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/p5QTYxBYkVw</video:player_loc>
+      <video:duration>19</video:duration>
+      <video:publication_date>2026-12-06T11:38:00Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/k9HBNAxQSrw/oar2.jpg</video:thumbnail_loc>
+      <video:title>The awning goes up</video:title>
+      <video:description>The awning goes up. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/k9HBNAxQSrw</video:player_loc>
+      <video:duration>38</video:duration>
+      <video:publication_date>2026-12-08T04:06:26Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/bzrE5JnxpDE/oar2.jpg</video:thumbnail_loc>
+      <video:title>A walk around the gym, the cafe and the travel office</video:title>
+      <video:description>A walk around the gym, the cafe and the travel office. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/bzrE5JnxpDE</video:player_loc>
+      <video:duration>78</video:duration>
+      <video:publication_date>2026-12-19T04:02:12Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/mHR0lx6k05Y/oar2.jpg</video:thumbnail_loc>
+      <video:title>A month in, on the dock</video:title>
+      <video:description>A month in, on the dock. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/mHR0lx6k05Y</video:player_loc>
+      <video:duration>22</video:duration>
+      <video:publication_date>2026-12-08T13:09:55Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/iDoQVqDNU3M/oar2.jpg</video:thumbnail_loc>
+      <video:title>I announce his match from a zip line</video:title>
+      <video:description>I announce his match from a zip line. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/iDoQVqDNU3M</video:player_loc>
+      <video:duration>25</video:duration>
+      <video:publication_date>2026-12-04T08:01:40Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ANi53VFmpWU/oar2.jpg</video:thumbnail_loc>
+      <video:title>Bam Bam sees his fight poster</video:title>
+      <video:description>Bam Bam sees his fight poster. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/ANi53VFmpWU</video:player_loc>
+      <video:duration>10</video:duration>
+      <video:publication_date>2026-12-05T11:08:13Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/bLT-2HqB4fI/oar2.jpg</video:thumbnail_loc>
+      <video:title>What I said after the loss</video:title>
+      <video:description>What I said after the loss. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/bLT-2HqB4fI</video:player_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-12-12T07:26:46Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/LwFBwgP0cFU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Ten minutes of grass wrestling in Prey Veng</video:title>
+      <video:description>Ten minutes of grass wrestling in Prey Veng. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/LwFBwgP0cFU</video:player_loc>
+      <video:duration>339</video:duration>
+      <video:publication_date>2026-12-14T01:40:37Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/JSbZ8FUWVfo/oar2.jpg</video:thumbnail_loc>
+      <video:title>Are we crazy for doing this?</video:title>
+      <video:description>Are we crazy for doing this?. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/JSbZ8FUWVfo</video:player_loc>
+      <video:duration>85</video:duration>
+      <video:publication_date>2026-12-14T08:29:15Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/BRkm3U8KRhk/oar2.jpg</video:thumbnail_loc>
+      <video:title>The day before the island fight</video:title>
+      <video:description>The day before the island fight. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/BRkm3U8KRhk</video:player_loc>
+      <video:duration>49</video:duration>
+      <video:publication_date>2026-12-17T07:43:05Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/RXg2d72mgSg/oar2.jpg</video:thumbnail_loc>
+      <video:title>The morning swim across Yeak Laom</video:title>
+      <video:description>The morning swim across Yeak Laom. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/RXg2d72mgSg</video:player_loc>
+      <video:duration>32</video:duration>
+      <video:publication_date>2026-12-27T13:31:08Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/acvMGlEuY7U/oar2.jpg</video:thumbnail_loc>
+      <video:title>The weigh-in, with a crossbow</video:title>
+      <video:description>The weigh-in, with a crossbow. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/acvMGlEuY7U</video:player_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-27T13:30:14Z</video:publication_date>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/G9ZQOtKe8Tg/oar2.jpg</video:thumbnail_loc>
+      <video:title>Bam Bam gives a young fan his rash guard</video:title>
+      <video:description>Bam Bam gives a young fan his rash guard. From The Jungle Grind With Zac, filmed in Cambodia and Vietnam.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/G9ZQOtKe8Tg</video:player_loc>
+      <video:duration>50</video:duration>
+      <video:publication_date>2026-12-25T01:22:03Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/the-jungle-grind/bam/</loc>
@@ -126,14 +403,6 @@
     <loc>https://zaccrush.com/cambodia/</loc>
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-cambodia.jpg?v=42e065fd</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/5tVYYxE5B3c/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>A Coconut Farmer, a River Swim, and a Big Dream: Welcome to The Jungle Grind!</video:title>
-      <video:description>Trailer for The Jungle Grind With Zac, filmed in Ratanakiri, Cambodia.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/5tVYYxE5B3c</video:player_loc>
-      <video:duration>60</video:duration>
-      <video:publication_date>2026-11-30T05:28:34-08:00</video:publication_date>
-    </video:video>
   </url>
   <url>
     <loc>https://zaccrush.com/vietnam/</loc>
@@ -1996,14 +2265,6 @@
       <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/MMaup1mS_qs/oar2.jpg</video:thumbnail_loc>
-      <video:title>From The Jungle to Da Lat, Vietnam: 2-Day Youth Grappling Highlights!</video:title>
-      <video:description>Highlights of the two-day wrestling seminar Zac Crush taught at Jiu-Jitsu Ocean Club in November 2026.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/MMaup1mS_qs</video:player_loc>
-      <video:duration>21</video:duration>
-      <video:publication_date>2026-12-01T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/vz1W6jmA-0Q/oar2.jpg</video:thumbnail_loc>
       <video:title>Hitting the Road From Ratanakiri to Vietnam (2-Day Wrestling Seminar in Da Lat!)</video:title>
       <video:description>Zac Crush travels from Ratanakiri, Cambodia, to Đà Lạt, Vietnam, to teach a wrestling seminar.</video:description>
@@ -2033,14 +2294,6 @@
       <video:content_loc>https://zaccrush.com/assets/video/johnathan-vs-dirkie-full.mp4</video:content_loc>
       <video:duration>636</video:duration>
       <video:publication_date>2026-12-23T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/BRkm3U8KRhk/oar2.jpg</video:thumbnail_loc>
-      <video:title>Kayaking to a Remote Island to Fight a Krav Maga Black Belt! (Filmed by Drone!)</video:title>
-      <video:description>Zac Crush takes Bam Bam 10 km down the Sesan River in Ratanakiri, Cambodia, to fight Bong Ah Run on an island.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/BRkm3U8KRhk</video:player_loc>
-      <video:duration>49</video:duration>
-      <video:publication_date>2026-12-16T00:00:00+07:00</video:publication_date>
     </video:video>
   </url>
   <url>
@@ -2472,14 +2725,6 @@
       <video:content_loc>https://zaccrush.com/assets/video/bam-bam-mushroom.mp4</video:content_loc>
       <video:duration>15</video:duration>
       <video:publication_date>2026-12-27T00:00:00+07:00</video:publication_date>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/JSbZ8FUWVfo/maxresdefault.jpg</video:thumbnail_loc>
-      <video:title>Are we crazy for doing this?</video:title>
-      <video:description>Fourteen days before Road to Vortex, Zac Crush asks if Bam Bam is ready for his pro MMA debut.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/JSbZ8FUWVfo</video:player_loc>
-      <video:duration>85</video:duration>
-      <video:publication_date>2026-12-14T00:00:00+07:00</video:publication_date>
     </video:video>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/CcElYtIz4PA/maxresdefault.jpg</video:thumbnail_loc>
