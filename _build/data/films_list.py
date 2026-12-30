@@ -2,12 +2,12 @@
 
 Real recordings only, and every line in a film is one somebody really said. swears=True puts "Cuss words beeped" next to the length; beep them in the sound and the .vtt first.
 """
-# Zac, Dec 29, 2026: the mini movie, also the lead of Crush News Now on the homepage (film="coconut-farmer-to-fighter" in news.py). small=True: KEY-small.mp4 is what phones get.
+# Zac, Dec 29, 2026: the mini movie, also the lead of Crush News Now on the homepage (film="coconut-farmer-to-fighter" in news.py). small=True: KEY-small.mp4 is what phones get. file="NAME": a new cut under a new file name, while the page address (#key) stays. This is the fifth cut (Zac, Dec 30, 2026: whole sentences, smoother changes), for this site only; YouTube keeps the fourth.
 BUCKLEY = '“Vanguard”, “Titan” and “Uprising” by <a href="https://www.scottbuckley.com.au" rel="noopener">Scott Buckley</a>, released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, edited to fit'
 RED = '“Red” by <a href="https://www.scottbuckley.com.au" rel="noopener">Scott Buckley</a>, released under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, edited to fit'
 # article="KEY": a film that belongs to one story on /news/KEY/. It plays there, with its credit under it, and isn't on /films/.
 FILMS = [
- dict(key="coconut-farmer-to-fighter", music=BUCKLEY, small=True, name="From Coconut Farmer to Fighter", date="2026-12-29", secs=201, pic="film-coconut-farmer-to-fighter", place="Ratanakiri", genre=["Documentary"],
+ dict(key="coconut-farmer-to-fighter", file="bam-bam-story", music=BUCKLEY, small=True, name="From Coconut Farmer to Fighter", date="2026-12-29", secs=276, pic="film-coconut-farmer-to-fighter", place="Ratanakiri", genre=["Documentary"],
       line="I took a coconut farmer to a professional MMA fight in two months. People told me he was going to get hurt.",
       desc="A short film by Zac Crush about Bam Bam, a Tampuon coconut farmer from Ratanakiri, Cambodia, who trained for two months and fought his first professional MMA fight at Road to Vortex in Phnom Penh on December 28, 2026.",
       head=["Two months.", "Three rounds."],
