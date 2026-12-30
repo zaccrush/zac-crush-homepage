@@ -45,16 +45,14 @@ def lead(n, h="h2", first=False):
           </div>
         </article>'''
 def home_block():
-    """The front page keeps it to four things: the logo, the film or photo, one line and one button (Zac, Dec 29, 2026: "it's too messy on the front page")."""
-    n = LEAD; u, t = n["links"][0]
+    """The front page keeps it to three things: the C, N, N logo, which opens /news/, the film or photo, and one line (Zac, Dec 29 and 30, 2026: "it's too messy", "clean the front page up")."""
+    n = LEAD; u = n["links"][0][0]; p = "/assets/img/paper/news-initials"; s = lambda x: f"{p}-420.{x} 420w, {p}-840.{x} 840w"; sz = 'sizes="(max-width: 900px) 280px, 380px"'
     show = film(n, False) if n.get("film") else f'''<a class="cnw-pic" href="{u}" tabindex="-1" aria-hidden="true">{at(pic(n["pic"], "(max-width: 900px) 100vw, 56vw"), n.get("homepos") or n.get("pos"))}</a>'''
     return f'''    <section class="cnw cnw-home torn" id="news" aria-labelledby="h-news">
-      <div class="wrap">
-        <h2 id="h-news"><a href="/news/">{logo("210px")}</a></h2>
-        <div class="cnw-one">
-          {show}
-          <div><h3>{e_(n.get("home") or n["head"])}</h3><p><a class="btn" href="{u}">{e_(t)}</a></p></div>
-        </div>
+      <div class="wrap cnw-one">
+        <h2 id="h-news"><a href="/news/"><picture><source type="image/avif" srcset="{s("avif")}" {sz}><img src="{p}-420.webp" srcset="{s("webp")}" {sz} alt="Crush News Now" width="840" height="407" loading="lazy" decoding="async"></picture></a></h2>
+        {show}
+        <h3><a href="{u}">{e_(n.get("home") or n["head"])}</a></h3>
       </div>
     </section>'''
 

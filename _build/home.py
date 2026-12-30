@@ -22,8 +22,7 @@ latest = f'''    <section class="latest t-mist torn" id="latest" aria-labelledby
           <h2 id="h-latest">Latest interview</h2>
           <h3 class="nametape">{e_(N['guest'])}</h3>
           <p>{e_(N['line'])}</p>
-          <div class="meta"><span>{e_(N['place'])}</span><time datetime="{N['date']}">{day(N['date'], True)}</time><span>{length(N)}</span></div>
-          <div class="btns">{watch}<a class="btn" href="/interviews/">More interviews</a></div>
+          <div class="btns">{watch}</div>
         </div>
       </div></div>
     </section>'''
