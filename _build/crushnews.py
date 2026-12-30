@@ -28,7 +28,7 @@ def logo(sizes, eager=False):
     return f'<span class="cnw-logo"><span class="cnw-said">Crush News Now</span><span aria-hidden="true">{piece("strip", sizes, eager)}<i class="cnw-bits">{"<i></i>" * 9}</i>{piece("slab", sizes, eager)}</span></span>'
 def film(n, first):
     """The film of a story, played where it is. Captions are off until somebody turns them on."""
-    f = next(f for f in FILMS if f["key"] == n["film"]); u = f"/assets/video/{f['key']}"
+    f = next(f for f in FILMS if f["key"] == n["film"]); u = f"/assets/video/{f.get('file', f['key'])}"
     a = lambda x: f"{u}{x}?v=" + stamp(ROOT / f"{u[1:]}{x}")
     return f'''<div class="cnw-film"><button class="facade" type="button" data-src="{a(".mp4")}" data-small="{a("-small.mp4")}" data-captions-src="{a(".vtt")}" data-title="{e_(f["name"])}, a short film by Zac Crush" aria-label="Play {e_(f["name"])}, {round(f["secs"] / 60)} minutes">{pic(f["pic"], "(max-width: 900px) 100vw, 56vw", "", "eager" if first else "")}{PLAY}</button></div>'''
 def lead(n, h="h2", first=False):

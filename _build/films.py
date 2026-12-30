@@ -32,7 +32,7 @@ def poster(f, k):
         out.append(f'<source type="{kind}" srcset="{srcset(f["pic"], ext)}" sizes="(min-width: 1500px) 1400px, 100vw" width="{w["w"]}" height="{w["h"]}">')
     return f'<picture>{"".join(out)}<img src="/assets/img/z/{f["pic"]}-1280.webp" alt="{e_(w["alt"])}" width="{w["w"]}" height="{w["h"]}"{"" if k else ' fetchpriority="high"'}{' loading="lazy"' if k else ""}></picture>'
 def film(f, k):
-    v = f"/assets/video/{f['key']}"; meta = [tc(f["secs"]), day(f["date"])] + (["Cuss words beeped"] if f.get("swears") else [])
+    v = f"/assets/video/{f.get('file', f['key'])}"; meta = [tc(f["secs"]), day(f["date"])] + (["Cuss words beeped"] if f.get("swears") else [])
     tall = f' data-tall="{fresh(v + "-tall.mp4")}"' if f.get("tall") else f' data-small="{fresh(v + "-small.mp4")}"' if f.get("small") else ""
     return f'''    <section class="t-deep film-room" id="{f['key']}" aria-labelledby="h-{f['key']}">
       <div class="wrap">
@@ -70,7 +70,7 @@ main = f'''    <section class="t-deep film-top" aria-labelledby="h-films">
 
 {CTA}'''
 def node(f):
-    n = {"@type": "VideoObject", "@id": f"{U}#{f['key']}-video", "name": f"{f['name']}, a short film by Zac Crush", "description": f["desc"], "thumbnailUrl": f"{SITE}/assets/video/{f['key']}.jpg", "contentUrl": f"{SITE}/assets/video/{f['key']}.mp4", "url": f"{U}#{f['key']}",
+    n = {"@type": "VideoObject", "@id": f"{U}#{f['key']}-video", "name": f"{f['name']}, a short film by Zac Crush", "description": f["desc"], "thumbnailUrl": f"{SITE}/assets/video/{f.get('file', f['key'])}.jpg", "contentUrl": f"{SITE}/assets/video/{f.get('file', f['key'])}.mp4", "url": f"{U}#{f['key']}",
          "uploadDate": f["date"] + "T00:00:00+07:00", "datePublished": f["date"], "duration": iso(f["secs"]), "inLanguage": "en", "genre": f.get("genre", ["Documentary", "Comedy"]), "director": Z, "author": Z, "actor": Z, "isFamilyFriendly": not f.get("swears")}
     return n
 vids = [node(f) for f in FILMS] + bloopers.vids
