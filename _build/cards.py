@@ -135,6 +135,7 @@ def jobs(which):
         yield "chris-kennedy", card("blue", "Chris<br>Kennedy", "Face to Face with Zac Crush in Phnom Penh", "chris", 112, "--p:50% 30%")
         yield "johnny-tri-nguyen", card("blue", "Johnny Tri Nguyen", "Two interviews with the man behind Gods of Martial Arts, by Zac Crush", "jtn", 104, "--p:50% 34%")
         yield "the-jungle-grind", card("red", "The Jungle Grind", "A free gym at the end of the road, filmed in one take", "bl-flip-flop-2", 118, "--p:52% 30%")
+        yield "the-jungle-grind-story", card("red", "The story so far", "The Jungle Grind: a free gym in Ratanakiri, Cambodia", "jg-team", 112, "--p:50% 40%")
     if which in ("articles", "all"):
         yield "articles", card("blue", "You asked Google", "Zac Crush answers the questions people keep asking about fighting in Southeast Asia", "suit-smile", 108, "--p:44% 40%")
         for a in ARTICLES: yield f"article-{a['slug']}", card(a["tone"][2:], e(a["q"]), "Answered by Zac Crush", a["pic"], None, f"--p:{a.get('card') or IMAGES[a['pic']].get('pos', '50% 30%')}")

@@ -516,8 +516,12 @@
   "updated": "2026-12-28"
  },
  "the-jungle-grind/index.html": {
-  "content": "09a128a1a858",
-  "updated": "2026-12-27"
+  "content": "e9397611bad7",
+  "updated": "2026-12-30"
+ },
+ "the-jungle-grind/story/index.html": {
+  "content": "c3ae51249da3",
+  "updated": "2026-12-30"
  },
  "tools/index.html": {
   "content": "fb305ba2af82",
@@ -604,7 +608,7 @@
   "updated": "2026-12-28"
  },
  "work/index.html": {
-  "content": "c9d72d64c2a8",
-  "updated": "2026-12-29"
+  "content": "aadba86cfa27",
+  "updated": "2026-12-30"
  }
 }
