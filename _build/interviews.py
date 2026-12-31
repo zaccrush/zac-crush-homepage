@@ -247,7 +247,7 @@ QA = [("Who is Jasper Paas?", "The founder and head coach of Kiri Jiu Jitsu in P
       ("How did he get into jiu-jitsu?", "By watching Bas Rutten’s old fights too many times. He started in 2015, and his kickboxing classes soon lost him.", None),
       ("Does he coach Cambodia’s national team?", "Yes. In 2025 his team took 18 athletes to the Southeast Asian regional championship in Manila and came home with 29 medals.", None),
       ("How big are the nationals?", "The fourth edition, on March 7 and 8, 2026, drew a record 230 entries, up from 160 the year before.", None),
-      ("Where can I meet him?", "At Cambodia’s jiu-jitsu nationals in early February 2027, and at Street Jiu Jitsu in Saigon on February 27, 2027. Zac will be at both.", None)]
+      ("Where can I meet him?", "At Cambodia’s jiu-jitsu nationals on February 13 and 14, 2027, and at Street Jiu Jitsu in Saigon on February 27, 2027. Zac will be at both.", None)]
 TITLE = "Jasper Paas Interview, Kiri Jiu Jitsu | Zac Crush"
 DESC = "Zac Crush meets Jasper Paas, founder of Kiri Jiu Jitsu, at his rooftop gym in Phnom Penh. He also helps run Cambodia’s jiu-jitsu federation and national championships."
 main = f'''    <section class="page-hero ep-hero t-blue" aria-labelledby="h-iv">
@@ -277,7 +277,7 @@ main = f'''    <section class="page-hero ep-hero t-blue" aria-labelledby="h-iv">
       <div class="pic">{pic("medal", "(max-width: 800px) 100vw, 47vw")}</div>
       <div>
         <h2 id="h-meet">Come and meet him.</h2>
-        <p class="lede">He’s running the nationals in Cambodia in early February. On February 27 he’s bringing Kiri to Street Jiu Jitsu in Saigon. I’ll be at both.</p>
+        <p class="lede">He’s running the nationals in Cambodia on February 13 and 14. On February 27 he’s bringing Kiri to Street Jiu Jitsu in Saigon. I’ll be at both.</p>
         <div class="btns"><a class="btn primary" href="/schedule/">See the dates</a><a class="btn" href="/cambodia/">Zac Crush in Cambodia</a></div>
       </div>
     </section>
