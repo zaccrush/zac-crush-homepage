@@ -1,10 +1,10 @@
 """The films on /small-plans/, strongest first. secs: the length. tall: an upright film. wh: its size, if it isn't 9 by 16. Each moment of footage is used in one film only, so note what was used."""
 FILMS = [
-    dict(key="fn-traffic", name="Bad Traffic", secs=89, where="Vietnam, Malaysia and Cambodia", tall=True, wh=(1080, 1350), swears=True,
+    dict(key="fn-traffic", name="Bad Traffic", secs=95, where="Vietnam, Malaysia and Cambodia", tall=True, wh=(1080, 1350), swears=True,
          line="The plan: avoid the traffic. Every line is real. The story is completely made up.",
          alt="Alexander Liu scratches his head and laughs while Zac Crush holds the microphone"),
-         # used: Zac Interviews: Alexander Liu (187-190, 199-204, 218-221), GMA 05 clip 23 (49-60), Anna and Sam (130-134), Pickleball Dave (5-15), Team Shark open mat (46-50), Bao (108-116),
-         # Chris Kennedy the lesson (208-210), GMA 05 clip 5 (123-129), Hun Chanreach (196-200, 278-281), Sava (44-52), Hoai (342-347), Fight Stories Ep. 2 (1775-1778, 1811-1814), Dave Leduc 1 (257-259), Walt Power (101-105, 252-254)
+         # used: Zac Interviews: Alexander Liu (187-190, 199-204, 218-221), GMA 05 clip 23 (49-60), Anna and Sam (130-134), Pickleball Dave (5-15, 22-27), Team Shark open mat (46-50), Bao (108-116),
+         # GMA 05 clip 5 (123-129), Hun Chanreach (196-200, 278-281), Sava (44-52), Hoai (342-347), Fight Stories Ep. 2 (1728-1734, 1775-1778, 1811-1813, 1838-1843), Walt Power (101-105)
     dict(key="fn-the-lake", name="The Lake", secs=153, where="Ratanakiri, Cambodia", tall=True,
          line="The plan: walk to a lake. Then I blew out a flip-flop, and it became a survival story.",
          alt="Zac Crush sits on the jungle floor and holds up a broken flip-flop"),
