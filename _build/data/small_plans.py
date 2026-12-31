@@ -18,6 +18,10 @@ FILMS = [
          # used: Raw Clips/5 IMG_3472 (3-12), IMG_3479 (5-17), IMG_3436 (all), Raw Clips/7 IMG_4139 (13-22)
          # taken off Dec 31, 2026: "The Headache" (Cambodia Massage 1 to 3), the same moment as the Jungle Grind Short "The Headache"
          # already on YouTube, don't use: the mushroom (IMG_3488), two drinks (IMG_3447)
+    dict(key="fn-live", name="Live", secs=58, where="Saigon, Vietnam", swears=True,
+         line="The plan: a quiet round with a friend. Then somebody started commentating.",
+         alt="Zac Crush faces Coach Mike in a boxing ring while a third man talks between them"),
+         # used: Phnom Penh Training and Interviews/zac vs coach mike (3-6, 15-27, 30-40, 45-58, 68-77). Leave out 11-14
     dict(key="fn-the-promoter", name="The Promoter", secs=98, where="Saigon Superfights I",
          line="The plan: put on a fight night. It finished on time, nobody got hurt, and I only forgot one thing.",
          alt="Zac Crush smiles as he is told his event was expected to fail"),
