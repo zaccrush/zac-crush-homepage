@@ -5,6 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Zac Crush
 BEGIN:VEVENT
+UID:cambodia-nationals@zaccrush.com
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270215
+SUMMARY:Cambodia Jiu-Jitsu National Championships
+LOCATION:Cambodia
+DESCRIPTION:Run by Jasper Paas\, the founder of Kiri Jiu Jitsu in Phnom P
+ enh. The last one drew a record 230 entries.
+URL:https://zaccrush.com/schedule/#cambodia-nationals
+END:VEVENT
+BEGIN:VEVENT
 UID:da-lat-superfights@zaccrush.com
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20270220

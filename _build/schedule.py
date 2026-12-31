@@ -16,7 +16,7 @@ nl = "\n"
 HIDE = '''    // A date goes away by itself the day after (Vietnam time).
     document.querySelectorAll('[data-ends]').forEach(function (li) { if (Date.now() > Date.parse(li.dataset.ends + 'T23:59:59+07:00')) li.hidden = true; });'''
 
-def when(d): return f'<time class="day{"" if d["fixed"] else " soon"}" datetime="{d["start"]}"><b>{d["big"]}</b> <span>{d["rest"]}</span>' + (f"<span>{d['weekday']}</span>" if d["weekday"] else "") + "</time>"
+def when(d): return f'<time class="day{"" if d["fixed"] and d["start"] == d["ends"] else " soon"}" datetime="{d["start"]}"><b>{d["big"]}</b> <span>{d["rest"]}</span>' + (f"<span>{d['weekday']}</span>" if d["weekday"] else "") + "</time>"
 def link(t, u):
     out = ' target="_blank" rel="noopener"' if u.startswith("http") else ""
     return f'<a class="btn" href="{e_(u)}"{out}>{e_(t)}</a>'
@@ -49,7 +49,7 @@ def stops():
       </div>
     </section>'''
 
-QA = [("Where can I meet Zac Crush?", "At Cambodia’s jiu-jitsu nationals in early February 2027, at Da Lat Superfights on February 20, 2027 and at Street Jiu Jitsu in Saigon on February 27, 2027."),
+QA = [("Where can I meet Zac Crush?", "At Cambodia’s jiu-jitsu nationals on February 13 and 14, 2027, at Da Lat Superfights on February 20, 2027 and at Street Jiu Jitsu in Saigon on February 27, 2027."),
       ("How do I get my story on this site?", "Come and talk to him at an event, or message him on WhatsApp first. He interviews fighters, coaches, promoters and anyone else with something to tell."),
       ("Who are the jungle team?", "The fighters who train at Zac’s gym, Jungle Grind MMA, in Banlung, Ratanakiri. Local Cambodians train there for free. Bam Bam was the first to fight."),
       ("Who organizes Road to Vortex?", "Hun Chanreach, the CEO of Cambodian Top Team, the MMA gym in Phnom Penh."),
