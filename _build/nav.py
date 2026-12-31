@@ -116,9 +116,10 @@ def typeset(html):
         return "".join(x if x.startswith("<") else re.sub(r"(?<=[^\W_])(?:'|&#x27;|&#39;)(?=\w)|(?<=s)(?:'|&#x27;|&#39;)(?=\s)", "’", x) for x in parts)
     return re.sub(r"<main.*?</main>", text, html, count=1, flags=re.S)
 
+UNLISTED = {"small-plans/index.html"}      # up, but only for people with the link: no sitemap, no menu, noindex (Zac is watching these films first, Dec 31, 2026)
 def site_pages():
-    """Every page of the site, relative to the repo root."""
-    return sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("**/index.html") if "_build" not in p.parts)
+    """Every page of the site, relative to the repo root. UNLISTED pages are left out."""
+    return sorted(r for r in (p.relative_to(ROOT).as_posix() for p in ROOT.glob("**/index.html") if "_build" not in p.parts) if r not in UNLISTED)
 
 VER = {}
 def film_v(name):   # the first 256 KB and the size are enough: the index of the whole file sits at the front

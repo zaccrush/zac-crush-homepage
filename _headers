@@ -33,3 +33,10 @@
 # The icon Google and phones read. Same name for good.
 /zac-crush.webmanifest
   Content-Type: application/manifest+json
+
+# Unlisted until Zac has watched the films (see _build/smallplans.py)
+/small-plans/*
+  X-Robots-Tag: noindex, nofollow
+
+/assets/video/fn-*
+  X-Robots-Tag: noindex, nofollow
