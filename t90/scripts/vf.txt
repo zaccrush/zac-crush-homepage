@@ -1,0 +1,1 @@
+scale=in_color_matrix=bt2020:in_range=tv:out_range=pc,format=gbrp10le,lut3d=hlg.cube:interp=tetrahedral,curves=all='0/0 0.10/0.075 0.5/0.52 0.85/0.90 1/1',scale=out_color_matrix=bt709:out_range=tv,format=yuv420p
