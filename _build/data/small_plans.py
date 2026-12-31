@@ -24,8 +24,4 @@ FILMS = [
          line="The plan: use one word a little more often. It got out of hand.",
          alt="Zac Crush looks sideways at his co-host, who is holding the microphone"),
          # used: Descript 0fb534b0 (35-59), 3a6e4213 (53-56, 112-116, 200-202), 0ce9592b (108-114), cca65406 (416-423, 449-451, 530-532), ea58c86b (541-545, 805-808, 941-947), 999365ad (1647-1651), My New House In The Jungle (80-87), Pizza Shack 05 NOV (29-36, 53-60)
-    dict(key="fn-say-anything", name="Say Anything", secs=129, where="Vietnam and Cambodia",
-         line="The plan: interview some fighters. It has five lessons, and I learned all of them the hard way.",
-         alt="Zac Crush holds a microphone and laughs while a training partner leans in to speak"),
-         # used: Descript 3c1ddb33 (365-399), What is your name (10-20), Anna and Sam (147-159), Guest in the red cap (57-71), Ringside talk (149-171), The day I spoke Vietnamese (153-190)
 ]
