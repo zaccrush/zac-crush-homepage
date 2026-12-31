@@ -51,16 +51,24 @@ STYLE = '''  <meta name="robots" content="noindex, nofollow">
     }
   </style>
 '''
-SCRIPT = '''    // A film loads when someone presses play. Captions are off until they're switched on in the player.
+SCRIPT = '''    // A film loads when someone presses play, and only one is open at a time: a browser stops loading after six open videos.
+    // The one before goes back to its picture and remembers its place. Captions are off until they're switched on in the player.
     (function () {
-      document.querySelectorAll('.film-room .screen').forEach(function (box) {
-        box.querySelector('.facade').addEventListener('click', function () {
-          var b = this, d = b.dataset, v = document.createElement('video'), k = document.createElement('track');
+      var open = null;
+      function shut() {
+        if (!open) return;
+        var v = open.video, b = open.button; open = null;
+        b.dataset.at = v.ended ? 0 : v.currentTime; v.pause(); v.replaceWith(b); v.removeAttribute('src'); v.load();
+      }
+      document.querySelectorAll('.film-room .facade').forEach(function (b) {
+        b.addEventListener('click', function () {
+          shut();
+          var d = b.dataset, v = document.createElement('video'), k = document.createElement('track'), at = +d.at || 0;
           v.controls = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.title);
           v.src = matchMedia('(max-width: 800px), (max-height: 500px)').matches ? d.small : d.src;
           k.kind = 'captions'; k.srclang = 'en'; k.label = 'English'; k.src = d.captionsSrc; v.appendChild(k);
-          v.addEventListener('play', function () { document.querySelectorAll('.film-room video').forEach(function (o) { if (o !== v) o.pause(); }); });
-          b.replaceWith(v); v.focus({ preventScroll: true }); var p = v.play(); if (p) p.catch(function () {});
+          if (at) v.addEventListener('loadedmetadata', function () { v.currentTime = at; }, { once: true });
+          b.replaceWith(v); open = { video: v, button: b }; v.focus({ preventScroll: true }); var p = v.play(); if (p) p.catch(function () {});
         });
       });
     })();'''
