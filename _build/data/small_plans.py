@@ -12,10 +12,12 @@ FILMS = [
          line="The plan: pass guard. A friend describes how that has been going.",
          alt="A friend throws his arm in the air on a couch while Zac Crush holds his head"),
          # used: podcast f9dc3687 (4280-4515), Vung Tau 2024 (39-42), Las Vegas 2022 (87-93), RAM vs Michael Cox 2025 (371-382), Broadcast clip 4 (2-7)
-    dict(key="fn-the-headache", name="The Headache", secs=60, where="Ratanakiri, Cambodia", tall=True,
-         line="The plan: lie down for a few minutes. I heard she was the best.",
-         alt="Zac Crush squeezes his eyes shut as two hands press on his head"),
-         # used: Raw Clips/1 Cambodia Massage 1, 2 and 3 (all of each)
+    dict(key="fn-field-guide", name="Field Guide", secs=55, where="Ratanakiri, Cambodia", tall=True,
+         line="The plan: live off the land. It takes three steps and a scooter.",
+         alt="Zac Crush talks to the camera in the forest while Bam Bam looks up at the sun"),
+         # used: Raw Clips/5 IMG_3472 (3-12), IMG_3479 (5-17), IMG_3436 (all), Raw Clips/7 IMG_4139 (13-22)
+         # taken off Dec 31, 2026: "The Headache" (Cambodia Massage 1 to 3), the same moment as the Jungle Grind Short "The Headache"
+         # already on YouTube, don't use: the mushroom (IMG_3488), two drinks (IMG_3447)
     dict(key="fn-the-promoter", name="The Promoter", secs=98, where="Saigon Superfights I",
          line="The plan: put on a fight night. It finished on time, nobody got hurt, and I only forgot one thing.",
          alt="Zac Crush smiles as he is told his event was expected to fail"),
