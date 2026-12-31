@@ -680,9 +680,9 @@
     // Videos: each loads only when someone presses play. One at a time.
     (function () {
       function hush(me) { document.querySelectorAll('main video[controls]').forEach(function (o) { if (o !== me) o.pause(); }); document.querySelectorAll('main iframe').forEach(function (f) { if (f !== me) f.src = 'about:blank'; }); }
-      document.querySelectorAll('[data-live]').forEach(function (b) { b.addEventListener('click', function () {      // Facebook's own player, at Bam Bam's walkout; it wants its size in pixels
-        var w = Math.min(1280, Math.round(b.offsetWidth)), x = document.createElement('iframe'); hush(x); x.title = b.getAttribute('aria-label'); x.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen'; x.allowFullscreen = true;
-        x.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(b.dataset.live) + '&show_text=false&autoplay=true&width=' + w + '&height=' + Math.round(w * 9 / 16) + '&t=' + b.dataset.t; b.style.display = 'none'; b.after(x); x.focus({ preventScroll: true });
+      document.querySelectorAll('[data-live]').forEach(function (b) { b.addEventListener('click', function () {      // YouTube's own player, at Bam Bam's walkout
+        var x = document.createElement('iframe'); hush(x); x.title = b.getAttribute('aria-label'); x.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen'; x.allowFullscreen = true;
+        x.referrerPolicy = 'strict-origin-when-cross-origin'; x.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.live + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start=' + b.dataset.t; b.style.display = 'none'; b.after(x); x.focus({ preventScroll: true });
         new MutationObserver(function () { if (x.getAttribute('src') === 'about:blank') { x.remove(); b.style.display = ''; } }).observe(x, { attributes: true, attributeFilter: ['src'] });
       }); });
       document.querySelectorAll('.facade').forEach(function (b) { b.addEventListener('click', function () {
