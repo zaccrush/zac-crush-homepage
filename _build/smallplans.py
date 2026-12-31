@@ -15,11 +15,11 @@ DESC = "Short, true films by Zac Crush. Each one starts with a small plan: pass 
 def fresh(path):
     f = ROOT / path.lstrip("/"); return path + ("?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "")
 def film(f, k):
-    v = f"/assets/video/{f['key']}"; w, h = (1080, 1920) if f.get("tall") else (1600, 900)
+    v = f"/assets/video/{f['key']}"; w, h = f.get("wh") or ((1080, 1920) if f.get("tall") else (1600, 900)); ar = f' style="--ar:{w / h}"' if f.get("wh") else ""
     meta = [tc(f["secs"]), f["where"]] + (["Cuss words beeped"] if f.get("swears") else [])
     return f'''    <section class="t-deep film-room{" sp-tall" if f.get("tall") else ""}" id="{f['key']}" aria-labelledby="h-{f['key']}">
       <div class="wrap">
-        <div class="screen talk"><button class="facade" type="button" data-src="{fresh(v + '.mp4')}" data-small="{fresh(v + '-small.mp4')}" data-captions-src="{fresh(v + '.vtt')}" data-title="{e_(f['name'])}, a short film by Zac Crush" aria-label="Play {e_(f['name'])}"><img src="{fresh(v + '.jpg')}" alt="{e_(f['alt'])}" width="{w}" height="{h}"{' fetchpriority="high"' if not k else ' loading="lazy" decoding="async"'}>{PLAY}</button></div>
+        <div class="screen talk"{ar}><button class="facade" type="button" data-src="{fresh(v + '.mp4')}" data-small="{fresh(v + '-small.mp4')}" data-captions-src="{fresh(v + '.vtt')}" data-title="{e_(f['name'])}, a short film by Zac Crush" aria-label="Play {e_(f['name'])}"><img src="{fresh(v + '.jpg')}" alt="{e_(f['alt'])}" width="{w}" height="{h}"{' fetchpriority="high"' if not k else ' loading="lazy" decoding="async"'}>{PLAY}</button></div>
         <div class="billing">
           <h2 id="h-{f['key']}">{e_(f['name'])}</h2>
           <div><p class="lede">{e_(f['line'])}</p><div class="meta">{"".join(f"<span>{e_(m)}</span>" for m in meta)}</div></div>
@@ -30,7 +30,7 @@ main = f'''    <section class="t-deep film-top" aria-labelledby="h-plans">
       <div class="wrap">
         <div class="head-row">
           <h1 id="h-plans">Small Plans</h1>
-          <p>Every film starts with a small plan. Everything after that really happened.</p>
+          <p>Every film starts with a small plan. Everything after that really happened, except in Bad Traffic, where I made the whole thing up.</p>
         </div>
       </div>
     </section>
@@ -41,12 +41,12 @@ STYLE = '''  <meta name="robots" content="noindex, nofollow">
   <style>
     .film-room .facade > img { width: 100%; height: 100%; object-fit: cover; }
     .sp-tall .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); align-items: end; }
-    .sp-tall .screen { aspect-ratio: 9 / 16; height: min(84svh, 900px); width: auto; margin-inline: 0; }
+    .sp-tall .screen { aspect-ratio: var(--ar, 9 / 16); height: min(84svh, 900px); width: auto; margin-inline: 0; }
     .sp-tall .billing { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
     main > .film-room:last-child { padding-bottom: clamp(64px, 8vw, 140px); }
     @media (max-width: 800px) {
       .sp-tall .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .sp-tall .screen { height: auto; width: min(100%, calc(84svh * 9 / 16)); margin-inline: auto; }
+      .sp-tall .screen { height: auto; width: min(100%, calc(84svh * var(--ar, 9 / 16))); margin-inline: auto; }
       .sp-tall .billing { margin-top: 26px; }
     }
   </style>

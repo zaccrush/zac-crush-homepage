@@ -256,12 +256,12 @@
   <style>
     .film-room .facade > img { width: 100%; height: 100%; object-fit: cover; }
     .sp-tall .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 5vw, 96px); align-items: end; }
-    .sp-tall .screen { aspect-ratio: 9 / 16; height: min(84svh, 900px); width: auto; margin-inline: 0; }
+    .sp-tall .screen { aspect-ratio: var(--ar, 9 / 16); height: min(84svh, 900px); width: auto; margin-inline: 0; }
     .sp-tall .billing { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
     main > .film-room:last-child { padding-bottom: clamp(64px, 8vw, 140px); }
     @media (max-width: 800px) {
       .sp-tall .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .sp-tall .screen { height: auto; width: min(100%, calc(84svh * 9 / 16)); margin-inline: auto; }
+      .sp-tall .screen { height: auto; width: min(100%, calc(84svh * var(--ar, 9 / 16))); margin-inline: auto; }
       .sp-tall .billing { margin-top: 26px; }
     }
   </style>
@@ -289,14 +289,24 @@
       <div class="wrap">
         <div class="head-row">
           <h1 id="h-plans">Small Plans</h1>
-          <p>Every film starts with a small plan. Everything after that really happened.</p>
+          <p>Every film starts with a small plan. Everything after that really happened, except in Bad Traffic, where I made the whole thing up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="t-deep film-room sp-tall" id="fn-traffic" aria-labelledby="h-fn-traffic">
+      <div class="wrap">
+        <div class="screen talk" style="--ar:0.8"><button class="facade" type="button" data-src="/assets/video/fn-traffic.mp4?v=5998a662" data-small="/assets/video/fn-traffic-small.mp4?v=7921a964" data-captions-src="/assets/video/fn-traffic.vtt?v=a99cc678" data-title="Bad Traffic, a short film by Zac Crush" aria-label="Play Bad Traffic"><img src="/assets/video/fn-traffic.jpg?v=6e704cf4" alt="Alexander Liu scratches his head and laughs while Zac Crush holds the microphone" width="1080" height="1350" fetchpriority="high"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span></button></div>
+        <div class="billing">
+          <h2 id="h-fn-traffic">Bad Traffic</h2>
+          <div><p class="lede">The plan: avoid the traffic. Every line is real. The story is completely made up.</p><div class="meta"><span>1:29</span><span>Vietnam, Malaysia and Cambodia</span><span>Cuss words beeped</span></div></div>
         </div>
       </div>
     </section>
 
     <section class="t-deep film-room sp-tall" id="fn-the-lake" aria-labelledby="h-fn-the-lake">
       <div class="wrap">
-        <div class="screen talk"><button class="facade" type="button" data-src="/assets/video/fn-the-lake.mp4?v=c3dbcd0a" data-small="/assets/video/fn-the-lake-small.mp4?v=08877514" data-captions-src="/assets/video/fn-the-lake.vtt?v=463e9ee6" data-title="The Lake, a short film by Zac Crush" aria-label="Play The Lake"><img src="/assets/video/fn-the-lake.jpg?v=0da0f2aa" alt="Zac Crush sits on the jungle floor and holds up a broken flip-flop" width="1080" height="1920" fetchpriority="high"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span></button></div>
+        <div class="screen talk"><button class="facade" type="button" data-src="/assets/video/fn-the-lake.mp4?v=c3dbcd0a" data-small="/assets/video/fn-the-lake-small.mp4?v=08877514" data-captions-src="/assets/video/fn-the-lake.vtt?v=463e9ee6" data-title="The Lake, a short film by Zac Crush" aria-label="Play The Lake"><img src="/assets/video/fn-the-lake.jpg?v=0da0f2aa" alt="Zac Crush sits on the jungle floor and holds up a broken flip-flop" width="1080" height="1920" loading="lazy" decoding="async"><span class="play" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"/></svg></span></button></div>
         <div class="billing">
           <h2 id="h-fn-the-lake">The Lake</h2>
           <div><p class="lede">The plan: walk to a lake. Then I blew out a flip-flop, and it became a survival story.</p><div class="meta"><span>2:33</span><span>Ratanakiri, Cambodia</span></div></div>
