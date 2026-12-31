@@ -8,6 +8,7 @@ from shell import CTA, DATA, PLAY, ROOT, SITE, Z, crumbs, e_, faq, iso, person, 
 sys.path.insert(0, str(DATA))
 from techniques_data import DATE, FROM_DRAGON, LONG, MOVES, OTHERS, PROOF, QA, SEMINARS, SHORTS
 
+import daily
 from seminars_data import SHORTS as DRAGON
 from seminars_data import MOVES as DRAGON_MOVES
 MORE = [next(x for x in DRAGON if x[0] == k) for k in FROM_DRAGON]
@@ -49,6 +50,8 @@ main = f'''    <section class="t-deep film-top" aria-labelledby="h-tq">
         </div>
       </div>
     </section>
+
+{daily.HTML}
 
 {lesson(LONG[0], 0)}
 
@@ -139,6 +142,6 @@ SCRIPT = JS + '''
       var q = new URLSearchParams(location.search), r = q.get('lesson') && /^[a-z-]+$/.test(q.get('lesson')) && document.getElementById(q.get('lesson'));
       if (r && r.classList.contains('tq-lesson')) { r.scrollIntoView(); start(r, parseInt(q.get('t'), 10) || 0); }
     })();
-''' + LOOPS
+''' + daily.SCRIPT + LOOPS
 render("techniques/index.html", U, TITLE, DESC, "website", OG, "Zac Crush teaching a front headlock at SBG Borneo in Kuching, Malaysia", [person, website, page, *vids, faq(U, QA), *press, crumbs([("Zac Crush", SITE + "/"), ("Techniques", U)])], main, SCRIPT, "a-blue")
 print("built Techniques:", len(LONG), "lessons,", len(SHORTS), "shorts")

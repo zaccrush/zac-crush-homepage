@@ -43,6 +43,9 @@ Newer than the notes below about the homepage. Seven blocks: the film behind tor
 - A block stands up once, when it comes on screen (`data-pop`). With Reduce Motion everything is already standing.
 - The menu is the Crush News Now logo and four tabs on every page (Zac said yes to the four, Dec 29, 2026): Interviews, Schedule, The Jungle Grind, About. With the logo in it, the tabs take their own row under 1008 px. Work and Travels are in the footer. FightBook’s link left the header; it’s in the partners line and the footer.
 
+## One a day (Zac, Dec 31, 2026: “one per day over the next 90 days on youtube and zaccrush.com”)
+90 technique and seminar videos, January 1 to March 31, 2027: `#daily` at the top of `/techniques/` (`_build/daily.py`, calendar in `_build/data/daily.json`, photos in `assets/img/daily/`). YouTube publishes each one by itself at 8 pm in Vietnam and the page opens it ten minutes later in the browser, so nobody builds or pushes. The videos play from YouTube and aren’t in this repo. See a later day with `/techniques/?day=2027-02-10`. To swap two days, change the publish dates in YouTube Studio and the days in the JSON. The cutting scripts, titles and captions are on the `yt-meta` branch (`manifest-90.json`, `t90/`).
+
 ## Fewer pages (Zac, Dec 29, 2026: “minimize the website as far as how many pages are on it”)
 175 pages became 150. Newer than the notes below. **Before adding a page, see if it’s a section of one that exists.** Every old address forwards in `_redirects`: keep those lines, and never build a page at one of them again.
 - **Website articles:** 19 became three in `web.py` (what it costs, builder or custom, does a fighter need one). Add a section there, not an article.

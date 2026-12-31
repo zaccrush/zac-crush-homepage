@@ -1395,3 +1395,7 @@ html:lang(km) body.vx .vx-name { overflow-wrap: normal; }
 .tjg-one .pic { aspect-ratio: 16 / 9; }
 @media (min-width: 681px) { .reels.reels.tjg-reels { grid-template-columns: repeat(3, minmax(0, 1fr)); } .reels.reels.tjg-one { grid-template-columns: minmax(0, 1fr); } .reels.reels.tjg-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .tjg-reels { margin-inline: calc(-1 * var(--gutter)); } .reels.reels.tjg-one { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); padding: 0; } .tjg-one b, .tjg-one time { margin-left: var(--gutter); } }
+/* One a day, /techniques/#daily (_build/daily.py) */
+.dy-soon { display: flex; flex-direction: column; height: 100%; padding: 0 0 clamp(24px, 2.4vw, 40px); } .dy-soon .pic::after { content: ''; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgba(10, 31, 58, .82)); } .dy-day { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; color: #fff; font-weight: 900; font-size: clamp(19px, 1.7vw, 28px); line-height: 1.05; }
+.dy-after { padding-top: 0; padding-bottom: clamp(8px, 1vw, 16px); }
+#dy-more[hidden] { display: none; }
