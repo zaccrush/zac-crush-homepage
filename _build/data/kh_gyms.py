@@ -80,7 +80,7 @@ GYMS = [
          ("៣", ("Kiri Super Fights", "Kiri Super Fights"), ("ថ្ងៃទី១១ ខែធ្នូ ឆ្នាំ២០២៦ Bam Bam របស់ខ្ញុំប្រកួតផ្លូវការលើកដំបូងនៅទីនោះ។", "On December 11, 2026, my fighter Bam Bam had his first official match there.")),
          ("៤", ("ច្រើនជាងមួយកន្លែង", "More than one room"), ("ទីស្នាក់ការកណ្តាលនៅភ្នំពេញ និងសាខាមួយនៅសៀមរាប។", "The headquarters is in Phnom Penh, and there is a branch in Siem Reap."))],
   com_head=("បន្ទាប់ទៀត", "What’s next"),
-  com=[("ការប្រកួតជើងឯកជាតិយូយិតស៊ូកម្ពុជានឹងមកដល់នៅដើមខែកុម្ភៈ ឆ្នាំ២០២៧។ ក្រុមរបស់ខ្ញុំនឹងទៅ។", "Cambodia’s jiu-jitsu nationals come back in early February 2027. My team will be there."),
+  com=[("ការប្រកួតជើងឯកជាតិយូយិតស៊ូកម្ពុជានឹងមកដល់នៅថ្ងៃទី១៣ និងទី១៤ ខែកុម្ភៈ ឆ្នាំ២០២៧។ ក្រុមរបស់ខ្ញុំនឹងទៅ។", "Cambodia’s jiu-jitsu nationals come back on February 13 and 14, 2027. My team will be there."),
        ("ថ្ងៃទី២៧ ខែកុម្ភៈ ឆ្នាំ២០២៧ Jasper និង Kiri នឹងទៅ Street Jiu Jitsu នៅសៃហ្គន។ វាជាថ្ងៃដ៏ធំសម្រាប់សហគមន៍ក្បាច់គុនវៀតណាម និងកម្ពុជា។", "On February 27, 2027, Jasper and Kiri are coming to Street Jiu Jitsu in Saigon. It’s a huge day for Vietnam’s and Cambodia’s martial arts communities, side by side.")],
   said=None,
   com_btns=[("/interviews/jasper-paas/", ("បទសម្ភាសន៍ជាមួយ Jasper", "My interview with Jasper")), ("/schedule/", ("កាលវិភាគ", "The schedule"))],
