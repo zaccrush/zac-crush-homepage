@@ -115,8 +115,8 @@ PREDICT = f'''    <section class="vx-pick" id="predict" aria-labelledby="h-pick"
       </div>
       <script src="/assets/js/predict.js?v={hashlib.sha1((ROOT / "assets/js/predict.js").read_bytes()).hexdigest()[:8]}" defer></script>
     </section>'''
-# The full fight (Zac, Dec 29, 2026: "add a full fight video of bam bam's fight"): the promotion's own livestream, played here from Facebook at Bam Bam's walkout. The broadcast belongs to them and BTV, so no copy of it is hosted here without their OK.
-LIVE = "https://www.facebook.com/vortexpromma/videos/1797427822102602/"
+# The full fight (Zac, Dec 29, 2026: "add a full fight video of bam bam's fight"): the official livestream, played here from Bayon TV's own YouTube channel at Bam Bam's walkout. (Until Dec 31, 2026 it was the promotion's copy on Facebook, video 1797427822102602, which can't be embedded: its player stayed black. YouTube's times are 13 to 17 seconds later.) The broadcast belongs to them and BTV, so no copy of it is hosted here without their OK.
+LIVE = "xRyDJPANL5w"
 def btn(u, t, k="", out=False): return f'<a class="btn{" " + k if k else ""}" href="{u}"{" target=" + chr(34) + "_blank" + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) if out else ""}><span>{e_(t)}</span></a>'
 order = [b for b in BOUTS if b[2] == "Bam Bam"] + [b for b in BOUTS if b[2] != "Bam Bam"]
 
@@ -148,9 +148,9 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
       </div>
       <div class="wrap vx-full" id="full-fight">
         <h3>The full fight</h3>
-        <p>This is Road to Vortex’s own livestream. Bam Bam walks out at 1:27:53, round one starts at 1:34:41 and the decision is at 1:57:16.</p>
-        <div class="vx-stage"><button type="button" data-live="{LIVE}" data-t="5273" aria-label="Play Bam Bam’s full fight">{pic("vx-scale", "(max-width: 1240px) 100vw, 1160px")}{PLAY}</button></div>
-        <p class="vx-else">Not playing, or starting at the beginning? <a href="{LIVE}" target="_blank" rel="noopener">Open it on Facebook</a> and go to 1:27:53.</p>
+        <p>This is the official livestream, from Bayon TV’s channel. Bam Bam walks out at 1:28:05, round one starts at 1:34:54 and the decision is at 1:57:25.</p>
+        <div class="vx-stage"><button type="button" data-live="{LIVE}" data-t="5285" aria-label="Play Bam Bam’s full fight">{pic("vx-scale", "(max-width: 1240px) 100vw, 1160px")}{PLAY}</button></div>
+        <p class="vx-else">Not playing? <a href="https://www.youtube.com/watch?v={LIVE}&amp;t=5285s" target="_blank" rel="noopener">Open it on YouTube</a>.</p>
       </div>
     </section>
 
@@ -273,9 +273,9 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
 SCRIPT = '''    // Videos: each loads only when someone presses play. One at a time.
     (function () {
       function hush(me) { document.querySelectorAll('main video[controls]').forEach(function (o) { if (o !== me) o.pause(); }); document.querySelectorAll('main iframe').forEach(function (f) { if (f !== me) f.src = 'about:blank'; }); }
-      document.querySelectorAll('[data-live]').forEach(function (b) { b.addEventListener('click', function () {      // Facebook's own player, at Bam Bam's walkout; it wants its size in pixels
-        var w = Math.min(1280, Math.round(b.offsetWidth)), x = document.createElement('iframe'); hush(x); x.title = b.getAttribute('aria-label'); x.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen'; x.allowFullscreen = true;
-        x.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(b.dataset.live) + '&show_text=false&autoplay=true&width=' + w + '&height=' + Math.round(w * 9 / 16) + '&t=' + b.dataset.t; b.style.display = 'none'; b.after(x); x.focus({ preventScroll: true });
+      document.querySelectorAll('[data-live]').forEach(function (b) { b.addEventListener('click', function () {      // YouTube's own player, at Bam Bam's walkout
+        var x = document.createElement('iframe'); hush(x); x.title = b.getAttribute('aria-label'); x.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen'; x.allowFullscreen = true;
+        x.referrerPolicy = 'strict-origin-when-cross-origin'; x.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.live + '?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start=' + b.dataset.t; b.style.display = 'none'; b.after(x); x.focus({ preventScroll: true });
         new MutationObserver(function () { if (x.getAttribute('src') === 'about:blank') { x.remove(); b.style.display = ''; } }).observe(x, { attributes: true, attributeFilter: ['src'] });
       }); });
       document.querySelectorAll('.facade').forEach(function (b) { b.addEventListener('click', function () {
