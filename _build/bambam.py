@@ -1,8 +1,8 @@
 """Builds /bam-bam/: everything about Bam Bam on one page, fights first (Zac, Jan 1, 2027: "everything about Bam Bam... make this look awesome").
 
 Rules for this page:
-- Real fights come before talking. The reel (assets/video/bam-bam-fight-reel.mp4, 72 s) is cut only from our own recordings and holds no broadcaster's picture.
-- The full fight is the official livestream in YouTube's own player. Host no copy of it.
+- The full fight is the first thing on the page (Zac, Jan 1, 2027: "Put the full fight at the top of that page, any credits you need"). The reel comes right after it, and real fights come before talking. The reel (assets/video/bam-bam-fight-reel.mp4, 72 s) is cut only from our own recordings and holds no broadcaster's picture.
+- The full fight is the official livestream in YouTube's own player. Vortex said yes to us using all their footage (Zac, the same day), so keep the credit to Vortex and Bayon TV under the player.
 - The official result first, and it stays a loss: 0-1 as a pro. The island fight is always called not sanctioned, and BAM Media set it up.
 - His record has to match thejunglegrind.com/bam-bam. He is 30.
 - The new venue: say only what Zac has confirmed (VENUE below). Never guess its name, place, size or date.
@@ -14,8 +14,8 @@ sys.path.insert(0, str(DATA))
 from films_list import FILMS
 from superfights import thumb
 U = f"{SITE}/bam-bam/"; V = "/assets/video/"; nl = "\n"
-TITLE = "Bam Bam, MMA Fighter from Ratanakiri: Fight Reel and Full Fight"
-DESC = "Bam Bam farmed coconuts on a river in Cambodia. Two months after his first lesson he fought three rounds as a pro. Watch the fight reel, the full fight and the film."
+TITLE = "Bam Bam, MMA Fighter from Ratanakiri: Full Fight and Fight Reel"
+DESC = "Bam Bam farmed coconuts on a river in Cambodia. Two months after his first lesson he fought three rounds as a pro. Watch the full fight, the fight reel and the film."
 REEL = "bam-bam-fight-reel"; SECS = 72; UP = "2027-01-01T12:00:00+07:00"
 LIVE = "xRyDJPANL5w"; WALK = 5285
 MOVIE = next(f for f in FILMS if f["key"] == "coconut-farmer-to-fighter")
@@ -50,25 +50,24 @@ def event(i, name, d, where, photo, u):
     still = pic(photo, "(max-width: 680px) 100vw, 31vw") if photo else f'<img src="{thumb(i)}" alt="{e_(name)}" width="1280" height="720" loading="lazy">'      # the event's own video cover
     return f'          <li><div class="bbs-screen"><button class="facade" type="button" data-bbs-id="{i}" data-title="{e_(name)}, the full event" aria-label="Play {e_(name)}, the full event">{still}{PLAY}</button></div><h3><a class="lnk" href="{u}">{e_(name)}</a></h3><p>{where}, {day(d)}</p></li>'
 
-main = f'''    <section class="bbs-top t-deep" aria-labelledby="h-bbs">
+main = f'''    <section class="bbs-top t-deep" id="full-fight" aria-labelledby="h-bbs">
       <div class="wrap">
         <div class="bbs-say">
           <h1 id="h-bbs">Bam Bam</h1>
-          <p class="lede">Real fights, on film. Until November 2026 he farmed coconuts on a river in the Cambodian jungle and had never played a sport. On December 28 he fought three rounds as a professional.</p>
-          <div class="btns"><button class="btn primary" type="button" data-reel="0">Watch the fight reel</button><a class="btn" href="#full-fight">Full fight</a></div>
+          <p class="lede">Until November 2026 he farmed coconuts on a river in the Cambodian jungle and had never played a sport. On December 28 he fought three rounds as a professional. This is the full fight.</p>
+          <div class="btns"><button class="btn primary" type="button" data-live-at="{WALK}">Watch the full fight</button><button class="btn" type="button" data-reel="0">72-second reel</button></div>
         </div>
-        <div class="bbs-hero">{own(REEL, "the fight reel, 72 seconds", "bbs-reel", "(max-width: 900px) 100vw, 62vw", vtt=False, eager=True, ident=' id="reel"', loop=f'<video class="bbs-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="{ver("bam-bam-fight-loop.mp4")}"></video>')}
-        <p class="bbs-cap">72 seconds: Johnathan Lytle against Dirkie in MMA, grappling from my events, and Bam Bam’s own matches. Music: “Juggernaut” by <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p></div>
+        <div class="bbs-hero"><div class="bbs-screen" id="live"><button class="facade" type="button" data-bbs-id="{LIVE}" data-t="{WALK}" data-title="Bam Bam against Varantak Chanreach, the full fight" aria-label="Play Bam Bam’s full fight">{pic("vx-faceoff", "(max-width: 900px) 100vw, 62vw", "", "eager")}{PLAY}</button></div>
+        <ul class="bbs-chap" aria-label="Go to a moment in the fight">{"".join(f'<li><button type="button" data-live-at="{t}">{e_(n)}</button></li>' for t, n in CHAP)}</ul>
+        <p class="bbs-cap">Bam Bam against Varantak Chanreach, Road to Vortex, MPL Arena, Phnom Penh. Varantak won the decision and Bam Bam won Takedown of the Night. Footage: Vortex, used with permission. Broadcast: <a href="https://www.youtube.com/watch?v={LIVE}&amp;t={WALK}s" target="_blank" rel="noopener">Bayon TV on YouTube</a>.</p></div>
       </div>
     </section>
 
-    <section id="full-fight" aria-labelledby="h-full">
+    <section id="fight-reel" aria-labelledby="h-reel">
       <div class="wrap">
-        <div class="head-row"><h2 id="h-full">The full fight</h2><p>Bam Bam against Varantak Chanreach at Road to Vortex, December 28, 2026, MPL Arena, Phnom Penh. Three rounds. Varantak won the decision and Bam Bam won Takedown of the Night.</p></div>
-        <div class="bbs-screen" id="live"><button class="facade" type="button" data-bbs-id="{LIVE}" data-t="{WALK}" data-title="Bam Bam against Varantak Chanreach, the full fight" aria-label="Play Bam Bam’s full fight">{pic("vx-portrait", "(max-width: 1240px) 100vw, 1160px")}{PLAY}</button></div>
-        <ul class="bbs-chap" aria-label="Go to a moment in the fight">{"".join(f'<li><button type="button" data-live-at="{t}">{e_(n)}</button></li>' for t, n in CHAP)}</ul>
-        <p class="bbs-cap">The official livestream, from Bayon TV’s channel. <a href="https://www.youtube.com/watch?v={LIVE}&amp;t={WALK}s" target="_blank" rel="noopener">Open it on YouTube</a>.</p>
-        <blockquote class="bbs-q"><p>“Technically no experience, and then he took on almost an elite striker. So he did good.”</p><footer>Hun ChanReach, who runs Vortex</footer></blockquote>
+        <div class="head-row"><h2 id="h-reel">The fight reel</h2><p>72 seconds: Johnathan Lytle against Dirkie in MMA, grappling from my events, and Bam Bam’s own matches.</p></div>
+        {own(REEL, "the fight reel, 72 seconds", "bbs-reel", "(max-width: 1240px) 100vw, 1160px", vtt=False, ident=' id="reel"', loop=f'<video class="bbs-loop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="{ver("bam-bam-fight-loop.mp4")}"></video>')}
+        <p class="bbs-cap">Music: “Juggernaut” by <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       </div>
     </section>
 
@@ -78,6 +77,7 @@ main = f'''    <section class="bbs-top t-deep" aria-labelledby="h-bbs">
         <ol class="bbs-log">
 {nl.join(fight(*f) for f in FIGHTS)}
         </ol>
+        <blockquote class="bbs-q"><p>“Technically no experience, and then he took on almost an elite striker. So he did good.”</p><footer>Hun ChanReach, who runs Vortex, on the December 28 fight</footer></blockquote>
       </div>
     </section>
 
@@ -129,7 +129,7 @@ main = f'''    <section class="bbs-top t-deep" aria-labelledby="h-bbs">
           <li>{pic("bam-river", "(max-width: 680px) 50vw, 24vw")}<p>The first lesson, on a sandbank in the Sesan River, early November.</p></li>
           <li>{pic("cc-bam", "(max-width: 680px) 50vw, 24vw")}<p>Seven weeks later he swam 800 meters across Yeak Laom lake, and 800 back.</p></li>
           <li>{pic("cc-island", "(max-width: 680px) 50vw, 24vw")}<p>December 18. His first win, on an island.</p></li>
-          <li>{pic("vx-faceoff", "(max-width: 680px) 50vw, 24vw")}<p>December 27. Face to face with Varantak Chanreach.</p></li>
+          <li>{pic("vx-portrait", "(max-width: 680px) 50vw, 24vw")}<p>December 27. At the Road to Vortex weigh-in.</p></li>
         </ul>
       </div>
     </section>
