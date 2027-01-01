@@ -13,7 +13,7 @@ KM = {
  # after the fight, Dec 29, 2026
  "Nine MMA fights in Phnom Penh. One of them was Bam Bam’s first as a professional. He went all three rounds and lost the decision.": "MMA ៩ គូនៅភ្នំពេញ។ មួយក្នុងនោះ ជាការប្រកួតអាជីពលើកដំបូងរបស់ Bam Bam។ គាត់ប្រកួតគ្រប់ ៣ ទឹក ហើយចាញ់ពិន្ទុ។",
  "Bam Bam on the scale in traditional dress with a crossbow on his shoulder, in front of the Road to Vortex wall": "Bam Bam លើជញ្ជីង ក្នុងសម្លៀកបំពាក់ប្រពៃណី កាន់ស្នាលើស្មា នៅមុខផ្ទាំង Road to Vortex",
- "The full fight": "ការប្រកួតពេញ", "Watch the full fight": "មើលការប្រកួតពេញ", "Play Bam Bam’s full fight": "ចាក់មើលការប្រកួតពេញរបស់ Bam Bam",
+ "The full fight": "ការប្រកួតពេញ", "Watch the full fight": "មើលការប្រកួតពេញ", "Everything about Bam Bam": "អ្វីៗទាំងអស់អំពី Bam Bam", "Play Bam Bam’s full fight": "ចាក់មើលការប្រកួតពេញរបស់ Bam Bam",
  "This is the official livestream, from Bayon TV’s channel. Bam Bam walks out at 1:28:05, round one starts at 1:34:54 and the decision is at 1:57:25.": "នេះជាការផ្សាយផ្ទាល់ផ្លូវការ ពីឆានែលរបស់ Bayon TV។ Bam Bam ដើរចេញនៅនាទី 1:28:05 ទឹកទី ១ ចាប់ផ្តើមនៅ 1:34:54 ហើយលទ្ធផលប្រកាសនៅ 1:57:25។",
  "Not playing?": "មិនដំណើរការ?", "Open it on YouTube": "បើកនៅ YouTube",
  "How it went": "លទ្ធផលប្រកួត",

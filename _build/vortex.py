@@ -143,7 +143,7 @@ main = f'''    <section class="vx-hero" aria-labelledby="h-vx">
           <p>The referees kept standing them up when he was on top. The official result is a win for Varantak Chanreach. Hun ChanReach, the promoter, told me about Bam Bam on camera: “Technically no experience, and then he took on almost an elite striker. So he did good.”</p>
           <p>Two months ago Bam Bam had never trained. On December 28 he went the distance in a professional MMA fight.</p>
           <p>I’m grateful to Hun ChanReach for letting Bam Bam in. He treated him well, and he treated our team well. We can’t wait for the next one.</p>
-          <div class="btns">{btn("#full-fight", "Watch the full fight", "primary")}{btn("/articles/how-long-to-train-before-first-mma-fight/", "Two months to a pro fight")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
+          <div class="btns">{btn("#full-fight", "Watch the full fight", "primary")}{btn("/bam-bam/", "Everything about Bam Bam")}{btn("/articles/how-long-to-train-before-first-mma-fight/", "Two months to a pro fight")}{btn("#bam-corner", "Say something to Bam Bam")}</div>
         </div>
       </div>
       <div class="wrap vx-full" id="full-fight">
