@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/work/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/zac-crush-work.jpg?v=047d1d74</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/LUoRhPot8Fc/maxresdefault.jpg</video:thumbnail_loc>
@@ -2092,6 +2092,19 @@
     <image:image><image:loc>https://zaccrush.com/assets/og/article-wrestling-vs-bjj.jpg?v=a1657a19</image:loc></image:image>
   </url>
   <url>
+    <loc>https://zaccrush.com/bam-bam/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://zaccrush.com/assets/og/bam-bam.jpg?v=b8b5be62</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://zaccrush.com/assets/video/bam-bam-fight-reel.jpg</video:thumbnail_loc>
+      <video:title>Bam Bam: the fight reel</video:title>
+      <video:description>Real fights from Cambodia and Vietnam in 72 seconds: MMA in Saigon, Phnom Penh Superfights, Saigon Superfights, and Bam Bam’s own matches.</video:description>
+      <video:content_loc>https://zaccrush.com/assets/video/bam-bam-fight-reel.mp4</video:content_loc>
+      <video:duration>72</video:duration>
+      <video:publication_date>2027-01-01T12:00:00+07:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://zaccrush.com/beyond-the-fight/adam-kayoom/</loc>
     <lastmod>2026-12-28</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/beyond-the-fight-13.jpg?v=053b48a7</image:loc></image:image>
@@ -2641,7 +2654,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/km/road-to-vortex/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/road-to-vortex.jpg?v=b4002bd7</image:loc></image:image>
   </url>
   <url>
@@ -2684,7 +2697,7 @@
   </url>
   <url>
     <loc>https://zaccrush.com/road-to-vortex/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://zaccrush.com/assets/og/road-to-vortex.jpg?v=b4002bd7</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://zaccrush.com/assets/video/vortex-weigh-in.jpg</video:thumbnail_loc>

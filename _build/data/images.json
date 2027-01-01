@@ -4187,5 +4187,40 @@
   ],
   "alt": "Zac Crush smiling with one of the Jungle Grind team in front of a sunset over the hills in Ratanakiri",
   "pos": "50% 50%"
+ },
+ "bbs-reel": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "Bam Bam in a white BAM shirt and red gloves, both hands raised after winning the island fight in Ratanakiri",
+  "pos": "44% 50%"
+ },
+ "bbs-river": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "alt": "A wide brown river with forested islands in Ratanakiri, from the air",
+  "pos": "50% 50%"
+ },
+ "bbs-ssf1": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "alt": "Two grapplers on the mat at the first Saigon Superfights, with the crowd sitting around them",
+  "pos": "50% 50%"
  }
 }
